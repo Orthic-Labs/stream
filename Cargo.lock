@@ -5006,9 +5006,9 @@ dependencies = [
 
 [[package]]
 name = "rightkit-hotkeys"
-version = "0.1.9"
+version = "0.1.10"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "aacc2e3ac297b0c4c300b25cde90d5cebfe68194037f39cebb2143b6a133119a"
+checksum = "78bc988c5b24b309f252a574dac2419be24ee84bb4cf78870280b04f8cc7b9bd"
 dependencies = [
  "rightkit-automation",
  "windows-sys 0.61.2",

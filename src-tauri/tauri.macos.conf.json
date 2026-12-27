@@ -1,6 +1,30 @@
 {
+  "$schema": "https://schema.tauri.app/config/2",
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "Stream",
+        "width": 1180,
+        "height": 760,
+        "minWidth": 960,
+        "minHeight": 560,
+        "resizable": true,
+        "center": true,
+        "decorations": true,
+        "visible": false,
+        "titleBarStyle": "Overlay",
+        "hiddenTitle": true,
+        "trafficLightPosition": {
+          "x": 14,
+          "y": 22
+        }
+      }
+    ]
+  },
   "bundle": {
     "macOS": {
+      "minimumSystemVersion": "15.0",
       "frameworks": [
         "binaries/libmpv/libmpv.2.dylib",
         "binaries/libmpv/libavcodec.63.dylib",

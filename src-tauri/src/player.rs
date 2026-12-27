@@ -641,6 +641,40 @@ fn checkpoint(app: &AppHandle, media: &MediaRef, state: &PlayerState) {
     });
 }
 
+#[cfg(test)]
+mod control_tests {
+    use super::*;
+
+    // rk-test: pure
+    #[test]
+    fn controls_clamp_out_of_range_inputs() {
+        assert_eq!(
+            Control::from(ControlAction::Volume(999.0)),
+            Control::Volume(130.0)
+        );
+        assert_eq!(
+            Control::from(ControlAction::Volume(-5.0)),
+            Control::Volume(0.0)
+        );
+        assert_eq!(
+            Control::from(ControlAction::Speed(10.0)),
+            Control::Speed(4.0)
+        );
+        assert_eq!(
+            Control::from(ControlAction::Speed(0.01)),
+            Control::Speed(0.25)
+        );
+        assert_eq!(
+            Control::from(ControlAction::SeekAbsolute(-42.0)),
+            Control::SeekAbsolute(0.0)
+        );
+        assert_eq!(
+            Control::from(ControlAction::SeekRelative(99999.0)),
+            Control::SeekRelative(3600.0)
+        );
+    }
+}
+
 #[cfg(all(test, unix))]
 mod tests {
     use super::*;
