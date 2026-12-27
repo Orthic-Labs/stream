@@ -33,7 +33,7 @@ use serde_json::Value;
 pub const TRUSTED_WINDOWS: [&str; 1] = ["main"];
 
 /// The settings document's namespace and schema version. Bump the version with a migration in the renderer.
-pub const SETTINGS_NAMESPACE: &str = "playright";
+pub const SETTINGS_NAMESPACE: &str = "stream";
 pub const SETTINGS_VERSION: u32 = 1;
 /// Top-level settings keys the renderer may write. `onboarding.state` is `@rightkit/onboarding`'s progress and its
 /// mirror of the legal acceptance. Add each key the app's own settings write.
@@ -49,7 +49,7 @@ pub const SETTINGS_KEYS: [&str; 6] = [
 ];
 
 /// The legal receipt lives in its own document, beside the settings, so a settings reset never clears it.
-const LEGAL_NAMESPACE: &str = "playright-legal";
+const LEGAL_NAMESPACE: &str = "stream-legal";
 
 /// What the app needs to license: the appKey the licence service knows, its brand host and the Ed25519 key that
 /// verifies its tokens. Registered per app (bogusyogi/rightkit#272); never generated.

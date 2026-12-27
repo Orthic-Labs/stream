@@ -42,11 +42,9 @@ Il vous faut Node.js 20 ou version ultérieure, pnpm 12.29, la chaîne d’outil
 
 ```sh
 pnpm install --frozen-lockfile --ignore-scripts
-gate preflight . --workspace playright   # checks, without compiling
-gate build . --workspace playright       # compile, lint and test
+gate preflight . --workspace stream   # checks, without compiling
+gate build . --workspace stream       # compile, lint and test
 ```
-
-Les noms des paquets et des crates indiquent encore `playright`, le nom de l’application jusqu’au 25 décembre 2026. Ils restent ainsi, car les données enregistrées et les connexions aux comptes dépendent de cet identifiant.
 
 | Dossier | Contenu |
 |---|---|

@@ -1,6 +1,6 @@
 # Managed by right-git — do not hand-edit. Run `right-git sync` to update.
 # Template: profiles/rust-hybrid/ci.yml | Template version: 1.8.0
-name: playright-ci
+name: stream-ci
 # GC-T25: no push, pull request or schedule starts this workflow; the gate dispatches it (`gh workflow run ... -f request_id=...
 # -f expected_sha=... -f expected_tree=...`) and every job builds inputs.expected_sha.
 run-name: ${{ github.workflow }} of ${{ inputs.expected_sha }} (request ${{ inputs.request_id }})
@@ -194,9 +194,9 @@ jobs:
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.right-git-last-green
-          key: playright-last-green-${{ matrix.os }}-${{ matrix.node }}-${{ github.ref_name }}-${{ inputs.expected_sha }}
+          key: stream-last-green-${{ matrix.os }}-${{ matrix.node }}-${{ github.ref_name }}-${{ inputs.expected_sha }}
           restore-keys: |
-            playright-last-green-${{ matrix.os }}-${{ matrix.node }}-${{ github.ref_name }}-
+            stream-last-green-${{ matrix.os }}-${{ matrix.node }}-${{ github.ref_name }}-
       - name: Detect Rust-affecting changes
         id: rust-changes
         shell: bash
@@ -365,14 +365,14 @@ jobs:
             ~/.cargo/registry/index/
             ~/.cargo/registry/cache/
             ~/.cargo/git/db/
-          key: playright-gate-${{ runner.os }}-2b27ad5eaf4f4f121ef7e0da36b5e36b7b9d01e9-${{ steps.rust-toolchain-id.outputs.id }}-${{ github.run_id }}-${{ github.run_attempt }}
+          key: stream-gate-${{ runner.os }}-2b27ad5eaf4f4f121ef7e0da36b5e36b7b9d01e9-${{ steps.rust-toolchain-id.outputs.id }}-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
-            playright-gate-${{ runner.os }}-2b27ad5eaf4f4f121ef7e0da36b5e36b7b9d01e9-${{ steps.rust-toolchain-id.outputs.id }}-
+            stream-gate-${{ runner.os }}-2b27ad5eaf4f4f121ef7e0da36b5e36b7b9d01e9-${{ steps.rust-toolchain-id.outputs.id }}-
       - name: Say whether the gate's home was restored
         shell: bash
         env:
           MATCHED: ${{ steps.gate-home.outputs.cache-matched-key }}
-          PREFIX: playright-gate-${{ runner.os }}-2b27ad5eaf4f4f121ef7e0da36b5e36b7b9d01e9-${{ steps.rust-toolchain-id.outputs.id }}-
+          PREFIX: stream-gate-${{ runner.os }}-2b27ad5eaf4f4f121ef7e0da36b5e36b7b9d01e9-${{ steps.rust-toolchain-id.outputs.id }}-
         run: |
           set -euo pipefail
           touch "$RUNNER_TEMP/gate-home-restored"
@@ -472,7 +472,7 @@ jobs:
             ~/.cargo/registry/index/
             ~/.cargo/registry/cache/
             ~/.cargo/git/db/
-          key: playright-gate-${{ runner.os }}-2b27ad5eaf4f4f121ef7e0da36b5e36b7b9d01e9-${{ steps.rust-toolchain-id.outputs.id }}-${{ github.run_id }}-${{ github.run_attempt }}
+          key: stream-gate-${{ runner.os }}-2b27ad5eaf4f4f121ef7e0da36b5e36b7b9d01e9-${{ steps.rust-toolchain-id.outputs.id }}-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Record last green commit marker
         shell: bash
         env:
@@ -485,7 +485,7 @@ jobs:
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.right-git-last-green
-          key: playright-last-green-${{ matrix.os }}-${{ matrix.node }}-${{ github.ref_name }}-${{ inputs.expected_sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          key: stream-last-green-${{ matrix.os }}-${{ matrix.node }}-${{ github.ref_name }}-${{ inputs.expected_sha }}-${{ github.run_id }}-${{ github.run_attempt }}
   gate-home-prune:
     needs: [ci]
     if: ${{ needs.ci.result == 'success' && github.ref_name == github.event.repository.default_branch && inputs.expected_sha == github.sha }}
@@ -498,7 +498,7 @@ jobs:
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-          PREFIX: playright-gate-
+          PREFIX: stream-gate-
         run: |
           set -euo pipefail
           seen=" "

@@ -1,9 +1,9 @@
 //! J-010: what the screens promise. Discover filters by genre and Back keeps its place; an episode marked watched stays
 //! marked; a source that answers 404 is replaced without a word from the person; leaving the player stops it.
 //! The film plays with the volume at 0: a clip with no audio track plays first (see J-007).
-use playright_qa_e2e::*;
 use rightkit_qa::harness::Scenario;
 use std::time::{Duration, Instant};
+use stream_qa_e2e::*;
 
 const ADDON: &str =
     "https://raw.githubusercontent.com/Orthic-Labs/stream/c2cc48655796a3a8df4bcbbc5c9c719be8ba072a/qa-e2e/addon/manifest.json";

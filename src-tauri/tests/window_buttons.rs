@@ -3,9 +3,9 @@
 //! asked with `--run`, on a desktop where a window disturbs nobody. `--bare` leaves the app's hooks out: the shell alone.
 use std::time::{Duration, Instant};
 
-use playright::window::{hooks, press, show, Button};
 use rightkit_tauri_shell::lifecycle::RevealSource;
 use rightkit_tauri_shell::{Shell, ShellPlugin};
+use stream::window::{hooks, press, show, Button};
 use tauri::webview::WebviewBuilder;
 use tauri::{LogicalPosition, LogicalSize, Manager, WebviewUrl, Window};
 

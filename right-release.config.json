@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "app": "playright",
+  "app": "stream",
   "version": {
     "$fromJson": {
       "file": "src-tauri/tauri.conf.json",
@@ -26,6 +26,22 @@
   "checks": [
     "typecheck"
   ],
+  "web": {
+    "build": [
+      {
+        "node": "node_modules/typescript/bin/tsc",
+        "args": [
+          "--noEmit"
+        ]
+      },
+      {
+        "node": "node_modules/vite/bin/vite.js",
+        "args": [
+          "build"
+        ]
+      }
+    ]
+  },
   "buildInputs": {
     "include": [
       "right-release.config.json",
@@ -56,6 +72,7 @@
     "exclude": [
       "**/*.test.*",
       "**/tests/**",
+      "crates/stream-dev/**",
       "node_modules/**",
       ".right-release/**",
       ".cache/**",
@@ -71,12 +88,12 @@
     "sidecars": [
       {
         "kind": "cargo-bin",
-        "package": "playright-engine",
+        "package": "stream-engine",
         "manifestPath": "crates/engine/Cargo.toml"
       },
       {
         "kind": "cargo-bin",
-        "package": "playright-stream-server",
+        "package": "stream-server",
         "manifestPath": "crates/stream-server/Cargo.toml"
       }
     ]
@@ -122,10 +139,10 @@
           "productName": "Stream",
           "manifestPath": "src-tauri/Cargo.toml",
           "targetTriple": "x86_64-pc-windows-msvc",
-          "expectedInstalledPath": "{{localAppData}}/Stream/playright.exe",
+          "expectedInstalledPath": "{{localAppData}}/Stream/stream.exe",
           "sidecars": [
-            "playright-engine.exe",
-            "playright-stream-server.exe"
+            "stream-engine.exe",
+            "stream-server.exe"
           ]
         }
       },
@@ -186,6 +203,10 @@
         "triple": "aarch64-apple-darwin",
         "cargoTargetRoot": "Cargo.toml",
         "updater": true,
+        "devEntry": {
+          "package": "stream-dev",
+          "bin": "stream-dev"
+        },
         "prepare": [
           {
             "cmd": "right-release",
@@ -222,7 +243,7 @@
         "artifacts": [
           {
             "file": "Stream_{{version}}_aarch64.dmg",
-            "key": "playright/installers/mac/current/Stream_aarch64.dmg"
+            "key": "stream/installers/mac/current/Stream_aarch64.dmg"
           }
         ]
       },
@@ -232,7 +253,7 @@
             "file": "Stream.app.tar.gz",
             "signature": "Stream.app.tar.gz.sig",
             "platform": "darwin-aarch64",
-            "key": "playright/updates/mac/current/Stream.app.tar.gz"
+            "key": "stream/updates/mac/current/Stream.app.tar.gz"
           }
         ]
       }
@@ -244,6 +265,10 @@
         "productName": "Stream",
         "updater": true,
         "cargoTargetRoot": "Cargo.toml",
+        "devEntry": {
+          "package": "stream-dev",
+          "bin": "stream-dev"
+        },
         "prepare": [
           {
             "cmd": "right-release",
@@ -256,13 +281,13 @@
         ]
       },
       "externalBin": {
-        "names": ["playright-engine", "playright-stream-server"],
+        "names": ["stream-engine", "stream-server"],
         "arch": "x86_64"
       },
       "sign": {
         "stageReceipt": {},
         "prePackageFiles": [
-          "target/x86_64-pc-windows-msvc/release/playright.exe"
+          "target/x86_64-pc-windows-msvc/release/stream.exe"
         ],
         "files": [
           "target/x86_64-pc-windows-msvc/release/bundle/nsis/Stream_{{version}}_x64-setup.exe"
@@ -288,7 +313,7 @@
         "artifacts": [
           {
             "file": "target/x86_64-pc-windows-msvc/release/bundle/nsis/Stream_{{version}}_x64-setup.exe",
-            "key": "playright/installers/windows/current/Stream_x64-setup.exe"
+            "key": "stream/installers/windows/current/Stream_x64-setup.exe"
           }
         ]
       },
@@ -298,7 +323,7 @@
             "file": "target/x86_64-pc-windows-msvc/release/bundle/nsis/Stream_{{version}}_x64-setup.exe",
             "signature": "target/x86_64-pc-windows-msvc/release/bundle/nsis/Stream_{{version}}_x64-setup.exe.sig",
             "platform": "windows-x86_64",
-            "key": "playright/updates/windows/current/Stream_x64-setup.exe"
+            "key": "stream/updates/windows/current/Stream_x64-setup.exe"
           }
         ]
       }
@@ -314,15 +339,5 @@
         "@rightkit/"
       ]
     }
-  },
-  "qa": {
-    "version": "0.10.30",
-    "config": "rightkit-qa.toml",
-    "checks": {
-      "smoke.launch": [
-        "app.launch"
-      ]
-    },
-    "journeys": {}
   }
 }

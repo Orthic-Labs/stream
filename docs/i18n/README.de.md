@@ -42,11 +42,9 @@ Du brauchst Node.js 20 oder neuer, pnpm 12.29, die in [rust-toolchain.toml](../.
 
 ```sh
 pnpm install --frozen-lockfile --ignore-scripts
-gate preflight . --workspace playright   # checks, without compiling
-gate build . --workspace playright       # compile, lint and test
+gate preflight . --workspace stream   # checks, without compiling
+gate build . --workspace stream       # compile, lint and test
 ```
-
-Die Paket- und Crate-Namen lauten noch `playright`, so hieß die App bis zum 25. Dezember 2026. Sie bleiben so, weil gespeicherte Daten und Anmeldungen von dieser ID abhängen.
 
 | Ordner | Inhalt |
 |---|---|

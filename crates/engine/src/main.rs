@@ -1,8 +1,8 @@
-//! playright-engine: the engine sidecar AND the headless CLI, one command table served by rightkit-job-queue.
+//! stream-engine: the engine sidecar AND the headless CLI, one command table served by rightkit-job-queue.
 //!
-//!   playright-engine [--stdio]                    serve rightkit-job-queue frames over stdio (the shell supervises it)
-//!   playright-engine <words> [--input <json>]     one-shot CLI (rightkit-job-queue `run_cli`); JSON on stdout
-//!   playright-engine contract [--json]            the app's CLI contract (M22): every tool with its effect and approval
+//!   stream-engine [--stdio]                    serve rightkit-job-queue frames over stdio (the shell supervises it)
+//!   stream-engine <words> [--input <json>]     one-shot CLI (rightkit-job-queue `run_cli`); JSON on stdout
+//!   stream-engine contract [--json]            the app's CLI contract (M22): every tool with its effect and approval
 //!
 //! Failure: `{"error":{"code","message"}}` on stdout. Exit codes: 0 ok, 1 state not reached, 2 refused or bad
 //! usage (an unknown command included), 3 no result known. Domain work is job kinds (`job.submit`); `echo` is
@@ -12,14 +12,14 @@ use std::path::Path;
 use std::sync::Arc;
 use std::time::Duration;
 
-use playright_protocol::{
-    app_data_root, methods as m, JobError, JobResult, CREDENTIAL_NAMESPACE, ENGINE_NAME,
-    JOB_KIND_ECHO, METHOD_ECHO,
-};
 use rightkit_crash::{install_process_hook, CrashConfig, ProcessKind};
 use rightkit_job_queue::{
     run_cli, serve, CommandSet, Dispatcher, Job, JobCommands, JobControl, JobHandler, JobLocks,
     JobStore, Runner, Sink, CONTRACT_VERSION,
+};
+use stream_protocol::{
+    app_data_root, methods as m, JobError, JobResult, CREDENTIAL_NAMESPACE, ENGINE_NAME,
+    JOB_KIND_ECHO, LEGACY_CREDENTIAL_NAMESPACE, METHOD_ECHO,
 };
 mod stremio;
 mod stremio_env;
@@ -28,7 +28,7 @@ use rightkit_media_library::{Config as LibraryConfig, Library, LibraryError, Lim
 use serde_json::{json, Value};
 use stremio::{Stremio, StremioConfig, StremioError};
 
-const USAGE: &str = "usage: playright-engine [--stdio] | contract [--json] | doctor | <command words> [--input <json>] | job submit --input <json> [--wait] | --version\n  e.g. playright-engine catalogs home; playright-engine search unified --input '{\"query\":\"dune\",\"requestId\":\"1\"}'";
+const USAGE: &str = "usage: stream-engine [--stdio] | contract [--json] | doctor | <command words> [--input <json>] | job submit --input <json> [--wait] | --version\n  e.g. stream-engine catalogs home; stream-engine search unified --input '{\"query\":\"dune\",\"requestId\":\"1\"}'";
 
 /// The tools this engine offers through its CLI, with the consequence class of each (SHAPE §4): name, summary, effect, approval.
 const TOOLS: &[(&str, &str, &str, &str)] = &[
@@ -486,12 +486,28 @@ fn library_config() -> LibraryConfig {
 /// The Stremio engine and the hub library, under the app data root. Opening touches no network.
 fn domain(data: &Path) -> Result<DomainCommands, String> {
     // The TMDB key and the Stremio account's key live in the OS credential store (M11). Without a usable store TMDB is
-    // unavailable and a Stremio sign-in lasts only this run.
+    // unavailable and a Stremio sign-in lasts only this run. Migrate legacy `com.orthiclabs.playright` slots once.
     let credentials = || {
         rightkit_credentials::Namespace::new(CREDENTIAL_NAMESPACE)
             .ok()
             .map(|ns| rightkit_credentials::Store::open(rightkit_credentials::Config::new(ns)))
     };
+    if let (Some(current), Ok(legacy_ns)) = (
+        credentials(),
+        rightkit_credentials::Namespace::new(LEGACY_CREDENTIAL_NAMESPACE),
+    ) {
+        let legacy =
+            rightkit_credentials::Store::open(rightkit_credentials::Config::new(legacy_ns));
+        if let Err(e) = stream_protocol::migrate_credentials_once(
+            data,
+            stream_protocol::LEGACY_CREDENTIAL_ACCOUNTS,
+            |account| current.get(account),
+            |account| legacy.get(account),
+            |account, secret| current.set(account, secret),
+        ) {
+            eprintln!("stream-engine: migrate legacy credentials: {e}");
+        }
+    }
     let stremio = Stremio::open(StremioConfig {
         data_dir: data.join("stremio"),
         user_agent: user_agent(),
@@ -583,7 +599,7 @@ fn main() {
     // An unknown command is a refusal (exit 2, code `unknown_command`), as rightkit-job-queue reports it: exit 3 means no result known.
     // A closed stdout cannot carry the answer; the exit code still reports the outcome, and the reason goes to stderr.
     if let Err(e) = io::stdout().write_all(&out) {
-        eprintln!("playright-engine: could not write the result to stdout: {e}");
+        eprintln!("stream-engine: could not write the result to stdout: {e}");
     }
     std::process::exit(code);
 }

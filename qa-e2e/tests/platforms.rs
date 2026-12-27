@@ -1,8 +1,8 @@
 //! J-008: a platform turned off in Settings leaves the title bar at once, stays off after a restart, and comes back.
 //! Every
 //! section of the shared settings panel can be seen, and Settings says what the release server answers when asked.
-use playright_qa_e2e::*;
 use rightkit_qa::harness::Scenario;
+use stream_qa_e2e::*;
 
 const BUTTON: &str = "[data-testid=\"provider-netflix\"]";
 const CHECKBOX: &str = "[data-testid=\"show-netflix\"]";

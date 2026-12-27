@@ -267,7 +267,7 @@ impl Services {
                 record_opened(&title_app, key, title);
             }),
             on_still_running: Arc::new(|key| {
-                eprintln!("playright: {key} would not freeze: it stays paused and hidden");
+                eprintln!("stream: {key} would not freeze: it stays paused and hidden");
             }),
             on_gone: Arc::new(move |key| {
                 let services = gone_app.state::<Services>();

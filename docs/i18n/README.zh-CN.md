@@ -42,11 +42,9 @@
 
 ```sh
 pnpm install --frozen-lockfile --ignore-scripts
-gate preflight . --workspace playright   # checks, without compiling
-gate build . --workspace playright       # compile, lint and test
+gate preflight . --workspace stream   # checks, without compiling
+gate build . --workspace stream       # compile, lint and test
 ```
-
-软件包和 crate 的名称仍为 `playright`，这是应用在 2026 年 12 月 25 日之前的名称。它们会保留下来，因为已保存的数据和登录状态依赖这个标识符。
 
 | 文件夹 | 内容 |
 |---|---|

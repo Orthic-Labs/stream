@@ -75,7 +75,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let profile = std::env::temp_dir().join(format!("stream-service-page-{}", std::process::id()));
     let mut builder = tauri::Builder::default().plugin(tauri_plugin_os::init());
     if !bare {
-        builder = builder.plugin(playright::main_guard::plugin());
+        builder = builder.plugin(stream::main_guard::plugin());
     }
     let app = builder
         .setup(move |app| {
@@ -118,7 +118,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                     policy: OriginPolicy::Enforce,
                     user_agent: None,
                     popup_title: "popup".into(),
-                    background: Some(playright::services_hub::BACKGROUND),
+                    background: Some(stream::services_hub::BACKGROUND),
                 },
                 Rect {
                     x: 0.0,

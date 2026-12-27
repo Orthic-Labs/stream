@@ -1,0 +1,24 @@
+[package]
+name = "stream-dev"
+version = "0.0.0"
+edition = "2021"
+rust-version = "1.98.0"
+license = "Apache-2.0"
+publish = false
+autobins = false
+description = "Unpublished private dev QA entry point: the real Stream app plus the rightkit-qa-host session and rightkit-control door. Never packaged or shipped."
+
+[[bin]]
+name = "stream-dev"
+path = "src/main.rs"
+
+[dependencies]
+stream = { path = "../../src-tauri" }
+rightkit-qa-host = "=0.1.5"
+rightkit-control = "=0.6.14"
+rightkit-tauri-shell = { version = "=0.9.3", default-features = false }
+# Serves the built frontend from `dist`, matching the shipped app's feature set with zero drift.
+tauri = { version = "2", features = ["custom-protocol"] }
+
+[lints]
+workspace = true

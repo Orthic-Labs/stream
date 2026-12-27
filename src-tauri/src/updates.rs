@@ -31,7 +31,7 @@ pub fn start(app: &AppHandle) {
             publish: |app, found| note("tell of an update", app.emit_to(MAIN, EVENT, found)),
             sink: |_, _| {},
         },
-        rightkit_control::owner_session().is_some(),
+        rightkit_tauri_shell::startup_extension::presentation().is_some(),
     );
 }
 

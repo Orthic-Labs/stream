@@ -1,8 +1,8 @@
 //! J-003: a first run links the licence and the notices, asks the user to accept nothing, opens the app, keeps the
 //! setup progress in the settings document, and is not shown again on relaunch. The owner door has no script, so the
 //! receipt and the settings are read from the app's data root (covered by the snapshot), not through the app's commands.
-use playright_qa_e2e::*;
 use rightkit_qa::harness::Scenario;
+use stream_qa_e2e::*;
 
 const RECEIPT: &str = "legal-receipt.json";
 const SETTINGS: &str = "settings.json";

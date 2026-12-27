@@ -1,11 +1,11 @@
 {
   "schema": 2,
   "suite": "right-suite-desktop",
-  "appKey": "playright",
+  "appKey": "stream",
   "productName": "Stream",
   "licensor": "Rotten Hand LLC d/b/a Orthic Labs",
   "effectiveDate": "2026-10-24",
-  "acceptanceVersion": "playright-2026-10-24-v1",
+  "acceptanceVersion": "stream-2026-10-24-v1",
   "profile": "oss",
   "documents": [
     {
@@ -28,7 +28,7 @@
       "publicUrl": "https://github.com/Orthic-Labs/stream/blob/main/legal/THIRD_PARTY_NOTICES.md",
       "treatment": "notice",
       "material": false,
-      "sha256": "6666a1c3d9bd911f88b263e0bf8a3baa787d2002c70ce60c222e10e25c11f553"
+      "sha256": "8d327f421e30a10ba671ea9819700445446a71e9ca8ccecc4597f97801655ca9"
     }
   ],
   "appendices": [

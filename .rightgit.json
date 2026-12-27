@@ -43,7 +43,7 @@
       ],
       "timeoutMinutes": 58,
       "concurrency": {
-        "group": "playright-dev-build",
+        "group": "stream-dev-build",
         "cancelInProgress": true
       },
       "toolchain": {
@@ -57,7 +57,7 @@
         }
       ],
       "artifact": {
-        "name": "playright-dev-{os}-{sha}",
+        "name": "stream-dev-{os}-{sha}",
         "path": "dist-dev/*",
         "retentionDays": 14,
         "ifNoFilesFound": "error"

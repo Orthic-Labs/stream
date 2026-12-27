@@ -40,11 +40,9 @@ You need Node.js 20 or later, pnpm 12.29, the Rust toolchain named in [rust-tool
 
 ```sh
 pnpm install --frozen-lockfile --ignore-scripts
-gate preflight . --workspace playright   # checks, without compiling
-gate build . --workspace playright       # compile, lint and test
+gate preflight . --workspace stream   # checks, without compiling
+gate build . --workspace stream       # compile, lint and test
 ```
-
-The package and crate names still say `playright`, the app's name until 25 December 2026. They stay, because saved data and sign-ins depend on that id.
 
 | Folder | What is in it |
 |---|---|

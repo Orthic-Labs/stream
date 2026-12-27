@@ -32,9 +32,9 @@ pub const PLATFORM: &str = "platform:darwin";
 #[cfg(not(target_os = "macos"))]
 pub const PLATFORM: &str = "platform:windows";
 
-/// The app id the owner door reports (`rightkit_control::builder("playright")`).
-const APP: &str = "playright";
-const LOCK_FILE: &str = "playright-native-e2e.lock";
+/// The app id the control door reports (`rightkit_control::builder("stream")`).
+const APP: &str = "stream";
+const LOCK_FILE: &str = "stream-native-e2e.lock";
 const ROOT: &str = "#root";
 const POLL: u64 = 120;
 
@@ -118,7 +118,7 @@ pub fn wait_until<T>(
     }
 }
 
-/// The app's private data root, `<app folder>/data` (`playright_protocol::app_data_root`). On Windows the app keeps it
+/// The app's private data root, `<app folder>/data` (`stream_protocol::app_data_root`). On Windows the app keeps it
 /// under `%LOCALAPPDATA%`, while the first folder the `[snapshot]` resolves is the Roaming one; the snapshot covers both.
 pub fn data_root() -> Step<PathBuf> {
     let folder = qa_config()?

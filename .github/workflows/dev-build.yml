@@ -1,6 +1,6 @@
 # Managed by right-git — do not hand-edit. Run `right-git sync` to update.
 # Template: workflows.custom | Template version: 1.8.0
-name: playright-dev-build
+name: stream-dev-build
 run-name: ${{ github.workflow }} of ${{ inputs.expected_sha }} (request ${{ inputs.request_id }})
 on:
   workflow_dispatch:
@@ -20,7 +20,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: playright-dev-build-${{ inputs.expected_sha }}
+  group: stream-dev-build-${{ inputs.expected_sha }}
   cancel-in-progress: true
 jobs:
   private-repo-guard:
@@ -91,7 +91,7 @@ jobs:
         if: ${{ success() }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: playright-dev-${{ matrix.os || runner.os }}-${{ inputs.expected_sha }}
+          name: stream-dev-${{ matrix.os || runner.os }}-${{ inputs.expected_sha }}
           path: 'dist-dev/*'
           retention-days: 14
           if-no-files-found: error

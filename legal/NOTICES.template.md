@@ -38,4 +38,4 @@ The full LGPLv2.1 licence text is included in `assets/mpv/LICENSE.LGPL`. Corresp
 
 ## librqbit (stream server sidecar)
 
-`playright-stream-server` uses librqbit (Apache-2.0) and its dependencies under their respective licences.
+`stream-server` uses librqbit (Apache-2.0) and its dependencies under their respective licences.

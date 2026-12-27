@@ -49,7 +49,7 @@ impl Shell {
             .find(|found| found.pid == pid)
             .ok_or("the app is not visible to the accessibility tree")?;
         automation.policy().allow(&found.app_id);
-        must("begin", automation.begin_session(pid, "playright-qa"))?;
+        must("begin", automation.begin_session(pid, "stream-qa"))?;
         Ok(Shell {
             automation,
             target: Target::app(pid),

@@ -11,11 +11,12 @@ the gap crates started in this repository and are now RightKit's published crate
 | crates.io | `rightkit-content-views` | G1 (+G3 overlay hooks): child web views on Tauri's unstable multi-webview API | shell |
 | crates.io | `rightkit-mpv` | G4: mpv helper process over JSON IPC | shell |
 | crates.io | `rightkit-stream-server` | G6: supervisor + lease client for the stream-server sidecar | shell |
-| `crates/stream-server` | `playright-stream-server` | G6: the sidecar binary (librqbit behind our own loopback listener) | own process |
+| `crates/stream-server` | `stream-server` | G6: the sidecar binary (librqbit behind our own loopback listener) | own process |
 | crates.io, `crates/engine/src/stremio.rs` | `rightkit-stremio` | G5: stremio-core adapter (Env on rightkit-http), add-ons, catalogues, meta, streams, account | engine |
 | crates.io | `rightkit-media-library` | G8: history, watchlist, progress, unified search on rightkit-db | engine |
-| `crates/engine` | `playright-engine` | engine command table (rightkit-job-queue) | engine |
-| `src-tauri`, `src/` | `playright` | composition: shell host, commands, React UI | shell |
+| `crates/engine` | `stream-engine` | engine command table (rightkit-job-queue) | engine |
+| `src-tauri`, `src/` | `stream` | composition: shell host, commands, React UI | shell |
+| `crates/stream-dev` | `stream-dev` | unpublished dev QA entry (`rightkit-qa-host`, `rightkit-control`); never packaged or shipped | dev-only |
 
 ## Engine commands (`engine_call { cmd, input }`), JSON camelCase
 

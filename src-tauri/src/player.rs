@@ -166,7 +166,7 @@ impl Player {
             app: app.clone(),
             active: Mutex::new(None),
             streams: Arc::new(StreamServer::new(
-                sidecar("playright-stream-server"),
+                sidecar("stream-server"),
                 cache,
                 STREAM_LIMITS,
             )),
@@ -454,7 +454,7 @@ impl Player {
             *guard = match crate::video_surface::Surface::create(&self.app) {
                 Ok(surface) => Some(surface),
                 Err(e) => {
-                    eprintln!("playright: video surface: {e}");
+                    eprintln!("stream: video surface: {e}");
                     None
                 }
             };
@@ -683,7 +683,7 @@ mod tests {
     /// The real stream server over a stand-in sidecar that opens one stream and records a revoke.
     #[test]
     fn a_player_that_does_not_start_gives_its_stream_back() {
-        let dir = std::env::temp_dir().join(format!("playright-lease-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("stream-lease-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         let sidecar = dir.join("sidecar");
         let id = "a".repeat(64);
