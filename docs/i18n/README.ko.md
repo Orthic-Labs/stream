@@ -42,11 +42,9 @@ Node.js 20 이상, pnpm 12.29, [rust-toolchain.toml](../../rust-toolchain.toml)�
 
 ```sh
 pnpm install --frozen-lockfile --ignore-scripts
-gate preflight . --workspace playright   # checks, without compiling
-gate build . --workspace playright       # compile, lint and test
+gate preflight . --workspace stream   # checks, without compiling
+gate build . --workspace stream       # compile, lint and test
 ```
-
-패키지와 크레이트 이름은 여전히 2026년 12월 25일까지 쓰던 앱 이름인 `playright`로 되어 있습니다. 저장된 데이터와 로그인 정보가 이 ID에 의존하므로 이름을 그대로 유지합니다.
 
 | 폴더 | 내용 |
 |---|---|

@@ -21,7 +21,7 @@ pub fn plugin() -> TauriPlugin<Wry> {
          {script}\n\
          }})();"
     );
-    Builder::new("playright-main-guard")
+    Builder::new("stream-main-guard")
         .js_init_script(guarded)
         .on_navigation(move |webview, url| {
             if webview.label() != crate::services_hub::MAIN {

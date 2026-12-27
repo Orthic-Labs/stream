@@ -3,13 +3,15 @@
 // (`recipes/build-libmpv-macos.sh` on Apple Silicon macOS, `recipes/build-libmpv-windows.sh` on Windows x64)
 // into `src-tauri/binaries/libmpv/` for bundling inside the app (Contents/Frameworks on macOS, install root on Windows).
 import { execFileSync } from "node:child_process";
-import { chmodSync, copyFileSync, existsSync, mkdirSync, rmSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { chmodSync, copyFileSync, existsSync, mkdirSync, readFileSync, rmSync } from "node:fs";
 import { homedir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const dest = join(root, "src-tauri", "binaries", "libmpv");
+const pinsPath = join(root, "assets", "mpv", "libmpv-pins.json");
 
 const MAC_FILES = [
   "libmpv.2.dylib",
@@ -58,6 +60,27 @@ if (!existsSync(sourceDir)) {
 const missing = files.filter((f) => !existsSync(join(sourceDir, f)));
 if (missing.length) {
   throw new Error(`stage-libmpv: missing expected libraries in ${sourceDir}: ${missing.join(", ")}`);
+}
+
+if (!existsSync(pinsPath)) {
+  throw new Error(`stage-libmpv: missing SHA-256 pin file ${pinsPath}`);
+}
+const pinsDoc = JSON.parse(readFileSync(pinsPath, "utf8"));
+const platformPins = pinsDoc[sub];
+if (!platformPins || typeof platformPins !== "object") {
+  throw new Error(`stage-libmpv: missing "${sub}" pins in ${pinsPath}`);
+}
+for (const name of files) {
+  const expected = platformPins[name];
+  if (typeof expected !== "string" || !/^[a-f0-9]{64}$/.test(expected)) {
+    throw new Error(`stage-libmpv: missing or invalid SHA-256 pin for ${sub}/${name} in ${pinsPath}`);
+  }
+  const actual = createHash("sha256").update(readFileSync(join(sourceDir, name))).digest("hex");
+  if (actual !== expected) {
+    throw new Error(
+      `stage-libmpv: SHA-256 mismatch for ${sub}/${name}: expected ${expected}, got ${actual}`,
+    );
+  }
 }
 
 rmSync(dest, { recursive: true, force: true });

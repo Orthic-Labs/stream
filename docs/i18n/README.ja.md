@@ -42,11 +42,9 @@
 
 ```sh
 pnpm install --frozen-lockfile --ignore-scripts
-gate preflight . --workspace playright   # checks, without compiling
-gate build . --workspace playright       # compile, lint and test
+gate preflight . --workspace stream   # checks, without compiling
+gate build . --workspace stream       # compile, lint and test
 ```
-
-パッケージ名とクレート名には、2026年12月25日までのアプリ名である `playright` が残っています。保存済みのデータとサインイン情報がこの ID に依存しているため、変更しません。
 
 | フォルダー | 内容 |
 |---|---|

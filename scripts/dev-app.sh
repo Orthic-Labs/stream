@@ -9,10 +9,9 @@ test -n "$host"
 
 pnpm run build
 TARGET_DIR="${CARGO_TARGET_DIR:-${GATE_TARGET_DIR:-target}}"
-# The engine, the stream server and mpv, as right-release.config.json lists them.
+# The engine, the stream server and LGPL libmpv, as right-release.config.json and .gate.toml list them.
 pnpm exec right-release stage-sidecar --target "$host"
-# The Mac's mpv.app sits two archives deep, which stage-sidecar cannot unpack yet.
-node scripts/stage-mpv.mjs
+node scripts/stage-libmpv.mjs
 
 overrides='{"build":{"beforeBuildCommand":""},"bundle":{"createUpdaterArtifacts":false}}'
 rm -rf dist-dev && mkdir -p dist-dev

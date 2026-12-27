@@ -1,8 +1,8 @@
 {
   "bundle": {
     "externalBin": [
-      "binaries/playright-engine",
-      "binaries/playright-stream-server"
+      "binaries/stream-engine",
+      "binaries/stream-server"
     ],
     "resources": {
       "binaries/libmpv/*.dll": "./"

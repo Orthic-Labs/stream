@@ -1,8 +1,8 @@
 //! Stream desktop shell. `rightkit-tauri-shell` hosts the window (hardened webview, window state, single
 //! instance, tray and menu hooks, the renderer log commands). `rightkit-job-queue` supervises the
-//! `playright-engine` sidecar: restart budget, per-call deadline, no replay of a timed-out call. The product's
+//! `stream-engine` sidecar: restart budget, per-call deadline, no replay of a timed-out call. The product's
 //! work lives in `crates/engine` behind the rightkit-job-queue contract. The data root comes from
-//! `playright_protocol::app_data_root`, which goes through `rightkit_daemon::mode` (nothing in the environment
+//! `stream_protocol::app_data_root`, which goes through `rightkit_roots::mode` (nothing in the environment
 //! can move it in a release build). `services` registers the settings, legal-receipt, licence and HTTP owners under
 //! the shell's host caller policy.
 
@@ -15,6 +15,7 @@ pub mod player;
 pub mod power;
 pub mod services;
 pub mod services_hub;
+pub mod startup;
 pub mod updates;
 #[cfg(any(windows, target_os = "macos"))]
 pub mod video_surface;
@@ -24,7 +25,6 @@ use std::path::PathBuf;
 use std::sync::{Arc, Mutex, MutexGuard};
 use std::time::Duration;
 
-use playright_protocol::app_data_root;
 use rightkit_child_process::{OwnedCommand, RestartMode, RestartPolicy};
 use rightkit_crash::{install_process_hook, CrashConfig, ProcessKind, WindowErrorGate};
 use rightkit_credentials::{Config, Namespace, Store};
@@ -35,6 +35,11 @@ use rightkit_tauri_shell::idle::IdleOptions;
 use rightkit_tauri_shell::logs_commands::{self, LogsConfig};
 use rightkit_tauri_shell::Shell;
 use serde_json::Value;
+use stream_protocol::{
+    app_data_root, credentials_migration_pending, migrate_credentials_once,
+    migrate_legacy_webkit_stores, CREDENTIAL_NAMESPACE, LEGACY_CREDENTIAL_ACCOUNTS,
+    LEGACY_CREDENTIAL_NAMESPACE,
+};
 use tauri::{Listener, Manager};
 
 /// Lock a mutex; a poisoned lock still holds consistent state for this app, so keep going with it.
@@ -45,12 +50,12 @@ pub(crate) fn locked<T>(m: &Mutex<T>) -> MutexGuard<'_, T> {
 /// Report a result this boundary cannot propagate (an event nobody listens to, a best-effort cleanup).
 pub(crate) fn note<T, E: std::fmt::Display>(what: &str, result: Result<T, E>) {
     if let Err(e) = result {
-        eprintln!("playright: {what}: {e}");
+        eprintln!("stream: {what}: {e}");
     }
 }
 
-/// Sidecar binary name: `bundle.externalBin` is `binaries/playright-engine`.
-const ENGINE_BIN: &str = "playright-engine";
+/// Sidecar binary name: `bundle.externalBin` is `binaries/stream-engine`.
+const ENGINE_BIN: &str = "stream-engine";
 
 /// Engine launch for the supervisor. The engine resolves its own data root, so the shell passes nothing
 /// app-specific in the environment. A call that outlives its deadline kills the engine and fails; it is
@@ -80,9 +85,9 @@ pub fn engine_config(engine: PathBuf) -> Result<SupervisorConfig, String> {
 /// so there is no other engine location.
 fn engine_path(app: &tauri::AppHandle) -> Result<PathBuf, Box<dyn std::error::Error>> {
     let name = if cfg!(windows) {
-        "playright-engine.exe"
+        "stream-engine.exe"
     } else {
-        "playright-engine"
+        "stream-engine"
     };
     let exe_dir = std::env::current_exe()?
         .parent()
@@ -97,13 +102,27 @@ fn engine_path(app: &tauri::AppHandle) -> Result<PathBuf, Box<dyn std::error::Er
 
 /// Keychain service for the device identity: the bundle identifier (`tauri.conf.json` `identifier`).
 /// Frozen per app; changing it orphans the stored identity.
-const DEVICE_SERVICE: &str = "com.orthiclabs.playright";
 const DEVICE_ACCOUNT: &str = "device-id";
 
 /// The app's credential store (namespace = bundle identifier): the device identity and the licence record.
-fn credential_store() -> Result<Store, String> {
-    let namespace = Namespace::new(DEVICE_SERVICE).map_err(|e| e.to_string())?;
-    Ok(Store::open(Config::new(namespace)))
+/// Migrates legacy `com.orthiclabs.playright` credentials at most once via a durable marker in `data_root`.
+fn credential_store(data_root: &std::path::Path) -> Result<Store, String> {
+    let namespace = Namespace::new(CREDENTIAL_NAMESPACE).map_err(|e| e.to_string())?;
+    let store = Store::open(Config::new(namespace));
+    if let Ok(legacy_ns) = Namespace::new(LEGACY_CREDENTIAL_NAMESPACE) {
+        let legacy = Store::open(Config::new(legacy_ns));
+        note(
+            "migrate legacy credentials",
+            migrate_credentials_once(
+                data_root,
+                LEGACY_CREDENTIAL_ACCOUNTS,
+                |account| store.get(account),
+                |account| legacy.get(account),
+                |account, secret| store.set(account, secret),
+            ),
+        );
+    }
+    Ok(store)
 }
 
 /// Device identity lives in the OS credential store through `rightkit-credentials` (adapted by
@@ -114,11 +133,20 @@ fn device_service(store: Store) -> Result<Arc<DeviceService<CredentialStore>>, S
     Ok(Arc::new(DeviceService::new(store)))
 }
 
+struct ManagedDevice {
+    device: Arc<DeviceService<CredentialStore>>,
+    data_root: PathBuf,
+}
+
 #[tauri::command]
-fn device_get_or_create(
-    device: tauri::State<'_, Arc<DeviceService<CredentialStore>>>,
-) -> Result<String, String> {
-    device.get_or_create().map_err(|e| e.to_string())
+fn device_get_or_create(managed: tauri::State<'_, ManagedDevice>) -> Result<String, String> {
+    if credentials_migration_pending(&managed.data_root) {
+        return Err(
+            "legacy credentials migration is pending; unlock the OS credential store and retry"
+                .into(),
+        );
+    }
+    managed.device.get_or_create().map_err(|e| e.to_string())
 }
 
 /// One engine call. The blocking supervisor call runs off the UI thread, so a slow command never
@@ -182,8 +210,8 @@ fn tray_spec() -> rightkit_tauri_shell::tray::TraySpec {
     }
 }
 
-const TRAY_PLAY_PAUSE: &str = "playright.tray.play-pause";
-const TRAY_STOP: &str = "playright.tray.stop";
+const TRAY_PLAY_PAUSE: &str = "stream.tray.play-pause";
+const TRAY_STOP: &str = "stream.tray.stop";
 
 fn on_tray(app: &tauri::AppHandle, payload: &str) {
     let Ok(v) = serde_json::from_str::<Value>(payload) else {
@@ -214,8 +242,19 @@ fn on_tray(app: &tauri::AppHandle, payload: &str) {
 }
 
 pub fn run() -> Result<(), Box<dyn std::error::Error>> {
+    startup::start(&startup::NoExtension)
+}
+
+pub(crate) fn run_with(
+    extension: &dyn startup::StartupExtension,
+) -> Result<(), Box<dyn std::error::Error>> {
     // The release-or-test decision comes first (inside app_data_root), before any store, log or credential opens.
     let data_root = app_data_root()?;
+    // On macOS, carry over legacy com.orthiclabs.playright WKWebsiteDataStore sign-ins once before any WKWebView opens.
+    note(
+        "migrate legacy WebKit stores",
+        migrate_legacy_webkit_stores(&data_root),
+    );
     let crash = CrashConfig::new(
         "Stream",
         env!("CARGO_PKG_VERSION"),
@@ -225,7 +264,7 @@ pub fn run() -> Result<(), Box<dyn std::error::Error>> {
     // The shell plugin goes first so single-instance arbitration runs before any other plugin works.
     // The shell without its page-wide JS hardening and navigation policy, which main_guard applies
     // to the app's own page only (embedded service pages have their own origin policy).
-    let shell_config = window::hooks(Shell::builder("playright"))
+    let shell_config = window::hooks(Shell::builder("stream"))
         .app_name("Stream")
         .frameless(true)
         .close_to_tray(true)
@@ -245,23 +284,27 @@ pub fn run() -> Result<(), Box<dyn std::error::Error>> {
     let builder = tauri::Builder::default()
         .plugin(shell)
         .plugin(main_guard::plugin());
-    let store = credential_store()?;
+    let builder = extension.attach(builder);
+    let store = credential_store(&data_root)?;
     let device = device_service(store.clone())?;
     let license = services::license_setup(services::LICENSE.as_ref(), store, &data_root)
-        .and_then(|setup| services::license_client(setup, device.clone()))?;
+        .and_then(|setup| services::license_client(setup, device.clone(), data_root.clone()))?;
     #[cfg(target_os = "macos")]
     let builder = builder.on_web_content_process_terminate(|webview| {
         services_hub::Services::process_gone(webview.app_handle(), webview.label());
     });
     builder
-        .plugin(rightkit_control::builder::<tauri::Wry>("playright").build())
         .plugin(tauri_plugin_os::init())
         .plugin(tauri_plugin_process::init())
         .plugin(tauri_plugin_updater::Builder::new().build())
         .on_menu_event(|app, event| window::on_menu(app, event.id().as_ref()))
-        .manage(device)
+        .manage(ManagedDevice {
+            device,
+            data_root: data_root.clone(),
+        })
         .manage(media_session::MediaSession::default())
         .setup(move |app| {
+            rightkit_tauri_shell::startup_extension::apply_hidden_session(app);
             // Settings, legal receipt and licence, under one caller policy (main window only). Installed before
             // the log commands, which then ask the same policy.
             services::host_services(&data_root, license)?.install(app.handle())?;

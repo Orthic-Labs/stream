@@ -5,9 +5,9 @@
 use std::path::Path;
 use std::time::Duration;
 
-use playright_qa_e2e::shell::{is_provider, named, shows, Shell};
-use playright_qa_e2e::*;
 use rightkit_qa::harness::Scenario;
+use stream_qa_e2e::shell::{is_provider, named, shows, Shell};
+use stream_qa_e2e::*;
 
 const ADDON: &str = "https://raw.githubusercontent.com/Orthic-Labs/stream/2c459c9d90a8ba1f93e769b43271faa5640537ed/qa-e2e/addon/manifest.json";
 const FILM: &str = "Big Buck Bunny";

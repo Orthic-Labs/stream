@@ -1,33 +1,34 @@
-# Stream handoff (updated 2026-12-25)
+# Stream handoff (updated 2026-12-27)
 
 Current state for the next chat. Read this first, then `docs/IMPLEMENTATION-CONTRACT.md` (its "Build, CI and release" section holds the build rules) and `docs/design/DESIGN.md` (the UI redesign).
 
 ## State
 
-- **Name:** the app was PlayRight until 25 December 2026. The id `playright` stays in the bundle identifier, the data folder, the credential and settings namespaces, the binaries and the crates: stored data and sign-ins hang on it. Never rename it without a migration.
-- **Branch:** work lands on `main` through pull requests. Issues 19 to 27 hold the open work.
+- **Name & migration:** renamed from `playright` to `stream` across crates, binaries, bundle identifier (`com.orthiclabs.stream`), credential/settings namespaces, updater/R2 paths, and data folder (`Orthic Labs/stream`). On first launch, Stream performs a one-time, non-destructive migration from legacy `Orthic Labs/playright` (via `rightkit-roots`), OS credentials (`com.orthiclabs.playright` -> `com.orthiclabs.stream`), and macOS `WKWebsiteDataStore` / `WebsiteData` (`~/Library/WebKit/com.orthiclabs.playright` -> `com.orthiclabs.stream`). Legacy `playright` data is never deleted automatically.
+- **Branch:** work lands on `main` through pull requests. Issues `#19`–`#26`, `#40`, and `#1` track the remaining open verification/compatibility work.
 - **Plan:** the Unified Media Hub pack R3 in `plan/` (`plan/docs/`, and the pack zip, which also holds the R2 prototype). The old r0.1 plan is archived in `docs/archive/`.
-- **Services:** Prime Video, JioHotstar, Apple TV, YouTube and SoundCloud play on both systems; `docs/compatibility/` records what the owner saw. Every file is still `partial`: quality against a browser, seek, full screen and sign-in after a restart are not recorded. Netflix is untested.
-- **Service pages are held to their allow-lists** (`navigationPolicy: enforce`), may not use the camera, microphone, notifications or location, and a refused page can be opened in the browser from the title bar. `kit/content-views/tests/guard.rs --run` proves it against a hostile page (passed on Windows; not yet run on the Mac).
-- **Stremio:** browse, stream list, direct and torrent playback on Windows (J-007). Torrentio is set up on Stream's own screen (J-009). It is not bundled.
-- **Build:** Go `gate` only (`gate build … --to package`). CI is the `right-git` `ci` lane (`.github/workflows/ci.yml`), run when the owner asks.
-- **Signed builds:** made and installed locally on both computers. Nothing is released; the release lane has not been used for this pipeline.
-- **QA:** headless journeys on the installed app (`journeys.toml`), driven through `rightkit-control`'s owner door and, once a service page is open, the accessibility tree.
-- **Design:** built from `docs/design/DESIGN.md`, which also lists where the app differs from the canvas and why.
+- **Services & playback rule:** Prime Video, JioHotstar, Apple TV, YouTube, YouTube Music, and SoundCloud run embedded on both systems; Netflix is untested. **One thing plays at a time:** switching between any services or Stremio Home stops/pauses the previous source immediately; minimizing the window leaves active playback running. On Windows, up to 6 hidden views stay frozen via `TrySuspend` (~3 MB each); on macOS, hidden `WKWebView`s are capped at `3` (`MAC_MAX_WARM`).
+- **Service pages are held to their allow-lists** (`navigationPolicy: enforce`, with per-run `log` override for qualifying new services), denied camera/microphone/notifications/location, and HTML5 video fullscreen hides the title bar edge-to-edge.
+- **Player (LGPL `libmpv`):** in-process LGPL `libmpv 0.42.0` (`rightkit-mpv 0.2.0` with feature `libmpv`) renders inside Stream's window on both Windows (`HWND`) and macOS (`NSOpenGLView`). GPL `mpv.exe`, `Helpers/mpv.app`, `scripts/stage-mpv.mjs`, and `src-tauri/mpv.entitlements.plist` are removed.
+- **Build:** Go `gate` only (`gate build … --to package`). CI is the `right-git` `ci` lane (`.github/workflows/ci.yml`), dispatched via `workflow_dispatch` (`GC-T25`), never auto-triggered on PRs.
+- **Signed builds:** sealed locally on both Windows and macOS (`Stream_0.1.15_*`). Nothing is uploaded or published without explicit owner approval.
+- **QA:** unpublished thin dev entry `crates/stream-dev` (`rightkit-qa-host`, `rightkit-control`, `devEntry` in `right-release.config.json`) replaces the retired owner-pass UI path. Shipped `stream` has zero QA/control dependencies.
+- **Design:** built from `docs/design/DESIGN.md`, which also lists where the app differs from the canvas and why (including native video surface overlay limits).
 
 ## Layout
 
 | Path | What |
 |---|---|
-| `src-tauri/src/` | The Tauri shell. `lib.rs` wires everything. `services_hub.rs` handles service views and their lifecycle. `player.rs` handles mpv, torrent leases, progress and the consent gate. `commands.rs` holds the UI commands (typed ids only). `main_guard.rs` applies the shell's hardening and navigation policy to the `main` webview only. Also `media_session.rs`, `power.rs`, and `video_surface.rs` (Windows child HWND for `mpv --wid`). |
-| `src-tauri/resources/services.json` | The service registry: ids, URLs, allow-lists, background policy, TMDB provider ids. It is compiled in. |
-| `crates/engine` | The `playright-engine` sidecar. A Stremio-core based command table: add-ons, catalogues, meta, streams, account, library, progress, history, watchlist, unified search, TMDB. |
-| `crates/stream-server` | The `playright-stream-server` sidecar. librqbit, loopback HTTP, a lease per stream; it refuses `Origin` and foreign `Host` headers. |
-| `crates/protocol` | Shared engine protocol types. |
-| `src/` | React UI. `App.tsx` handles routes and nav. `views/` has Home, Discover, Calendar, Search, Library, Addons, Detail, Player, ServiceView and AppSettings. `lib/api.ts` is the typed API. `components/ui.tsx` holds shared pieces. |
-| `scripts/stage-mpv.mjs` | macOS only: downloads the pinned `mpv.app`, checks its SHA-256 and stages it. Windows mpv is a sidecar row in `right-release.config.json` |
-| `.github/workflows/ci.yml` | Rendered by `right-git sync` from `.rightgit.json`; never edit it by hand. Runs `rightkit-gate --to compile` on Windows and macOS for pull requests and pushes to `main`. |
-| `rightkit-qa.toml`, `journeys.toml`, `tests/scenarios/`, `qa-e2e/` | QA: the engine black-box scenario, and the installed-app journeys in `qa-e2e/tests/` (app launch, first run, and `release.rs`, which runs both), driven hidden through `rightkit-control`'s owner door. |
+| `src-tauri/src/` | The Tauri shell (`stream`). `lib.rs` wires everything; `startup.rs` exposes the plain startup seam for `stream-dev`; `services_hub.rs` handles service views and lifecycle; `player.rs` + `video_surface.rs` handle in-process LGPL `libmpv`, torrent leases, progress, and consent; `commands.rs` holds typed UI commands; `main_guard.rs` hardens the `main` webview only. |
+| `crates/stream-dev` | Unpublished dev QA entry (`stream-dev`) linking `stream` (`rlib`) + `rightkit-qa-host` + `rightkit-control`; refuses plain launch outside `right-ctl qa open`; never packaged or shipped. |
+| `src-tauri/resources/services.json` | The service registry: ids, URLs, allow-lists, background policy (`pause-then-close`), TMDB provider ids. Compiled in. |
+| `crates/engine` | The `stream-engine` sidecar. Stremio-core command table: add-ons, catalogues, meta, streams, account, library, progress, history, watchlist, unified search, TMDB. |
+| `crates/stream-server` | The `stream-server` sidecar (`rightkit-stream-server` `server` feature). Loopback HTTP with a lease per stream and 2 GB `keep_free_bytes` disk guard. |
+| `crates/protocol` | Shared engine protocol types, `stream` data root resolution, and one-time `playright` -> `stream` data & macOS WebKit store migration. |
+| `src/` | React UI. `App.tsx` handles routes and nav. `views/` has Home, Discover, Calendar, Search, Library, Addons, Detail, Player, ServiceView, and AppSettings. |
+| `scripts/stage-libmpv.mjs` | Stages LGPL `libmpv` + shared FFmpeg 9.1 libraries (`resources` on Windows, `Contents/Frameworks` on macOS). |
+| `.github/workflows/ci.yml` | Rendered by `right-git sync` from `.rightgit.json`; never edit by hand. Dispatched by the gate (`workflow_dispatch`, `GC-T25`). |
+| `rightkit-qa.toml`, `journeys.toml`, `tests/scenarios/`, `qa-e2e/` | QA: engine black-box scenario and installed-app journeys (`qa-e2e/tests/`). |
 | `docs/design/` | The UI design as built. |
 
 ## Build and check
@@ -35,44 +36,17 @@ Current state for the next chat. Read this first, then `docs/IMPLEMENTATION-CONT
 Everything goes through the gate; direct `cargo` is refused on the Mac and the Dell.
 
 ```sh
-pnpm install --frozen-lockfile --ignore-scripts    # the one install form the gate's door admits (or --lockfile-only)
-gate preflight . --workspace <id>...               # every check, before any push
-gate build . --workspace <id>...                   # compile, lint and tests
-gate build . --workspace <id>... --to package      # the same, then the app in out/ (name every workspace)
+pnpm install --frozen-lockfile --ignore-scripts
+gate preflight . --workspace <id>...
+gate build . --workspace <id>...
+gate build . --workspace <id>... --to package
 ```
-
-Windows bundles mpv (`right-release stage-sidecar` stages the pinned build); macOS bundles the mpv project's own release as `Contents/Helpers/mpv.app` (`scripts/stage-mpv.mjs`; Apple silicon, macOS 15 or later). The script stages it with its licence text, and right-release places and signs it (`macPackage.helperApps`).
 
 ## Behaviour still to prove
 
-1. **Service shell:** the page exactly over the content area at 100% and 150% scaling; the old service closing after its timer; resetting one sign-in leaving the others.
-2. **Player:** seek and track switching on screen, media keys, tray controls, and what sleep does.
-3. **Mac player:** the bundled mpv plays in its own window, not inside Stream.
-4. **Search and account:** TMDB provider chips, and Stremio sign-in syncing the library.
-
-## Signing
-
-On the Mac, `Contents/Helpers/mpv.app` needs the entitlements in `src-tauri/mpv.entitlements.plist`: its built-in scripts compile code as they run, and the hardened runtime ends the player without them.
-
-Signing runs only in the `right-git` `release-candidate` lane, after the gate's package stage and a passing QA receipt. The `release` environment already holds the Apple secrets (`APPLE_CERTIFICATE_BASE64`, `APPLE_CERTIFICATE_PASSWORD`, `APPLE_KEYCHAIN_PASSWORD`, `APPLE_API_KEY_BASE64`, `APPLE_API_KEY`, `APPLE_API_ISSUER`), the Apple and Azure variables, and the Entra federated credential `github-playright-release-idbound`. A one-off run on 2026-12-04 (run 47286881169, since removed) proved the secrets: notarized app and DMG, Authenticode on the installer and every bundled exe. Two facts from it for the lane: Tauri notarizes the `.app` but not the DMG, and on Windows the exes to verify are the ones inside the NSIS installer.
-
-## Known deviations and open items
-
-**Deviations from the plan or repo rules:**
-- **Plan gaps G1 to G8** come from RightKit's published crates, pinned exactly. The add-on engine itself (stremio-core) is Stream's: `crates/engine/src/stremio.rs` joins it to `rightkit-stremio`.
-- **stremio-core:** a git dep at rev `59be1830c26bb8a14ea11177a0a97930a2f44095`, with Stremio/local-search through it; both are allowed by name in `deny.toml`.
-- **ringbuf advisory:** RUSTSEC-2026-0293 (ringbuf 0.4.8 through librqbit-utp) is recorded in `.rightkit/advisory-exceptions.json`, `deny.toml` and `.cargo/audit.toml`: librqbit-utp stores `u8`, which has no `Drop`. It needs the owner's approval.
-- **G3 overlay:** simplified. Modals hide the native view instead of compositing over it.
-- **Repo visibility:** the repo is public; R3 assumed private.
-
-**Features not implemented:**
-- The WebView2 audio-state confirmation for background audio.
-
-**Code and legal items:**
-- **Version pins:** RightKit pins follow the bundled feed (Class A EC-05). Tauri uses the `unstable` feature for `Window::add_child`.
-- **Legal:** the Windows mpv (shinchiro build) is GPL and about 121 MB uncompressed. Its notice and source offer live in `legal/NOTICES.template.md`, so regenerating the notices keeps them; get legal review before release.
-- **Unused C dependency:** the stream server pulls in `aws-lc-sys`. It built on both runners without NASM settings.
-- **Lint:** the RightKit lint set (`@rightkit/lint`) applies to every crate; it bans `unwrap`, `expect`, direct file and environment calls, and unsafe code outside declared FFI crates.
+1. **Compatibility matrix (`#22`):** owner visual quality comparison against Edge (Windows) and Safari (macOS), restart sign-in survival, and YouTube Music playback.
+2. **Mac installed-app journeys:** run full `qa-e2e` suite through `stream-dev` on macOS.
+3. **Windows idle RAM:** currently ~550 MB against the 180 MB target (macOS passes at 149 MB).
 
 ## Commit conventions
 

@@ -2,8 +2,8 @@
 //! notices when they are shown, and Home shows the Cinemeta catalogue rows its engine fetched.
 use std::path::Path;
 
-use playright_qa_e2e::*;
 use rightkit_qa::harness::Scenario;
+use stream_qa_e2e::*;
 
 /// Home with blank posters is a picture of flat colour, about 240 KB; poster art makes it many times larger.
 const HOME_WITH_ART_BYTES: usize = 1_000_000;

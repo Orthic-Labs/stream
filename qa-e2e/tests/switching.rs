@@ -3,9 +3,9 @@
 //! The owner door has no main webview window once a service page shares it (see J-004), so the shell is read and pressed
 //! through its accessibility tree: semantic presses only, which reach a hidden window and never move the pointer, the
 //! keyboard or the focus.
-use playright_qa_e2e::shell::{is_provider, named, shows, Shell};
-use playright_qa_e2e::*;
 use rightkit_qa::harness::Scenario;
+use stream_qa_e2e::shell::{is_provider, named, shows, Shell};
+use stream_qa_e2e::*;
 
 const FIRST: &str = "youtube";
 /// Each is pressed while the one before it is showing. The names are the registry's.

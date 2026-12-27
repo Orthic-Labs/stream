@@ -15,10 +15,10 @@ input = {}
   eq = true
   [[step.expect]]
   path = "json.version"
-  eq = "0.1.13"
+  eq = "0.1.16"
   [[step.expect]]
   path = "json.app_data"
-  contains = "playright"
+  contains = "stream"
 
 [[step]]
 kind = "cli"

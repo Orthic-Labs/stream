@@ -42,11 +42,9 @@
 
 ```sh
 pnpm install --frozen-lockfile --ignore-scripts
-gate preflight . --workspace playright   # checks, without compiling
-gate build . --workspace playright       # compile, lint and test
+gate preflight . --workspace stream   # checks, without compiling
+gate build . --workspace stream       # compile, lint and test
 ```
-
-पैकेज और क्रेट के नामों में अब भी `playright` है, जो 25 दिसंबर 2026 तक ऐप का नाम था। ये नाम ऐसे ही रहेंगे, क्योंकि सेव किया गया डेटा और साइन-इन उसी id पर निर्भर हैं।
 
 | फ़ोल्डर | इसमें क्या है |
 |---|---|

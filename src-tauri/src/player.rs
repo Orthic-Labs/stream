@@ -157,6 +157,9 @@ fn bundled_libmpv() -> Option<PathBuf> {
         .and_then(|p| p.canonicalize().ok().or(Some(p)))
 }
 
+/// Bound granted local-file handles so repeated file picks never grow memory without limit.
+const MAX_GRANTED_FILES: usize = 64;
+
 impl Player {
     pub fn new(app: &AppHandle, data_root: &std::path::Path) -> Self {
         let cache = data_root.join("stream-cache");
@@ -166,7 +169,7 @@ impl Player {
             app: app.clone(),
             active: Mutex::new(None),
             streams: Arc::new(StreamServer::new(
-                sidecar("playright-stream-server"),
+                sidecar("stream-server"),
                 cache,
                 STREAM_LIMITS,
             )),
@@ -230,8 +233,10 @@ impl Player {
 
     /// A local file the person picked in the native dialog, named by an opaque id from now on.
     pub fn grant_file(&self, path: PathBuf) -> String {
-        let id = format!("file-{}", self.file_seq.fetch_add(1, Ordering::SeqCst));
-        locked(&self.files).insert(id.clone(), path);
+        let seq = self.file_seq.fetch_add(1, Ordering::SeqCst);
+        let id = format!("file-{seq}");
+        let mut files = locked(&self.files);
+        insert_bounded_file(&mut files, id.clone(), path, MAX_GRANTED_FILES);
         id
     }
 
@@ -454,7 +459,7 @@ impl Player {
             *guard = match crate::video_surface::Surface::create(&self.app) {
                 Ok(surface) => Some(surface),
                 Err(e) => {
-                    eprintln!("playright: video surface: {e}");
+                    eprintln!("stream: video surface: {e}");
                     None
                 }
             };
@@ -641,9 +646,50 @@ fn checkpoint(app: &AppHandle, media: &MediaRef, state: &PlayerState) {
     });
 }
 
+fn insert_bounded_file(
+    files: &mut HashMap<String, PathBuf>,
+    id: String,
+    path: PathBuf,
+    limit: usize,
+) {
+    while files.len() >= limit {
+        let oldest = files
+            .keys()
+            .filter_map(|k| k.strip_prefix("file-")?.parse::<u64>().ok().map(|n| (n, k)))
+            .min_by_key(|(n, _)| *n)
+            .map(|(_, k)| k.clone());
+        match oldest {
+            Some(key) => {
+                files.remove(&key);
+            }
+            None => break,
+        }
+    }
+    files.insert(id, path);
+}
+
 #[cfg(test)]
 mod control_tests {
     use super::*;
+
+    // rk-test: pure
+    #[test]
+    fn granted_files_map_stays_bounded_and_evicts_oldest() {
+        let mut files = HashMap::new();
+        for i in 1..=80u64 {
+            insert_bounded_file(
+                &mut files,
+                format!("file-{i}"),
+                PathBuf::from(format!("/tmp/{i}.mkv")),
+                MAX_GRANTED_FILES,
+            );
+        }
+        assert_eq!(files.len(), MAX_GRANTED_FILES);
+        assert!(!files.contains_key("file-1"));
+        assert!(!files.contains_key("file-16"));
+        assert!(files.contains_key("file-17"));
+        assert!(files.contains_key("file-80"));
+    }
 
     // rk-test: pure
     #[test]
@@ -683,7 +729,7 @@ mod tests {
     /// The real stream server over a stand-in sidecar that opens one stream and records a revoke.
     #[test]
     fn a_player_that_does_not_start_gives_its_stream_back() {
-        let dir = std::env::temp_dir().join(format!("playright-lease-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("stream-lease-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         let sidecar = dir.join("sidecar");
         let id = "a".repeat(64);

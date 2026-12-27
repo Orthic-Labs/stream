@@ -94,6 +94,26 @@ struct Host<'a> {
     player: Option<&'a Player>,
 }
 
+/// Cold-open view options: strip host scripts for S01 isolation, and keep the view visible with `BACKGROUND`
+/// from frame 0 so Chromium/WebKit never occlusion-throttles or shrinks the D3D swapchain to 1x1 while loading.
+fn cold_create_options() -> CreateOptions {
+    CreateOptions {
+        strip_host_scripts: true,
+        hide_until_loaded: false,
+        progressive_reveal: None,
+    }
+}
+
+/// Content area before the renderer reports its first `set_content_rect` (full width under the 52 px title bar).
+fn default_content_rect(window_w: f64, window_h: f64) -> Rect {
+    Rect {
+        x: 0.0,
+        y: 52.0,
+        width: window_w,
+        height: (window_h - 52.0).max(1.0),
+    }
+}
+
 impl ServiceHost for Host<'_> {
     fn create(&mut self, svc: &Service, url: &Url) -> Result<(), String> {
         let allow_svc = svc.clone();
@@ -110,15 +130,8 @@ impl ServiceHost for Host<'_> {
             popup_title: format!("{} sign-in", svc.name),
             background: Some(BACKGROUND),
         };
-        self.views.create_with(
-            spec,
-            self.rect,
-            CreateOptions {
-                strip_host_scripts: true,
-                hide_until_loaded: true,
-                progressive_reveal: None,
-            },
-        )
+        self.views
+            .create_with(spec, self.rect, cold_create_options())
     }
     fn exists(&self, svc: &Service) -> bool {
         self.views.exists(&svc.id)
@@ -267,7 +280,7 @@ impl Services {
                 record_opened(&title_app, key, title);
             }),
             on_still_running: Arc::new(|key| {
-                eprintln!("playright: {key} would not freeze: it stays paused and hidden");
+                eprintln!("stream: {key} would not freeze: it stays paused and hidden");
             }),
             on_gone: Arc::new(move |key| {
                 let services = gone_app.state::<Services>();
@@ -337,12 +350,7 @@ impl Services {
 
     fn rect(&self) -> Result<Rect, String> {
         let (w, h) = self.views.parent_size()?;
-        let rect = locked(&self.rect).unwrap_or(Rect {
-            x: 72.0,
-            y: 48.0,
-            width: w - 72.0,
-            height: h - 48.0,
-        });
+        let rect = locked(&self.rect).unwrap_or_else(|| default_content_rect(w, h));
         Ok(rect.clamped(w, h))
     }
 
@@ -874,5 +882,22 @@ mod tests {
                 "{id}"
             );
         }
+    }
+
+    // rk-test: pure
+    #[test]
+    fn cold_open_never_hides_and_default_rect_matches_frameless_titlebar() {
+        let opts = cold_create_options();
+        assert!(opts.strip_host_scripts);
+        assert!(!opts.hide_until_loaded);
+        assert_eq!(
+            default_content_rect(1280.0, 800.0),
+            Rect {
+                x: 0.0,
+                y: 52.0,
+                width: 1280.0,
+                height: 748.0,
+            }
+        );
     }
 }

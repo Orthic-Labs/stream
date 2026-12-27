@@ -1,6 +1,6 @@
 //! J-009: Torrentio is set up on Stream's own screen: options are chosen, saved, and shown again when it is reopened.
-use playright_qa_e2e::*;
 use rightkit_qa::harness::Scenario;
+use stream_qa_e2e::*;
 
 const ADDONS_TAB: &str = "[data-testid=\"nav-addons\"]";
 const ADDRESS: &str = "[data-testid=\"addon-url\"]";

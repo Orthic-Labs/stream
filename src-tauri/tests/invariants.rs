@@ -172,7 +172,7 @@ fn platform_tauri_configs_preserve_installer_overlay_and_lgpl_libmpv() -> TestRe
     assert_eq!(
         win["bundle"]["resources"]["binaries/libmpv/*.dll"].as_str(),
         Some("./"),
-        "Windows bundle must stage LGPL libmpv DLLs beside playright.exe"
+        "Windows bundle must stage LGPL libmpv DLLs beside stream.exe"
     );
     let win_bins_opt = win["bundle"]["externalBin"].as_array();
     assert!(win_bins_opt.is_some(), "Windows externalBin missing");
@@ -370,5 +370,94 @@ fn fullscreen_and_titlebar_css_invariants_hold() -> TestResult {
         css.contains(".pr-providers { min-width: 0; flex-shrink: 1; }"),
         "src/styles.css must keep .pr-providers shrinkable so window controls stay visible"
     );
+    Ok(())
+}
+
+// rk-test: contract
+#[test]
+fn shipped_app_has_zero_qa_deps_and_dev_entry_is_never_shipped() -> TestResult {
+    let app_cargo = read_text("src-tauri/Cargo.toml")?;
+    for forbidden in ["rightkit-qa-host", "rightkit-qa", "rightkit-control"] {
+        assert!(
+            !app_cargo.contains(forbidden),
+            "shipped src-tauri/Cargo.toml must not depend on {forbidden}"
+        );
+    }
+
+    let dev_cargo = read_text("crates/stream-dev/Cargo.toml")?;
+    assert!(
+        dev_cargo.contains("publish = false"),
+        "stream-dev must stay unpublished"
+    );
+    assert!(
+        dev_cargo.contains("rightkit-qa-host"),
+        "stream-dev must depend on rightkit-qa-host"
+    );
+    assert!(
+        dev_cargo.contains("rightkit-control"),
+        "stream-dev must own the rightkit-control door"
+    );
+    let dev_manifest = read_text("crates/stream-dev/windows/app.manifest")?;
+    assert!(
+        dev_manifest.contains("<longPathAware"),
+        "stream-dev Windows manifest must declare longPathAware for WebView2 CacheStorage paths"
+    );
+
+    let release = read_json("right-release.config.json")?;
+    for (platform, pkg_key) in [("mac", "macPackage"), ("win", "winPackage")] {
+        let dev_entry = &release["targets"][platform][pkg_key]["devEntry"];
+        assert_eq!(
+            dev_entry["package"].as_str(),
+            Some("stream-dev"),
+            "{platform} {pkg_key}.devEntry.package must be stream-dev"
+        );
+        assert_eq!(
+            dev_entry["bin"].as_str(),
+            Some("stream-dev"),
+            "{platform} {pkg_key}.devEntry.bin must be stream-dev"
+        );
+        for shipped_key in [
+            "sign",
+            "notarize",
+            "artifacts",
+            "hardening",
+            "installer",
+            "updater",
+        ] {
+            let serialized = release["targets"][platform][shipped_key].to_string();
+            assert!(
+                !serialized.contains("stream-dev"),
+                "stream-dev must never appear in targets.{platform}.{shipped_key}"
+            );
+        }
+    }
+    assert!(
+        release["qa"].is_null(),
+        "right-release.config.json must not retain the obsolete owner-pass qa block"
+    );
+
+    let qa_toml = read_text("rightkit-qa.toml")?;
+    assert!(
+        !qa_toml.contains("[ui]"),
+        "rightkit-qa.toml must not retain the obsolete [ui] owner-pass section"
+    );
+
+    // Guardrail: legacy `playright` identifier must not creep back into active manifests or configs.
+    for path in [
+        "package.json",
+        "src-tauri/tauri.conf.json",
+        "src-tauri/tauri.windows.conf.json",
+        "right-release.config.json",
+        "rightkit-qa.toml",
+        "switches.json",
+        "legal-snapshot.config.json",
+        ".gate.toml",
+    ] {
+        let text = read_text(path)?;
+        assert!(
+            !text.to_ascii_lowercase().contains("playright"),
+            "{path} must use stream naming, not legacy playright"
+        );
+    }
     Ok(())
 }

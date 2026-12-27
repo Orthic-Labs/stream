@@ -3,8 +3,8 @@
 //! from then on the owner door has no `main` webview window to answer for (Tauri's `get_webview_window` returns none for
 //! a window with two views), so each service gets its own launch. The door never reaches a service page: what the page
 //! shows and whether it plays is the owner's playback matrix (docs/compatibility).
-use playright_qa_e2e::*;
 use rightkit_qa::harness::Scenario;
+use stream_qa_e2e::*;
 
 const SERVICES: [&str; 7] = [
     "youtube",

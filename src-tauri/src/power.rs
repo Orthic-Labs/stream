@@ -43,7 +43,7 @@ pub fn playing(app: &AppHandle, on: bool) {
         {
             Ok(assertion) => Some(assertion),
             Err(e) => {
-                eprintln!("playright: keep display awake: {e}");
+                eprintln!("stream: keep display awake: {e}");
                 None
             }
         };

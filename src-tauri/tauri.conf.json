@@ -1,9 +1,9 @@
 {
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
   "productName": "Stream",
-  "mainBinaryName": "playright",
-  "version": "0.1.13",
-  "identifier": "com.orthiclabs.playright",
+  "mainBinaryName": "stream",
+  "version": "0.1.16",
+  "identifier": "com.orthiclabs.stream",
   "build": {
     "frontendDist": "../dist",
     "devUrl": "http://127.0.0.1:5190",
@@ -37,7 +37,7 @@
   "plugins": {
     "updater": {
       "endpoints": [
-        "https://api.orthiclabs.com/v1/apps/playright/releases/latest.json?platform={{target}}"
+        "https://api.orthiclabs.com/v1/apps/stream/releases/latest.json?platform={{target}}"
       ],
       "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDI5Mzk1RjlGRjQ2NjI2MUQKUldRZEptYjBuMTg1S1VSUXlBdFM4WmtzaHArYko0U2hRMDVlSDJmSExVZG82Q0hoQ2srUlhqanAK",
       "windows": {
@@ -53,8 +53,8 @@
     ],
     "publisher": "Damned Ventures LLC",
     "externalBin": [
-      "binaries/playright-engine",
-      "binaries/playright-stream-server"
+      "binaries/stream-engine",
+      "binaries/stream-server"
     ],
     "icon": [
       "icons/32x32.png",
