@@ -260,7 +260,11 @@ mod tests {
 
     impl Drop for TempDir {
         fn drop(&mut self) {
-            let _ = std::fs::remove_dir_all(&self.0);
+            if let Err(err) =
+                rightkit_fs::remove_tree(&self.0, &rightkit_fs::RemoveOptions::default())
+            {
+                eprintln!("stream test cleanup {}: {err}", self.0.display());
+            }
         }
     }
 
