@@ -27,7 +27,6 @@ export default function ServiceView(props: { info: ServiceInfo; state?: ServiceS
         ) : (
           <b>Opening {props.info.name}…</b>
         )}
-        {props.info.notes && <p className="pr-muted pr-small">{props.info.notes}</p>}
       </div>
     </div>
   );
