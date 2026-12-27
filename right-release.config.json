@@ -48,6 +48,7 @@
       "src-tauri/capabilities/**",
       "src-tauri/icons/**",
       "src-tauri/tauri.conf.json",
+      "src-tauri/tauri.*.conf.json",
       "switches.json",
       "legal-snapshot.config.json",
       "legal/**"
@@ -77,20 +78,6 @@
         "kind": "cargo-bin",
         "package": "playright-stream-server",
         "manifestPath": "crates/stream-server/Cargo.toml"
-      },
-      {
-        "kind": "remote",
-        "name": "mpv",
-        "url": "https://downloads.sourceforge.net/project/mpv-player-windows/64bit/mpv-x86_64-20261108-git-55d3feb45c.7z",
-        "sha256": "465faafbf90527421ccc304870f02e59f3f47d3361a6f526ef95f40f8f2c2459",
-        "extract": "mpv.exe",
-        "memberSha256": "4339290369818126ff221b40c32b59ea768678418ca66e9cfce9ff4c478b3571",
-        "keptByMember": true,
-        "executable": true,
-        "dest": "src-tauri/binaries/mpv-x86_64-pc-windows-msvc.exe",
-        "platforms": [
-          "win"
-        ]
       }
     ]
   },
@@ -138,8 +125,7 @@
           "expectedInstalledPath": "{{localAppData}}/Stream/playright.exe",
           "sidecars": [
             "playright-engine.exe",
-            "playright-stream-server.exe",
-            "mpv.exe"
+            "playright-stream-server.exe"
           ]
         }
       },
@@ -200,17 +186,6 @@
         "triple": "aarch64-apple-darwin",
         "cargoTargetRoot": "Cargo.toml",
         "updater": true,
-        "helperApps": [
-          {
-            "from": "src-tauri/binaries/mpv.app",
-            "to": "Contents/Helpers/mpv.app",
-            "licence": "Contents/Resources/LICENSE.GPL",
-            "entitlements": "src-tauri/mpv.entitlements.plist",
-            "archs": [
-              "arm64"
-            ]
-          }
-        ],
         "prepare": [
           {
             "cmd": "right-release",
@@ -281,7 +256,7 @@
         ]
       },
       "externalBin": {
-        "names": ["playright-engine", "playright-stream-server", "mpv"],
+        "names": ["playright-engine", "playright-stream-server"],
         "arch": "x86_64"
       },
       "sign": {

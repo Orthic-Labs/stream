@@ -60,6 +60,6 @@ Shared parts come from [RightKit](https://github.com/bogusyogi/rightkit). Report
 
 Stream's source code is licensed under the [Apache License 2.0](LICENSE); see [NOTICE](NOTICE). The Stream and Orthic Labs names and logos are not covered by that licence (section 6). The names and icons of the streaming services and of Stremio belong to their owners.
 
-The app bundles mpv, with FFmpeg, as a separate program under the GPL, not under the Apache licence; see [the third-party notices](legal/THIRD_PARTY_NOTICES.md).
+The app loads LGPL builds of libmpv and shared FFmpeg libraries dynamically at run time (LGPL-2.1-or-later, not under the Apache licence); see [the third-party notices](legal/THIRD_PARTY_NOTICES.md).
 
 Made by [Orthic Labs](https://orthiclabs.com), a trading name of Rotten Hand LLC.

@@ -16,7 +16,7 @@ pub mod power;
 pub mod services;
 pub mod services_hub;
 pub mod updates;
-#[cfg(windows)]
+#[cfg(any(windows, target_os = "macos"))]
 pub mod video_surface;
 pub mod window;
 

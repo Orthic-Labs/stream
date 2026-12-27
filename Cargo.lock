@@ -1318,7 +1318,7 @@ version = "0.5.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "ab8ecd87370524b461f8557c119c405552c396ed91fc0a8eec68679eab26f94a"
 dependencies = [
- "libloading",
+ "libloading 0.7.4",
 ]
 
 [[package]]
@@ -2868,7 +2868,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "6e9ec52138abedcc58dc17a7c6c0c00a2bdb4f3427c7f63fa97fd0d859155caf"
 dependencies = [
  "gtk-sys",
- "libloading",
+ "libloading 0.7.4",
  "once_cell",
 ]
 
@@ -2895,6 +2895,16 @@ checksum = "b67380fd3b2fbe7527a606e18729d21c6f3951633d0500574c4dc22d2d638b9f"
 dependencies = [
  "cfg-if",
  "winapi",
+]
+
+[[package]]
+name = "libloading"
+version = "0.9.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "a1832accd5a4ca2795ace4d05d15c4039be15b62d3b950eff99746a990e3cc10"
+dependencies = [
+ "cfg-if",
+ "windows-link 0.2.1",
 ]
 
 [[package]]
@@ -4146,7 +4156,7 @@ checksum = "f6b464fbc74e149a392436b17d523f769e057cb6877f6a5c4618bc6f11800548"
 
 [[package]]
 name = "playright"
-version = "0.1.12"
+version = "0.1.13"
 dependencies = [
  "playright-protocol",
  "plist",
@@ -4186,7 +4196,7 @@ dependencies = [
 
 [[package]]
 name = "playright-engine"
-version = "0.1.12"
+version = "0.1.13"
 dependencies = [
  "chrono",
  "futures",
@@ -4208,7 +4218,7 @@ dependencies = [
 
 [[package]]
 name = "playright-protocol"
-version = "0.1.12"
+version = "0.1.13"
 dependencies = [
  "rightkit-fs",
  "rightkit-job-queue",
@@ -4217,7 +4227,7 @@ dependencies = [
 
 [[package]]
 name = "playright-stream-server"
-version = "0.1.12"
+version = "0.1.13"
 dependencies = [
  "rightkit-child-process",
  "rightkit-stream-server",
@@ -5109,11 +5119,13 @@ dependencies = [
 
 [[package]]
 name = "rightkit-mpv"
-version = "0.1.0"
+version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "76f812c37ce5ebe3754fd8ebe2b467f440f9da176e2f78687e72e5aced99f7e9"
+checksum = "6bd113915611b333af3c8058e1af2f448d970505f78dc5be77fdc17a0cffcff3"
 dependencies = [
  "getrandom 0.4.3",
+ "libloading 0.9.1",
+ "objc2",
  "rightkit-child-process",
  "rightkit-fs",
  "rightkit-sidecar",
