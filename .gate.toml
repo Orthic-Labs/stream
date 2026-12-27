@@ -5,7 +5,7 @@
 [workspace.playright]
 clear_tauri_bundle = true
 features = "custom-protocol"
-# The pages are built into the app: without these a change to them alone reused the previous app.
-extra_reads = ["index.html", "legal", "package.json", "pnpm-lock.yaml", "src", "tsconfig.json", "vite.config.ts"]
-# The Mac's mpv.app sits two archives deep, and carries no licence text: this unpacks it and adds one, and right-release places and signs it.
-setup = [{ systems = ["macos"], cmd = "node scripts/stage-mpv.mjs", reads = ["scripts/stage-mpv.mjs", "assets/mpv"] }]
+# The pages and config invariants are read by the build and tests: changes to any of them invalidate cached builds.
+extra_reads = ["assets/mpv", "index.html", "legal", "package.json", "pnpm-lock.yaml", "right-release.config.json", "rightkit-lint.json", "scripts/stage-libmpv.mjs", "src", "tests/scenarios", "tsconfig.json", "vite.config.ts"]
+# Stages LGPL libmpv + shared FFmpeg 9.1 libraries built with rightkit-ffmpeg 0.3.8 recipes before packaging.
+setup = [{ systems = ["macos", "windows"], cmd = "node scripts/stage-libmpv.mjs", reads = ["scripts/stage-libmpv.mjs", "assets/mpv"] }]

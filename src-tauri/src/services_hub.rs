@@ -822,16 +822,36 @@ mod tests {
     #[test]
     fn strict_lists_keep_the_hosts_sign_in_needs() {
         let registry = registry().unwrap();
+        assert_eq!(
+            registry.defaults.navigation_policy,
+            NavigationPolicy::Enforce
+        );
         for (service, needed) in [
             ("soundcloud", "https://geo.captcha-delivery.com/captcha/"),
+            ("soundcloud", "https://accounts.google.com/o/oauth2/v2/auth"),
+            ("soundcloud", "https://appleid.apple.com/auth/authorize"),
             ("youtube", "https://accounts.google.co.in/accounts/SetSID"),
+            ("youtube-music", "https://music.youtube.com/"),
             ("netflix", "https://www.google.com/recaptcha/api2/anchor"),
+            ("prime", "https://www.amazon.in/ap/signin"),
+            ("hotstar", "https://www.jiohotstar.com/in/home"),
+            ("appletv", "https://idmsa.apple.com/IDMSWebAuth/signin"),
         ] {
             let url = Url::parse(needed).unwrap();
             assert!(registry.get(service).unwrap().allows(&url), "{service}");
         }
-        let ad = Url::parse("https://pixel.tapad.com/").unwrap();
-        assert!(!registry.get("netflix").unwrap().allows(&ad));
+        for (service, evil) in [
+            ("netflix", "https://pixel.tapad.com/"),
+            ("netflix", "https://netflix.com.evil.example/"),
+            ("youtube", "https://evilyoutube.com/watch?v=1"),
+            ("youtube", "http://www.youtube.com/"),
+        ] {
+            let url = Url::parse(evil).unwrap();
+            assert!(
+                !registry.get(service).unwrap().allows(&url),
+                "{service}: {evil}"
+            );
+        }
     }
 
     // rk-test: pure

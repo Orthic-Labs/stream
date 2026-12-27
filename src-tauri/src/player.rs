@@ -1,5 +1,5 @@
 //! Native playback composition: an engine-resolved stream candidate or a granted local file,
-//! played by the mpv helper (`rightkit-mpv`, G4), with torrent-backed streams served by the
+//! played in-process through LGPL libmpv (`rightkit-mpv`, G4), with torrent-backed streams served by the
 //! streaming sidecar (`rightkit-stream-server`, G6). The service hub grants the foreground first,
 //! so a service view and mpv never make sound together.
 //!
@@ -12,7 +12,7 @@ use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
-use rightkit_mpv::{find_mpv, Control, Mpv, MpvConfig, PlayerState, Source, Status};
+use rightkit_mpv::{Control, EmbeddedConfig, EmbeddedMpv, PlayerState, Source, Status};
 use rightkit_stream_server::{ClientLimits, Lease, StreamServer};
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
@@ -91,13 +91,13 @@ pub struct PlayerView {
     pub state: Option<PlayerState>,
     /// True when the stream goes through the peer-to-peer server.
     pub peer_to_peer: bool,
-    /// The mpv window is separate from the hub window (macOS).
+    /// True when video plays outside the hub window (false on Windows and macOS with in-process libmpv).
     pub separate_window: bool,
 }
 
-/// `on_state` locks `active`, and `Mpv::load` and the end of an `Mpv` both wait on it: neither may run under that lock.
+/// `on_state` locks `active`, and `EmbeddedMpv::load` and drop both wait on it: neither may run under that lock.
 struct Active {
-    mpv: Arc<Mpv>,
+    mpv: Arc<EmbeddedMpv>,
     lease: Option<Lease>,
     media: MediaRef,
     last_checkpoint: Instant,
@@ -115,7 +115,7 @@ pub struct Player {
     file_seq: AtomicU64,
     /// The volume the last player was left at; the next one starts there.
     volume: Mutex<Option<f64>>,
-    #[cfg(windows)]
+    #[cfg(any(windows, target_os = "macos"))]
     surface: Mutex<Option<crate::video_surface::Surface>>,
 }
 
@@ -134,14 +134,27 @@ fn sidecar(name: &str) -> PathBuf {
     dir.join(file)
 }
 
-/// The mpv the app ships: beside the executable on Windows, a helper app in the bundle on macOS.
-fn bundled_mpv() -> PathBuf {
-    let beside = sidecar("mpv");
-    if cfg!(target_os = "macos") {
-        beside.with_file_name("../Helpers/mpv.app/Contents/MacOS/mpv")
+/// The LGPL libmpv shared library shipped with the app: beside the executable on Windows,
+/// inside `Contents/Frameworks` in the macOS app bundle.
+fn bundled_libmpv() -> Option<PathBuf> {
+    let dir = std::env::current_exe().ok()?.parent()?.to_path_buf();
+    let candidates: Vec<PathBuf> = if cfg!(target_os = "macos") {
+        vec![
+            dir.join("../Frameworks/libmpv.2.dylib"),
+            dir.join("binaries/libmpv/libmpv.2.dylib"),
+        ]
+    } else if cfg!(windows) {
+        vec![
+            dir.join("libmpv-2.dll"),
+            dir.join("binaries/libmpv/libmpv-2.dll"),
+        ]
     } else {
-        beside
-    }
+        vec![dir.join("libmpv.so.2")]
+    };
+    candidates
+        .into_iter()
+        .find(|p| p.is_file())
+        .and_then(|p| p.canonicalize().ok().or(Some(p)))
 }
 
 impl Player {
@@ -163,7 +176,7 @@ impl Player {
             consent: AtomicBool::new(consent),
             file_seq: AtomicU64::new(1),
             volume: Mutex::new(None),
-            #[cfg(windows)]
+            #[cfg(any(windows, target_os = "macos"))]
             surface: Mutex::new(None),
         }
     }
@@ -176,14 +189,14 @@ impl Player {
                 media: Some(a.media.clone()),
                 state: Some(a.mpv.state()),
                 peer_to_peer: a.lease.is_some(),
-                separate_window: !cfg!(windows),
+                separate_window: false,
             },
             None => PlayerView {
                 active: false,
                 media: None,
                 state: None,
                 peer_to_peer: false,
-                separate_window: !cfg!(windows),
+                separate_window: false,
             },
         }
     }
@@ -390,23 +403,23 @@ impl Player {
         }
         let running = locked(&self.active).is_some();
         if !running {
-            let path = rightkit_env::var_os("PATH");
-            let program_files = rightkit_env::var_os("ProgramFiles");
-            let started = find_mpv(&[bundled_mpv()], path.as_deref(), program_files.as_deref())
+            let started = bundled_libmpv()
                 .ok_or_else(|| MPV_MISSING.to_string())
-                .and_then(|binary| {
-                    let wid = self.surface_handle();
+                .and_then(|library| {
+                    let view = self.surface_handle();
                     let app = self.app.clone();
-                    Mpv::start(
-                        MpvConfig {
-                            binary,
-                            wid,
-                            title: media.name.clone(),
-                            extra_safe_flags: Vec::new(),
-                        },
-                        move |state| on_state(&app, state),
-                    )
-                    .map_err(|e| e.to_string())
+                    let started =
+                        EmbeddedMpv::start(EmbeddedConfig { library, view }, move |state| {
+                            on_state(&app, state)
+                        })
+                        .map_err(|e| e.to_string());
+                    if started.is_err() {
+                        #[cfg(any(windows, target_os = "macos"))]
+                        if let Some(s) = locked(&self.surface).take() {
+                            s.destroy(&self.app);
+                        }
+                    }
+                    started
                 });
             let mpv = started_or_revoked(&self.streams, lease.as_ref(), started)?;
             if let Some(volume) = *locked(&self.volume) {
@@ -434,7 +447,7 @@ impl Player {
         Ok(())
     }
 
-    #[cfg(windows)]
+    #[cfg(any(windows, target_os = "macos"))]
     fn surface_handle(&self) -> Option<i64> {
         let mut guard = locked(&self.surface);
         if guard.is_none() {
@@ -452,19 +465,19 @@ impl Player {
         guard.as_ref().map(|s| s.handle())
     }
 
-    #[cfg(not(windows))]
+    #[cfg(not(any(windows, target_os = "macos")))]
     fn surface_handle(&self) -> Option<i64> {
         None
     }
 
-    /// The UI reports where the video goes (window logical pixels). Windows embeds mpv there.
+    /// The UI reports where the video goes (window logical pixels). Windows and macOS embed libmpv there.
     pub fn set_video_rect(&self, rect: rightkit_content_views::Rect) {
         *locked(&self.video_rect) = Some(rect);
-        #[cfg(windows)]
+        #[cfg(any(windows, target_os = "macos"))]
         if let Some(s) = locked(&self.surface).as_ref() {
             s.set_rect(&self.app, rect);
         }
-        #[cfg(not(windows))]
+        #[cfg(not(any(windows, target_os = "macos")))]
         let _ = rect;
     }
 
@@ -474,36 +487,18 @@ impl Player {
         a.mpv.control(action.into()).map_err(|e| e.to_string())
     }
 
-    /// Keep the player's own window above others (macOS). An embedded picture follows its window.
-    pub fn keep_above(&self, on: bool) -> Result<(), String> {
-        if cfg!(windows) {
-            return Ok(());
-        }
-        match locked(&self.active).as_ref() {
-            Some(a) => a
-                .mpv
-                .control(Control::KeepAbove(on))
-                .map_err(|e| e.to_string()),
-            None => Ok(()),
-        }
+    /// An embedded picture follows its host window (mini mode sets always-on-top on the main window).
+    pub fn keep_above(&self, _on: bool) -> Result<(), String> {
+        Ok(())
     }
 
-    /// Full screen follows the picture: the window it is embedded in, or the player's own window (macOS).
+    /// Full screen follows the host window that embeds the picture.
     pub fn full_screen(&self, on: bool) -> Result<(), String> {
-        if cfg!(windows) {
-            let window = self
-                .app
-                .get_window(MAIN)
-                .ok_or("the main window is missing")?;
-            return window.set_fullscreen(on).map_err(|e| e.to_string());
-        }
-        match locked(&self.active).as_ref() {
-            Some(a) => a
-                .mpv
-                .control(Control::FullScreen(on))
-                .map_err(|e| e.to_string()),
-            None => Ok(()),
-        }
+        let window = self
+            .app
+            .get_window(MAIN)
+            .ok_or("the main window is missing")?;
+        window.set_fullscreen(on).map_err(|e| e.to_string())
     }
 
     pub fn stop(&self) {
@@ -540,9 +535,10 @@ impl Player {
         }
     }
 
-    /// What a player shared goes first and the wait for its process last, so nothing here can touch the next player.
+    /// What a player shared goes first and the player drops before the native surface is destroyed,
+    /// so the macOS render thread finishes before the NSOpenGLView leaves the window.
     fn finish(&self, taken: Option<Active>, notify_hub: bool) {
-        #[cfg(windows)]
+        #[cfg(any(windows, target_os = "macos"))]
         let surface = locked(&self.surface).take();
         crate::media_session::clear(&self.app);
         crate::power::playing(&self.app, false);
@@ -558,7 +554,7 @@ impl Player {
             }
             drop(a);
         }
-        #[cfg(windows)]
+        #[cfg(any(windows, target_os = "macos"))]
         if let Some(s) = surface {
             s.destroy(&self.app);
         }
@@ -643,6 +639,40 @@ fn checkpoint(app: &AppHandle, media: &MediaRef, state: &PlayerState) {
             crate::engine_request(&app, "progress.save", body).await,
         );
     });
+}
+
+#[cfg(test)]
+mod control_tests {
+    use super::*;
+
+    // rk-test: pure
+    #[test]
+    fn controls_clamp_out_of_range_inputs() {
+        assert_eq!(
+            Control::from(ControlAction::Volume(999.0)),
+            Control::Volume(130.0)
+        );
+        assert_eq!(
+            Control::from(ControlAction::Volume(-5.0)),
+            Control::Volume(0.0)
+        );
+        assert_eq!(
+            Control::from(ControlAction::Speed(10.0)),
+            Control::Speed(4.0)
+        );
+        assert_eq!(
+            Control::from(ControlAction::Speed(0.01)),
+            Control::Speed(0.25)
+        );
+        assert_eq!(
+            Control::from(ControlAction::SeekAbsolute(-42.0)),
+            Control::SeekAbsolute(0.0)
+        );
+        assert_eq!(
+            Control::from(ControlAction::SeekRelative(99999.0)),
+            Control::SeekRelative(3600.0)
+        );
+    }
 }
 
 #[cfg(all(test, unix))]

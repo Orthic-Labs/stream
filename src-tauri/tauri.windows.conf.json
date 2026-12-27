@@ -2,9 +2,11 @@
   "bundle": {
     "externalBin": [
       "binaries/playright-engine",
-      "binaries/playright-stream-server",
-      "binaries/mpv"
+      "binaries/playright-stream-server"
     ],
+    "resources": {
+      "binaries/libmpv/*.dll": "./"
+    },
     "windows": {
       "nsis": {
         "template": "../node_modules/@rightkit/release/templates/nsis-in-place-upgrade.nsi",

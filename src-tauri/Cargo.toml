@@ -1,6 +1,6 @@
 [package]
 name = "playright"
-version = "0.1.12"
+version = "0.1.13"
 description = "Stream desktop shell"
 edition = "2021"
 rust-version = "1.98.0"
@@ -63,12 +63,12 @@ rightkit-control = "=0.6.13"
 # Stream composition (plan gaps G1-G6 as published RightKit crates, see docs/IMPLEMENTATION-CONTRACT.md).
 rightkit-media-services = "=0.3.1"
 rightkit-content-views = "=0.1.1"
-rightkit-mpv = "=0.1.0"
+rightkit-mpv = { version = "=0.2.0", features = ["libmpv"] }
 rightkit-sysmem = "=0.1.1"
 rightkit-stream-server = "=0.1.1"
 rightkit-now-playing = "=0.1.0"
 rightkit-power = "=0.2.0"
-rightkit-hotkeys = "=0.1.9"
+rightkit-hotkeys = "=0.1.10"
 tokio = { version = "1", features = ["sync", "time"] }
 url = "2"
 serde = { version = "1", features = ["derive"] }

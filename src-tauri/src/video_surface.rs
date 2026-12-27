@@ -1,6 +1,6 @@
-//! Windows only: a native child window inside the main window that mpv renders into (`--wid`).
-//! It sits above the shell page in the video rectangle the UI reports, like a service view does;
-//! the transport controls are laid out outside that rectangle. Created and moved on the UI thread.
+//! Native child window (Windows HWND) or view (macOS NSOpenGLView) inside the main window that
+//! in-process libmpv renders into. It sits above the shell page in the video rectangle the UI reports;
+//! the transport controls are laid out outside that rectangle. Created, placed and destroyed on the UI thread.
 
 use std::sync::atomic::{AtomicIsize, Ordering};
 use std::sync::Arc;
@@ -9,20 +9,26 @@ use rightkit_content_views::Rect;
 use tauri::{AppHandle, Manager};
 
 pub struct Surface {
-    hwnd: Arc<AtomicIsize>,
+    handle: Arc<AtomicIsize>,
 }
 
 impl Surface {
     pub fn create(app: &AppHandle) -> Result<Self, String> {
-        let window = app
-            .get_window(crate::services_hub::MAIN)
-            .ok_or("main window is missing")?;
-        let parent = window.hwnd().map_err(|e| e.to_string())?.0 as isize;
         let (tx, rx) = std::sync::mpsc::channel();
+        let app_handle = app.clone();
         app.run_on_main_thread(move || {
-            let made = rightkit_mpv::surface::create_child(parent).map_err(|e| e.to_string());
+            let made = (|| {
+                let window = app_handle
+                    .get_window(crate::services_hub::MAIN)
+                    .ok_or_else(|| "main window is missing".to_string())?;
+                #[cfg(windows)]
+                let parent = window.hwnd().map_err(|e| e.to_string())?.0 as isize;
+                #[cfg(target_os = "macos")]
+                let parent = window.ns_view().map_err(|e| e.to_string())? as isize;
+                rightkit_mpv::surface::create_child(parent).map_err(|e| e.to_string())
+            })();
             if let Err(unsent) = tx.send(made) {
-                // The caller stopped waiting, so nobody owns this window: destroy it here instead of leaking it.
+                // The caller stopped waiting, so nobody owns this surface: destroy it here instead of leaking it.
                 if let Ok(handle) = unsent.0 {
                     crate::note(
                         "destroy orphaned video surface",
@@ -32,16 +38,16 @@ impl Surface {
             }
         })
         .map_err(|e| e.to_string())?;
-        let hwnd = rx
+        let handle = rx
             .recv_timeout(std::time::Duration::from_secs(5))
             .map_err(|_| "video surface was not created".to_string())??;
         Ok(Self {
-            hwnd: Arc::new(AtomicIsize::new(hwnd)),
+            handle: Arc::new(AtomicIsize::new(handle)),
         })
     }
 
     pub fn handle(&self) -> i64 {
-        self.hwnd.load(Ordering::SeqCst) as i64
+        self.handle.load(Ordering::SeqCst) as i64
     }
 
     pub fn set_rect(&self, app: &AppHandle, rect: Rect) {
@@ -49,11 +55,11 @@ impl Surface {
             return;
         };
         let scale = window.scale_factor().unwrap_or(1.0);
-        let hwnd = self.hwnd.clone();
+        let handle = self.handle.clone();
         crate::note(
             "move video surface",
             app.run_on_main_thread(move || {
-                let h = hwnd.load(Ordering::SeqCst);
+                let h = handle.load(Ordering::SeqCst);
                 if h == 0 {
                     return;
                 }
@@ -72,11 +78,11 @@ impl Surface {
     }
 
     pub fn destroy(self, app: &AppHandle) {
-        let hwnd = self.hwnd.clone();
+        let handle = self.handle.clone();
         crate::note(
             "destroy video surface",
             app.run_on_main_thread(move || {
-                let h = hwnd.swap(0, Ordering::SeqCst);
+                let h = handle.swap(0, Ordering::SeqCst);
                 if h != 0 {
                     crate::note("destroy video surface", rightkit_mpv::surface::destroy(h));
                 }

@@ -1,4 +1,4 @@
-// Native playback. The picture is a native surface (Windows embeds mpv in it; macOS plays in mpv's own window), and nothing
+// Native playback. The picture is a native surface (both Windows and macOS embed in-process libmpv in it), and nothing
 // can be drawn over it, so the title sits above the picture, the controls under it, and the panels beside it. While
 // playing, all of it hides after 3 seconds without input and the picture fills the page; any input brings it back.
 // For an episode the next one (stremio-core's rule, through the engine) is offered near the end and starts by itself after

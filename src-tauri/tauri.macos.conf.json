@@ -24,7 +24,17 @@
   },
   "bundle": {
     "macOS": {
-      "minimumSystemVersion": "15.0"
+      "minimumSystemVersion": "15.0",
+      "frameworks": [
+        "binaries/libmpv/libmpv.2.dylib",
+        "binaries/libmpv/libavcodec.63.dylib",
+        "binaries/libmpv/libavdevice.63.dylib",
+        "binaries/libmpv/libavfilter.12.dylib",
+        "binaries/libmpv/libavformat.63.dylib",
+        "binaries/libmpv/libavutil.61.dylib",
+        "binaries/libmpv/libswresample.7.dylib",
+        "binaries/libmpv/libswscale.10.dylib"
+      ]
     }
   }
 }
