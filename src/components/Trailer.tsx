@@ -34,13 +34,22 @@ export function Trailer({ id, name }: { id: string; name: string }) {
       } catch {
         return;
       }
-      if (said.event === "onError") setState("over");
+      if (said.event === "onError") {
+        window.clearInterval(hello);
+        setState("over");
+      }
       const now = typeof said.info === "number" && said.event === "onStateChange" ? said.info : typeof said.info === "object" ? said.info?.playerState : undefined;
       if (now === 1 || (typeof said.info === "object" && (said.info?.currentTime ?? 0) > 0)) setState("playing");
-      if (now === 0) setState("over");
+      if (now === 0) {
+        window.clearInterval(hello);
+        setState("over");
+      }
     };
     window.addEventListener("message", heard);
-    const t = window.setTimeout(() => setState((s) => (s === "asked" ? "over" : s)), GIVE_UP_MS);
+    const t = window.setTimeout(() => {
+      window.clearInterval(hello);
+      setState((s) => (s === "asked" ? "over" : s));
+    }, GIVE_UP_MS);
     return () => {
       window.removeEventListener("message", heard);
       window.clearInterval(hello);
