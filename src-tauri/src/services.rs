@@ -14,7 +14,7 @@
 //!
 //! Every service trusts the `main` window only. The renderer never names a path, a namespace or a key.
 
-use std::path::Path;
+use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
 use rightkit_app_settings::Document;
@@ -50,6 +50,8 @@ pub const SETTINGS_KEYS: [&str; 6] = [
 
 /// The legal receipt lives in its own document, beside the settings, so a settings reset never clears it.
 const LEGAL_NAMESPACE: &str = "stream-legal";
+const LEGACY_SETTINGS_NAMESPACE: &str = "playright";
+const LEGACY_LEGAL_NAMESPACE: &str = "playright-legal";
 
 /// What the app needs to license: the appKey the licence service knows, its brand host and the Ed25519 key that
 /// verifies its tokens. Registered per app (bogusyogi/rightkit#272); never generated.
@@ -101,10 +103,51 @@ pub fn legal_manifest() -> Result<LegalManifest, String> {
     LegalManifest::new(version, digest, documents).map_err(|e| e.to_string())
 }
 
+/// Atomically rewrites a known pre-rename document namespace (`old_ns` -> `new_ns`) on `path` and
+/// its `.bak` copy before `Document::open_path`, preserving `schemaVersion`, `values`, and
+/// `revision`. Any other namespace is left untouched so `Document` still refuses foreign files.
+fn migrate_document_namespace(path: &Path, old_ns: &str, new_ns: &str) -> Result<bool, String> {
+    let bak = PathBuf::from(format!("{}.bak", path.display()));
+    let mut changed = false;
+    for candidate in [path.to_path_buf(), bak] {
+        if !candidate.is_file() {
+            continue;
+        }
+        let raw = std::fs::read_to_string(&candidate)
+            .map_err(|e| format!("read {}: {e}", candidate.display()))?;
+        let Ok(mut doc) = serde_json::from_str::<Value>(&raw) else {
+            continue;
+        };
+        let Some(obj) = doc.as_object_mut() else {
+            continue;
+        };
+        if obj.get("namespace").and_then(Value::as_str) != Some(old_ns) {
+            continue;
+        }
+        obj.insert("namespace".into(), Value::String(new_ns.into()));
+        let bytes = serde_json::to_vec_pretty(&doc).map_err(|e| e.to_string())?;
+        rightkit_fs::atomic_write_private(&candidate, &bytes)
+            .map_err(|e| format!("rewrite namespace in {}: {e}", candidate.display()))?;
+        changed = true;
+    }
+    Ok(changed)
+}
+
+fn open_settings_document(data_root: &Path) -> Result<Document, String> {
+    let path = data_root.join("settings.json");
+    migrate_document_namespace(&path, LEGACY_SETTINGS_NAMESPACE, SETTINGS_NAMESPACE)?;
+    Document::open_path(path, SETTINGS_NAMESPACE).map_err(|e| e.to_string())
+}
+
+fn open_legal_document(data_root: &Path) -> Result<Document, String> {
+    let path = data_root.join("legal-receipt.json");
+    migrate_document_namespace(&path, LEGACY_LEGAL_NAMESPACE, LEGAL_NAMESPACE)?;
+    Document::open_path(path, LEGAL_NAMESPACE).map_err(|e| e.to_string())
+}
+
 /// The settings bridge over `<data root>/settings.json`.
 pub fn settings_service(data_root: &Path) -> Result<SettingsHostService, String> {
-    let document = Document::open_path(data_root.join("settings.json"), SETTINGS_NAMESPACE)
-        .map_err(|e| e.to_string())?;
+    let document = open_settings_document(data_root)?;
     let schema = StaticSchema::new(SETTINGS_VERSION).keys(SETTINGS_KEYS);
     Ok(SettingsHostService::new(SettingsBridge::new(
         document, schema,
@@ -113,8 +156,7 @@ pub fn settings_service(data_root: &Path) -> Result<SettingsHostService, String>
 
 /// The legal receipt over `<data root>/legal-receipt.json`.
 pub fn legal_service(data_root: &Path) -> Result<LegalReceiptService, String> {
-    let document = Document::open_path(data_root.join("legal-receipt.json"), LEGAL_NAMESPACE)
-        .map_err(|e| e.to_string())?;
+    let document = open_legal_document(data_root)?;
     Ok(LegalReceiptService::new(
         legal_manifest()?,
         DocumentReceiptStore::new(document),
@@ -122,11 +164,17 @@ pub fn legal_service(data_root: &Path) -> Result<LegalReceiptService, String> {
 }
 
 /// The device identity, as the licence client binds activations to it.
-pub struct DeviceIds(pub Arc<DeviceService<CredentialStore>>);
+pub struct DeviceIds {
+    pub device: Arc<DeviceService<CredentialStore>>,
+    pub data_root: PathBuf,
+}
 
 impl DeviceIdSource for DeviceIds {
     fn device_id(&self) -> Result<String, DeviceIdError> {
-        self.0.get_or_create().map_err(|_| DeviceIdError)
+        if stream_protocol::credentials_migration_pending(&self.data_root) {
+            return Err(DeviceIdError);
+        }
+        self.device.get_or_create().map_err(|_| DeviceIdError)
     }
 
     fn device_id_hash(&self) -> Result<String, DeviceIdError> {
@@ -162,8 +210,9 @@ pub fn license_setup(
 pub fn license_client(
     setup: LicenseSetup,
     device: Arc<DeviceService<CredentialStore>>,
+    data_root: PathBuf,
 ) -> Result<LicenseClient, String> {
-    LicenseClient::new(setup, Arc::new(DeviceIds(device))).map_err(|e| e.to_string())
+    LicenseClient::new(setup, Arc::new(DeviceIds { device, data_root })).map_err(|e| e.to_string())
 }
 
 /// The app's HTTP client (M17): first-party to the licence host, HTTPS only, with the shared timeouts, bounded
@@ -188,4 +237,118 @@ pub fn host_services(data_root: &Path, license: LicenseClient) -> Result<HostSer
         .logs(trust())
         .build()
         .map_err(|e| e.to_string())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use serde_json::json;
+    use std::sync::atomic::{AtomicU64, Ordering};
+
+    struct TempDir(PathBuf);
+
+    impl TempDir {
+        fn new(tag: &str) -> Result<Self, String> {
+            static SEQ: AtomicU64 = AtomicU64::new(0);
+            let n = SEQ.fetch_add(1, Ordering::Relaxed);
+            let dir = std::env::temp_dir()
+                .join(format!("stream-services-{tag}-{}-{n}", std::process::id()));
+            std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
+            Ok(Self(dir))
+        }
+    }
+
+    impl Drop for TempDir {
+        fn drop(&mut self) {
+            let _ = std::fs::remove_dir_all(&self.0);
+        }
+    }
+
+    // rk-test: pure
+    #[test]
+    fn renames_legacy_playright_settings_and_legal_namespaces_for_commit() -> Result<(), String> {
+        let tmp = TempDir::new("ns-migrate")?;
+        let legacy_settings = json!({
+            "schemaVersion": 1,
+            "namespace": "playright",
+            "values": { "playback.quality": "4k" },
+            "revision": 5
+        });
+        let legacy_legal = json!({
+            "schemaVersion": 1,
+            "namespace": "playright-legal",
+            "values": { "version": "playright-2026-10-24-v1", "acceptedAt": "2026-12-25T00:00:00Z" },
+            "revision": 2
+        });
+        let s_bytes = serde_json::to_vec_pretty(&legacy_settings).map_err(|e| e.to_string())?;
+        let l_bytes = serde_json::to_vec_pretty(&legacy_legal).map_err(|e| e.to_string())?;
+        std::fs::write(tmp.0.join("settings.json"), &s_bytes).map_err(|e| e.to_string())?;
+        std::fs::write(tmp.0.join("settings.json.bak"), &s_bytes).map_err(|e| e.to_string())?;
+        std::fs::write(tmp.0.join("legal-receipt.json"), &l_bytes).map_err(|e| e.to_string())?;
+        std::fs::write(tmp.0.join("legal-receipt.json.bak"), &l_bytes)
+            .map_err(|e| e.to_string())?;
+
+        // Open, write one setting and one receipt (proving Document::commit accepts the migrated files).
+        let settings_doc = open_settings_document(&tmp.0)?;
+        let before = settings_doc
+            .get()
+            .map_err(|e| e.to_string())?
+            .ok_or("missing migrated settings")?;
+        assert_eq!(before.revision, 5);
+        assert_eq!(before.value["playback.quality"], json!("4k"));
+        let committed_s = settings_doc
+            .patch(SETTINGS_VERSION, &json!({ "trailers.off": true }), Some(5))
+            .map_err(|e| e.to_string())?;
+        assert_eq!(committed_s.revision, 6);
+
+        let legal_doc = open_legal_document(&tmp.0)?;
+        let before_l = legal_doc
+            .get()
+            .map_err(|e| e.to_string())?
+            .ok_or("missing migrated receipt")?;
+        assert_eq!(before_l.revision, 2);
+        let committed_l = legal_doc
+            .put(
+                1,
+                json!({ "version": "stream-2026-10-24-v1", "acceptedAt": "2026-12-27T00:00:00Z" }),
+                Some(2),
+            )
+            .map_err(|e| e.to_string())?;
+        assert_eq!(committed_l.revision, 3);
+
+        // Reopen and read both back.
+        let reopened_s = open_settings_document(&tmp.0)?
+            .get()
+            .map_err(|e| e.to_string())?
+            .ok_or("missing reopened settings")?;
+        assert_eq!(reopened_s.revision, 6);
+        assert_eq!(reopened_s.value["playback.quality"], json!("4k"));
+        assert_eq!(reopened_s.value["trailers.off"], json!(true));
+
+        let reopened_l = open_legal_document(&tmp.0)?
+            .get()
+            .map_err(|e| e.to_string())?
+            .ok_or("missing reopened receipt")?;
+        assert_eq!(reopened_l.revision, 3);
+        assert_eq!(reopened_l.value["version"], json!("stream-2026-10-24-v1"));
+
+        // Any foreign namespace stays refused and is not rewritten.
+        let foreign_tmp = TempDir::new("ns-foreign")?;
+        let foreign = json!({
+            "schemaVersion": 1,
+            "namespace": "other-app",
+            "values": { "x": 1 },
+            "revision": 1
+        });
+        std::fs::write(
+            foreign_tmp.0.join("settings.json"),
+            serde_json::to_vec_pretty(&foreign).map_err(|e| e.to_string())?,
+        )
+        .map_err(|e| e.to_string())?;
+        let foreign_doc = open_settings_document(&foreign_tmp.0)?;
+        assert!(foreign_doc
+            .patch(SETTINGS_VERSION, &json!({ "trailers.off": true }), None)
+            .is_err());
+        Ok(())
+    }
 }

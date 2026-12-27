@@ -15,7 +15,7 @@ input = {}
   eq = true
   [[step.expect]]
   path = "json.version"
-  eq = "0.1.15"
+  eq = "0.1.16"
   [[step.expect]]
   path = "json.app_data"
   contains = "stream"

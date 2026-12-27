@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "recipe": "rightkit-ffmpeg 0.3.8 (LGPL-2.1-or-later, -Dgpl=false -Dcplayer=false)",
+  "macos-arm64": {
+    "libavcodec.63.dylib": "b04e5f6711e227053d3792fd8b2ff3959b4fa59751e77d16e102dd829ac25602",
+    "libavdevice.63.dylib": "330035b005f2b6ed134b62813cd908b307ba9b39767416c0c9c38f2762b46603",
+    "libavfilter.12.dylib": "4f57e69c5f4fcc704cde073d902fb57ad12def3514975209823e387a6b315bc0",
+    "libavformat.63.dylib": "99e59feea4524ecba93433e798422ad8a87efc59f56e18d4fd6e04593a813169",
+    "libavutil.61.dylib": "5c48ec5537bda67160e0535c41f2f0bcacd9ccc21f09ebde164904ea0b1885bb",
+    "libmpv.2.dylib": "c53bd7dd47b9cb42626e3a28e925dd2c83aff15061081c66947bdf2a1ea66a91",
+    "libswresample.7.dylib": "99ca33896802a6b439b5fc402e918d98951b741a0f9d3b69d57b918365da822d",
+    "libswscale.10.dylib": "4b2820b9faf3a3c08759540fd87e5140866c3549b91d1d8d97b9e976c5b352a1"
+  },
+  "windows-x64": {
+    "avcodec-63.dll": "f541657736da7c213f4a2b2ab5809507aac4ce10146181329b036ffb53c7a9b0",
+    "avdevice-63.dll": "92e8696037253f75c41463456da447239bce5ae5fa348fb35da2e2e3c0b5d362",
+    "avfilter-12.dll": "0eb10a6bd322fadadb16762d91698377ff498e85327ec4b03669c6affd11fdf3",
+    "avformat-63.dll": "49aef370cfb870c01a3533c788c4b4aa6ce071973178a74643afc97903f38394",
+    "avutil-61.dll": "7236c02b32cedb8d05da1b7cd5e732d1e9c93f092383cfd6d0976fde9b4704d3",
+    "libgcc_s_seh-1.dll": "278f1101f2371c58b6b412a3206718e22343940a5164aceb4fb75f2bf3b38ed4",
+    "libmpv-2.dll": "a2441378d90d72f4a7646e55be997e151ed6704f136aa7939135188034e1ffab",
+    "libstdc++-6.dll": "3529d11c422b2aaf0bbad7221bf62ba7b5a39f854e89a015bb58b6b55a677da1",
+    "libwinpthread-1.dll": "83908d14abfafb8b3bfa38cf51ecee569ee77aaedfe6a8dfe1f2ce0a968e6281",
+    "swresample-7.dll": "4944cd609fdd3277e5b5635add89f1ebbd0d8b6692cd0b3dd5ca2295d39330ab",
+    "swscale-10.dll": "7a47da95772fbcf39132944e70b3bd3ad82dc97e7bf69b696825a3f7ef4b2013"
+  }
+}

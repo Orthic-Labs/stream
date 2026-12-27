@@ -28,3 +28,22 @@ test("Player view keeps rect reporting, fullscreen class toggle, and embedded mo
   assert.ok(playerTsx.includes('document.documentElement.classList.add("pr-full")'));
   assert.ok(playerTsx.includes('document.documentElement.classList.remove("pr-full")'));
 });
+
+test("libmpv SHA-256 pin file covers every staged library for macOS and Windows", () => {
+  const pins = JSON.parse(read("assets/mpv/libmpv-pins.json"));
+  const stageScript = read("scripts/stage-libmpv.mjs");
+  for (const [platform, listName] of [
+    ["macos-arm64", "MAC_FILES"],
+    ["windows-x64", "WIN_FILES"],
+  ] as const) {
+    const match = stageScript.match(new RegExp(`const ${listName} = \\[([\\s\\S]*?)\\];`));
+    assert.ok(match, `missing ${listName} in scripts/stage-libmpv.mjs`);
+    const names = Array.from(match[1].matchAll(/"([^"]+)"/g), (m) => m[1]);
+    assert.ok(names.length >= 8, `unexpectedly few entries in ${listName}`);
+    const map = pins[platform];
+    assert.ok(map && typeof map === "object", `missing ${platform} pins`);
+    for (const name of names) {
+      assert.match(map[name] ?? "", /^[a-f0-9]{64}$/, `missing or invalid sha256 pin for ${platform}/${name}`);
+    }
+  }
+});

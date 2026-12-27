@@ -36,8 +36,9 @@ use rightkit_tauri_shell::logs_commands::{self, LogsConfig};
 use rightkit_tauri_shell::Shell;
 use serde_json::Value;
 use stream_protocol::{
-    app_data_root, migrate_credentials_once, migrate_legacy_webkit_stores, CREDENTIAL_NAMESPACE,
-    LEGACY_CREDENTIAL_ACCOUNTS, LEGACY_CREDENTIAL_NAMESPACE,
+    app_data_root, credentials_migration_pending, migrate_credentials_once,
+    migrate_legacy_webkit_stores, CREDENTIAL_NAMESPACE, LEGACY_CREDENTIAL_ACCOUNTS,
+    LEGACY_CREDENTIAL_NAMESPACE,
 };
 use tauri::{Listener, Manager};
 
@@ -132,11 +133,20 @@ fn device_service(store: Store) -> Result<Arc<DeviceService<CredentialStore>>, S
     Ok(Arc::new(DeviceService::new(store)))
 }
 
+struct ManagedDevice {
+    device: Arc<DeviceService<CredentialStore>>,
+    data_root: PathBuf,
+}
+
 #[tauri::command]
-fn device_get_or_create(
-    device: tauri::State<'_, Arc<DeviceService<CredentialStore>>>,
-) -> Result<String, String> {
-    device.get_or_create().map_err(|e| e.to_string())
+fn device_get_or_create(managed: tauri::State<'_, ManagedDevice>) -> Result<String, String> {
+    if credentials_migration_pending(&managed.data_root) {
+        return Err(
+            "legacy credentials migration is pending; unlock the OS credential store and retry"
+                .into(),
+        );
+    }
+    managed.device.get_or_create().map_err(|e| e.to_string())
 }
 
 /// One engine call. The blocking supervisor call runs off the UI thread, so a slow command never
@@ -278,7 +288,7 @@ pub(crate) fn run_with(
     let store = credential_store(&data_root)?;
     let device = device_service(store.clone())?;
     let license = services::license_setup(services::LICENSE.as_ref(), store, &data_root)
-        .and_then(|setup| services::license_client(setup, device.clone()))?;
+        .and_then(|setup| services::license_client(setup, device.clone(), data_root.clone()))?;
     #[cfg(target_os = "macos")]
     let builder = builder.on_web_content_process_terminate(|webview| {
         services_hub::Services::process_gone(webview.app_handle(), webview.label());
@@ -288,7 +298,10 @@ pub(crate) fn run_with(
         .plugin(tauri_plugin_process::init())
         .plugin(tauri_plugin_updater::Builder::new().build())
         .on_menu_event(|app, event| window::on_menu(app, event.id().as_ref()))
-        .manage(device)
+        .manage(ManagedDevice {
+            device,
+            data_root: data_root.clone(),
+        })
         .manage(media_session::MediaSession::default())
         .setup(move |app| {
             rightkit_tauri_shell::startup_extension::apply_hidden_session(app);

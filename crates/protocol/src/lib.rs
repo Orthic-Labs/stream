@@ -199,6 +199,14 @@ pub fn app_data_root() -> Result<PathBuf, String> {
     Ok(dir)
 }
 
+/// True while a legacy `playright` credential copy is still pending (for example after the OS
+/// credential store was locked on an earlier launch). Callers must not mint a new `device-id`
+/// while this is true, or a later retry would keep the new identity instead of the migrated one.
+pub fn credentials_migration_pending(data_root: &Path) -> bool {
+    let dir = migrations_dir(data_root);
+    dir.join(CREDENTIALS_PENDING).is_file() && !dir.join(CREDENTIALS_DONE).is_file()
+}
+
 /// Durable one-time migration of OS credentials from `com.orthiclabs.playright` into
 /// `com.orthiclabs.stream`.
 /// - Once `migrations/credentials.done` exists, legacy credentials are NEVER read again (so a sign-out
@@ -764,6 +772,53 @@ mod tests {
         assert!(!migrate_legacy_webkit_dir(&data_root, &legacy, &target)?);
         assert!(migrations_dir(&data_root).join(WEBKIT_DONE).is_file());
         assert!(!target.join("WebsiteDataStore").join(uuid_cleared).exists());
+        Ok(())
+    }
+
+    // rk-test: pure
+    #[test]
+    fn credentials_pending_stays_true_on_store_error_and_clears_after_success() -> Result<(), String>
+    {
+        let tmp = tempfile::tempdir().map_err(|e| e.to_string())?;
+        let data_root = tmp.path().join("data");
+        std::fs::create_dir_all(&data_root).map_err(|e| e.to_string())?;
+        assert!(!credentials_migration_pending(&data_root));
+
+        write_marker(
+            &migrations_dir(&data_root).join(CREDENTIALS_PENDING),
+            "pending",
+        )?;
+        assert!(credentials_migration_pending(&data_root));
+
+        // Locked keychain fails read: pending must stay armed so callers do not mint a new device-id.
+        let failed = migrate_credentials_once(
+            &data_root,
+            &["device-id"],
+            |_| Ok::<Option<String>, &str>(None),
+            |_| Err::<Option<String>, &str>("keychain locked"),
+            |_, _| Ok::<(), &str>(()),
+        );
+        assert!(failed.is_err());
+        assert!(credentials_migration_pending(&data_root));
+
+        // Once unlocked, migration succeeds and clears the pending guard.
+        let mut written = Vec::new();
+        let ok = migrate_credentials_once(
+            &data_root,
+            &["device-id"],
+            |_| Ok::<Option<String>, &str>(None),
+            |_| Ok::<Option<String>, &str>(Some("legacy-dev-123".to_owned())),
+            |k, v| {
+                written.push((k.to_owned(), v.clone()));
+                Ok::<(), &str>(())
+            },
+        )?;
+        assert!(ok);
+        assert_eq!(
+            written,
+            vec![("device-id".to_owned(), "legacy-dev-123".to_owned())]
+        );
+        assert!(!credentials_migration_pending(&data_root));
         Ok(())
     }
 }
