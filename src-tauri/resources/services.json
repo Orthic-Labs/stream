@@ -140,7 +140,7 @@
         "v",
         "list"
       ],
-      "background": "keep-playing",
+      "background": "pause-then-close",
       "backend": "embedded",
       "notes": "Shares YouTube's sign-ins."
     },
@@ -160,7 +160,7 @@
         "appleid.apple.com",
         "captcha-delivery.com"
       ],
-      "background": "keep-playing",
+      "background": "pause-then-close",
       "backend": "embedded",
       "notes": "Shares YouTube's sign-ins, so a Google account is signed in once for both."
     }

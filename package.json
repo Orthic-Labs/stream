@@ -1,6 +1,6 @@
 {
   "name": "playright",
-  "version": "0.1.9",
+  "version": "0.1.12",
   "private": true,
   "license": "Apache-2.0",
   "packageManager": "pnpm@12.29.0",
@@ -36,7 +36,7 @@
     "@fontsource/instrument-serif": "^5.3.1",
     "@rightkit/app-update": "0.4.13",
     "@rightkit/legal": "0.6.5",
-    "@rightkit/legal-ui": "0.4.2",
+    "@rightkit/legal-ui": "0.4.3",
     "@rightkit/license": "0.3.8",
     "@rightkit/logs": "0.1.11",
     "@rightkit/onboarding": "0.6.18",

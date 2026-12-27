@@ -836,17 +836,18 @@ mod tests {
 
     // rk-test: pure
     #[test]
-    fn audio_services_keep_playing_on_home_and_warm_cap_is_six() {
+    fn all_services_pause_on_switch_and_warm_cap_is_six() {
         let registry = registry().unwrap();
         assert_eq!(registry.defaults.max_warm, Some(6));
-        for id in ["youtube-music", "soundcloud"] {
-            assert_eq!(
-                registry.get(id).unwrap().background,
-                Background::KeepPlaying,
-                "{id}"
-            );
-        }
-        for id in ["netflix", "prime", "hotstar", "appletv", "youtube"] {
+        for id in [
+            "youtube-music",
+            "soundcloud",
+            "netflix",
+            "prime",
+            "hotstar",
+            "appletv",
+            "youtube",
+        ] {
             assert_eq!(
                 registry.get(id).unwrap().background,
                 Background::PauseThenClose,
