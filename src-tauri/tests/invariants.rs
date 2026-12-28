@@ -158,16 +158,14 @@ fn platform_tauri_configs_preserve_installer_overlay_and_lgpl_libmpv() -> TestRe
     let win = read_json("src-tauri/tauri.windows.conf.json")?;
     let nsis = &win["bundle"]["windows"]["nsis"];
     assert!(
-        nsis["template"]
-            .as_str()
-            .is_some_and(|s| s.ends_with("nsis-in-place-upgrade.nsi")),
-        "Windows NSIS template must keep nsis-in-place-upgrade.nsi for signed uninstallers"
+        nsis["template"].is_null(),
+        "right-package supplies the installer template; the app must not name another one"
     );
+    assert_eq!(nsis["installerHooks"].as_str(), Some("windows/hooks.nsi"));
     assert!(
-        nsis["installerHooks"]
-            .as_str()
-            .is_some_and(|s| s.ends_with("nsis-kill-tree.nsh")),
-        "Windows NSIS hooks must keep nsis-kill-tree.nsh"
+        read_text("src-tauri/windows/hooks.nsi")?
+            .contains(r#"!include "$%RIGHT_PACKAGE_TEMPLATES%\nsis-app-hooks.nsh""#),
+        "Windows NSIS hooks must keep the shared install rules, which stop the running app"
     );
     assert_eq!(
         win["bundle"]["resources"]["binaries/libmpv/*.dll"].as_str(),
