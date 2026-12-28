@@ -9,11 +9,14 @@ test -n "$host"
 
 pnpm run build
 TARGET_DIR="${CARGO_TARGET_DIR:-${GATE_TARGET_DIR:-target}}"
-# The engine, the stream server and LGPL libmpv, as right-release.config.json and .gate.toml list them.
-pnpm exec right-release stage-sidecar --target "$host"
+# The engine, the stream server and LGPL libmpv, as .gate.toml's package step has them.
+cargo build --release --locked -p stream-engine -p stream-server --target "$host"
+mkdir -p src-tauri/binaries
+case "$host" in *windows*) exe=.exe ;; *) exe= ;; esac
+for bin in stream-engine stream-server; do cp "$TARGET_DIR/$host/release/$bin$exe" "src-tauri/binaries/$bin-$host$exe"; done
 node scripts/stage-libmpv.mjs
 
-overrides='{"build":{"beforeBuildCommand":""},"bundle":{"createUpdaterArtifacts":false}}'
+overrides='{"build":{"beforeBuildCommand":""},"bundle":{"createUpdaterArtifacts":false,"windows":{"nsis":{"installerHooks":null}}}}'
 rm -rf dist-dev && mkdir -p dist-dev
 case "$host" in
   *apple-darwin)

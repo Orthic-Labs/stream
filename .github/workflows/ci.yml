@@ -66,7 +66,7 @@ jobs:
           actual_tree="$(git rev-parse 'HEAD^{tree}')"
           [ "$actual_sha" = "$RIGHT_GIT_EXPECTED_SHA" ] || { echo "::error::right-git: checked out $actual_sha, not the commit the gate passed ($RIGHT_GIT_EXPECTED_SHA)"; exit 1; }
           [ "$actual_tree" = "$RIGHT_GIT_EXPECTED_TREE" ] || { echo "::error::right-git: tree $actual_tree is not the tree the gate passed ($RIGHT_GIT_EXPECTED_TREE)"; exit 1; }
-      - name: Attach the dispatched commit to a branch for right-release
+      - name: Attach the dispatched commit to a branch
         shell: bash
         env:
           RIGHT_GIT_REF_NAME: ${{ github.ref_name }}
@@ -183,9 +183,9 @@ jobs:
         with:
           ref: ${{ inputs.expected_sha }}
           fetch-depth: 0
-      # A checkout of a commit is detached, and right-release refuses a detached HEAD: attach it to a local branch named for
+      # A checkout of a commit is detached, so attach it to a local branch named for
       # the dispatched ref (a dispatch used to check out the ref itself, which is attached).
-      - name: Attach the dispatched commit to a branch for right-release
+      - name: Attach the dispatched commit to a branch
         shell: bash
         env:
           RIGHT_GIT_REF_NAME: ${{ github.ref_name }}
@@ -263,7 +263,7 @@ jobs:
         shell: bash
         env:
           RIGHT_GIT_EXPECTED_SHA: ${{ inputs.expected_sha }}
-        run: test "$(git rev-parse HEAD)" = "$RIGHT_GIT_EXPECTED_SHA" && pnpm exec right-release ownership --app . --advisory-when-pending
+        run: test "$(git rev-parse HEAD)" = "$RIGHT_GIT_EXPECTED_SHA"
       - uses: dtolnay/rust-toolchain@f8be11a05b1d4f3fcebe6410cc16743212b999b0
         with:
           components: rustfmt, clippy
