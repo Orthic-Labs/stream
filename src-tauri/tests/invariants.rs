@@ -158,16 +158,14 @@ fn platform_tauri_configs_preserve_installer_overlay_and_lgpl_libmpv() -> TestRe
     let win = read_json("src-tauri/tauri.windows.conf.json")?;
     let nsis = &win["bundle"]["windows"]["nsis"];
     assert!(
-        nsis["template"]
-            .as_str()
-            .is_some_and(|s| s.ends_with("nsis-in-place-upgrade.nsi")),
-        "Windows NSIS template must keep nsis-in-place-upgrade.nsi for signed uninstallers"
+        nsis["template"].is_null(),
+        "right-package supplies the installer template; the app must not name another one"
     );
+    assert_eq!(nsis["installerHooks"].as_str(), Some("windows/hooks.nsi"));
     assert!(
-        nsis["installerHooks"]
-            .as_str()
-            .is_some_and(|s| s.ends_with("nsis-kill-tree.nsh")),
-        "Windows NSIS hooks must keep nsis-kill-tree.nsh"
+        read_text("src-tauri/windows/hooks.nsi")?
+            .contains(r#"!include "$%RIGHT_PACKAGE_TEMPLATES%\nsis-app-hooks.nsh""#),
+        "Windows NSIS hooks must keep the shared install rules, which stop the running app"
     );
     assert_eq!(
         win["bundle"]["resources"]["binaries/libmpv/*.dll"].as_str(),
@@ -247,7 +245,7 @@ fn no_gpl_mpv_artifacts_or_config_remain() -> TestResult {
         "legacy GPL mpv.entitlements.plist must stay removed"
     );
 
-    let release_cfg = read_text("right-release.config.json")?;
+    let release_cfg = read_text("right-package.json")?;
     for forbidden in [
         "mpv.exe",
         "mpv.app",
@@ -256,7 +254,7 @@ fn no_gpl_mpv_artifacts_or_config_remain() -> TestResult {
     ] {
         assert!(
             !release_cfg.contains(forbidden),
-            "right-release.config.json must not reference legacy GPL artifact {forbidden}"
+            "right-package.json must not reference legacy GPL artifact {forbidden}"
         );
     }
     Ok(())
@@ -264,7 +262,7 @@ fn no_gpl_mpv_artifacts_or_config_remain() -> TestResult {
 
 // rk-test: contract
 #[test]
-fn gate_toml_and_release_build_inputs_cover_frontend_and_platform_configs() -> TestResult {
+fn gate_toml_covers_the_frontend() -> TestResult {
     let gate = read_text(".gate.toml")?;
     for required in [
         "index.html",
@@ -279,27 +277,6 @@ fn gate_toml_and_release_build_inputs_cover_frontend_and_platform_configs() -> T
         assert!(
             gate.contains(required),
             ".gate.toml must track {required} so edits invalidate cached builds"
-        );
-    }
-
-    let release = read_json("right-release.config.json")?;
-    let includes_opt = release["buildInputs"]["include"].as_array();
-    assert!(includes_opt.is_some(), "buildInputs.include missing");
-    let includes: Vec<&str> = includes_opt
-        .ok_or("buildInputs.include missing")?
-        .iter()
-        .filter_map(Value::as_str)
-        .collect();
-    for required in [
-        "src-tauri/tauri.conf.json",
-        "src-tauri/tauri.*.conf.json",
-        "assets/**",
-        "scripts/**",
-        "legal/**",
-    ] {
-        assert!(
-            includes.contains(&required),
-            "right-release.config.json buildInputs.include missing {required}"
         );
     }
     Ok(())
@@ -403,37 +380,15 @@ fn shipped_app_has_zero_qa_deps_and_dev_entry_is_never_shipped() -> TestResult {
         "stream-dev Windows manifest must declare longPathAware for WebView2 CacheStorage paths"
     );
 
-    let release = read_json("right-release.config.json")?;
-    for (platform, pkg_key) in [("mac", "macPackage"), ("win", "winPackage")] {
-        let dev_entry = &release["targets"][platform][pkg_key]["devEntry"];
-        assert_eq!(
-            dev_entry["package"].as_str(),
-            Some("stream-dev"),
-            "{platform} {pkg_key}.devEntry.package must be stream-dev"
-        );
-        assert_eq!(
-            dev_entry["bin"].as_str(),
-            Some("stream-dev"),
-            "{platform} {pkg_key}.devEntry.bin must be stream-dev"
-        );
-        for shipped_key in [
-            "sign",
-            "notarize",
-            "artifacts",
-            "hardening",
-            "installer",
-            "updater",
-        ] {
-            let serialized = release["targets"][platform][shipped_key].to_string();
-            assert!(
-                !serialized.contains("stream-dev"),
-                "stream-dev must never appear in targets.{platform}.{shipped_key}"
-            );
-        }
-    }
+    let gate = read_text(".gate.toml")?;
+    let package = gate
+        .split_once("package = [")
+        .and_then(|(_, rest)| rest.split_once("[workspace.stream-dev]"))
+        .ok_or(".gate.toml has no package step before stream-dev")?
+        .0;
     assert!(
-        release["qa"].is_null(),
-        "right-release.config.json must not retain the obsolete owner-pass qa block"
+        !package.contains("stream-dev") && !read_text("right-package.json")?.contains("stream-dev"),
+        "stream-dev must never be packaged"
     );
 
     let qa_toml = read_text("rightkit-qa.toml")?;
@@ -447,7 +402,7 @@ fn shipped_app_has_zero_qa_deps_and_dev_entry_is_never_shipped() -> TestResult {
         "package.json",
         "src-tauri/tauri.conf.json",
         "src-tauri/tauri.windows.conf.json",
-        "right-release.config.json",
+        "right-package.json",
         "rightkit-qa.toml",
         "switches.json",
         "legal-snapshot.config.json",

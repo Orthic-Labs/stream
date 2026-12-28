@@ -1,0 +1,12 @@
+{
+  "app": "stream",
+  "provider": "r2-rightapps",
+  "mac": {
+    "installer": "Stream_aarch64.dmg",
+    "updater": "Stream.app.tar.gz"
+  },
+  "windows": {
+    "installer": "Stream_x64-setup.exe",
+    "project": "."
+  }
+}

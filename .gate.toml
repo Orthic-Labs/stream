@@ -1,14 +1,28 @@
-# Stream (.gate.toml): minimal non-inferable exceptions for Go `gate` native discovery. The app's package step is the one
-# the gate derives from right-release.config.json (`right-release build-app`).
+# Stream (.gate.toml): minimal non-inferable exceptions for Go `gate` native discovery.
 
-# The app crate compiles without its sidecars; the package step stages them (right-release stage-sidecar).
+# The app crate compiles without its sidecars; the package step builds them first. right-package (RightKit) signs and packs
+# the app that step stores, from right-package.json.
 [workspace.stream]
 clear_tauri_bundle = true
 features = "custom-protocol"
 # The pages and config invariants are read by the build and tests: changes to any of them invalidate cached builds.
-extra_reads = ["assets/mpv", "crates/stream-dev", "index.html", "legal", "package.json", "pnpm-lock.yaml", "right-release.config.json", "rightkit-lint.json", "rightkit-qa.toml", "scripts/stage-libmpv.mjs", "src", "tests/scenarios", "tsconfig.json", "vite.config.ts"]
+extra_reads = ["assets/mpv", "crates/stream-dev", "index.html", "legal", "package.json", "pnpm-lock.yaml", "right-package.json", "rightkit-lint.json", "rightkit-qa.toml", "scripts/stage-libmpv.mjs", "src", "tests/scenarios", "tsconfig.json", "vite.config.ts"]
 # Stages LGPL libmpv + shared FFmpeg 9.1 libraries built with rightkit-ffmpeg 0.3.8 recipes before packaging.
 setup = [{ systems = ["macos", "windows"], cmd = "node scripts/stage-libmpv.mjs", reads = ["scripts/stage-libmpv.mjs", "assets/mpv", "assets/mpv/libmpv-pins.json"] }]
+package = [
+  { systems = ["macos"], outputs = ["app/Stream.app"], cmd = """
+set -e
+T=aarch64-apple-darwin
+export MACOSX_DEPLOYMENT_TARGET=15.0
+pnpm exec tsc --noEmit
+cargo build --release --locked -p stream-engine -p stream-server --target $T
+mkdir -p src-tauri/binaries "$GATE_TARGET_DIR/app"
+for b in stream-engine stream-server; do cp "$CARGO_TARGET_DIR/$T/release/$b" src-tauri/binaries/$b-$T; done
+pnpm exec tauri build --target $T --bundles app --no-sign --config '{"bundle":{"createUpdaterArtifacts":false,"macOS":{"signingIdentity":null}}}' -- --locked
+ditto "$CARGO_TARGET_DIR/$T/release/bundle/macos/Stream.app" "$GATE_TARGET_DIR/app/Stream.app"
+""" },
+  { systems = ["windows"], outputs = ["app/stream.exe", "app/stream-engine.exe", "app/stream-server.exe"], cmd = "pnpm exec tsc --noEmit && cargo build --release --locked -p stream-engine -p stream-server --target x86_64-pc-windows-msvc && (if not exist src-tauri\\binaries mkdir src-tauri\\binaries) && copy /y \"%CARGO_TARGET_DIR%\\x86_64-pc-windows-msvc\\release\\stream-engine.exe\" src-tauri\\binaries\\stream-engine-x86_64-pc-windows-msvc.exe && copy /y \"%CARGO_TARGET_DIR%\\x86_64-pc-windows-msvc\\release\\stream-server.exe\" src-tauri\\binaries\\stream-server-x86_64-pc-windows-msvc.exe && pnpm exec tauri build --no-bundle --target x86_64-pc-windows-msvc -- --locked && (if not exist \"%GATE_TARGET_DIR%\\app\" mkdir \"%GATE_TARGET_DIR%\\app\") && copy /y \"%CARGO_TARGET_DIR%\\x86_64-pc-windows-msvc\\release\\stream*.exe\" \"%GATE_TARGET_DIR%\\app\"" },
+]
 
 [workspace.stream-dev]
 clear_tauri_bundle = true

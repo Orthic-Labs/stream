@@ -2,7 +2,7 @@
 # restore (docs/E2E-TESTING-STANDARD.md in RightKit). There is one build (ADR-0005, GATE-CONTRACT GC-A07): QA builds no copy of the app.
 # `rightkit-qa journeys check` validates this file; `rightkit-qa journeys run` builds the qa-e2e test targets through the broker, runs
 # them outside it against the installed app through the owner door of its rightkit-control service, and writes the receipt that
-# `right-release qa` seals.
+# the QA run seals.
 #
 # The release receipt must hold every release-critical journey of the platform, and one run builds one adapter, so J-002 and J-003 run
 # as one adapter over one target (qa-e2e/tests/release.rs, which includes both test files). Each stays declared on its own, not

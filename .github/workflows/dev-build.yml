@@ -79,7 +79,7 @@ jobs:
         shell: bash
         env:
           RIGHT_GIT_EXPECTED_SHA: ${{ inputs.expected_sha }}
-        run: test "$(git rev-parse HEAD)" = "$RIGHT_GIT_EXPECTED_SHA" && pnpm exec right-release ownership --app . --advisory-when-pending
+        run: test "$(git rev-parse HEAD)" = "$RIGHT_GIT_EXPECTED_SHA"
       - uses: dtolnay/rust-toolchain@f8be11a05b1d4f3fcebe6410cc16743212b999b0
         with:
           toolchain: 1.99.1
