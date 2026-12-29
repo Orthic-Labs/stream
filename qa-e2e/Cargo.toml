@@ -10,8 +10,8 @@ description = "Native QA of the Stream desktop app on rightkit-qa: drives the in
 [workspace]
 
 [dependencies]
-rightkit-qa = { version = "=0.10.30", default-features = false }
-rightkit-automation = "=0.7.15"
+rightkit-qa = { version = "=0.11.2", default-features = false }
+rightkit-automation = "=0.7.18"
 rightkit-env = "=0.1.0"
 serde_json = "1"
 
