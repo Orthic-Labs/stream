@@ -1,0 +1,314 @@
+{
+  "schema": 1,
+  "project": "stream",
+  "version": "1",
+  "frozen": "1 e87890cbcc34d91e82daab82c9aa64ed9386aed8d0accda48a9f8cd99c4465b9",
+  "cases": [
+    {
+      "id": "R1",
+      "cause": "open_settings_document and open_legal_document opened copied playright files without migrating legacy namespace headers",
+      "platform": "any",
+      "trigger": "Launch renamed Stream 0.1.16 against a profile migrated from playright",
+      "expected": "Legacy playright and playright-legal document namespaces migrate atomically to stream and stream-legal before Document::open_path",
+      "observed": "Document::open_path refused the migrated settings.json and legal-receipt.json with namespace mismatch",
+      "entry": "src-tauri/src/services.rs open_settings_document / open_legal_document",
+      "broken": "bd308021cf805342676b97627f390fc4290e9f6a",
+      "fixed": "7e7b2ee33c62513a9b23d5224fab3f08c57005b2",
+      "impact": "high",
+      "recurrence": 1,
+      "sources": [
+        "PR #56 review MUST FIX #1",
+        "commit 7e7b2ee"
+      ],
+      "check": {
+        "command": [
+          "node",
+          "tests/regression/check-case.mjs",
+          "R1"
+        ],
+        "files": [
+          "tests/regression/check-case.mjs"
+        ],
+        "failure": "legacy playright settings/legal namespace migration missing before Document::open_path",
+        "passed": "PASS R1",
+        "timeout_seconds": 30
+      }
+    },
+    {
+      "id": "R2",
+      "cause": "scripts/stage-libmpv.mjs copied unpinned LGPL libmpv binaries without SHA-256 verification",
+      "platform": "any",
+      "trigger": "Stage libmpv libraries during packaging",
+      "expected": "Every staged macOS dylib and Windows DLL is verified against committed SHA-256 pins in assets/mpv/libmpv-pins.json",
+      "observed": "Unverified binaries from ~/.cache/rightkit-libmpv were staged directly",
+      "entry": "scripts/stage-libmpv.mjs",
+      "broken": "bd308021cf805342676b97627f390fc4290e9f6a",
+      "fixed": "7e7b2ee33c62513a9b23d5224fab3f08c57005b2",
+      "impact": "high",
+      "recurrence": 1,
+      "sources": [
+        "PR #56 review MUST FIX #3",
+        "commit 7e7b2ee"
+      ],
+      "check": {
+        "command": [
+          "node",
+          "tests/regression/check-case.mjs",
+          "R2"
+        ],
+        "files": [
+          "tests/regression/check-case.mjs"
+        ],
+        "failure": "stage-libmpv.mjs does not verify staged libraries against assets/mpv/libmpv-pins.json SHA-256",
+        "passed": "PASS R2",
+        "timeout_seconds": 30
+      }
+    },
+    {
+      "id": "R3",
+      "cause": "device_id minting proceeded even while migrations/credentials.pending remained present after a store error",
+      "platform": "any",
+      "trigger": "OS credential store error during legacy playright credential migration",
+      "expected": "device_get_or_create and DeviceIds::device_id refuse to mint a new device-id while credentials.pending exists",
+      "observed": "A fresh device-id was minted instead of retrying migration",
+      "entry": "src-tauri/src/services.rs DeviceIds::device_id",
+      "broken": "bd308021cf805342676b97627f390fc4290e9f6a",
+      "fixed": "7e7b2ee33c62513a9b23d5224fab3f08c57005b2",
+      "impact": "medium",
+      "recurrence": 1,
+      "sources": [
+        "PR #56 review MINOR",
+        "commit 7e7b2ee"
+      ],
+      "check": {
+        "command": [
+          "node",
+          "tests/regression/check-case.mjs",
+          "R3"
+        ],
+        "files": [
+          "tests/regression/check-case.mjs"
+        ],
+        "failure": "device_id minting not guarded by credentials_migration_pending marker",
+        "passed": "PASS R3",
+        "timeout_seconds": 30
+      }
+    },
+    {
+      "id": "R4",
+      "cause": "cold_create_options set hide_until_loaded: true which hid WebView2 and WKWebView before navigate()",
+      "platform": "windows",
+      "trigger": "Cold-open Apple TV or JioHotstar in Stream",
+      "expected": "Service webview initializes visible at full content rect and loads in ~3s",
+      "observed": "Chromium occlusion throttling created a 1x1 Intermediate D3D Window and stalled Apple TV >10s",
+      "entry": "src-tauri/src/services_hub.rs cold_create_options",
+      "broken": "ba18d8b59a00114e1fb46e16f68e05f7853e08cc",
+      "fixed": "ba4347a6f7347cc603e2efbceee1819310088272",
+      "impact": "high",
+      "recurrence": 2,
+      "sources": [
+        "user report Apple TV >10s",
+        "commit ba4347a"
+      ],
+      "check": {
+        "command": [
+          "node",
+          "tests/regression/check-case.mjs",
+          "R4"
+        ],
+        "files": [
+          "tests/regression/check-case.mjs"
+        ],
+        "failure": "cold service view hides webview before navigation (hide_until_loaded: true)",
+        "passed": "PASS R4",
+        "timeout_seconds": 30
+      }
+    },
+    {
+      "id": "R5",
+      "cause": "ServiceView.tsx rendered internal dev QA props.info.notes in the user-facing loading splash",
+      "platform": "any",
+      "trigger": "Open any streaming service while its page is loading",
+      "expected": "Loading splash shows only user-facing service name and progress indicator",
+      "observed": "Internal QA notes were shown to end users on the splash screen",
+      "entry": "src/views/ServiceView.tsx",
+      "broken": "ba18d8b59a00114e1fb46e16f68e05f7853e08cc",
+      "fixed": "ba4347a6f7347cc603e2efbceee1819310088272",
+      "impact": "low",
+      "recurrence": 1,
+      "sources": [
+        "commit ba4347a"
+      ],
+      "check": {
+        "command": [
+          "node",
+          "tests/regression/check-case.mjs",
+          "R5"
+        ],
+        "files": [
+          "tests/regression/check-case.mjs"
+        ],
+        "failure": "user-facing ServiceView loading splash exposes internal props.info.notes",
+        "passed": "PASS R5",
+        "timeout_seconds": 30
+      }
+    },
+    {
+      "id": "R6",
+      "cause": "Trailer.tsx leaked a 4 Hz polling interval on timeout and player.rs held an unbounded granted-files HashMap",
+      "platform": "any",
+      "trigger": "Open trailers repeatedly or open many local files in one session",
+      "expected": "Trailer interval clears on timeout/unmount and granted-files map is capped at MAX_GRANTED_FILES",
+      "observed": "Background timer wakeups and unbounded map growth persisted for the session",
+      "entry": "src/components/Trailer.tsx & src-tauri/src/player.rs",
+      "broken": "f62ee7c71f2b8c0fa78777f220ab74a6d72f1989",
+      "fixed": "ba18d8b59a00114e1fb46e16f68e05f7853e08cc",
+      "impact": "medium",
+      "recurrence": 1,
+      "sources": [
+        "leak audit",
+        "commit ba18d8b"
+      ],
+      "check": {
+        "command": [
+          "node",
+          "tests/regression/check-case.mjs",
+          "R6"
+        ],
+        "files": [
+          "tests/regression/check-case.mjs"
+        ],
+        "failure": "Trailer timeout interval leak or unbounded player granted-files map present",
+        "passed": "PASS R6",
+        "timeout_seconds": 30
+      }
+    },
+    {
+      "id": "R7",
+      "cause": "services.json configured keep-playing background policy for SoundCloud and YouTube Music",
+      "platform": "any",
+      "trigger": "Return to Stremio Home while SoundCloud or YouTube Music is playing",
+      "expected": "Previous source stops immediately so only one thing plays at a time",
+      "observed": "Audio kept playing on Home, violating the single-playback rule",
+      "entry": "src-tauri/resources/services.json",
+      "broken": "1fadf67c21a09ea4d0eff189ce2e031e21957028",
+      "fixed": "1e93e8a63d955718d45edcbcc79b5449719d8c1e",
+      "impact": "high",
+      "recurrence": 1,
+      "sources": [
+        "PR #54 review",
+        "commit 1e93e8a"
+      ],
+      "check": {
+        "command": [
+          "node",
+          "tests/regression/check-case.mjs",
+          "R7"
+        ],
+        "files": [
+          "tests/regression/check-case.mjs"
+        ],
+        "failure": "services.json allows keep-playing background audio violating single-playback rule",
+        "passed": "PASS R7",
+        "timeout_seconds": 30
+      }
+    },
+    {
+      "id": "R8",
+      "cause": "styles.css did not hide .rk-top titlebar when .pr-full fullscreen mode was active",
+      "platform": "any",
+      "trigger": "Enter HTML5 video fullscreen on JioHotstar or another provider",
+      "expected": "Video fills the display edge-to-edge with the titlebar hidden",
+      "observed": "Frameless titlebar remained visible at the top during fullscreen video",
+      "entry": "src/styles.css",
+      "broken": "a914e27a167fb288233a5e31d3c69a39e20e0ddd",
+      "fixed": "b293c0516f92c5d32d9e8ca05e84e340304eb527",
+      "impact": "high",
+      "recurrence": 1,
+      "sources": [
+        "user report JioHotstar fullscreen",
+        "commit b293c05"
+      ],
+      "check": {
+        "command": [
+          "node",
+          "tests/regression/check-case.mjs",
+          "R8"
+        ],
+        "files": [
+          "tests/regression/check-case.mjs"
+        ],
+        "failure": "styles.css does not hide .rk-top titlebar in .pr-full fullscreen mode",
+        "passed": "PASS R8",
+        "timeout_seconds": 30
+      }
+    },
+    {
+      "id": "R9",
+      "cause": "scripts/dev-app.sh hardcoded target/release instead of reading CARGO_TARGET_DIR",
+      "platform": "any",
+      "trigger": "Build dev app under Gate or CI with custom CARGO_TARGET_DIR",
+      "expected": "Script resolves binaries from CARGO_TARGET_DIR (Gate rule R3)",
+      "observed": "Staging failed when Cargo target dir was outside the repo",
+      "entry": "scripts/dev-app.sh",
+      "broken": "2eabfe2d9b6ff1958efdd7ca6988b512f040c8b5",
+      "fixed": "7708bae55ea9ce54758d641611a7046ac038a589",
+      "impact": "medium",
+      "recurrence": 1,
+      "sources": [
+        "Gate rule R3",
+        "commit 7708bae"
+      ],
+      "check": {
+        "command": [
+          "node",
+          "tests/regression/check-case.mjs",
+          "R9"
+        ],
+        "files": [
+          "tests/regression/check-case.mjs"
+        ],
+        "failure": "scripts/dev-app.sh hardcodes target/release instead of CARGO_TARGET_DIR",
+        "passed": "PASS R9",
+        "timeout_seconds": 30
+      }
+    },
+    {
+      "id": "R10",
+      "cause": "build-release.yml ran git fetch origin main --depth=0 || true which always failed and masked the error",
+      "platform": "any",
+      "trigger": "Dispatch build-release.yml on GitHub Actions",
+      "expected": "prepare-draft relies on checkout fetch-depth: 0 without invalid --depth=0 flags",
+      "observed": "git fetch errored silently with depth 0 not positive",
+      "entry": ".github/workflows/build-release.yml prepare-draft",
+      "broken": "a6d82bac5df06bf75d4a32652fbf7897c395987c",
+      "fixed": "df136e6cb6c7022f357ad5596dc2b0c2226029cc",
+      "impact": "low",
+      "recurrence": 1,
+      "sources": [
+        "PR #60 review",
+        "commit df136e6"
+      ],
+      "check": {
+        "command": [
+          "node",
+          "tests/regression/check-case.mjs",
+          "R10"
+        ],
+        "files": [
+          "tests/regression/check-case.mjs"
+        ],
+        "failure": "build-release.yml contains invalid git fetch origin main --depth=0",
+        "passed": "PASS R10",
+        "timeout_seconds": 30
+      }
+    }
+  ],
+  "excluded": [
+    {
+      "id": "X1",
+      "reason": "rightkit-control 0.6.14 get_webview_window multiwebview bug lived in external RightKit crate, fixed in rightkit-control 0.6.16"
+    }
+  ],
+  "unknown": []
+}
