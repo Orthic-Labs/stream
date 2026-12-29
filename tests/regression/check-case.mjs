@@ -81,9 +81,16 @@ switch (id) {
     pass();
   }
   case "R8": {
+    const app = read("src/App.tsx");
     const css = read("src/styles.css");
-    if (!css || !css.includes(".pr-full .rk-top { display: none; }")) {
-      fail("styles.css does not hide .rk-top titlebar in .pr-full fullscreen mode");
+    if (
+      !app ||
+      !css ||
+      !app.includes("service-fullscreen") ||
+      !app.includes('classList.add("pr-full")') ||
+      !css.includes(".pr-full .rk-top { display: none; }")
+    ) {
+      fail("service-fullscreen handler missing .pr-full titlebar hide in App.tsx / styles.css");
     }
     pass();
   }

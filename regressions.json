@@ -238,7 +238,7 @@
         "files": [
           "tests/regression/check-case.mjs"
         ],
-        "failure": "styles.css does not hide .rk-top titlebar in .pr-full fullscreen mode",
+        "failure": "service-fullscreen handler missing .pr-full titlebar hide in App.tsx / styles.css",
         "passed": "PASS R8",
         "timeout_seconds": 30
       }
