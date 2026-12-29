@@ -4,10 +4,24 @@
 // For an episode the next one (stremio-core's rule, through the engine) is offered near the end and starts by itself after
 // a short countdown unless cancelled.
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
-import { api, formatTime, player, type MediaRef, type NextVideo, type PlayerView, type Rect, type Track } from "../lib/api";
+import { api, formatTime, player, type ExternalSubtitle, type MediaRef, type NextVideo, type PlayerView, type Rect, type Track } from "../lib/api";
 import { changeQuality, screenNow, usePlayback } from "../lib/playback";
-import { setPref } from "../lib/services";
+import { setPref, usePref } from "../lib/services";
 import { pictureName, TIER_NAME, tiersOf, type Choice } from "../lib/quality";
+import {
+  formatDelay,
+  languageLabel,
+  normalizeLang,
+  pickPreferredSubtitle,
+  posForPosition,
+  scaleForSize,
+  SUBTITLE_POSITIONS,
+  SUBTITLE_SIZES,
+  SUBTITLE_STYLES,
+  type SubtitlePosition,
+  type SubtitleSize,
+  type SubtitleStyle,
+} from "../lib/subtitles";
 import { chapterAt } from "../lib/titles";
 import { art, Button, Notice, useRectReporter } from "../components/ui";
 import { BackIcon, FullIcon, MiniIcon, PauseIcon, PlayIcon, SoundIcon } from "../components/icons";
@@ -58,6 +72,80 @@ export default function Player(props: {
   const [next, setNext] = useState<NextVideo | null>(null);
   const [dismissed, setDismissed] = useState(false);
   const [countdown, setCountdown] = useState<number | null>(null);
+  const [extSubs, setExtSubs] = useState<ExternalSubtitle[]>([]);
+  const [extSubsLoading, setExtSubsLoading] = useState(false);
+  const [activeExtUrl, setActiveExtUrl] = useState<string | null>(null);
+  const subLangPref = usePref("subtitles.lang");
+  const subSize = usePref("subtitles.size");
+  const subStyle = usePref("subtitles.style");
+  const subPos = usePref("subtitles.pos");
+  const appliedStyleSession = useRef<number>(0);
+  const autoSelectedSession = useRef<number>(0);
+
+  // Fetch Stremio external subtitle add-ons (e.g. OpenSubtitles) for the current title/episode.
+  useEffect(() => {
+    setExtSubs([]);
+    setActiveExtUrl(null);
+    const subId = media?.videoId ?? media?.mediaId;
+    if (!media?.type || !subId) return;
+    let live = true;
+    setExtSubsLoading(true);
+    api
+      .subtitles(media.type, subId)
+      .then((res) => {
+        if (live) setExtSubs(res.subtitles ?? []);
+      })
+      .catch(() => {
+        if (live) setExtSubs([]);
+      })
+      .finally(() => {
+        if (live) setExtSubsLoading(false);
+      });
+    return () => {
+      live = false;
+    };
+  }, [media?.type, media?.mediaId, media?.videoId]);
+
+  // Apply persisted Netflix-grade subtitle appearance when a new playback session begins.
+  useEffect(() => {
+    if (!st || st.session === 0 || appliedStyleSession.current === st.session) return;
+    appliedStyleSession.current = st.session;
+    void player.control({ action: "subtitle-scale", value: scaleForSize(subSize) }).catch(() => {});
+    void player.control({ action: "subtitle-style", value: subStyle }).catch(() => {});
+    void player.control({ action: "subtitle-pos", value: posForPosition(subPos) }).catch(() => {});
+  }, [st?.session, subSize, subStyle, subPos]);
+
+  // Auto-select preferred subtitle language once per playback session (embedded first, then external add-ons).
+  useEffect(() => {
+    if (!st || st.session === 0 || st.status === "loading" || extSubsLoading) return;
+    if (autoSelectedSession.current === st.session) return;
+    autoSelectedSession.current = st.session;
+    const pick = pickPreferredSubtitle(subLangPref, st.subtitleTracks, extSubs);
+    if (!pick) return;
+    if (pick.kind === "off") {
+      if (st.subtitleTracks.some((t) => t.selected)) {
+        void player.control({ action: "subtitle-track", value: null }).catch(() => {});
+      }
+      setActiveExtUrl(null);
+    } else if (pick.kind === "embedded") {
+      if (!pick.track.selected) {
+        void player.control({ action: "subtitle-track", value: pick.track.id }).catch(() => {});
+      }
+      setActiveExtUrl(null);
+    } else {
+      setActiveExtUrl(pick.subtitle.url);
+      void player
+        .control({
+          action: "add-subtitle",
+          value: {
+            url: pick.subtitle.url,
+            title: `${languageLabel(pick.subtitle.lang)} (${pick.subtitle.addonName})`,
+            lang: pick.subtitle.lang,
+          },
+        })
+        .catch(() => {});
+    }
+  }, [st?.session, st?.status, st?.subtitleTracks, extSubs, extSubsLoading, subLangPref]);
 
   useEffect(() => {
     setNext(null);
@@ -160,6 +248,57 @@ export default function Player(props: {
     void player.control({ action: "volume", value: st.volume > 0 ? 0 : loud.current });
   };
 
+  const chooseSubOff = () => {
+    setActiveExtUrl(null);
+    void setPref("subtitles.lang", "off").catch(() => {});
+    void player.control({ action: "subtitle-track", value: null }).catch(() => {});
+  };
+  const chooseSubEmbedded = (t: Track) => {
+    setActiveExtUrl(null);
+    const norm = normalizeLang(t.lang);
+    if (norm) void setPref("subtitles.lang", norm).catch(() => {});
+    void player.control({ action: "subtitle-track", value: t.id }).catch(() => {});
+  };
+  const chooseSubExternal = (s: ExternalSubtitle) => {
+    setActiveExtUrl(s.url);
+    const norm = normalizeLang(s.lang);
+    if (norm) void setPref("subtitles.lang", norm).catch(() => {});
+    void player
+      .control({
+        action: "add-subtitle",
+        value: { url: s.url, title: `${languageLabel(s.lang)} (${s.addonName})`, lang: s.lang },
+      })
+      .catch(() => {});
+  };
+  const chooseSubSize = (size: SubtitleSize) => {
+    void setPref("subtitles.size", size).catch(() => {});
+    void player.control({ action: "subtitle-scale", value: scaleForSize(size) }).catch(() => {});
+  };
+  const chooseSubStyle = (style: SubtitleStyle) => {
+    void setPref("subtitles.style", style).catch(() => {});
+    void player.control({ action: "subtitle-style", value: style }).catch(() => {});
+  };
+  const chooseSubPos = (pos: SubtitlePosition) => {
+    void setPref("subtitles.pos", pos).catch(() => {});
+    void player.control({ action: "subtitle-pos", value: posForPosition(pos) }).catch(() => {});
+  };
+  const nudgeSubDelay = (delta: number | null) => {
+    const nextDelay = delta === null ? 0 : Math.round(((st?.subDelay ?? 0) + delta) * 10) / 10;
+    void player.control({ action: "subtitle-delay", value: nextDelay }).catch(() => {});
+  };
+  const toggleSubtitlesKey = () => {
+    if (!st) return;
+    if (st.subtitleTracks.some((t) => t.selected)) {
+      chooseSubOff();
+      return;
+    }
+    const pick = pickPreferredSubtitle(subLangPref === "off" ? "en" : subLangPref, st.subtitleTracks, extSubs);
+    if (pick?.kind === "embedded") chooseSubEmbedded(pick.track);
+    else if (pick?.kind === "external") chooseSubExternal(pick.subtitle);
+    else if (st.subtitleTracks[0]) chooseSubEmbedded(st.subtitleTracks[0]);
+    else if (extSubs[0]) chooseSubExternal(extSubs[0]);
+  };
+
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
       const at = e.target as HTMLElement | null;
@@ -176,6 +315,7 @@ export default function Player(props: {
         arrowdown: () => void player.control({ action: "volume", value: Math.max(0, st.volume - 5) }),
         m: mute,
         f: () => fullScreen(!full),
+        c: toggleSubtitlesKey,
         escape: () => (panel ? setPanel(null) : full && fullScreen(false)),
         n: playNext,
         mediatracknext: playNext,
@@ -254,8 +394,92 @@ export default function Player(props: {
           <aside className="pr-panel" aria-label={panel}>
             <h2 className="pr-label">{panel.toUpperCase()}</h2>
             {panel === "audio" && st.audioTracks.map((t) => option(`a${t.id}`, t.selected, trackName(t), t.codec ?? "", () => void player.control({ action: "audio-track", value: t.id })))}
-            {panel === "subtitles" && option("off", !sub, "Off", "", () => void player.control({ action: "subtitle-track", value: null }))}
-            {panel === "subtitles" && st.subtitleTracks.map((t) => option(`s${t.id}`, t.selected, trackName(t), "", () => void player.control({ action: "subtitle-track", value: t.id })))}
+            {panel === "subtitles" && (
+              <>
+                {option("off", !sub && !activeExtUrl, "Off", "", chooseSubOff)}
+                {st.subtitleTracks.map((t) =>
+                  option(
+                    `s${t.id}`,
+                    t.selected,
+                    trackName(t),
+                    t.external ? "External" : "Embedded",
+                    () => chooseSubEmbedded(t),
+                  ),
+                )}
+                {extSubs.length > 0 && (
+                  <>
+                    <div className="pr-sub-heading">ADD-ON SUBTITLES</div>
+                    {extSubs.map((s) =>
+                      option(
+                        `ext:${s.url}`,
+                        activeExtUrl === s.url,
+                        languageLabel(s.lang),
+                        s.addonName,
+                        () => chooseSubExternal(s),
+                      ),
+                    )}
+                  </>
+                )}
+                {extSubsLoading && <p className="pr-muted">Looking for add-on subtitles…</p>}
+                <div className="pr-sub-heading">APPEARANCE</div>
+                <div className="pr-sub-group" data-testid="sub-size-group">
+                  <span className="pr-sub-label">Size</span>
+                  <div className="pr-sub-pills">
+                    {SUBTITLE_SIZES.map((s) => (
+                      <button
+                        key={s.id}
+                        type="button"
+                        className={`pr-sub-pill${subSize === s.id ? " pr-sub-pill-on" : ""}`}
+                        aria-pressed={subSize === s.id}
+                        onClick={() => chooseSubSize(s.id)}
+                      >
+                        {s.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                <div className="pr-sub-group" data-testid="sub-style-group">
+                  <span className="pr-sub-label">Style</span>
+                  <div className="pr-sub-pills">
+                    {SUBTITLE_STYLES.map((s) => (
+                      <button
+                        key={s.id}
+                        type="button"
+                        className={`pr-sub-pill${subStyle === s.id ? " pr-sub-pill-on" : ""}`}
+                        aria-pressed={subStyle === s.id}
+                        onClick={() => chooseSubStyle(s.id)}
+                      >
+                        {s.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                <div className="pr-sub-group" data-testid="sub-pos-group">
+                  <span className="pr-sub-label">Position</span>
+                  <div className="pr-sub-pills">
+                    {SUBTITLE_POSITIONS.map((p) => (
+                      <button
+                        key={p.id}
+                        type="button"
+                        className={`pr-sub-pill${subPos === p.id ? " pr-sub-pill-on" : ""}`}
+                        aria-pressed={subPos === p.id}
+                        onClick={() => chooseSubPos(p.id)}
+                      >
+                        {p.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                <div className="pr-sub-group" data-testid="sub-sync-group">
+                  <span className="pr-sub-label">Sync</span>
+                  <div className="pr-sub-pills">
+                    <button type="button" className="pr-sub-pill" onClick={() => nudgeSubDelay(-0.5)} aria-label="Earlier 0.5 seconds">−0.5s</button>
+                    <button type="button" className="pr-sub-pill pr-sub-delay" onClick={() => nudgeSubDelay(null)} aria-label="Reset subtitle sync">{formatDelay(st.subDelay ?? 0)}</button>
+                    <button type="button" className="pr-sub-pill" onClick={() => nudgeSubDelay(0.5)} aria-label="Later 0.5 seconds">+0.5s</button>
+                  </div>
+                </div>
+              </>
+            )}
             {panel === "speed" && [0.75, 1, 1.25, 1.5, 2].map((s) => option(`x${s}`, st.speed === s, s === 1 ? "Normal" : `${s}×`, "", () => void player.control({ action: "speed", value: s })))}
             {panel === "quality" && session && (
               <>

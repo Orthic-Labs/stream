@@ -14,9 +14,9 @@ path = "src/main.rs"
 
 [dependencies]
 stream = { path = "../../src-tauri" }
-rightkit-qa-host = "=0.1.5"
-rightkit-control = { version = "=0.6.16", features = ["multiwebview"] }
-rightkit-tauri-shell = { version = "=0.9.8", default-features = false }
+rightkit-qa-host = "=0.2.0"
+rightkit-control = { version = "=0.7.0", features = ["multiwebview"] }
+rightkit-tauri-shell = { version = "=0.10.0", default-features = false }
 # Serves the built frontend from `dist`, matching the shipped app's feature set with zero drift.
 tauri = { version = "2", features = ["custom-protocol"] }
 

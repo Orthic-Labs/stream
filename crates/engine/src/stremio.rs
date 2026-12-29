@@ -614,6 +614,60 @@ impl Stremio {
         Ok(json!({ "streams": out, "errors": errors, "lastUsed": last_used }))
     }
 
+    /// External subtitles from every installed add-on that serves the `subtitles` resource (for example OpenSubtitles).
+    /// Only validated HTTPS URLs without control characters are returned, deduplicated by `(lang, url)` and bounded.
+    pub fn subtitles(&self, kind: &str, id: &str) -> Result<Value> {
+        const MAX_SUBTITLES: usize = 64;
+        let addons = self.installed()?;
+        let path = ResourcePath::without_extra("subtitles", kind, id);
+        let jobs: Vec<(Url, String)> = addons
+            .iter()
+            .filter(|d| d.manifest.is_resource_supported(&path))
+            .map(|d| (d.transport_url.clone(), shown(&d.manifest.name, NAME_CHARS)))
+            .collect();
+        let results = run_bounded(MAX_CONCURRENT, jobs, |(url, name)| {
+            let subs = match block_on(transport(&url).resource(&path)) {
+                Ok(ResourceResponse::Subtitles { subtitles }) => Ok(subtitles),
+                Ok(_) => Err("the add-on answered with something other than subtitles".to_owned()),
+                Err(e) => Err(e.message()),
+            };
+            (name, subs)
+        });
+        let mut out = Vec::new();
+        let mut errors = Vec::new();
+        let mut seen = std::collections::HashSet::new();
+        for (addon_name, result) in results {
+            match result {
+                Ok(subtitles) => {
+                    for sub in subtitles {
+                        if out.len() >= MAX_SUBTITLES {
+                            break;
+                        }
+                        let raw_url = sub.url.as_str();
+                        if sub.url.scheme() != "https"
+                            || raw_url.len() > 8192
+                            || raw_url.chars().any(|c| c.is_control() || c.is_whitespace())
+                        {
+                            continue;
+                        }
+                        let lang = shown(&sub.lang, 32);
+                        if !seen.insert((lang.to_ascii_lowercase(), raw_url.to_owned())) {
+                            continue;
+                        }
+                        out.push(json!({
+                            "id": shown(&sub.id, 128),
+                            "lang": lang,
+                            "url": raw_url,
+                            "addonName": addon_name,
+                        }));
+                    }
+                }
+                Err(e) => errors.push(json!({ "addonName": addon_name, "error": e })),
+            }
+        }
+        Ok(json!({ "subtitles": out, "errors": errors }))
+    }
+
     /// stremio-core's last stream for a video: the one played for it, else the latest played for one of the 30 videos
     /// before it (`StreamsBucket::last_stream_item`). Without this run's meta only the video's own record counts.
     fn last_stream(

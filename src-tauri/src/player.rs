@@ -12,7 +12,9 @@ use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
-use rightkit_mpv::{Control, EmbeddedConfig, EmbeddedMpv, PlayerState, Source, Status};
+use rightkit_mpv::{
+    Control, EmbeddedConfig, EmbeddedMpv, PlayerState, Source, Status, SubtitleStyle,
+};
 use rightkit_stream_server::{ClientLimits, Lease, StreamServer};
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
@@ -53,6 +55,14 @@ pub struct MediaRef {
 }
 
 #[derive(Deserialize, Clone, Copy, Debug)]
+#[serde(rename_all = "kebab-case")]
+pub enum SubtitleStylePreset {
+    DropShadow,
+    TranslucentBox,
+    HighContrastBox,
+}
+
+#[derive(Deserialize, Clone, Debug)]
 #[serde(rename_all = "kebab-case", tag = "action", content = "value")]
 pub enum ControlAction {
     Pause,
@@ -64,6 +74,15 @@ pub enum ControlAction {
     Speed(f64),
     AudioTrack(i64),
     SubtitleTrack(Option<i64>),
+    AddSubtitle {
+        url: String,
+        title: Option<String>,
+        lang: Option<String>,
+    },
+    SubtitleDelay(f64),
+    SubtitleScale(f64),
+    SubtitlePos(i64),
+    SubtitleStyle(SubtitleStylePreset),
 }
 
 impl From<ControlAction> for Control {
@@ -78,6 +97,19 @@ impl From<ControlAction> for Control {
             ControlAction::Speed(v) => Control::Speed(v.clamp(0.25, 4.0)),
             ControlAction::AudioTrack(id) => Control::AudioTrack(id),
             ControlAction::SubtitleTrack(id) => Control::SubtitleTrack(id),
+            ControlAction::AddSubtitle { url, title, lang } => Control::AddSubtitle {
+                source: Source::Url(url),
+                title,
+                lang,
+            },
+            ControlAction::SubtitleDelay(s) => Control::SubtitleDelay(s),
+            ControlAction::SubtitleScale(s) => Control::SubtitleScale(s),
+            ControlAction::SubtitlePos(p) => Control::SubtitlePos(p),
+            ControlAction::SubtitleStyle(style) => Control::SubtitleStyle(match style {
+                SubtitleStylePreset::DropShadow => SubtitleStyle::DropShadow,
+                SubtitleStylePreset::TranslucentBox => SubtitleStyle::TranslucentBox,
+                SubtitleStylePreset::HighContrastBox => SubtitleStyle::HighContrastBox,
+            }),
         }
     }
 }

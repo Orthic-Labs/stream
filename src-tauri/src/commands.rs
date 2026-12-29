@@ -213,7 +213,7 @@ pub async fn player_open_file(player: State<'_, Player>) -> Result<Value, String
     Ok(json!({ "fileId": id, "name": name, "result": result }))
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn player_control(player: State<'_, Player>, control: ControlAction) -> Result<(), String> {
     player.control(control)
 }

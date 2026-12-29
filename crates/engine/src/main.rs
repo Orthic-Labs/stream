@@ -111,6 +111,12 @@ const TOOLS: &[(&str, &str, &str, &str)] = &[
         "none",
     ),
     (
+        "subtitles list",
+        "External subtitles for a title or episode from installed subtitle add-ons.",
+        "read",
+        "none",
+    ),
+    (
         "account status",
         "Whether a Stremio account is signed in.",
         "read",
@@ -299,6 +305,7 @@ impl CommandSet for DomainCommands {
             m::STREAMS_LIST,
             m::STREAMS_RESOLVE,
             m::STREAMS_PLAYED,
+            m::SUBTITLES_LIST,
             m::ACCOUNT_STATUS,
             m::ACCOUNT_LOGIN,
             m::ACCOUNT_LOGOUT,
@@ -377,6 +384,9 @@ impl CommandSet for DomainCommands {
                     text(params, "id")?,
                     opt_text(params, "metaId"),
                 )
+                .map_err(from_stremio),
+            m::SUBTITLES_LIST => s
+                .subtitles(text(params, "type")?, text(params, "id")?)
                 .map_err(from_stremio),
             m::STREAMS_PLAYED => {
                 let meta_id = text(params, "metaId")?;
