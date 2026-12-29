@@ -380,6 +380,14 @@ button:disabled { cursor: default; }
 .pr-option span { flex: 0 0 16px; color: var(--pr-link); font-weight: 700; }
 .pr-option b { flex: 1; min-width: 0; font-weight: 600; }
 .pr-option small { color: #c9c1b9; font-size: 12.5px; text-align: right; }
+.pr-sub-heading { padding: 10px 12px 4px; color: #9a9189; font-size: 10.5px; font-weight: 700; letter-spacing: .08em; }
+.pr-sub-group { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 12px; }
+.pr-sub-label { color: #c9c1b9; font-size: 12.5px; font-weight: 600; }
+.pr-sub-pills { display: flex; gap: 4px; }
+.pr-sub-pill { min-width: 34px; height: 28px; padding: 0 8px; border: 1px solid var(--pr-line-2); border-radius: 8px; background: none; font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.pr-sub-pill:hover { background: var(--pr-fill); }
+.pr-sub-pill-on, .pr-sub-pill-on:hover { border-color: var(--pr-link); background: rgb(255 90 42 / .18); }
+.pr-sub-delay { min-width: 56px; }
 .pr-dock { flex: none; display: flex; flex-direction: column; gap: 10px; padding: 12px 28px 16px; }
 .pr-dock-offers { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .pr-next { display: flex; align-items: center; gap: 14px; min-width: 0; max-width: 480px; }

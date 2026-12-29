@@ -9,6 +9,7 @@ import { createPreferenceStore, usePreference } from "@rightkit/settings-ui";
 import { createShellBackends } from "@rightkit/settings-ui/shell-adapter";
 import { invoke, isTauri } from "./host";
 import type { Choice } from "./quality";
+import type { SubtitlePosition, SubtitleSize, SubtitleStyle } from "./subtitles";
 
 const transport = {
   invoke,
@@ -39,6 +40,13 @@ const read = {
   "trailers.off": (v: unknown): boolean => v === true,
   "spoilers.show": (v: unknown): boolean => v === true,
   "updates.check": (v: unknown): boolean => v !== false,
+  "subtitles.lang": (v: unknown): string => (typeof v === "string" ? v : "off"),
+  "subtitles.size": (v: unknown): SubtitleSize =>
+    v === "small" || v === "medium" || v === "large" || v === "xlarge" ? v : "medium",
+  "subtitles.style": (v: unknown): SubtitleStyle =>
+    v === "drop-shadow" || v === "translucent-box" || v === "high-contrast-box" ? v : "drop-shadow",
+  "subtitles.pos": (v: unknown): SubtitlePosition =>
+    v === "low" || v === "standard" || v === "raised" ? v : "standard",
 };
 type Prefs = { [K in keyof typeof read]: ReturnType<(typeof read)[K]> };
 

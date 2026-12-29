@@ -40,6 +40,7 @@ pub mod methods {
     pub const STREAMS_LIST: &str = "streams.list";
     pub const STREAMS_RESOLVE: &str = "streams.resolve";
     pub const STREAMS_PLAYED: &str = "streams.played";
+    pub const SUBTITLES_LIST: &str = "subtitles.list";
     pub const ACCOUNT_STATUS: &str = "account.status";
     pub const ACCOUNT_LOGIN: &str = "account.login";
     pub const ACCOUNT_LOGOUT: &str = "account.logout";

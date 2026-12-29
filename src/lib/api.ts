@@ -178,6 +178,11 @@ export const api = {
       id,
       metaId,
     }),
+  subtitles: (type: string, id: string) =>
+    engine<{ subtitles: ExternalSubtitle[]; errors?: { addonName: string; error: string }[] }>("subtitles.list", {
+      type,
+      id,
+    }),
   next: (type: string, id: string, videoId: string) =>
     engine<{ next: NextVideo | null }>("meta.next", { type, id, videoId }).then((r) => r.next),
   resume: (mediaId: string, videoId?: string) =>
@@ -279,12 +284,20 @@ export const services = {
 
 // ---------- shell: player ----------
 
+export interface ExternalSubtitle {
+  id: string;
+  lang: string;
+  url: string;
+  addonName: string;
+}
+
 export interface Track {
   id: number;
   title?: string | null;
   lang?: string | null;
   selected: boolean;
   codec?: string | null;
+  external?: boolean;
 }
 
 export interface PlayerState {
@@ -301,6 +314,7 @@ export interface PlayerState {
   inputCount: number;
   audioTracks: Track[];
   subtitleTracks: Track[];
+  subDelay?: number;
   hwdecCurrent?: string | null;
   error?: string | null;
 }
@@ -332,7 +346,12 @@ export type Control =
   | { action: "volume"; value: number }
   | { action: "speed"; value: number }
   | { action: "audio-track"; value: number }
-  | { action: "subtitle-track"; value: number | null };
+  | { action: "subtitle-track"; value: number | null }
+  | { action: "add-subtitle"; value: { url: string; title?: string | null; lang?: string | null } }
+  | { action: "subtitle-delay"; value: number }
+  | { action: "subtitle-scale"; value: number }
+  | { action: "subtitle-pos"; value: number }
+  | { action: "subtitle-style"; value: "drop-shadow" | "translucent-box" | "high-contrast-box" };
 
 export const player = {
   play: (candidateId: string, media: MediaRef, resumeSec?: number | null) =>
