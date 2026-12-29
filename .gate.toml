@@ -6,7 +6,7 @@
 clear_tauri_bundle = true
 features = "custom-protocol"
 # The pages and config invariants are read by the build and tests: changes to any of them invalidate cached builds.
-extra_reads = ["assets/mpv", "crates/stream-dev", "index.html", "legal", "package.json", "pnpm-lock.yaml", "right-package.json", "rightkit-lint.json", "rightkit-qa.toml", "scripts/stage-libmpv.mjs", "src", "tests/scenarios", "tsconfig.json", "vite.config.ts"]
+extra_reads = ["assets/mpv", "crates/stream-dev", "index.html", "legal", "package.json", "pnpm-lock.yaml", "right-listings.json", "right-package.json", "rightkit-lint.json", "rightkit-qa.toml", "scripts/stage-libmpv.mjs", "src", "tests/scenarios", "tsconfig.json", "vite.config.ts"]
 # Stages LGPL libmpv + shared FFmpeg 9.1 libraries built with rightkit-ffmpeg 0.3.8 recipes before packaging.
 setup = [{ systems = ["macos", "windows"], cmd = "node scripts/stage-libmpv.mjs", reads = ["scripts/stage-libmpv.mjs", "assets/mpv", "assets/mpv/libmpv-pins.json"] }]
 package = [
