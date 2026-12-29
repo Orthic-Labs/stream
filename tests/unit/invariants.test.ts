@@ -47,3 +47,31 @@ test("libmpv SHA-256 pin file covers every staged library for macOS and Windows"
     }
   }
 });
+
+test("GitHub Releases packaging, listings, updater endpoint, and clean build workflow match common shape", () => {
+  const pkg = JSON.parse(read("right-package.json"));
+  assert.equal(pkg.provider, "github-releases");
+  assert.equal(pkg.repository, "Orthic-Labs/stream");
+  assert.equal(pkg.mac.installer, "Stream_aarch64.dmg");
+  assert.equal(pkg.windows.installer, "Stream_x64-setup.exe");
+
+  const listings = JSON.parse(read("right-listings.json"));
+  assert.equal(listings.repository, "Orthic-Labs/stream");
+  assert.equal(listings.cask.token, "stream");
+  assert.equal(listings.cask.file, pkg.mac.installer);
+  assert.match(listings.cask.macos, /^[a-z]+(_[a-z]+)*$/);
+  assert.equal(listings.winget.id, "OrthicLabs.Stream");
+  assert.equal(listings.winget.file, pkg.windows.installer);
+
+  const tauri = JSON.parse(read("src-tauri/tauri.conf.json"));
+  assert.deepEqual(tauri.plugins.updater.endpoints, [
+    "https://github.com/Orthic-Labs/stream/releases/latest/download/latest.json",
+  ]);
+  assert.ok(typeof tauri.plugins.updater.pubkey === "string" && tauri.plugins.updater.pubkey.length > 20);
+
+  const wf = read(".github/workflows/build-release.yml");
+  assert.ok(!wf.includes("sccache"), "build-release.yml must obey W1 (no sccache)");
+  assert.ok(wf.includes("cygpath -u"), "build-release.yml must use cygpath -u for Windows tar");
+  assert.ok(wf.includes("RIGHTKIT-QA-CONTROL-SERVER-PRESENT"), "build-release.yml must scan for QA markers");
+  assert.ok(wf.includes("stage-libmpv.mjs"), "build-release.yml must verify and stage LGPL libmpv");
+});

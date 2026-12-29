@@ -1,6 +1,7 @@
 {
   "app": "stream",
-  "provider": "r2-rightapps",
+  "provider": "github-releases",
+  "repository": "Orthic-Labs/stream",
   "mac": {
     "installer": "Stream_aarch64.dmg",
     "updater": "Stream.app.tar.gz"
