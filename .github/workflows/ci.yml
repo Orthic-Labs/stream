@@ -159,7 +159,7 @@ jobs:
         env:
           RIGHT_GIT_EXPECTED_SHA: ${{ inputs.expected_sha }}
         run: |
-          "$RK_GATE" preflight . --commit "$RIGHT_GIT_EXPECTED_SHA" --workspace qa-e2e --workspace stream --workspace stream-dev --workspace stream-engine --workspace stream-protocol --workspace stream-server
+          "$RK_GATE" preflight . --commit "$RIGHT_GIT_EXPECTED_SHA" --workspace qa-go --workspace stream --workspace stream-dev --workspace stream-engine --workspace stream-protocol --workspace stream-server
   ci:
     needs: [private-repo-guard, check]
     strategy:

@@ -12,7 +12,7 @@ Current state for the next chat. Read this first, then `docs/IMPLEMENTATION-CONT
 - **Player (LGPL `libmpv`):** in-process LGPL `libmpv 0.42.0` (`rightkit-mpv 0.2.0` with feature `libmpv`) renders inside Stream's window on both Windows (`HWND`) and macOS (`NSOpenGLView`). GPL `mpv.exe`, `Helpers/mpv.app`, `scripts/stage-mpv.mjs`, and `src-tauri/mpv.entitlements.plist` are removed.
 - **Build:** Go `gate` only (`gate build … --to package`). CI is the `right-git` `ci` lane (`.github/workflows/ci.yml`), dispatched via `workflow_dispatch` (`GC-T25`), never auto-triggered on PRs.
 - **Signed builds:** sealed locally on both Windows and macOS (`Stream_0.1.15_*`). Nothing is uploaded or published without explicit owner approval.
-- **QA:** unpublished thin dev entry `crates/stream-dev` (`rightkit-qa-host`, `rightkit-control`, `devEntry` in `right-release.config.json`) replaces the retired owner-pass UI path. Shipped `stream` has zero QA/control dependencies.
+- **QA:** the journeys in `journeys.toml` are Go programs in `qa/go` on managed `right-ctl qa` sessions of the unpublished entry `crates/stream-dev` (`rightkit-qa-host`): the real app on the owner's data under snapshot and restore, plus `--qa-engine <folder>`, which runs the engine on a scratch folder for J-001. The journeys have not been run since the port. Shipped `stream` has zero QA dependencies.
 - **Design:** built from `docs/design/DESIGN.md`, which also lists where the app differs from the canvas and why (including native video surface overlay limits).
 
 ## Layout
@@ -20,7 +20,7 @@ Current state for the next chat. Read this first, then `docs/IMPLEMENTATION-CONT
 | Path | What |
 |---|---|
 | `src-tauri/src/` | The Tauri shell (`stream`). `lib.rs` wires everything; `startup.rs` exposes the plain startup seam for `stream-dev`; `services_hub.rs` handles service views and lifecycle; `player.rs` + `video_surface.rs` handle in-process LGPL `libmpv`, torrent leases, progress, and consent; `commands.rs` holds typed UI commands; `main_guard.rs` hardens the `main` webview only. |
-| `crates/stream-dev` | Unpublished dev QA entry (`stream-dev`) linking `stream` (`rlib`) + `rightkit-qa-host` + `rightkit-control`; refuses plain launch outside `right-ctl qa open`; never packaged or shipped. |
+| `crates/stream-dev` | Unpublished dev QA entry (`stream-dev`) linking `stream` (`rlib`), `stream-engine` + `rightkit-qa-host`; refuses a plain launch outside `right-ctl qa open` (the scratch-folder engine entry aside); never packaged or shipped. |
 | `src-tauri/resources/services.json` | The service registry: ids, URLs, allow-lists, background policy (`pause-then-close`), TMDB provider ids. Compiled in. |
 | `crates/engine` | The `stream-engine` sidecar. Stremio-core command table: add-ons, catalogues, meta, streams, account, library, progress, history, watchlist, unified search, TMDB. |
 | `crates/stream-server` | The `stream-server` sidecar (`rightkit-stream-server` `server` feature). Loopback HTTP with a lease per stream and 2 GB `keep_free_bytes` disk guard. |
@@ -28,7 +28,7 @@ Current state for the next chat. Read this first, then `docs/IMPLEMENTATION-CONT
 | `src/` | React UI. `App.tsx` handles routes and nav. `views/` has Home, Discover, Calendar, Search, Library, Addons, Detail, Player, ServiceView, and AppSettings. |
 | `scripts/stage-libmpv.mjs` | Stages LGPL `libmpv` + shared FFmpeg 9.1 libraries (`resources` on Windows, `Contents/Frameworks` on macOS). |
 | `.github/workflows/ci.yml` | Rendered by `right-git sync` from `.rightgit.json`; never edit by hand. Dispatched by the gate (`workflow_dispatch`, `GC-T25`). |
-| `rightkit-qa.toml`, `journeys.toml`, `tests/scenarios/`, `qa-e2e/` | QA: engine black-box scenario and installed-app journeys (`qa-e2e/tests/`). |
+| `journeys.toml`, `qa/` | QA: the journey list, the journey programs (`qa/go`) and the test add-on (`qa/addon`). |
 | `docs/design/` | The UI design as built. |
 
 ## Build and check
@@ -45,7 +45,7 @@ gate build . --workspace <id>... --to package
 ## Behaviour still to prove
 
 1. **Compatibility matrix (`#22`):** owner visual quality comparison against Edge (Windows) and Safari (macOS), restart sign-in survival, and YouTube Music playback.
-2. **Mac installed-app journeys:** run full `qa-e2e` suite through `stream-dev` on macOS.
+2. **Journeys:** run the `qa/go` programs with `qa-journeys` on Windows and macOS (RightKit `docs/RUNNING-JOURNEYS.md`).
 3. **Windows idle RAM:** currently ~550 MB against the 180 MB target (macOS passes at 149 MB).
 
 ## Commit conventions

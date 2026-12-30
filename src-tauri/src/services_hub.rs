@@ -292,6 +292,9 @@ impl Services {
             }),
             on_loading: Arc::new(move |key, loading| {
                 Services::emit_loading(&loading_app, key, loading);
+                if !loading {
+                    crate::mini::fill_pages(&loading_app);
+                }
             }),
         };
         let user_agent = user_agent(&hub);
@@ -837,6 +840,8 @@ mod tests {
         for (service, needed) in [
             ("soundcloud", "https://geo.captcha-delivery.com/captcha/"),
             ("soundcloud", "https://accounts.google.com/o/oauth2/v2/auth"),
+            ("soundcloud", "https://accounts.youtube.com/accounts/SetSID"),
+            ("soundcloud", "https://www.gstatic.com/"),
             ("soundcloud", "https://appleid.apple.com/auth/authorize"),
             ("youtube", "https://accounts.google.co.in/accounts/SetSID"),
             ("youtube-music", "https://music.youtube.com/"),
