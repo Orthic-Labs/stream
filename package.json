@@ -45,7 +45,7 @@
   },
   "devDependencies": {
     "@rightkit/ci": "0.5.7",
-    "@rightkit/lint": "0.2.4",
+    "@rightkit/lint": "0.2.5",
     "@tailwindcss/vite": "^4.3.3",
     "@tauri-apps/cli": "^2.13.0",
     "@types/react": "^19.3.0",

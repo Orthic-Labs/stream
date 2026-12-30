@@ -270,6 +270,8 @@ pub(crate) fn run_with(
         .close_to_tray(true)
         .tray(tray_spec())
         .state_dir(data_root.join("shell"))
+        // A sign-in popup put back to a saved size while it is being made stops the app answering.
+        .window_state_skip(services_hub::POPUP_PREFIX)
         .webview_idle_options(
             IdleOptions::default()
                 .suspend_after(Duration::from_secs(5))

@@ -28,6 +28,8 @@ use crate::{locked, note};
 pub const MAIN: &str = "main";
 /// Labels of the service pages. No capability names it, so a page gets no command.
 pub(crate) const VIEW_PREFIX: &str = "svc-";
+/// A sign-in popup window's label is this and a number.
+pub(crate) const POPUP_PREFIX: &str = "popup-";
 /// Under a page until it paints: the colours of the app's own page area (`--color-bg`), by the scheme the page is told.
 pub const BACKGROUND: ViewBackground = ViewBackground {
     light: Color(0xff, 0xff, 0xff, 0xff),
@@ -308,11 +310,12 @@ impl Services {
                 ViewsConfig {
                     parent: MAIN.into(),
                     prefix: VIEW_PREFIX.into(),
-                    popup_prefix: "popup-".into(),
+                    popup_prefix: POPUP_PREFIX.into(),
                     max_popups: 3,
                 },
                 hooks,
-            ),
+            )
+            .popups_hidden(rightkit_tauri_shell::lifecycle::qa_hidden()),
             rect: Mutex::new(None),
             overlay: AtomicBool::new(false),
             fullscreen: AtomicBool::new(false),

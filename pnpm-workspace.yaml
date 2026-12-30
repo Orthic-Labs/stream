@@ -12,7 +12,7 @@ minimumReleaseAgeExclude:
   - '@rightkit/legal@0.6.5 || 0.6.7'
   - '@rightkit/legal-ui@0.4.2'
   - '@rightkit/license@0.3.8 || 0.3.9'
-  - '@rightkit/lint@0.2.4'
+  - '@rightkit/lint@0.2.4 || 0.2.5'
   - '@rightkit/logs@0.1.11'
   - '@rightkit/onboarding@0.6.18'
   - '@rightkit/platform-ui@0.4.8'

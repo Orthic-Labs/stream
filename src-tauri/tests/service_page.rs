@@ -74,6 +74,30 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     let profile = std::env::temp_dir().join(format!("stream-service-page-{}", std::process::id()));
     let mut builder = tauri::Builder::default().plugin(tauri_plugin_os::init());
+    // The app loads its shell plugin ahead of every window; a popup gets its hooks too.
+    if asked("--shell") {
+        let mut shell = rightkit_tauri_shell::Shell::builder("stream-page-test")
+            .app_name("Stream page test")
+            .frameless(true)
+            .close_to_tray(true)
+            .state_dir(
+                std::env::args()
+                    .find_map(|arg| arg.strip_prefix("--state=").map(str::to_owned))
+                    .map_or_else(|| profile.join("shell"), std::path::PathBuf::from),
+            );
+        // The app skips saved popup places; `--restore-popups` shows what happens when it does not.
+        if !asked("--restore-popups") {
+            shell = shell.window_state_skip("popup-");
+        }
+        let shell = shell.build();
+        builder = builder.plugin(
+            rightkit_tauri_shell::ShellPlugin::builder()
+                .shell(shell)
+                .without(rightkit_tauri_shell::Module::JsHardening)
+                .without(rightkit_tauri_shell::Module::NavigationPolicy)
+                .build(),
+        );
+    }
     if !bare {
         builder = builder.plugin(stream::main_guard::plugin());
     }
@@ -82,6 +106,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             tauri::window::WindowBuilder::new(app, "main")
                 .inner_size(800.0, 600.0)
                 .visible(false)
+                // A hidden window still takes the keyboard when it is made, unless told not to.
+                .focused(false)
                 .build()?;
             let views = ContentViews::new(
                 app.handle().clone(),
@@ -99,7 +125,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                     }),
                     ..ViewHooks::default()
                 },
-            );
+            )
+            // Nothing this test opens may come in front of the person at the machine.
+            .popups_hidden(true);
             let target = Url::parse(&format!("http://127.0.0.1:{port}/first"))?;
             let opts = CreateOptions {
                 strip_host_scripts: !bare,

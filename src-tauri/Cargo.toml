@@ -36,15 +36,15 @@ tauri-plugin-updater = "=2.14.1"
 # M1 window host: rightkit-tauri-shell hosts the window (hardened webview, window state, single instance, watchdog). `logs`
 # registers the renderer log commands @rightkit/logs invokes (M15); `license` (with `host-services`) registers the settings,
 # legal-receipt and licence commands under one caller policy (src/services.rs). Its default `wv2-0_39` matches Tauri 2.12.
-rightkit-tauri-shell = { version = "=0.10.0", features = ["logs", "license", "crash", "background-update"] }
+rightkit-tauri-shell = { version = "=0.10.3", features = ["logs", "license", "crash", "background-update"] }
 # M1 device identity (rightkit-device `credentials` keeps it in the OS credential store, M11).
 rightkit-device = { version = "=0.5.4", features = ["credentials"] }
-rightkit-credentials = "=0.5.18"
+rightkit-credentials = "=0.5.19"
 # M3 engine supervision: EngineSupervisor over the owned sidecar (restart budget, per-call deadline, no replay).
 rightkit-job-queue = { version = "=0.6.9", default-features = false, features = ["supervisor"] }
 rightkit-child-process = "=0.5.23"
 # M6 the release-or-test decision (rightkit_roots::mode) is reached through stream-protocol; M8 safe file writes likewise.
-rightkit-daemon = "=0.9.16"
+rightkit-daemon = "=0.9.18"
 rightkit-fs = { version = "=0.5.9", features = ["fs"] }
 # M16 crash reporting: the window host installs the process hook first thing.
 rightkit-crash = { version = "=0.4.7", default-features = false, features = ["window-errors"] }
@@ -59,7 +59,7 @@ rightkit-http = { version = "=0.4.5", default-features = false }
 
 # Stream composition (plan gaps G1-G6 as published RightKit crates, see docs/IMPLEMENTATION-CONTRACT.md).
 rightkit-media-services = "=0.3.2"
-rightkit-content-views = "=0.2.1"
+rightkit-content-views = "=0.2.2"
 rightkit-mpv = { version = "=0.3.0", features = ["libmpv"] }
 rightkit-sysmem = "=0.1.1"
 rightkit-stream-server = "=0.1.2"
