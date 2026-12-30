@@ -58,6 +58,7 @@ export default function App() {
   const [serviceLoading, setServiceLoading] = useState<string | null>(null);
   const [serviceFull, setServiceFull] = useState(false);
   const [mini, setMiniOn] = useState(false);
+  const [miniHover, setMiniHover] = useState(false);
   const [miniKeys, setMiniKeys] = useState(false);
   const platform = getPlatform();
   const mod = platform === "macos" ? "⌘" : "Ctrl";
@@ -94,8 +95,9 @@ export default function App() {
       setServiceLoading((cur) => (loading ? id : cur === id ? null : cur));
     });
     const offServiceFull = on<boolean>("service-fullscreen", setServiceFull);
-    const offMini = on<boolean>("mini-mode", setMiniOn);
-    return () => { offHub(); offPlayer(); offBlocked(); offLoading(); offServiceFull(); offMini(); };
+    const offMini = on<boolean>("mini-mode", (now) => { setMiniOn(now); setMiniHover(false); });
+    const offHover = on<boolean>("mini-hover", setMiniHover);
+    return () => { offHub(); offPlayer(); offBlocked(); offLoading(); offServiceFull(); offMini(); offHover(); };
   }, [phase.kind]);
 
   const order = usePref("providers.order");
@@ -119,6 +121,15 @@ export default function App() {
       document.documentElement.classList.remove("pr-full");
     };
   }, [serviceFull, route.kind]);
+
+  // Mini mode has no title bar until the pointer is over the window.
+  useEffect(() => {
+    if (!mini || miniHover) return;
+    document.documentElement.classList.add("pr-bare");
+    return () => {
+      document.documentElement.classList.remove("pr-bare");
+    };
+  }, [mini, miniHover]);
 
   // One thing plays at a time: leaving a service or the player stops it. Leaving a service also shows the app's own page
   // again. A title page remembers where it was opened from.

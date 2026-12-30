@@ -1,4 +1,5 @@
 # Stream (.gate.toml): minimal non-inferable exceptions for Go `gate` native discovery.
+include_go = false
 
 # The app crate compiles without its sidecars; the package step builds them first. right-package (RightKit) signs and packs
 # the app that step stores, from right-package.json.
@@ -6,7 +7,7 @@
 clear_tauri_bundle = true
 features = "custom-protocol"
 # The pages and config invariants are read by the build and tests: changes to any of them invalidate cached builds.
-extra_reads = ["assets/mpv", "crates/stream-dev", "index.html", "legal", "package.json", "pnpm-lock.yaml", "right-listings.json", "right-package.json", "rightkit-lint.json", "rightkit-qa.toml", "scripts/stage-libmpv.mjs", "src", "tests/scenarios", "tsconfig.json", "vite.config.ts"]
+extra_reads = ["assets/mpv", "crates/stream-dev", "index.html", "journeys.toml", "legal", "package.json", "pnpm-lock.yaml", "right-listings.json", "right-package.json", "rightkit-lint.json", "scripts/stage-libmpv.mjs", "src", "tsconfig.json", "vite.config.ts"]
 # Stages LGPL libmpv + shared FFmpeg 9.1 libraries built with rightkit-ffmpeg 0.3.8 recipes before packaging.
 setup = [{ systems = ["macos", "windows"], cmd = "node scripts/stage-libmpv.mjs", reads = ["scripts/stage-libmpv.mjs", "assets/mpv", "assets/mpv/libmpv-pins.json"] }]
 package = [
@@ -24,5 +25,39 @@ ditto "$CARGO_TARGET_DIR/$T/release/bundle/macos/Stream.app" "$GATE_TARGET_DIR/a
   { systems = ["windows"], outputs = ["app/stream.exe", "app/stream-engine.exe", "app/stream-server.exe"], cmd = "pnpm exec tsc --noEmit && cargo build --release --locked -p stream-engine -p stream-server --target x86_64-pc-windows-msvc && (if not exist src-tauri\\binaries mkdir src-tauri\\binaries) && copy /y \"%CARGO_TARGET_DIR%\\x86_64-pc-windows-msvc\\release\\stream-engine.exe\" src-tauri\\binaries\\stream-engine-x86_64-pc-windows-msvc.exe && copy /y \"%CARGO_TARGET_DIR%\\x86_64-pc-windows-msvc\\release\\stream-server.exe\" src-tauri\\binaries\\stream-server-x86_64-pc-windows-msvc.exe && pnpm exec tauri build --no-bundle --target x86_64-pc-windows-msvc -- --locked && (if not exist \"%GATE_TARGET_DIR%\\app\" mkdir \"%GATE_TARGET_DIR%\\app\") && copy /y \"%CARGO_TARGET_DIR%\\x86_64-pc-windows-msvc\\release\\stream*.exe\" \"%GATE_TARGET_DIR%\\app\"" },
 ]
 
+# The private tester entry a desktop journey drives, with the sidecars and libraries it runs beside.
+# It embeds the built web page, so vite runs first. Never packaged.
 [workspace.stream-dev]
 clear_tauri_bundle = true
+dir = "."
+kind = "cargo"
+systems = ["macos", "windows"]
+extra_reads = ["assets/mpv", "scripts/stage-libmpv.mjs"]
+setup = [{ systems = ["macos", "windows"], cmd = "node scripts/stage-libmpv.mjs", reads = ["scripts/stage-libmpv.mjs", "assets/mpv", "assets/mpv/libmpv-pins.json"] }]
+b = [
+  { cmd = "pnpm exec vite build", reads = ["index.html", "package.json", "src", "tsconfig.json", "vite.config.ts"] },
+  "cargo clippy --locked --release -p stream-dev -p stream-engine -p stream-server --all-targets --no-deps -- -D warnings",
+]
+build = [
+  { cmd = "cargo build --locked --release -p stream-dev -p stream-engine -p stream-server", outputs = ["release/stream-dev{exe}", "release/stream-engine{exe}", "release/stream-server{exe}"] },
+  # The test step compiles nothing, so the build keeps the test programs for it.
+  { systems = ["windows"], cmd = 'set TAURI_CONFIG={"bundle":{"externalBin":null,"resources":null}}&& cargo test -p stream-dev --locked --release --no-fail-fast --bins --tests --no-run' },
+  { systems = ["macos"], cmd = """TAURI_CONFIG='{"bundle":{"externalBin":null,"resources":null}}' cargo test -p stream-dev --locked --release --no-fail-fast --bins --tests --no-run""" },
+  { systems = ["windows"], cmd = "copy /y src-tauri\\binaries\\libmpv\\*.dll \"%CARGO_TARGET_DIR%\\release\"", outputs = ["release/libmpv-2.dll", "release/avcodec-63.dll", "release/avdevice-63.dll", "release/avfilter-12.dll", "release/avformat-63.dll", "release/avutil-61.dll", "release/swresample-7.dll", "release/swscale-10.dll", "release/libwinpthread-1.dll", "release/libstdc++-6.dll", "release/libgcc_s_seh-1.dll"] },
+  { systems = ["macos"], cmd = "mkdir -p \"$CARGO_TARGET_DIR/release/binaries/libmpv\" && cp src-tauri/binaries/libmpv/*.dylib \"$CARGO_TARGET_DIR/release/binaries/libmpv/\"", outputs = ["release/binaries/libmpv/libmpv.2.dylib", "release/binaries/libmpv/libavcodec.63.dylib", "release/binaries/libmpv/libavdevice.63.dylib", "release/binaries/libmpv/libavfilter.12.dylib", "release/binaries/libmpv/libavformat.63.dylib", "release/binaries/libmpv/libavutil.61.dylib", "release/binaries/libmpv/libswresample.7.dylib", "release/binaries/libmpv/libswscale.10.dylib"] },
+]
+
+# The journey programs `qa-journeys` runs (journeys.toml). Building them runs nothing against the app.
+[workspace.qa-go]
+dir = "qa/go"
+kind = "go"
+toolchain = "go1.27.5"
+extra_reads = ["journeys.toml", "package.json"]
+build = [
+  { cmd = "go build ./..." },
+  { systems = ["macos"], cmd = "go test -c -trimpath -buildvcs=false -o \"$GATE_TARGET_DIR/qa-engine\" ./engine", outputs = ["qa-engine{exe}"] },
+  { systems = ["macos"], cmd = "go test -c -trimpath -buildvcs=false -o \"$GATE_TARGET_DIR/qa-desktop\" ./desktop", outputs = ["qa-desktop{exe}"] },
+  { systems = ["windows"], cmd = "go test -c -trimpath -buildvcs=false -o \"%GATE_TARGET_DIR%\\qa-engine.exe\" ./engine", outputs = ["qa-engine{exe}"] },
+  { systems = ["windows"], cmd = "go test -c -trimpath -buildvcs=false -o \"%GATE_TARGET_DIR%\\qa-desktop.exe\" ./desktop", outputs = ["qa-desktop{exe}"] },
+]
+tests = ["go vet ./...", "go test ./..."]

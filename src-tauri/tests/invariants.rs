@@ -55,7 +55,7 @@ fn cargo_package_version(rel: &str) -> Result<String, String> {
 
 // rk-test: contract
 #[test]
-fn all_manifests_and_blackbox_scenario_share_one_version() -> TestResult {
+fn all_manifests_share_one_version() -> TestResult {
     let pkg = read_json("package.json")?;
     let pkg_version_opt = pkg["version"].as_str();
     assert!(pkg_version_opt.is_some(), "package.json missing version");
@@ -72,7 +72,6 @@ fn all_manifests_and_blackbox_scenario_share_one_version() -> TestResult {
         "crates/engine/Cargo.toml",
         "crates/protocol/Cargo.toml",
         "crates/stream-server/Cargo.toml",
-        "qa-e2e/Cargo.toml",
     ] {
         assert_eq!(
             cargo_package_version(manifest)?,
@@ -80,11 +79,6 @@ fn all_manifests_and_blackbox_scenario_share_one_version() -> TestResult {
             "{manifest} version drifted from package.json"
         );
     }
-    let scenario = read_text("tests/scenarios/engine-blackbox.scenario.toml")?;
-    assert!(
-        scenario.contains(&pkg_version),
-        "tests/scenarios/engine-blackbox.scenario.toml does not expect version {pkg_version}"
-    );
     Ok(())
 }
 
@@ -370,10 +364,6 @@ fn shipped_app_has_zero_qa_deps_and_dev_entry_is_never_shipped() -> TestResult {
         dev_cargo.contains("rightkit-qa-host"),
         "stream-dev must depend on rightkit-qa-host"
     );
-    assert!(
-        dev_cargo.contains("rightkit-control"),
-        "stream-dev must own the rightkit-control door"
-    );
     let dev_manifest = read_text("crates/stream-dev/windows/app.manifest")?;
     assert!(
         dev_manifest.contains("<longPathAware"),
@@ -391,19 +381,13 @@ fn shipped_app_has_zero_qa_deps_and_dev_entry_is_never_shipped() -> TestResult {
         "stream-dev must never be packaged"
     );
 
-    let qa_toml = read_text("rightkit-qa.toml")?;
-    assert!(
-        !qa_toml.contains("[ui]"),
-        "rightkit-qa.toml must not retain the obsolete [ui] owner-pass section"
-    );
-
     // Guardrail: legacy `playright` identifier must not creep back into active manifests or configs.
     for path in [
         "package.json",
         "src-tauri/tauri.conf.json",
         "src-tauri/tauri.windows.conf.json",
         "right-package.json",
-        "rightkit-qa.toml",
+        "journeys.toml",
         "switches.json",
         "legal-snapshot.config.json",
         ".gate.toml",

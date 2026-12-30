@@ -41,6 +41,8 @@ body { margin: 0; background: var(--pr-bg); color: var(--pr-ink); font-family: v
 button:disabled { cursor: default; }
 /* Full screen is the picture and its controls only. */
 .pr-full .rk-top { display: none; }
+/* Mini mode until the pointer is over the window. */
+.pr-bare .rk-top { display: none; }
 
 /* Type */
 .pr-title { margin: 0; font: 400 44px/1 var(--pr-serif); }

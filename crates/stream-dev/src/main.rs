@@ -6,8 +6,56 @@ use rightkit_qa_host::app_data::{created, webview_root};
 use rightkit_qa_host::{run_session, OwnerSession, QaApp};
 use rightkit_tauri_shell::SingleInstanceGuard;
 use stream::startup::{self, Builder, Presentation, StartupExtension};
+use stream_engine::Keys;
 
 const BUNDLE_ID: &str = "com.orthiclabs.stream";
+
+/// `stream-dev --qa-engine <folder> [engine words]`: the engine's command line on a tester's scratch folder, with no key
+/// store. It is the engine journey's private entry and never opens the owner's data or keys.
+const ENGINE_FLAG: &str = "--qa-engine";
+/// The scratch folder's name starts with this, it sits in the temporary folder and it holds the marker file.
+const SCRATCH_PREFIX: &str = "stream-qa-engine-";
+const SCRATCH_MARKER: &str = ".stream-qa-engine";
+
+/// `<folder>/data`, or a refusal when `folder` is not a tester's own scratch folder.
+fn scratch_data(folder: &Path) -> Result<PathBuf, String> {
+    let real = |path: &Path| {
+        std::fs::canonicalize(path).map_err(|error| format!("{}: {error}", path.display()))
+    };
+    let root = real(folder)?;
+    let named = root
+        .file_name()
+        .and_then(|name| name.to_str())
+        .is_some_and(|name| name.starts_with(SCRATCH_PREFIX));
+    if !named
+        || root.parent() != Some(real(&std::env::temp_dir())?.as_path())
+        || !root.join(SCRATCH_MARKER).is_file()
+    {
+        return Err(
+            "the engine tester takes only its own marked folder in the temporary folder".into(),
+        );
+    }
+    let data = folder.join("data");
+    std::fs::create_dir_all(&data).map_err(|error| format!("{}: {error}", data.display()))?;
+    if real(&data)? != root.join("data") {
+        return Err("the engine tester's data folder leads elsewhere".into());
+    }
+    Ok(data)
+}
+
+fn engine(args: &[String]) {
+    let Some(folder) = args.get(1).map(PathBuf::from) else {
+        eprintln!("stream-dev: {ENGINE_FLAG} needs the tester's scratch folder");
+        std::process::exit(3);
+    };
+    // The shipped engine makes this decision before it opens a store.
+    stream_protocol::init();
+    stream_engine::run(
+        args.iter().skip(2).cloned().collect(),
+        move || scratch_data(&folder),
+        Keys::Unused,
+    );
+}
 
 struct StreamApp;
 
@@ -70,7 +118,7 @@ struct DevEntry {
 
 impl StartupExtension for DevEntry {
     fn attach(&self, builder: Builder) -> Builder {
-        builder.plugin(rightkit_control::builder::<tauri::Wry>("stream").build())
+        builder.plugin(rightkit_qa_host::builder::<tauri::Wry>("stream").build())
     }
 
     fn presentation(&self) -> Option<Presentation> {
@@ -82,6 +130,11 @@ impl StartupExtension for DevEntry {
 }
 
 fn main() {
+    let args: Vec<String> = std::env::args().skip(1).collect();
+    if args.first().map(String::as_str) == Some(ENGINE_FLAG) {
+        engine(&args);
+        return;
+    }
     run_session::<StreamApp, ()>(
         || Ok(()),
         |session| {

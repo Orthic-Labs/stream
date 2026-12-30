@@ -16,7 +16,7 @@ the gap crates started in this repository and are now RightKit's published crate
 | crates.io | `rightkit-media-library` | G8: history, watchlist, progress, unified search on rightkit-db | engine |
 | `crates/engine` | `stream-engine` | engine command table (rightkit-job-queue) | engine |
 | `src-tauri`, `src/` | `stream` | composition: shell host, commands, React UI | shell |
-| `crates/stream-dev` | `stream-dev` | unpublished dev QA entry (`rightkit-qa-host`, `rightkit-control`); never packaged or shipped | dev-only |
+| `crates/stream-dev` | `stream-dev` | unpublished dev QA entry (`rightkit-qa-host`); never packaged or shipped | dev-only |
 
 ## Engine commands (`engine_call { cmd, input }`), JSON camelCase
 
@@ -106,8 +106,8 @@ pub struct Lease { pub url: String /* http://127.0.0.1:<port>/s/<secret>/ */, pu
 
 - Every build, test and package goes through `rightkit-gate` (local compile through RustRight on the Mac and the Dell; `.rightkit-local-build.json` declares it). Class A (`rightkit-gate check`) passes before any push.
 - CI is the `right-git` `ci` lane only (`.rightgit.json`, rendered `.github/workflows/ci.yml`): `rightkit-gate --to compile` on Windows and macOS. No hand-written build or signing workflow lives in this repository.
-- Signed, notarized builds come only from the `right-git` `release-candidate` lane, after the gate's package stage and a passing QA receipt. That lane is held until RightKit ships the Tauri candidate scripts (`candidate.buildScript`, `checkScript`, `admissionScript`, `stageSummaryScript`).
+- Signed, notarized builds come only from the `right-git` `release-candidate` lane, after the gate's package stage. That lane is held until RightKit ships the Tauri candidate scripts (`candidate.buildScript`, `checkScript`, `admissionScript`, `stageSummaryScript`).
 - RightKit crate and package pins follow the bundled feed (EC-05).
-- QA drives the installed app through `rightkit-control` (ADR-0005), which every build includes: its public door answers `health`, and its owner door opens only on a computer holding an owner pass.
+- QA drives the unpublished `stream-dev` entry, never the installed app, through managed `right-ctl qa` sessions; the journeys listed in `journeys.toml` live in `qa/go` (RightKit `docs/design/SUITE-QA-ARCHITECTURE.md`). The shipped app holds no QA code, and no release reads a QA result.
 - The RightKit lint set (`@rightkit/lint`) applies to every crate; no lint waivers.
 - Legal notices are generated from the committed lockfiles; app-specific sections (mpv/FFmpeg, librqbit) live in `legal/NOTICES.template.md`.
