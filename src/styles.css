@@ -41,8 +41,10 @@ body { margin: 0; background: var(--pr-bg); color: var(--pr-ink); font-family: v
 button:disabled { cursor: default; }
 /* Full screen is the picture and its controls only. */
 .pr-full .rk-top { display: none; }
-/* Mini mode until the pointer is over the window. */
+/* Mini mode: no title bar; one small button over the picture, shown while the pointer is on the window. */
 .pr-bare .rk-top { display: none; }
+.pr-mini-restore { position: fixed; top: 8px; right: 8px; z-index: 1000; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 8px; background: rgba(0, 0, 0, .65); color: #fff; opacity: 0; }
+html:hover .pr-mini-restore, .pr-mini-restore:focus-visible { opacity: 1; }
 
 /* Type */
 .pr-title { margin: 0; font: 400 44px/1 var(--pr-serif); }
