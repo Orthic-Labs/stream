@@ -1,11 +1,10 @@
 //! Mini mode: the window becomes small, stays above other windows and sits in a corner of its screen. A button and a
-//! system-wide shortcut turn it on and off. It has no title bar until the pointer is over it. Leaving it puts the window back where it was, and remembers the small one's
+//! system-wide shortcut turn it on and off. It has no title bar: a small button on the picture goes back to the full window. Leaving it puts the window back where it was, and remembers the small one's
 //! size and corner for the next time.
 
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::Mutex;
-use std::time::Duration;
 
 use serde::{Deserialize, Serialize};
 use tauri::{AppHandle, Emitter, LogicalSize, Manager, PhysicalPosition, PhysicalSize};
@@ -16,13 +15,15 @@ use crate::{locked, note};
 
 /// Tells the UI, whoever asked for the change.
 const EVENT: &str = "mini-mode";
-/// Whether the pointer is over the small window. A service page covers the app's own, so only the shell can see it.
-const HOVER_EVENT: &str = "mini-hover";
-const HOVER_POLL: Duration = Duration::from_millis(150);
 /// Pages whose picture does not fill a small window by itself.
 const FILLED: [&str; 2] = ["youtube", "youtube-music"];
 const FILL: &str = include_str!("../resources/mini_fill.js");
 const UNFILL: &str = "window.__streamMini&&window.__streamMini()";
+/// The button and the drag that stand in for the title bar, on every service page.
+const BAR: &str = include_str!("../resources/mini_bar.js");
+const UNBAR: &str = "window.__streamMiniBar&&window.__streamMiniBar()";
+/// How a page's title begins when its button or a drag speaks to the app.
+const FROM_PAGE: &str = "stream-mini:";
 /// The same keys on both systems.
 const SHORTCUT: &str = "ctrl+alt+s";
 
@@ -104,48 +105,48 @@ fn corner(
     )
 }
 
-fn inside(at: (f64, f64), start: PhysicalPosition<i32>, size: PhysicalSize<u32>) -> bool {
-    let (x, y) = (at.0 - f64::from(start.x), at.1 - f64::from(start.y));
-    x >= 0.0 && y >= 0.0 && x < f64::from(size.width) && y < f64::from(size.height)
-}
-
-fn pointer_over(app: &AppHandle) -> Option<bool> {
-    let window = app.get_window(MAIN)?;
-    let at = app.cursor_position().ok()?;
-    let start = window.outer_position().ok()?;
-    Some(inside((at.x, at.y), start, window.outer_size().ok()?))
-}
-
-/// Tell the UI each time the pointer comes over the small window or leaves it, for as long as it is small.
-fn watch_pointer(app: AppHandle) {
-    tauri::async_runtime::spawn(async move {
-        let mut over = false;
-        while app.state::<Mini>().is_on() {
-            if let Some(now) = pointer_over(&app) {
-                if now != over {
-                    over = now;
-                    note(
-                        "tell the UI about the pointer",
-                        app.emit_to(MAIN, HOVER_EVENT, over),
-                    );
-                }
-            }
-            tokio::time::sleep_until(tokio::time::Instant::now() + HOVER_POLL).await;
-        }
-    });
-}
-
 /// Put the service pages' pictures in step with mini mode. Also for a page that loaded while it is on.
 pub fn fill_pages(app: &AppHandle) {
     let Some(mini) = app.try_state::<Mini>() else {
         return;
     };
+    let bar = if mini.is_on() { BAR } else { UNBAR };
+    for (label, view) in app.webviews() {
+        if label.starts_with(VIEW_PREFIX) {
+            note("put the mini button on the page", view.eval(bar));
+        }
+    }
     let script = if mini.is_on() { FILL } else { UNFILL };
     for id in FILLED {
         if let Some(view) = app.get_webview(&format!("{VIEW_PREFIX}{id}")) {
             note("fit the page to mini mode", view.eval(script));
         }
     }
+}
+
+/// A service page cannot call the app, so what Stream puts on it in mini mode speaks through the page's title. Any page
+/// could say the same; all that does is end or move mini mode, and only while it is on. True when the title was ours.
+pub fn from_page(app: &AppHandle, title: &str) -> bool {
+    let Some(word) = title.strip_prefix(FROM_PAGE) else {
+        return false;
+    };
+    let (app, word) = (app.clone(), word.to_owned());
+    tauri::async_runtime::spawn(async move {
+        let mini = app.state::<Mini>();
+        if !mini.is_on() {
+            return;
+        }
+        match word.as_str() {
+            "leave" => note("leave mini mode", mini.set(&app, false)),
+            "drag" => {
+                if let Some(window) = app.get_window(MAIN) {
+                    note("move the small window", window.start_dragging());
+                }
+            }
+            _ => {}
+        }
+    });
+    true
 }
 
 /// Whether the middle of a window lies in the far half of its screen.
@@ -291,9 +292,6 @@ impl Mini {
         }
         self.on.store(on, Ordering::SeqCst);
         fill_pages(app);
-        if on {
-            watch_pointer(app.clone());
-        }
         // On the Mac the picture is in the player's own window, so that one stays above too.
         if let Some(player) = app.try_state::<Player>() {
             note("keep the player above", player.keep_above(on));
@@ -348,15 +346,5 @@ mod tests {
         };
         assert_eq!(odd.size(), LogicalSize::new(320.0, 560.0));
         assert_eq!(FIRST.size(), SIZE);
-    }
-
-    // rk-test: pure
-    #[test]
-    fn the_pointer_is_over_the_window_only_inside_its_edges() {
-        let (start, size) = (PhysicalPosition::new(-500, 10), PhysicalSize::new(480, 270));
-        assert!(inside((-500.0, 10.0), start, size));
-        assert!(inside((-21.0, 279.0), start, size));
-        assert!(!inside((-20.0, 100.0), start, size));
-        assert!(!inside((-300.0, 9.0), start, size));
     }
 }

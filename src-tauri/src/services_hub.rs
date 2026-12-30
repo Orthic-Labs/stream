@@ -279,7 +279,9 @@ impl Services {
                 });
             }),
             on_title: Arc::new(move |key, title| {
-                record_opened(&title_app, key, title);
+                if !crate::mini::from_page(&title_app, &title) {
+                    record_opened(&title_app, key, title);
+                }
             }),
             on_still_running: Arc::new(|key| {
                 eprintln!("stream: {key} would not freeze: it stays paused and hidden");

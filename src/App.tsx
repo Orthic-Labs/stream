@@ -14,7 +14,8 @@ import { version } from "../package.json";
 import { errorText, on, player, setMini, miniHasShortcut, type Blocked, services as hub, type HubState, type MediaRef, type NextVideo, type PlayerView, type ServiceInfo, type Addon } from "./lib/api";
 import { clearPlaybackError, follow, playNext, stop, usePlayback } from "./lib/playback";
 import { inPersonOrder, ProviderBar, STREMIO, sourcesOf } from "./components/ProviderBar";
-import { BackIcon, ForwardIcon, MiniIcon, OutIcon, ReloadIcon, SettingsIcon } from "./components/icons";
+import { BackIcon, ForwardIcon, FullIcon, MiniIcon, OutIcon, ReloadIcon, SettingsIcon } from "./components/icons";
+import { getCurrentWindow } from "@tauri-apps/api/window";
 import { Notice } from "./components/ui";
 import SearchField from "./components/SearchField";
 import Home, { type Open } from "./views/Home";
@@ -58,7 +59,6 @@ export default function App() {
   const [serviceLoading, setServiceLoading] = useState<string | null>(null);
   const [serviceFull, setServiceFull] = useState(false);
   const [mini, setMiniOn] = useState(false);
-  const [miniHover, setMiniHover] = useState(false);
   const [miniKeys, setMiniKeys] = useState(false);
   const platform = getPlatform();
   const mod = platform === "macos" ? "⌘" : "Ctrl";
@@ -95,9 +95,8 @@ export default function App() {
       setServiceLoading((cur) => (loading ? id : cur === id ? null : cur));
     });
     const offServiceFull = on<boolean>("service-fullscreen", setServiceFull);
-    const offMini = on<boolean>("mini-mode", (now) => { setMiniOn(now); setMiniHover(false); });
-    const offHover = on<boolean>("mini-hover", setMiniHover);
-    return () => { offHub(); offPlayer(); offBlocked(); offLoading(); offServiceFull(); offMini(); offHover(); };
+    const offMini = on<boolean>("mini-mode", setMiniOn);
+    return () => { offHub(); offPlayer(); offBlocked(); offLoading(); offServiceFull(); offMini(); };
   }, [phase.kind]);
 
   const order = usePref("providers.order");
@@ -122,14 +121,29 @@ export default function App() {
     };
   }, [serviceFull, route.kind]);
 
-  // Mini mode has no title bar until the pointer is over the window.
+  // Mini mode has no title bar. On the app's own pages, dragging moves the window; service pages do the same themselves.
   useEffect(() => {
-    if (!mini || miniHover) return;
+    if (!mini) return;
     document.documentElement.classList.add("pr-bare");
+    let from: { x: number; y: number } | null = null;
+    const down = (e: MouseEvent) => {
+      const free = e.button === 0 && !(e.target as Element).closest("button,input,select,a") && e.clientY < window.innerHeight - 80;
+      from = free ? { x: e.clientX, y: e.clientY } : null;
+    };
+    const move = (e: MouseEvent) => {
+      if (from && e.buttons & 1 && Math.hypot(e.clientX - from.x, e.clientY - from.y) > 6) {
+        from = null;
+        void getCurrentWindow().startDragging().catch(() => {});
+      }
+    };
+    window.addEventListener("mousedown", down);
+    window.addEventListener("mousemove", move);
     return () => {
       document.documentElement.classList.remove("pr-bare");
+      window.removeEventListener("mousedown", down);
+      window.removeEventListener("mousemove", move);
     };
-  }, [mini, miniHover]);
+  }, [mini]);
 
   // One thing plays at a time: leaving a service or the player stops it. Leaving a service also shows the app's own page
   // again. A title page remembers where it was opened from.
@@ -418,6 +432,11 @@ export default function App() {
             })}
           />
         </div>
+      )}
+      {mini && route.kind !== "service" && (
+        <button type="button" className="pr-mini-restore" aria-label="Back to the full window" title="Back to the full window" onClick={toggleMini} data-testid="mini-restore">
+          <FullIcon />
+        </button>
       )}
     </AppShell>
   );

@@ -118,7 +118,7 @@ struct DevEntry {
 
 impl StartupExtension for DevEntry {
     fn attach(&self, builder: Builder) -> Builder {
-        builder.plugin(rightkit_qa_host::builder::<tauri::Wry>("stream").build())
+        rightkit_qa_host::builder::<tauri::Wry>("stream").attach(builder)
     }
 
     fn presentation(&self) -> Option<Presentation> {

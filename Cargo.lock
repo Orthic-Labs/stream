@@ -4718,9 +4718,9 @@ dependencies = [
 
 [[package]]
 name = "rightkit-content-views"
-version = "0.2.2"
+version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1f023cbbc67b33501331ec9d307f06d95878a7d6fba2bdd5b2f0130966367a6a"
+checksum = "3b4641fafc9a2ceebc5d85f34ba85808f16e31d16bc94ff37df81fba0c1a6c72"
 dependencies = [
  "block2",
  "objc2",
@@ -5071,9 +5071,9 @@ dependencies = [
 
 [[package]]
 name = "rightkit-qa-host"
-version = "0.4.1"
+version = "0.4.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "70181ba0286b5fd060a85a2388ed127ca5d83284b55abc1a20106298ca61adcc"
+checksum = "6ead09d48bdab3a5c0a511cdba68f27a022624dada98360455a613ee1652d8cf"
 dependencies = [
  "blake3",
  "cairo-rs",

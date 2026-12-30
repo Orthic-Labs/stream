@@ -162,8 +162,9 @@ func miniSize(t *testing.T) size {
 }
 
 // J-011: the mini button over a service page makes the window small, and a restart brings the normal window back.
-// Not observed: the title bar that shows under the real pointer (and so leaving mini mode with its button), staying on
-// top, the corner it takes, and the video filling the window (mini_fill.js runs in the service page).
+// The title bar stays away for as long as the window is small. Not observed, since rightctl has no hover and reads only
+// the app's own page: the small button over a service page (mini_bar.js) and leaving with it, dragging, staying on top,
+// the corner the window takes, and the video filling it (mini_fill.js).
 func TestMiniMode(t *testing.T) {
 	s := open(t, "J-011")
 	mainView(t, s)
@@ -179,6 +180,9 @@ func TestMiniMode(t *testing.T) {
 	button := s.One(miniButton)
 	if button.Attr("aria-pressed") != "true" || button.Attr("aria-label") != "Leave mini mode" {
 		t.Fatal("the mini button does not say that mini mode is on")
+	}
+	if s.One(".rk-top").Visible {
+		t.Fatal("the title bar shows in mini mode")
 	}
 	s.None(providers, "the provider buttons stay in mini mode")
 	s.None(settingsButton, "the settings button stays in mini mode")

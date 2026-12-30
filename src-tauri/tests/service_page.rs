@@ -8,6 +8,8 @@ use std::sync::mpsc::Sender;
 use std::sync::Arc;
 use std::time::Duration;
 
+use tauri::Manager;
+
 use rightkit_content_views::{
     store_id, ContentViews, CreateOptions, OriginPolicy, ProfileSlot, Rect, Url, ViewHooks,
     ViewSpec, ViewsConfig,
@@ -166,6 +168,12 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                     }
                 }
                 let blocked_url = blocked_rx.recv_timeout(Duration::from_secs(5)).ok();
+                // The popup asked to close itself; its window, not only the page inside it, must go.
+                let left: Vec<String> = handle
+                    .webview_windows()
+                    .into_keys()
+                    .filter(|label| label.starts_with("popup-"))
+                    .collect();
                 drop(views);
                 let mut failed = 0;
                 for page in PAGES {
@@ -190,6 +198,11 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                     blocked_url
                 );
                 failed += i32::from(!off_list_blocked);
+                println!(
+                    "{} the popup window closes itself {left:?}",
+                    if left.is_empty() { "pass" } else { "FAIL" }
+                );
+                failed += i32::from(!left.is_empty());
                 handle.exit(failed);
             });
             Ok(())
