@@ -2382,7 +2382,7 @@ dependencies = [
  "js-sys",
  "log",
  "wasm-bindgen",
- "windows-core 0.61.2",
+ "windows-core 0.62.2",
 ]
 
 [[package]]
@@ -4718,9 +4718,9 @@ dependencies = [
 
 [[package]]
 name = "rightkit-content-views"
-version = "0.2.1"
+version = "0.2.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f50e442780672b649a684663f037fdd5f0b2b907bf52ec0df39634a3513f50cc"
+checksum = "1f023cbbc67b33501331ec9d307f06d95878a7d6fba2bdd5b2f0130966367a6a"
 dependencies = [
  "block2",
  "objc2",
@@ -4747,9 +4747,9 @@ dependencies = [
 
 [[package]]
 name = "rightkit-credentials"
-version = "0.5.18"
+version = "0.5.19"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e4785c9cf1fe3187b6defcbacba2e5ba1b024b2daed39c0f59ec7e8fe8d9bc5b"
+checksum = "da8da6bf752855acdd29e1e4a163cfd410a6f9673e7a5002064b42db96fd0a5b"
 dependencies = [
  "getrandom 0.4.3",
  "rightkit-child-process",
@@ -4775,9 +4775,9 @@ dependencies = [
 
 [[package]]
 name = "rightkit-daemon"
-version = "0.9.16"
+version = "0.9.18"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "dfffc63e0a8cfd24a1e958bb0ba9927a2af04205630fc68835719bf1f4b21c0a"
+checksum = "01857d1d67f6d3d7d93a5e9b1d6b371b87c242fa47797071748ea8a8560440b2"
 dependencies = [
  "rightkit-app-cli",
  "rightkit-child-process",
@@ -4795,9 +4795,9 @@ dependencies = [
 
 [[package]]
 name = "rightkit-daemon-lan"
-version = "0.1.0"
+version = "0.1.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "dae81787b43b56c10603c5d689936e636b33f46e89f13c7ab18afefa5048c7f2"
+checksum = "6f22643c7d5d9dc8ddd35cdca54ae56c17058adff9641e5da468fa0fd9722ac8"
 dependencies = [
  "core-foundation 0.10.1",
  "getrandom 0.4.3",
@@ -5166,9 +5166,9 @@ dependencies = [
 
 [[package]]
 name = "rightkit-sys"
-version = "0.1.1"
+version = "0.1.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a1ba6011d9522dc8405f011196ae9c1f8a0d78b694d7ab5ccdf4387243fa9982"
+checksum = "891b5487c93125c586c37d135495d2894b503962fd10725b184f57732ccccccb"
 dependencies = [
  "libc",
  "windows 0.62.2",
@@ -5181,10 +5181,26 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1442fa5a31abc638231b952b77c808f9cf77ddd402fdc4131d82d853bb9595af"
 
 [[package]]
-name = "rightkit-tauri-shell"
-version = "0.10.0"
+name = "rightkit-tauri-daemon-bridge"
+version = "0.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a6e8eb4c9645c4dec51713e8a225e2cf8cac813be01786b573479ee7f701bed1"
+checksum = "9816b75fdbad0f9ee9525f912ccde731979c4b91ab791da8ed0c1f5762fec0c4"
+dependencies = [
+ "rightkit-child-process",
+ "rightkit-credentials",
+ "rightkit-daemon",
+ "rightkit-license",
+ "serde",
+ "serde_json",
+ "tauri",
+ "tokio",
+]
+
+[[package]]
+name = "rightkit-tauri-shell"
+version = "0.10.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "8fb35044e22f3095792235bc3e936f5266b27719fdbea2c2ee825f55b138b2b4"
 dependencies = [
  "block2",
  "libc",
@@ -5208,15 +5224,29 @@ dependencies = [
  "rightkit-notifications",
  "rightkit-presence",
  "rightkit-signal",
+ "rightkit-tauri-daemon-bridge",
+ "rightkit-tauri-updater",
  "serde",
  "serde_json",
  "sha2 0.11.1",
  "tauri",
- "tauri-plugin-updater",
  "tokio",
  "webview2-com",
  "windows 0.62.2",
  "windows-sys 0.61.2",
+]
+
+[[package]]
+name = "rightkit-tauri-updater"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "69ef146d3c569bbe2157c3a7ed3c9f6da13869c83bfc7c6c7ddf754bf005b66e"
+dependencies = [
+ "serde",
+ "serde_json",
+ "tauri",
+ "tauri-plugin-updater",
+ "tokio",
 ]
 
 [[package]]
