@@ -32,11 +32,22 @@ func TestMain(m *testing.M) {
 	refuse(err)
 	evidence, err := streamapp.Folder("STREAM_QA_EVIDENCE")
 	refuse(err)
-	// The dev entry isolates itself (its own profile), so the runner adds no isolation of its own.
+	owner, err := streamapp.OwnerDocuments()
+	refuse(err)
+	// The private suite folder is the session's scratch root: the runner proves the owner's documents unchanged over it.
+	temp, err := os.MkdirTemp("", "stream-qa-suite-")
+	refuse(err)
+	root, err := filepath.EvalSymlinks(temp)
+	refuse(err)
 	suite = rightctl.NewSuite(rightctl.Config{
-		App: "stream", RightCtl: ctl, AppExe: exe, EvidenceRoot: evidence, Window: "main",
+		App: "stream", RightCtl: ctl, AppExe: exe, EvidenceRoot: evidence, Window: "main", SuiteRoot: root,
+		Isolation: &rightctl.Isolation{OwnerRoots: owner, ScratchRoots: []string{root}},
 	})
-	os.Exit(suite.Run(m))
+	code := suite.Run(m)
+	if code == 0 {
+		refuse(os.RemoveAll(root))
+	}
+	os.Exit(code)
 }
 
 func refuse(err error) {

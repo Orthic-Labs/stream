@@ -72,3 +72,17 @@ func DataFolder() (string, error) {
 	}
 	return filepath.Join(filepath.Dir(suite.Root()), "stream-test", "data"), nil
 }
+
+// OwnerDocuments are the installed app's own documents. A session compares them before and after; it never opens them.
+func OwnerDocuments() ([]string, error) {
+	suite, err := daemon.PerUserDefault()
+	if err != nil {
+		return nil, err
+	}
+	data := filepath.Join(filepath.Dir(suite.Root()), "stream", "data")
+	var documents []string
+	for _, name := range []string{"settings.json", "legal-receipt.json", "library.db"} {
+		documents = append(documents, filepath.Join(data, name))
+	}
+	return documents, nil
+}
