@@ -106,13 +106,13 @@ fn cold_create_options() -> CreateOptions {
     }
 }
 
-/// Content area before the renderer reports its first `set_content_rect` (full width under the 52 px title bar).
+/// Content area before the renderer reports its first `set_content_rect` (full width under the 40 px title bar).
 fn default_content_rect(window_w: f64, window_h: f64) -> Rect {
     Rect {
         x: 0.0,
-        y: 52.0,
+        y: 40.0,
         width: window_w,
-        height: (window_h - 52.0).max(1.0),
+        height: (window_h - 40.0).max(1.0),
     }
 }
 
@@ -904,9 +904,9 @@ mod tests {
             default_content_rect(1280.0, 800.0),
             Rect {
                 x: 0.0,
-                y: 52.0,
+                y: 40.0,
                 width: 1280.0,
-                height: 748.0,
+                height: 760.0,
             }
         );
     }

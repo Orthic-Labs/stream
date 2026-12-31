@@ -4,7 +4,6 @@
 /* One look, dark (docs/design/DESIGN.md). The shell's own parts take the same colours through its --rk- variables. */
 :root {
   color-scheme: dark;
-  --rk-titlebar-height: 52px;
   --rk-font-body: "Inter Variable", system-ui, sans-serif;
   --pr-serif: "Instrument Serif", Georgia, serif;
   --pr-bg: #0a0908;
