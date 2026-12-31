@@ -18,7 +18,7 @@ stream = { path = "../../src-tauri", features = ["test-profile"] }
 stream-engine = { path = "../engine" }
 stream-protocol = { path = "../protocol" }
 rightkit-qa-host = { version = "=0.4.4", features = ["multiwebview"] }
-rightkit-tauri-shell = { version = "=0.10.5", default-features = false }
+rightkit-tauri-shell = { version = "=0.10.8", default-features = false }
 # Empties the test profile before a fresh session.
 rightkit-fs = "=0.5.9"
 # Serves the built frontend from `dist`, matching the shipped app's feature set with zero drift.
