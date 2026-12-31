@@ -28,8 +28,17 @@ pub fn data_folder() -> Result<PathBuf, String> {
 /// Hold the shipped app's single-instance claim until the guard is dropped.
 pub fn hold_single_instance() -> Result<SingleInstanceGuard, String> {
     hold_with_options(
-        "stream",
-        ClaimOptions::with_legacy("com.orthiclabs.stream").holding_legacy(),
+        stream_protocol::PROFILE,
+        claim_options(),
         "Stream is running",
     )
+}
+
+/// A test profile claims nothing of the installed app.
+fn claim_options() -> ClaimOptions {
+    if cfg!(feature = "test-profile") {
+        ClaimOptions::default()
+    } else {
+        ClaimOptions::with_legacy("com.orthiclabs.stream").holding_legacy()
+    }
 }

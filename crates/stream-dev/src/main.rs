@@ -2,13 +2,11 @@
 
 use std::path::{Path, PathBuf};
 
-use rightkit_qa_host::app_data::{created, webview_root};
-use rightkit_qa_host::{run_session, OwnerSession, QaApp};
-use rightkit_tauri_shell::SingleInstanceGuard;
+use rightkit_fs::{remove_tree, RemoveOptions};
+use rightkit_qa_host::app_data::webview_root;
+use rightkit_qa_host::{isolated, OwnerSession};
 use stream::startup::{self, Builder, Presentation, StartupExtension};
 use stream_engine::Keys;
-
-const BUNDLE_ID: &str = "com.orthiclabs.stream";
 
 /// `stream-dev --qa-engine <folder> [engine words]`: the engine's command line on a tester's scratch folder, with no key
 /// store. It is the engine journey's private entry and never opens the owner's data or keys.
@@ -57,68 +55,13 @@ fn engine(args: &[String]) {
     );
 }
 
-struct StreamApp;
-
-fn data_folder() -> PathBuf {
-    startup::data_folder().unwrap_or_else(|error| {
-        eprintln!("stream-dev: {error}");
-        std::process::exit(3);
-    })
-}
-
-impl QaApp for StreamApp {
-    const NAME: &'static str = "Stream";
-    const LIVE_PROGRAM: &'static str = "stream";
-    const DEV_PROGRAM: &'static str = "stream-dev";
-    const HELPERS: &'static [&'static str] = &["stream-engine", "stream-server"];
-    type Instance = SingleInstanceGuard;
-
-    fn use_production_data() {
-        let _ = data_folder();
-    }
-
-    /// Stream's own app folder (`<suite>/stream`, containing `data/`, profiles, settings,
-    /// legal receipt, shell state, logs, and stream cache) plus the platform WebView storage
-    /// (`%LOCALAPPDATA%\com.orthiclabs.stream` on Windows, `~/Library/WebKit/com.orthiclabs.stream`
-    /// on macOS). Missing folders are created first so a clean machine is also undone on restore.
-    fn data_roots() -> Vec<PathBuf> {
-        let data = data_folder();
-        let web = webview_root(BUNDLE_ID).unwrap_or_else(|error| {
-            eprintln!("stream-dev: {error}");
-            std::process::exit(3);
-        });
-        created(vec![data, web]).unwrap_or_else(|error| {
-            eprintln!("stream-dev: {error}");
-            std::process::exit(3);
-        })
-    }
-
-    fn recovery_folder() -> PathBuf {
-        data_folder().with_file_name("stream.qa-recovery")
-    }
-
-    fn data_key() -> Result<String, String> {
-        Ok(String::new())
-    }
-
-    /// Constant sentinel so session copies are cleaned up after verified restore rather than
-    /// accumulating beside the owner's data.
-    fn newest_work(_root: &Path) -> Option<i64> {
-        Some(0)
-    }
-
-    fn hold_single_instance() -> Result<SingleInstanceGuard, String> {
-        startup::hold_single_instance()
-    }
-}
-
 struct DevEntry {
     session: OwnerSession,
 }
 
 impl StartupExtension for DevEntry {
     fn attach(&self, builder: Builder) -> Builder {
-        rightkit_qa_host::builder::<tauri::Wry>("stream").attach(builder)
+        rightkit_qa_host::builder::<tauri::Wry>("stream").attach_in_owner_session(builder)
     }
 
     fn presentation(&self) -> Option<Presentation> {
@@ -129,19 +72,62 @@ impl StartupExtension for DevEntry {
     }
 }
 
+/// Empty the test profile, so a session starts as a first run: its app folder and its web storage. A folder that is not
+/// named for the test profile is never touched.
+fn fresh_profile() -> Result<(), String> {
+    let folders = [
+        startup::data_folder()?,
+        webview_root(stream_protocol::CREDENTIAL_NAMESPACE)?,
+    ];
+    let names = [
+        stream_protocol::PROFILE,
+        stream_protocol::CREDENTIAL_NAMESPACE,
+    ];
+    for (folder, name) in folders.iter().zip(names) {
+        if folder.file_name().and_then(|n| n.to_str()) != Some(name) || !name.ends_with("test") {
+            return Err(format!("{} is not the test profile", folder.display()));
+        }
+        if !folder.is_dir() {
+            continue;
+        }
+        let inside = RemoveOptions::new().contents_only(true);
+        let removed = remove_tree(folder, &inside).map_err(|error| error.to_string())?;
+        if removed.retained > 0 {
+            return Err(format!("{} could not be emptied", folder.display()));
+        }
+    }
+    Ok(())
+}
+
 fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();
     if args.first().map(String::as_str) == Some(ENGINE_FLAG) {
         engine(&args);
         return;
     }
-    run_session::<StreamApp, ()>(
-        || Ok(()),
-        |session| {
-            if let Err(error) = startup::start(&DevEntry { session }) {
-                eprintln!("stream-dev: {error}");
-                std::process::exit(1);
-            }
-        },
-    );
+    if let Some(answer) = isolated::restore_answer(args.iter().cloned()) {
+        println!("{answer}");
+        return;
+    }
+    let args: Vec<&str> = args.iter().map(String::as_str).collect();
+    let fresh = match args.as_slice() {
+        ["--qa-restart"] => {
+            println!(r#"{{"restart":true}}"#);
+            return;
+        }
+        ["--qa-session"] => true,
+        ["--qa-session-again"] => false,
+        _ => isolated::or_exit(
+            "stream-dev",
+            Err("only `right-ctl qa open` starts this program".to_string()),
+        ),
+    };
+    let session = isolated::admit_or_exit("stream-dev");
+    if fresh {
+        isolated::or_exit("stream-dev", fresh_profile());
+    }
+    if let Err(error) = startup::start(&DevEntry { session }) {
+        eprintln!("stream-dev: {error}");
+        std::process::exit(1);
+    }
 }

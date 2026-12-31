@@ -245,6 +245,17 @@ pub fn run() -> Result<(), Box<dyn std::error::Error>> {
     startup::start(&startup::NoExtension)
 }
 
+/// The app's configuration. A test profile has its own identifier, which names its web storage and app folders.
+fn context() -> tauri::Context {
+    #[allow(unused_mut)]
+    let mut context = tauri::generate_context!();
+    #[cfg(feature = "test-profile")]
+    {
+        context.config_mut().identifier = CREDENTIAL_NAMESPACE.into();
+    }
+    context
+}
+
 pub(crate) fn run_with(
     extension: &dyn startup::StartupExtension,
 ) -> Result<(), Box<dyn std::error::Error>> {
@@ -264,7 +275,7 @@ pub(crate) fn run_with(
     // The shell plugin goes first so single-instance arbitration runs before any other plugin works.
     // The shell without its page-wide JS hardening and navigation policy, which main_guard applies
     // to the app's own page only (embedded service pages have their own origin policy).
-    let shell_config = window::hooks(Shell::builder("stream"))
+    let shell_config = window::hooks(Shell::builder(stream_protocol::PROFILE))
         .app_name("Stream")
         .frameless(true)
         .close_to_tray(true)
@@ -394,7 +405,7 @@ pub(crate) fn run_with(
             updates::update_status,
             updates::set_update_checks,
         ])
-        .build(tauri::generate_context!())?
+        .build(context())?
         .run(|app, event| {
             #[cfg(target_os = "macos")]
             if let tauri::RunEvent::Reopen {

@@ -47,24 +47,21 @@ func read(t *testing.T, parts ...string) string {
 }
 
 // J-003: a first run links the licence and the notices, asks nothing to be accepted, keeps the setup progress in the
-// settings document and is not shown again. A session starts from the owner's data and cannot be made to look like a new
-// install, so where setup is already done only its persistence is checked and the journey ends as BLOCKED, never passed.
+// settings document and is not shown again. Every session starts on an emptied test profile, so it is a new install.
 func TestFirstRun(t *testing.T) {
 	s := open(t, "J-003")
 	started(s)
-	fresh := s.Count(setup) > 0 || s.Count(acceptStep) > 0
-	if fresh {
-		checkNoticeStep(t, s)
+	if s.Count(setup) == 0 && s.Count(acceptStep) == 0 {
+		t.Fatal("an emptied test profile did not show the first run")
 	}
+	checkNoticeStep(t, s)
 	mainView(t, s)
-	if fresh {
-		receipt := read(t, "legal-receipt.json")
-		if strings.Contains(receipt, "individual") || strings.Contains(receipt, "enterprise") {
-			t.Fatal("legal-receipt.json records an acceptance nobody was asked for")
-		}
+	receipt := read(t, "legal-receipt.json")
+	if strings.Contains(receipt, "individual") || strings.Contains(receipt, "enterprise") {
+		t.Fatal("legal-receipt.json records an acceptance nobody was asked for")
 	}
 	settings := read(t, "settings.json")
-	if !strings.Contains(settings, "onboarding.state") || fresh && !strings.Contains(settings, `"notice"`) {
+	if !strings.Contains(settings, "onboarding.state") || !strings.Contains(settings, `"notice"`) {
 		t.Fatal("settings.json does not hold the onboarding progress")
 	}
 	s.Restart()
@@ -72,8 +69,4 @@ func TestFirstRun(t *testing.T) {
 	s.See(home)
 	s.None(acceptStep, "an accept step is shown after the restart")
 	s.None(setup, "the first-run notices are shown again on relaunch")
-	if !fresh {
-		journeys.Block(t, streamapp.Arm,
-			"the first run was not observed: this data has completed setup (its persistence held over a restart)")
-	}
 }

@@ -159,7 +159,7 @@ Acceptance. Journeys (file 04 section 7, RK04 to RK08) cover what a runner can d
 - [ ] Page fullscreen fills the screen; Escape restores the chrome.
 - [ ] Whole-tree memory with one service playing is about one browser tab; after everything is closed it returns near idle.
 
-The QA snapshot (`[snapshot]` in `rightkit-qa.toml`) must cover the web view profile folders, or a journey can cost you your sign-ins.
+Journeys use the test profile (OD-54), so no run touches your sign-ins.
 
 ## 6. M2 — Stremio home
 
