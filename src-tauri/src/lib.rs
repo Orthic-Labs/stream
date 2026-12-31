@@ -247,12 +247,17 @@ pub fn run() -> Result<(), Box<dyn std::error::Error>> {
 
 /// The app's configuration. A test profile has its own identifier, which names its web storage and app folders.
 fn context() -> tauri::Context {
-    #[allow(unused_mut)]
-    let mut context = tauri::generate_context!();
-    #[cfg(feature = "test-profile")]
-    {
-        context.config_mut().identifier = CREDENTIAL_NAMESPACE.into();
-    }
+    with_profile(tauri::generate_context!())
+}
+
+#[cfg(feature = "test-profile")]
+fn with_profile(mut context: tauri::Context) -> tauri::Context {
+    context.config_mut().identifier = CREDENTIAL_NAMESPACE.into();
+    context
+}
+
+#[cfg(not(feature = "test-profile"))]
+fn with_profile(context: tauri::Context) -> tauri::Context {
     context
 }
 
