@@ -6067,6 +6067,7 @@ dependencies = [
 name = "stream-dev"
 version = "0.0.0"
 dependencies = [
+ "rightkit-fs",
  "rightkit-qa-host",
  "rightkit-tauri-shell",
  "stream",
