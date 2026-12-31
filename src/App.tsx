@@ -112,7 +112,7 @@ export default function App() {
   const sources = useMemo(() => sourcesOf(shown), [shown]);
   const stateOf = (id: string) => hubState?.services.find((s) => s.id === id);
 
-  // Service HTML5 fullscreen hides the 52 px title bar so video fills 100% of the display edge to edge.
+  // Service HTML5 fullscreen hides the 40 px title bar so video fills 100% of the display edge to edge.
   useEffect(() => {
     if (!serviceFull || route.kind !== "service") return;
     document.documentElement.classList.add("pr-full");
