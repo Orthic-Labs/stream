@@ -4619,9 +4619,9 @@ dependencies = [
 
 [[package]]
 name = "rightkit-agent-tools"
-version = "0.5.3"
+version = "0.5.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9f1d30fb6752518ca9c4de05d025405a227d86268d98ddfcc59305070ac1ef4f"
+checksum = "c793703cf8cfe6794406f155bc5d1ad7bfc2d8eaca094eaeed0ee9bbb02f2814"
 dependencies = [
  "getrandom 0.4.3",
  "object",
