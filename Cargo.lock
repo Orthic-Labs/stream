@@ -4896,9 +4896,9 @@ checksum = "4a94424509179e95b5bcca52fdc664d5ca57146e446d858d116f6200a98fde88"
 
 [[package]]
 name = "rightkit-fs"
-version = "0.5.9"
+version = "0.5.10"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d29b7b365f2a4d0628f9aba1b541425173650f6ba2f3f4ef2327d44c21adf214"
+checksum = "9af620a025f250e7218cea104dfc959676cdc0b75c508422721c6232d67ba0dc"
 dependencies = [
  "libc",
  "serde",
@@ -5140,9 +5140,9 @@ dependencies = [
 
 [[package]]
 name = "rightkit-roots"
-version = "0.3.6"
+version = "0.3.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ff27e009244ffc5a81830925d3ee761facbf1176f9f3edf6a62dc4e85b9fbdab"
+checksum = "f9540d21e750e1c5bd6d9dbb00318a0f687bb98c8d988d8daa210288ca863e0d"
 dependencies = [
  "getrandom 0.4.3",
  "rightkit-fs",
