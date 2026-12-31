@@ -13,7 +13,7 @@ Nothing in this revision was compiled or run.
 5. **Reuse before adding.** CutRight, GenRight and ScrapeRight already put a player, a playback owner, an engine framework and a verified-binary pattern into RightKit (file 05 section 4.1). Extend those. Add a crate only for a capability no owner has.
 6. **Mandatory set from the first commit**, exact published pins, no path, git, link, workspace or vendored copies.
 7. **One gate.** `rightkit-gate --to check|compile|package`, Class A first on the exact commit, the RustRight broker on the Mac and the Dell. No bare `cargo`, no `tauri dev`, no `tauri build`. His request approves every build and retry it needs; report a failure, fix it and continue (OD-45).
-8. **Tests are journeys** on the installed package, on real data, under snapshot and restore. A test sits at the lowest layer that reproduces the bug (OD-44); no mocks, no seeded data, no test-mode feature.
+8. **Tests are journeys** on the installed package, on a separate test profile with made-up data and disposable accounts, never the live profile (OD-54). A copy of real data only when the owner asks for that run, with a verified restore. A test sits at the lowest layer that reproduces the bug (OD-44); no mocks, no test-mode feature.
 9. **DevTools are denied in every build.**
 10. One module touches the unstable multi-webview API (G1, in `rightkit-tauri-shell`). One module talks to mpv (G4). React never holds business state. Tauri stays on one pinned graph for the suite.
 

@@ -169,7 +169,7 @@ A milestone is not finished while one of its tests is unrun, unless you have wri
 
 ## 7. RightKit journeys
 
-Planned, not run. They add to sections 1 to 5; they do not replace them. A journey runs on the installed package on real data under snapshot and restore. Rows that need your eyes, ears or accounts stay owner-observed (file 02).
+Planned, not run. They add to sections 1 to 5; they do not replace them. A journey runs on the installed package on a separate test profile with made-up data and disposable accounts, never the live profile (OD-54); real data only when the owner asks for that run, with a verified restore. Rows that need your eyes, ears or accounts stay owner-observed (file 02).
 
 | ID | Milestone | Journey | Evidence |
 |---|---|---|---|
