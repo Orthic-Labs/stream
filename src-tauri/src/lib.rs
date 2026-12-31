@@ -310,7 +310,7 @@ pub(crate) fn run_with(
         .setup(move |app| {
             rightkit_tauri_shell::startup_extension::apply_hidden_session(app);
             // Only a window already on screen: maximizing a hidden one would show it.
-            if let Some(main) = app.get_webview_window("main") {
+            if let Some(main) = app.get_window("main") {
                 if main.is_visible()? {
                     main.maximize()?;
                 }
