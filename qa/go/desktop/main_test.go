@@ -1,4 +1,5 @@
-// Stream's desktop journeys: the private stream-dev entry, hidden, on a session's copy of the owner's real data, which
+// Stream's desktop journeys: the private stream-dev entry, hidden. Until that entry has its own test
+// profile (OD-54), a run uses a session's copy of the owner's real data, only when he asks for it, which
 // RightKit puts back when the session closes. Each journey is its own batch. See journeys.toml.
 package desktop
 
@@ -31,7 +32,7 @@ func TestMain(m *testing.M) {
 	refuse(err)
 	evidence, err := streamapp.Folder("STREAM_QA_EVIDENCE")
 	refuse(err)
-	// No Isolation: the session is the real app on real data, so a close without a verified restore fails the run.
+	// No Isolation yet (OD-54 wants a test profile): the session is the real app on real data, so a close without a verified restore fails the run.
 	suite = rightctl.NewSuite(rightctl.Config{
 		App: "stream", RightCtl: ctl, AppExe: exe, EvidenceRoot: evidence, Window: "main",
 	})

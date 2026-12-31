@@ -1,7 +1,9 @@
 # Stream's journeys (RightKit docs/RUNNING-JOURNEYS.md). `qa-journeys check --root .` validates this file.
 #
 # J-001 runs the engine through the private stream-dev entry on a scratch folder. Every other journey drives stream-dev,
-# hidden, on a session's copy of the owner's real data, which RightKit puts back when the session closes: it refuses to
+# hidden. The rule (orthic OD-54) is a separate test profile with made-up data and disposable accounts, never the live
+# profile. The dev entry has no profile of its own yet: until it does, a run uses a session's copy of the owner's real
+# data, only when he asks for that run, and RightKit puts it back when the session closes: it refuses to
 # open while the installed Stream runs. Each has its own batch, so nothing one changes reaches the next.
 # Effects no restore undoes: J-004, J-005, J-007 and J-011 open service pages with the owner's sign-ins, and J-007
 # downloads a torrent from peers. J-007, J-009 and J-010 end as BLOCKED when a Stremio account is signed in.
