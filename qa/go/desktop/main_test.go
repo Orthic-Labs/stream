@@ -1,6 +1,6 @@
-// Stream's desktop journeys: the private stream-dev entry, hidden. Until that entry has its own test
-// profile (OD-54), a run uses a session's copy of the owner's real data, only when he asks for it, which
-// RightKit puts back when the session closes. Each journey is its own batch. See journeys.toml.
+// Stream's desktop journeys: the private stream-dev entry, hidden, on its own test profile (orthic OD-54). It starts
+// each session as a first run and never opens the installed app's data or keys. Each journey is its own batch. See
+// journeys.toml.
 package desktop
 
 import (
@@ -32,11 +32,22 @@ func TestMain(m *testing.M) {
 	refuse(err)
 	evidence, err := streamapp.Folder("STREAM_QA_EVIDENCE")
 	refuse(err)
-	// No Isolation yet (OD-54 wants a test profile): the session is the real app on real data, so a close without a verified restore fails the run.
+	owner, err := streamapp.OwnerDocuments()
+	refuse(err)
+	// The private suite folder is the session's scratch root: the runner proves the owner's documents unchanged over it.
+	temp, err := os.MkdirTemp("", "stream-qa-suite-")
+	refuse(err)
+	root, err := filepath.EvalSymlinks(temp)
+	refuse(err)
 	suite = rightctl.NewSuite(rightctl.Config{
-		App: "stream", RightCtl: ctl, AppExe: exe, EvidenceRoot: evidence, Window: "main",
+		App: "stream", RightCtl: ctl, AppExe: exe, EvidenceRoot: evidence, Window: "main", SuiteRoot: root,
+		Isolation: &rightctl.Isolation{OwnerRoots: owner, ScratchRoots: []string{root}},
 	})
-	os.Exit(suite.Run(m))
+	code := suite.Run(m)
+	if code == 0 {
+		refuse(os.RemoveAll(root))
+	}
+	os.Exit(code)
 }
 
 func refuse(err error) {
@@ -57,8 +68,8 @@ const (
 	homePoster  = home + ` .pr-section [data-testid="poster"]`
 )
 
-// open is the journey's session. At its end the app is started again and taken back to Home, which is the baseline: the
-// owner's data itself is put back when the session closes.
+// open is the journey's session. At its end the app is started again and taken back to Home, which is the baseline; the
+// next session empties the test profile.
 func open(t *testing.T, id string) *rightctl.Session {
 	t.Helper()
 	journeys.Gate(t, streamapp.Arm, "the private tester was not asked for")

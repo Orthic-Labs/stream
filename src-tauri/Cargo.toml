@@ -38,7 +38,7 @@ tauri-plugin-updater = "=2.14.1"
 # M1 window host: rightkit-tauri-shell hosts the window (hardened webview, window state, single instance, watchdog). `logs`
 # registers the renderer log commands @rightkit/logs invokes (M15); `license` (with `host-services`) registers the settings,
 # legal-receipt and licence commands under one caller policy (src/services.rs). Its default `wv2-0_39` matches Tauri 2.12.
-rightkit-tauri-shell = { version = "=0.10.5", features = ["logs", "license", "crash", "background-update"] }
+rightkit-tauri-shell = { version = "=0.10.9", features = ["logs", "license", "crash", "background-update"] }
 # M1 device identity (rightkit-device `credentials` keeps it in the OS credential store, M11).
 rightkit-device = { version = "=0.5.4", features = ["credentials"] }
 rightkit-credentials = "=0.5.20"
@@ -47,7 +47,7 @@ rightkit-job-queue = { version = "=0.6.9", default-features = false, features = 
 rightkit-child-process = "=0.5.24"
 # M6 the release-or-test decision (rightkit_roots::mode) is reached through stream-protocol; M8 safe file writes likewise.
 rightkit-daemon = "=0.9.19"
-rightkit-fs = { version = "=0.5.9", features = ["fs"] }
+rightkit-fs = { version = "=0.5.10", features = ["fs"] }
 # M16 crash reporting: the window host installs the process hook first thing.
 rightkit-crash = { version = "=0.4.7", default-features = false, features = ["window-errors"] }
 # M15 logging (the shell's `logs` feature brings it in; declared so the owner is visible here).
@@ -81,6 +81,8 @@ plist = "1"
 default = []
 # Tauri's embedded-frontend mode (`tauri build` selects it). A QA UI build names it too: a hidden run has no dev server.
 custom-protocol = ["tauri/custom-protocol"]
+# The private test entry only (`crates/stream-dev`): see `stream_protocol::PROFILE`.
+test-profile = ["stream-protocol/test-profile"]
 
 [dev-dependencies]
 tauri = { version = "2", features = ["test"] }

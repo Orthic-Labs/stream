@@ -63,12 +63,26 @@ func DevEntry() (string, error) {
 	return path, PrivateExecutable(path)
 }
 
-// DataFolder is the app's data folder, `<per-user base>/Orthic Labs/stream/data`. During a session it holds the
-// session's copy of the owner's data. A journey only reads it.
+// DataFolder is the data folder of the test profile, `<per-user base>/Orthic Labs/stream-test/data` (orthic OD-54). The
+// installed app's folder is never read. A journey only reads it.
 func DataFolder() (string, error) {
 	suite, err := daemon.PerUserDefault()
 	if err != nil {
 		return "", err
 	}
-	return filepath.Join(filepath.Dir(suite.Root()), "stream", "data"), nil
+	return filepath.Join(filepath.Dir(suite.Root()), "stream-test", "data"), nil
+}
+
+// OwnerDocuments are the installed app's own documents. A session compares them before and after; it never opens them.
+func OwnerDocuments() ([]string, error) {
+	suite, err := daemon.PerUserDefault()
+	if err != nil {
+		return nil, err
+	}
+	data := filepath.Join(filepath.Dir(suite.Root()), "stream", "data")
+	var documents []string
+	for _, name := range []string{"settings.json", "legal-receipt.json", "library.db"} {
+		documents = append(documents, filepath.Join(data, name))
+	}
+	return documents, nil
 }

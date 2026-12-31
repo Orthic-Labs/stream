@@ -60,16 +60,33 @@ pub mod methods {
     pub const TMDB_SET: &str = "tmdb.set";
 }
 
+// The `test-profile` feature is the private test entry's copy of the app (orthic OD-54): its own folder, keys, instance
+// name and web storage, and nothing carried over from the owner's installs. The shipped binary refuses to build with it.
+
+/// The app's name for its data folder and its single instance.
+pub const PROFILE: &str = if cfg!(feature = "test-profile") {
+    "stream-test"
+} else {
+    "stream"
+};
 /// The OS credential-store namespace: the bundle identifier (`tauri.conf.json` `identifier`). Frozen per app.
-pub const CREDENTIAL_NAMESPACE: &str = "com.orthiclabs.stream";
+pub const CREDENTIAL_NAMESPACE: &str = if cfg!(feature = "test-profile") {
+    "com.orthiclabs.stream.test"
+} else {
+    "com.orthiclabs.stream"
+};
 /// Legacy credential namespace from pre-rename builds, read once during migration.
-pub const LEGACY_CREDENTIAL_NAMESPACE: &str = "com.orthiclabs.playright";
+pub const LEGACY_CREDENTIAL_NAMESPACE: &str = if cfg!(feature = "test-profile") {
+    "com.orthiclabs.playright.test"
+} else {
+    "com.orthiclabs.playright"
+};
 /// All OS credential account keys migrated once from `com.orthiclabs.playright` to `com.orthiclabs.stream`.
 pub const LEGACY_CREDENTIAL_ACCOUNTS: &[&str] = &["device-id", "tmdb-api-key", "stremio-account"];
 /// Legacy folder name under `Orthic Labs` from pre-rename builds, migrated once via `rightkit-roots`.
 pub const LEGACY_APP_DIR: &str = "playright";
 /// This app's identity for `rightkit_roots::mode`: the binding key and the folder name under the suite.
-pub const APP: AppId = AppId::new("stream");
+pub const APP: AppId = AppId::new(PROFILE);
 
 const MIGRATIONS_DIR: &str = "migrations";
 const CREDENTIALS_DONE: &str = "credentials.done";
@@ -178,6 +195,10 @@ fn migrate_legacy_root_with_claim(
 
 fn ensure_migrated_once(roots: &AppRoots) -> Result<(), String> {
     static DONE: OnceLock<Result<(), String>> = OnceLock::new();
+    // The old install's data is the owner's: a test profile starts without it.
+    if cfg!(feature = "test-profile") {
+        return Ok(());
+    }
     DONE.get_or_init(|| {
         let legacy = roots.app_dir.with_file_name(LEGACY_APP_DIR);
         migrate_legacy_root(roots, &legacy).map(|_| ())

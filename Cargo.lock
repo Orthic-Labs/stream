@@ -4619,9 +4619,9 @@ dependencies = [
 
 [[package]]
 name = "rightkit-agent-tools"
-version = "0.5.3"
+version = "0.5.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9f1d30fb6752518ca9c4de05d025405a227d86268d98ddfcc59305070ac1ef4f"
+checksum = "c793703cf8cfe6794406f155bc5d1ad7bfc2d8eaca094eaeed0ee9bbb02f2814"
 dependencies = [
  "getrandom 0.4.3",
  "object",
@@ -4896,9 +4896,9 @@ checksum = "4a94424509179e95b5bcca52fdc664d5ca57146e446d858d116f6200a98fde88"
 
 [[package]]
 name = "rightkit-fs"
-version = "0.5.9"
+version = "0.5.10"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d29b7b365f2a4d0628f9aba1b541425173650f6ba2f3f4ef2327d44c21adf214"
+checksum = "9af620a025f250e7218cea104dfc959676cdc0b75c508422721c6232d67ba0dc"
 dependencies = [
  "libc",
  "serde",
@@ -5110,9 +5110,9 @@ dependencies = [
 
 [[package]]
 name = "rightkit-qa-host"
-version = "0.4.4"
+version = "0.4.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4838d2aff1705bc2e684558bccdc8fea07ae5cad8ccb532aa0d26c85776c939e"
+checksum = "44c95caeb2c33b6551d24100c7f984e185c64852c722148c938f4d93dab3db7e"
 dependencies = [
  "blake3",
  "cairo-rs",
@@ -5140,9 +5140,9 @@ dependencies = [
 
 [[package]]
 name = "rightkit-roots"
-version = "0.3.6"
+version = "0.3.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ff27e009244ffc5a81830925d3ee761facbf1176f9f3edf6a62dc4e85b9fbdab"
+checksum = "f9540d21e750e1c5bd6d9dbb00318a0f687bb98c8d988d8daa210288ca863e0d"
 dependencies = [
  "getrandom 0.4.3",
  "rightkit-fs",
@@ -5237,9 +5237,9 @@ dependencies = [
 
 [[package]]
 name = "rightkit-tauri-shell"
-version = "0.10.5"
+version = "0.10.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0b482f3fcf4179c94b39127e2912f2479aef6a66952c24c7c7b9a519adeb349a"
+checksum = "e01e20ff4e82f99396b46caf67c001b885c7eaca949f3f4967f3036c8ca448c5"
 dependencies = [
  "block2",
  "libc",
@@ -6067,6 +6067,7 @@ dependencies = [
 name = "stream-dev"
 version = "0.0.0"
 dependencies = [
+ "rightkit-fs",
  "rightkit-qa-host",
  "rightkit-tauri-shell",
  "stream",
