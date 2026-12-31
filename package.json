@@ -34,7 +34,7 @@
     "@rightkit/react-shell": "0.9.6",
     "@rightkit/settings-ui": "0.9.3",
     "@rightkit/tauri": "0.4.10",
-    "@rightkit/tauri-shell": "0.1.7",
+    "@rightkit/tauri-shell": "0.1.8",
     "@rightkit/theme": "0.4.0",
     "@tauri-apps/api": "^2.13.0",
     "@tauri-apps/plugin-os": "2.4.0",

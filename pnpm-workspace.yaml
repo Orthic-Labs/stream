@@ -19,6 +19,6 @@ minimumReleaseAgeExclude:
   - '@rightkit/react-shell@0.9.5 || 0.9.6'
   - '@rightkit/settings-ui@0.9.1 || 0.9.3'
   - '@rightkit/tauri@0.4.9'
-  - '@rightkit/tauri-shell@0.1.6 || 0.1.7'
+  - '@rightkit/tauri-shell@0.1.6 || 0.1.7 || 0.1.8'
   - '@rightkit/theme@0.3.7'
   - '@rightkit/outdated@0.3.2'
