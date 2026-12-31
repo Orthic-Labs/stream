@@ -272,6 +272,8 @@ pub(crate) fn run_with(
         .state_dir(data_root.join("shell"))
         // A sign-in popup put back to a saved size while it is being made stops the app answering.
         .window_state_skip(services_hub::POPUP_PREFIX)
+        // Stream always opens maximized, so no size of the main window is kept: a mini one could come back.
+        .window_state_skip("main")
         .webview_idle_options(
             IdleOptions::default()
                 .suspend_after(Duration::from_secs(5))
@@ -307,6 +309,12 @@ pub(crate) fn run_with(
         .manage(media_session::MediaSession::default())
         .setup(move |app| {
             rightkit_tauri_shell::startup_extension::apply_hidden_session(app);
+            // Only a window already on screen: maximizing a hidden one would show it.
+            if let Some(main) = app.get_webview_window("main") {
+                if main.is_visible()? {
+                    main.maximize()?;
+                }
+            }
             // Settings, legal receipt and licence, under one caller policy (main window only). Installed before
             // the log commands, which then ask the same policy.
             services::host_services(&data_root, license)?.install(app.handle())?;

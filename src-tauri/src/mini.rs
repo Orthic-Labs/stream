@@ -6,7 +6,6 @@ use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::Mutex;
 
-use rightkit_tauri_shell::ShellState;
 use serde::{Deserialize, Serialize};
 use tauri::{AppHandle, Emitter, LogicalSize, Manager, PhysicalPosition, PhysicalSize};
 
@@ -251,10 +250,6 @@ impl Mini {
             if saved.maximized {
                 window.unmaximize().map_err(text)?;
             }
-            // The small size is passing: the shell must not remember it as the window's own.
-            if let Some(shell) = app.try_state::<ShellState>() {
-                shell.windows.hold(MAIN);
-            }
             window.set_min_size(Some(SMALLEST)).map_err(text)?;
             let place = self.place();
             window.set_size(place.size()).map_err(text)?;
@@ -293,9 +288,6 @@ impl Mini {
             window.set_position(saved.position).map_err(text)?;
             if saved.maximized {
                 window.maximize().map_err(text)?;
-            }
-            if let Some(shell) = app.try_state::<ShellState>() {
-                shell.windows.release(MAIN);
             }
         }
         self.on.store(on, Ordering::SeqCst);
