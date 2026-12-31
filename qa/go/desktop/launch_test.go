@@ -8,9 +8,6 @@ import (
 	"strings"
 	"testing"
 	"time"
-
-	"github.com/Orthic-Labs/stream/qa/internal/streamapp"
-	"github.com/bogusyogi/rightkit/qa/go/journeys"
 )
 
 // Home with blank posters is a picture of flat colour, about 240 KB; poster art makes it many times larger.
