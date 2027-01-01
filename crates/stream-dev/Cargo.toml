@@ -17,7 +17,7 @@ stream = { path = "../../src-tauri", features = ["test-profile"] }
 # The engine journey runs the engine's own command line on a scratch folder (`--qa-engine`).
 stream-engine = { path = "../engine" }
 stream-protocol = { path = "../protocol" }
-rightkit-qa-host = { version = "=0.4.8", features = ["multiwebview"] }
+rightkit-qa-host = { version = "=0.4.9", features = ["multiwebview"] }
 rightkit-tauri-shell = { version = "=0.10.13", default-features = false }
 # Empties the test profile before a fresh session.
 rightkit-fs = "=0.5.10"
