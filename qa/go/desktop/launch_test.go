@@ -10,8 +10,9 @@ import (
 	"time"
 )
 
-// Home with blank posters is a picture of flat colour, about 240 KB; poster art makes it many times larger.
-const homeWithArtBytes = 1_000_000
+// Home with blank posters is a picture of flat colour, about 240 KB; with poster art it is
+// over 900 KB on a Mac and 1.2 MB on Windows.
+const homeWithArtBytes = 600_000
 
 // J-002: the app launches hidden, passes the first-run notices when they are shown, and Home shows the Cinemeta rows its
 // engine fetched, with their art.
