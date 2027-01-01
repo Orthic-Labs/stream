@@ -135,15 +135,22 @@ func openFilm(s *rightctl.Session) {
 	s.One(sourceRow(torrentSource))
 }
 
+// quiet brings the volume to 0 with the player's own Mute button: a sent Home key moves no slider in a Mac web view.
+func quiet(s *rightctl.Session) {
+	s.Appears(volume, 30*time.Second)
+	if v, _ := s.Value(volume); v != "0" {
+		press(s, player+` [aria-label="Mute"]`)
+	}
+	s.WaitValue(volume, "0", 30*time.Second)
+}
+
 // silence plays the silent clip and brings the volume to 0.
 func silence(t *testing.T, s *rightctl.Session) {
 	t.Helper()
 	s.Click(sourceRow(silentSource))
 	s.See(player)
 	waitPast(t, s, 1, 5, 30*time.Second)
-	press(s, volume)
-	s.Key("home")
-	s.WaitValue(volume, "0", 30*time.Second)
+	quiet(s)
 }
 
 func label(s *rightctl.Session, selector, want string) {
@@ -317,8 +324,7 @@ func TestWatching(t *testing.T) {
 	}
 	source(silentSource)
 	waitPast(t, s, 2, 0, 30*time.Second)
-	press(s, volume)
-	s.Key("home")
+	quiet(s)
 	press(s, playerBack)
 	s.See(detail)
 
