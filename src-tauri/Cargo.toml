@@ -64,7 +64,7 @@ rightkit-media-services = "=0.3.2"
 rightkit-content-views = "=0.2.3"
 rightkit-mpv = { version = "=0.3.0", features = ["libmpv"] }
 rightkit-sysmem = "=0.1.1"
-rightkit-stream-server = { path = "../crates/rightkit-stream-server" }
+stream-server-core = { path = "../crates/rightkit-stream-server" }
 rightkit-now-playing = "=0.1.0"
 rightkit-power = "=0.2.1"
 rightkit-hotkeys = "=0.1.11"

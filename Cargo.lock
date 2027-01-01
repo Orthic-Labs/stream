@@ -5012,18 +5012,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "rightkit-media-library"
-version = "0.1.1"
-dependencies = [
- "rightkit-credentials",
- "rightkit-db",
- "rightkit-http",
- "serde_json",
- "tempfile",
- "url",
-]
-
-[[package]]
 name = "rightkit-media-services"
 version = "0.3.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -5167,38 +5155,6 @@ name = "rightkit-signal"
 version = "0.1.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "488ae331dfb66b73906b003479f70ba12502b44e2ec9190a0aff67feb71c5fe1"
-
-[[package]]
-name = "rightkit-stream-server"
-version = "0.1.2"
-dependencies = [
- "anyhow",
- "fs4",
- "librqbit",
- "rightkit-child-process",
- "rightkit-crypto",
- "rightkit-fs",
- "rightkit-http",
- "rightkit-sidecar",
- "serde_json",
- "tempfile",
- "tokio",
-]
-
-[[package]]
-name = "rightkit-stremio"
-version = "0.1.1"
-dependencies = [
- "http",
- "rightkit-credentials",
- "rightkit-crypto",
- "rightkit-fs",
- "rightkit-http",
- "serde",
- "serde_json",
- "tempfile",
- "url",
-]
 
 [[package]]
 name = "rightkit-sys"
@@ -6045,12 +6001,12 @@ dependencies = [
  "rightkit-mpv",
  "rightkit-now-playing",
  "rightkit-power",
- "rightkit-stream-server",
  "rightkit-sysmem",
  "rightkit-tauri-shell",
  "serde",
  "serde_json",
  "stream-protocol",
+ "stream-server-core",
  "tauri",
  "tauri-build",
  "tauri-plugin-os",
@@ -6085,13 +6041,25 @@ dependencies = [
  "rightkit-credentials",
  "rightkit-db",
  "rightkit-job-queue",
- "rightkit-media-library",
  "rightkit-sidecar",
- "rightkit-stremio",
  "serde",
  "serde_json",
+ "stream-media-library",
  "stream-protocol",
+ "stream-stremio",
  "stremio-core",
+ "url",
+]
+
+[[package]]
+name = "stream-media-library"
+version = "0.1.1"
+dependencies = [
+ "rightkit-credentials",
+ "rightkit-db",
+ "rightkit-http",
+ "serde_json",
+ "tempfile",
  "url",
 ]
 
@@ -6111,9 +6079,41 @@ name = "stream-server"
 version = "0.1.16"
 dependencies = [
  "rightkit-child-process",
- "rightkit-stream-server",
+ "serde_json",
+ "stream-server-core",
+ "tempfile",
+]
+
+[[package]]
+name = "stream-server-core"
+version = "0.1.2"
+dependencies = [
+ "anyhow",
+ "fs4",
+ "librqbit",
+ "rightkit-child-process",
+ "rightkit-crypto",
+ "rightkit-fs",
+ "rightkit-http",
+ "rightkit-sidecar",
  "serde_json",
  "tempfile",
+ "tokio",
+]
+
+[[package]]
+name = "stream-stremio"
+version = "0.1.1"
+dependencies = [
+ "http",
+ "rightkit-credentials",
+ "rightkit-crypto",
+ "rightkit-fs",
+ "rightkit-http",
+ "serde",
+ "serde_json",
+ "tempfile",
+ "url",
 ]
 
 [[package]]

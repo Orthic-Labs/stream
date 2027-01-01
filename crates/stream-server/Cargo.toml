@@ -12,7 +12,7 @@ name = "stream-server"
 path = "src/main.rs"
 
 [dependencies]
-rightkit-stream-server = { path = "../rightkit-stream-server", features = ["server"] }
+stream-server-core = { path = "../rightkit-stream-server", features = ["server"] }
 
 [dev-dependencies]
 serde_json = "1"
