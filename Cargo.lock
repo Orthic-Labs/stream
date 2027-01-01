@@ -5014,13 +5014,12 @@ dependencies = [
 [[package]]
 name = "rightkit-media-library"
 version = "0.1.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "54d7a014cb1cf57c3f6bfc873d5369dced0e0b76cd9433791b8250fddfbb5767"
 dependencies = [
  "rightkit-credentials",
  "rightkit-db",
  "rightkit-http",
  "serde_json",
+ "tempfile",
  "url",
 ]
 
@@ -5172,8 +5171,6 @@ checksum = "488ae331dfb66b73906b003479f70ba12502b44e2ec9190a0aff67feb71c5fe1"
 [[package]]
 name = "rightkit-stream-server"
 version = "0.1.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "59d3d3be3a09f666639c38a01dba097e099f600a1cb22f6965794105b60dcb2c"
 dependencies = [
  "anyhow",
  "fs4",
@@ -5184,14 +5181,13 @@ dependencies = [
  "rightkit-http",
  "rightkit-sidecar",
  "serde_json",
+ "tempfile",
  "tokio",
 ]
 
 [[package]]
 name = "rightkit-stremio"
 version = "0.1.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "13ec1fa1cadabb1a5dc5800b1b382631d4f61e64acb60c6d76223fec782b53fd"
 dependencies = [
  "http",
  "rightkit-credentials",
@@ -5200,6 +5196,7 @@ dependencies = [
  "rightkit-http",
  "serde",
  "serde_json",
+ "tempfile",
  "url",
 ]
 
