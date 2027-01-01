@@ -12,7 +12,9 @@ use tauri::{Url, Wry};
 /// A title's trailer, framed by the page. WKWebView asks about frames as it does about the page itself, so without
 /// this the Mac app hands every trailer to the system browser, which YouTube then refuses (error 153).
 fn is_trailer_frame(url: &Url) -> bool {
-    url.scheme() == "https" && url.host_str() == Some("www.youtube-nocookie.com") && url.path().starts_with("/embed/")
+    url.scheme() == "https"
+        && url.host_str() == Some("www.youtube-nocookie.com")
+        && url.path().starts_with("/embed/")
 }
 
 pub fn plugin() -> TauriPlugin<Wry> {
