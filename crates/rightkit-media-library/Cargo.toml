@@ -26,10 +26,9 @@ url = "2"
 [dev-dependencies]
 tempfile = "3"
 
-[lints.rust]
-unsafe_code = "forbid"
-unused_must_use = "deny"
-
 [package.metadata.rightkit]
 continuous = false
 continuous_reason = "thread-spawn: unified() looks up watch providers on scoped threads, at most Limits::provider_lookups, all joined before it returns; no timer, watcher or long-lived memory"
+
+[lints]
+workspace = true

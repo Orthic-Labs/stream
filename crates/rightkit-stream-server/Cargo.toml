@@ -53,3 +53,6 @@ tempfile = "3"
 [package.metadata.rightkit]
 continuous = true
 continuous_reason = "Sidecar answer reader and idle-reaper threads, and in the sidecar an HTTP accept loop and a torrent session."
+
+[lints]
+workspace = true
