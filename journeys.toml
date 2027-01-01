@@ -90,7 +90,7 @@ go = { output = "qa-go/qa-desktop", dir = "qa/go/desktop", test = "TestSwitching
 id = "J-007"
 batch = "stremio"
 reset = "restart"
-title = "A stream add-on installs and its film plays inside the app: direct, as a torrent after consent, and with a service page open"
+title = "A stream add-on installs and its film plays inside the app: direct, as a torrent after consent, and with a service page open; the mini player restores"
 platforms = ["macos", "windows"]
 surface = "dev"
 tier = "fast"
