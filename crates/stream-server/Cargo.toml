@@ -12,12 +12,12 @@ name = "stream-server"
 path = "src/main.rs"
 
 [dependencies]
-rightkit-stream-server = { version = "=0.1.2", features = ["server"] }
+stream-server-core = { path = "../rightkit-stream-server", features = ["server"] }
 
 [dev-dependencies]
 serde_json = "1"
 tempfile = "3"
-rightkit-child-process = "=0.5.24"
+rightkit-child-process = "=0.5.25"
 
 [lints]
 workspace = true

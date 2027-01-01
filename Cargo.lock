@@ -4619,9 +4619,9 @@ dependencies = [
 
 [[package]]
 name = "rightkit-agent-tools"
-version = "0.5.4"
+version = "0.5.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c793703cf8cfe6794406f155bc5d1ad7bfc2d8eaca094eaeed0ee9bbb02f2814"
+checksum = "f51039d958b6d1665e91e6ed799e2fbf7466911a17a27eaa68a1e1f6ca88a4cb"
 dependencies = [
  "getrandom 0.4.3",
  "object",
@@ -4694,9 +4694,9 @@ dependencies = [
 
 [[package]]
 name = "rightkit-child-process"
-version = "0.5.24"
+version = "0.5.25"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3362fddcf307b37137653e3de88239ac794a26072f7ed56ec92d944ee0cfe27c"
+checksum = "b483cc913318c1e336dfdcbcd2e1ac62bba074559bb2d693ecbf3aeb2abebc0c"
 dependencies = [
  "libc",
  "rightkit-child-process-core",
@@ -4896,9 +4896,9 @@ checksum = "4a94424509179e95b5bcca52fdc664d5ca57146e446d858d116f6200a98fde88"
 
 [[package]]
 name = "rightkit-fs"
-version = "0.5.10"
+version = "0.5.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9af620a025f250e7218cea104dfc959676cdc0b75c508422721c6232d67ba0dc"
+checksum = "4ab13c6c2a2c1c824079252de21e1b89d2ba1c1cfdf9e6b7e6270a7c180a1ee5"
 dependencies = [
  "libc",
  "serde",
@@ -4980,9 +4980,9 @@ dependencies = [
 
 [[package]]
 name = "rightkit-license"
-version = "0.3.7"
+version = "0.3.8"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "178ec43ab2de5600983f2e274ff096f4e2f17f07e3eaa2de67c562050786fefe"
+checksum = "b45f44c07458a4e180a1a8b3bf9c25d62451393ebc3b069d768ffd706596a10e"
 dependencies = [
  "base64 0.23.1",
  "ed25519-dalek",
@@ -5009,19 +5009,6 @@ dependencies = [
  "serde_json",
  "url",
  "windows-sys 0.61.2",
-]
-
-[[package]]
-name = "rightkit-media-library"
-version = "0.1.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "54d7a014cb1cf57c3f6bfc873d5369dced0e0b76cd9433791b8250fddfbb5767"
-dependencies = [
- "rightkit-credentials",
- "rightkit-db",
- "rightkit-http",
- "serde_json",
- "url",
 ]
 
 [[package]]
@@ -5110,9 +5097,9 @@ dependencies = [
 
 [[package]]
 name = "rightkit-qa-host"
-version = "0.4.7"
+version = "0.4.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7ec24862739a4f5387a46d24abd042e0900dd1e44117165406da057920933ac0"
+checksum = "bd8c52f97663ceb3c2a03bc8e9b58e185f5bbe351f02e1b3214c5885e1c9f504"
 dependencies = [
  "blake3",
  "cairo-rs",
@@ -5170,40 +5157,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "488ae331dfb66b73906b003479f70ba12502b44e2ec9190a0aff67feb71c5fe1"
 
 [[package]]
-name = "rightkit-stream-server"
-version = "0.1.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "59d3d3be3a09f666639c38a01dba097e099f600a1cb22f6965794105b60dcb2c"
-dependencies = [
- "anyhow",
- "fs4",
- "librqbit",
- "rightkit-child-process",
- "rightkit-crypto",
- "rightkit-fs",
- "rightkit-http",
- "rightkit-sidecar",
- "serde_json",
- "tokio",
-]
-
-[[package]]
-name = "rightkit-stremio"
-version = "0.1.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "13ec1fa1cadabb1a5dc5800b1b382631d4f61e64acb60c6d76223fec782b53fd"
-dependencies = [
- "http",
- "rightkit-credentials",
- "rightkit-crypto",
- "rightkit-fs",
- "rightkit-http",
- "serde",
- "serde_json",
- "url",
-]
-
-[[package]]
 name = "rightkit-sys"
 version = "0.1.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -5237,9 +5190,9 @@ dependencies = [
 
 [[package]]
 name = "rightkit-tauri-shell"
-version = "0.10.12"
+version = "0.10.13"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d498b8b4cf322d05307b19c0df57a33b14c3dc4a85e7065d89e1dce12f7a5e41"
+checksum = "2d7fea22339434bb007ead496f39fe662212fd0d597a8d887153627204ed98ea"
 dependencies = [
  "block2",
  "libc",
@@ -6048,12 +6001,12 @@ dependencies = [
  "rightkit-mpv",
  "rightkit-now-playing",
  "rightkit-power",
- "rightkit-stream-server",
  "rightkit-sysmem",
  "rightkit-tauri-shell",
  "serde",
  "serde_json",
  "stream-protocol",
+ "stream-server-core",
  "tauri",
  "tauri-build",
  "tauri-plugin-os",
@@ -6088,13 +6041,25 @@ dependencies = [
  "rightkit-credentials",
  "rightkit-db",
  "rightkit-job-queue",
- "rightkit-media-library",
  "rightkit-sidecar",
- "rightkit-stremio",
  "serde",
  "serde_json",
+ "stream-media-library",
  "stream-protocol",
+ "stream-stremio",
  "stremio-core",
+ "url",
+]
+
+[[package]]
+name = "stream-media-library"
+version = "0.1.1"
+dependencies = [
+ "rightkit-credentials",
+ "rightkit-db",
+ "rightkit-http",
+ "serde_json",
+ "tempfile",
  "url",
 ]
 
@@ -6114,9 +6079,41 @@ name = "stream-server"
 version = "0.1.16"
 dependencies = [
  "rightkit-child-process",
- "rightkit-stream-server",
+ "serde_json",
+ "stream-server-core",
+ "tempfile",
+]
+
+[[package]]
+name = "stream-server-core"
+version = "0.1.2"
+dependencies = [
+ "anyhow",
+ "fs4",
+ "librqbit",
+ "rightkit-child-process",
+ "rightkit-crypto",
+ "rightkit-fs",
+ "rightkit-http",
+ "rightkit-sidecar",
  "serde_json",
  "tempfile",
+ "tokio",
+]
+
+[[package]]
+name = "stream-stremio"
+version = "0.1.1"
+dependencies = [
+ "http",
+ "rightkit-credentials",
+ "rightkit-crypto",
+ "rightkit-fs",
+ "rightkit-http",
+ "serde",
+ "serde_json",
+ "tempfile",
+ "url",
 ]
 
 [[package]]

@@ -104,7 +104,7 @@ fn restore_stored(
     let (account, rewrite) = restore(record, store, slot);
     if let Some(record) = rewrite {
         // A record that cannot be rewritten still holds the key; the next open tries again.
-        let _ = storage.set(record_key, Some(&record));
+        let _rewrite_result = storage.set(record_key, Some(&record));
     }
     Ok(account)
 }
@@ -181,7 +181,7 @@ impl AccountKeeper {
                     .set(&self.record_key, Some(&account.without_key()))
                 {
                     // The key goes back to what the record on disk goes with, as far as the store allows.
-                    let _ = match before {
+                    let _rollback_result = match before {
                         Some(item) => store.set_str(&self.slot, &item).map(|_| ()),
                         None => store.delete(&self.slot).map(|_| ()),
                     };
@@ -194,7 +194,7 @@ impl AccountKeeper {
                     .set::<Account>(&self.record_key, None)
                     .map_err(storage_error)?;
                 if let Some(store) = self.credentials.as_ref() {
-                    let _ = store.delete(&self.slot);
+                    let _delete_result = store.delete(&self.slot);
                 }
                 account.session_only = true;
             }

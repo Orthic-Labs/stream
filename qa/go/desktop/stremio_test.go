@@ -187,6 +187,8 @@ func TestStremio(t *testing.T) {
 	t.Logf("direct: played, sought to %d s of %d s, paused and resumed", at, length)
 	press(s, `[data-testid="open-subtitles"]`)
 
+	miniAndBack(t, s)
+
 	openFilm(s)
 	s.Click(sourceRow(torrentSource))
 	s.Click(`[data-testid="p2p-allow"]`)
@@ -214,6 +216,26 @@ func TestStremio(t *testing.T) {
 	if strings.Contains(text(s, "body"), "Playing in the player window") {
 		t.Fatal("after a service the film plays in a separate window")
 	}
+}
+
+// miniAndBack makes the window small from the player: no title bar, and one small button in the top right corner of the
+// picture, which brings the window back. Its showing on hover is not observed, since rightctl has no hover.
+func miniAndBack(t *testing.T, s *rightctl.Session) {
+	t.Helper()
+	const restore = `[data-testid="mini-restore"]`
+	full, small := viewport(s), miniSize(t)
+	press(s, `[aria-label="Mini player, always on top"]`)
+	s.Until("the window is small", 30*time.Second, func() bool { return near(viewport(s), small) })
+	if s.One(".rk-top").Visible {
+		t.Fatal("the title bar shows in the mini player")
+	}
+	box := s.One(restore).Box
+	if box.Width > 40 || box.Height > 40 || box.X < small.width/2 || box.Y > small.height/2 {
+		t.Fatalf("the restore button is not a small one in the top right corner: %+v", box)
+	}
+	s.Click(restore)
+	s.Until("the window is back", 30*time.Second, func() bool { return near(viewport(s), full) })
+	s.Gone(restore)
 }
 
 // cacheFiles counts the files of the torrent cache; a folder that is not there holds none.

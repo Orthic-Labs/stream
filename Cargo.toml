@@ -4,8 +4,6 @@
 [workspace]
 resolver = "2"
 members = ["src-tauri", "crates/*"]
-# Imported from RightKit as source only; not members until their sibling paths are resolved.
-exclude = ["crates/rightkit-media-library", "crates/rightkit-stream-server", "crates/rightkit-stremio"]
 
 # One build output (GATE-CONTRACT GC-A07): every gate build uses [profile.release]; no other profile table.
 [profile.release]

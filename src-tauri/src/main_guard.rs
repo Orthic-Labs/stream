@@ -7,7 +7,15 @@
 use rightkit_tauri_shell::nav::{NavDecision, NavPolicy};
 use rightkit_tauri_shell::{Hardening, SystemOpener};
 use tauri::plugin::{Builder, TauriPlugin};
-use tauri::Wry;
+use tauri::{Url, Wry};
+
+/// A title's trailer, framed by the page. WKWebView asks about frames as it does about the page itself, so without
+/// this the Mac app hands every trailer to the system browser, which YouTube then refuses (error 153).
+fn is_trailer_frame(url: &Url) -> bool {
+    url.scheme() == "https"
+        && url.host_str() == Some("www.youtube-nocookie.com")
+        && url.path().starts_with("/embed/")
+}
 
 pub fn plugin() -> TauriPlugin<Wry> {
     let nav = NavPolicy::default();
@@ -28,6 +36,9 @@ pub fn plugin() -> TauriPlugin<Wry> {
                 // Service views and their popups apply their own origin policy in `rightkit-content-views`.
                 return true;
             }
+            if is_trailer_frame(url) {
+                return true;
+            }
             match nav.decide(url) {
                 NavDecision::Allow => true,
                 NavDecision::External { url } => {
@@ -41,4 +52,18 @@ pub fn plugin() -> TauriPlugin<Wry> {
             }
         })
         .build()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn only_the_trailer_embed_stays_in_the_app() {
+        let is = |u: &str| is_trailer_frame(&Url::parse(u).unwrap());
+        assert!(is("https://www.youtube-nocookie.com/embed/abc?autoplay=1"));
+        assert!(!is("https://www.youtube-nocookie.com/watch?v=abc"));
+        assert!(!is("https://example.com/embed/abc"));
+        assert!(!is("http://www.youtube-nocookie.com/embed/abc"));
+    }
 }

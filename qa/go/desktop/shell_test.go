@@ -164,7 +164,8 @@ func miniSize(t *testing.T) size {
 // J-011: the mini button over a service page makes the window small, and a restart brings the normal window back.
 // The title bar stays away for as long as the window is small. Not observed, since rightctl has no hover and reads only
 // the app's own page: the small button over a service page (mini_bar.js) and leaving with it, dragging, staying on top,
-// the corner the window takes, and the video filling it (mini_fill.js).
+// the corner the window takes, and the video filling it and seeking (mini_fill.js). J-007 presses the button that stands
+// in for the title bar on the app's own pages.
 func TestMiniMode(t *testing.T) {
 	s := open(t, "J-011")
 	mainView(t, s)

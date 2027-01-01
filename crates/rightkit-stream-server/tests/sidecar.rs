@@ -8,6 +8,17 @@ use std::time::Duration;
 use rightkit_stream_server::{ClientLimits, StreamServer};
 use serde_json::{json, Value};
 
+fn wait_for_marker(path: &Path) -> std::io::Result<()> {
+    let deadline = std::time::Instant::now() + Duration::from_secs(10);
+    while !path.try_exists()? {
+        if std::time::Instant::now() >= deadline {
+            return Err(std::io::ErrorKind::TimedOut.into());
+        }
+        std::thread::park_timeout(Duration::from_millis(10));
+    }
+    Ok(())
+}
+
 fn sidecar(dir: &Path) -> std::io::Result<()> {
     let fault = dir
         .file_name()
@@ -17,7 +28,7 @@ fn sidecar(dir: &Path) -> std::io::Result<()> {
     let first = !marker.exists();
     std::fs::write(&marker, b"")?;
     if fault.starts_with("slow-start") {
-        std::thread::sleep(Duration::from_secs(2));
+        wait_for_marker(&dir.join("resume"))?;
     }
     let mut out = std::io::stdout();
     writeln!(out, r#"{{"ready":true,"port":1}}"#)?;
@@ -79,7 +90,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         ("silent-open", true),
         ("chatter", true),
     ] {
-        let dir = std::env::temp_dir().join(format!("{fault}-rk-stream-{}", std::process::id()));
+        let scratch = tempfile::Builder::new().prefix(fault).tempdir()?;
+        let dir = scratch.path().to_path_buf();
         let streams = StreamServer::new(
             std::env::current_exe()?,
             dir.clone(),
@@ -97,12 +109,13 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         assert!(streams.is_live(&held), "{fault}");
         streams.shutdown();
         assert!(!streams.is_live(&held), "{fault}");
-        std::fs::remove_dir_all(&dir)?;
+        scratch.close()?;
         println!("pass {fault}");
     }
 
     // Two leases wait for one slow start; a shutdown during it leaves neither of them a sidecar.
-    let dir = std::env::temp_dir().join(format!("slow-start-rk-stream-{}", std::process::id()));
+    let scratch = tempfile::Builder::new().prefix("slow-start").tempdir()?;
+    let dir = scratch.path().to_path_buf();
     let streams = StreamServer::new(
         std::env::current_exe()?,
         dir.clone(),
@@ -111,16 +124,18 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             open_timeout: Duration::from_secs(15),
         },
     );
-    std::thread::scope(|scope| {
+    std::thread::scope(|scope| -> std::io::Result<()> {
         let waiting = [(), ()].map(|()| scope.spawn(|| streams.lease(&hash, None, &[])));
-        std::thread::sleep(Duration::from_millis(500));
+        wait_for_marker(&dir.join("started"))?;
         streams.shutdown();
+        std::fs::write(dir.join("resume"), b"")?;
         for lease in waiting {
             assert!(lease.join().is_ok_and(|l| l.is_err()), "slow-start");
         }
-    });
+        Ok(())
+    })?;
     assert!(!streams.is_running(), "slow-start");
-    std::fs::remove_dir_all(&dir)?;
+    scratch.close()?;
     println!("pass slow-start");
     Ok(())
 }

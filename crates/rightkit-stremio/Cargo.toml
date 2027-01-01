@@ -1,5 +1,5 @@
 [package]
-name = "rightkit-stremio"
+name = "stream-stremio"
 version = "0.1.1"
 edition = "2021"
 rust-version = "1.98.0"
@@ -14,10 +14,10 @@ name = "rightkit_stremio"
 path = "src/lib.rs"
 
 [dependencies]
-rightkit-credentials = { version = "0.5.18", path = "../rightkit-credentials" }
-rightkit-crypto = { version = "0.1.4", path = "../rightkit-crypto" }
-rightkit-fs = { version = "0.5.6", path = "../rightkit-fs", default-features = false, features = ["fs"] }
-rightkit-http = { version = "0.4.4", path = "../rightkit-http", default-features = false }
+rightkit-credentials = { version = "=0.5.20" }
+rightkit-crypto = { version = "=0.1.4" }
+rightkit-fs = { version = "=0.5.11", default-features = false, features = ["fs"] }
+rightkit-http = { version = "=0.4.5", default-features = false }
 http = "1"
 serde = { version = "1.0.229", features = ["derive"] }
 serde_json = "1.0.154"
@@ -31,3 +31,6 @@ continuous = false
 continuous_reason = "thread-spawn: run_bounded starts at most max_concurrent scoped threads per call and joins all of them before the call returns; no listener, timer or watcher"
 
 # One Cargo workspace and lock per crate (rightkit#1285).
+
+[lints]
+workspace = true
