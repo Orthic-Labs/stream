@@ -15,11 +15,11 @@ path = "src/lib.rs"
 
 [dependencies]
 # SQLite through rightkit-db (its re-exported rusqlite, bundled SQLite on every OS).
-rightkit-db = { version = "0.5.12", path = "../rightkit-db", features = ["bundled"] }
+rightkit-db = { version = "0.5.12", features = ["bundled"] }
 # The TMDB key lives in the OS credential store the app passes in.
-rightkit-credentials = { version = "0.5.14", path = "../rightkit-credentials" }
+rightkit-credentials = { version = "0.5.14" }
 # TMDB calls, first-party to api.themoviedb.org.
-rightkit-http = { version = "0.4.2", path = "../rightkit-http", default-features = false }
+rightkit-http = { version = "0.4.2", default-features = false }
 serde_json = "1"
 url = "2"
 

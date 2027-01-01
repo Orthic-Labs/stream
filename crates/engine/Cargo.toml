@@ -28,10 +28,10 @@ rightkit-agent-tools = { version = "=0.5.4", default-features = false }
 # M11: the TMDB key in the OS credential store.
 rightkit-credentials = "=0.5.20"
 # G8 (plan/docs/05 section 6).
-rightkit-media-library = "=0.1.1"
+rightkit-media-library = { path = "../rightkit-media-library" }
 # G5: the neutral parts of an add-on client. The protocol itself is stremio-core, which has no crates.io release (plan/docs/05
 # section 6, point 2): consumed from git at a pinned commit.
-rightkit-stremio = "=0.1.1"
+rightkit-stremio = { path = "../rightkit-stremio" }
 stremio-core = { git = "https://github.com/Stremio/stremio-core", rev = "59be1830c26bb8a14ea11177a0a97930a2f44095" }
 http = "1"
 url = "2"
