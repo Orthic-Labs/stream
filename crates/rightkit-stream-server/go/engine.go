@@ -65,9 +65,17 @@ func (e *anacrolixEngine) session() (*at.Client, error) {
 		return e.client, nil
 	}
 	// Dual-stack first; a machine with IPv6 disabled gets an IPv4-only session instead of none.
-	client, err := at.NewClient(clientConfig(false))
+	// Without a default storage the library opens a piece-completion database in the working directory.
+	// Every torrent brings its own storage; this one only keeps that database from being made.
+	fallback := storage.NewFileOpts(storage.NewFileClientOpts{ClientBaseDir: e.cacheDir, PieceCompletion: storage.NewMapPieceCompletion()})
+	open := func(ipv4Only bool) (*at.Client, error) {
+		cfg := clientConfig(ipv4Only)
+		cfg.DefaultStorage = fallback
+		return at.NewClient(cfg)
+	}
+	client, err := open(false)
 	if err != nil {
-		client, err = at.NewClient(clientConfig(true))
+		client, err = open(true)
 	}
 	if err != nil {
 		return nil, fmt.Errorf("torrent session: %w", err)
