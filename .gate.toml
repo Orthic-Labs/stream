@@ -74,3 +74,13 @@ tests = []
 [workspace.stream-server]
 b = ["cargo clippy --locked --release -p stream-server --no-deps -- -D warnings"]
 tests = []
+
+# Contract benchmark: runs the generated suite against the programs Gate stored for the pinned tree (ef91ca53).
+[workspace.blind-contracts]
+dir = "bench/blind-contract-20270102/suite"
+kind = "go"
+toolchain = "go1.27.5"
+build = [{ cmd = "go vet ./..." }]
+tests = [
+  { systems = ["windows"], cmd = "set \"SUT_DEV=D:\\agent-cache\\tmp\\claude\\s\\856744575404\\scratchpad\\jfinal\\dev\\stream-dev.exe\"&& set \"SUT_SERVER=D:\\agent-cache\\tmp\\claude\\s\\856744575404\\scratchpad\\jfinal\\dev\\stream-server.exe\"&& set \"SUT_ENGINE=D:\\agent-cache\\tmp\\claude\\s\\856744575404\\scratchpad\\jfinal\\dev\\stream-engine.exe\"&& go test -count=1 -v ./..." },
+]

@@ -1,0 +1,290 @@
+[
+ {
+  "boundaries": [],
+  "cases": [],
+  "expected": "",
+  "hold": "",
+  "id": "ACC-005",
+  "negative": [],
+  "precondition": "",
+  "provenance": [
+   {
+    "file": "docs/IMPLEMENTATION-CONTRACT.md",
+    "line": 39
+   }
+  ],
+  "question": "IC says 'Stremio library, synced when signed in'. Signed out, should it return empty or a last copy?",
+  "status": "unresolved",
+  "title": "library.list contents when signed out"
+ },
+ {
+  "boundaries": [],
+  "cases": [],
+  "expected": "",
+  "hold": "",
+  "id": "ACC-006",
+  "negative": [],
+  "precondition": "",
+  "provenance": [
+   {
+    "file": "plan/docs/02-IMPLEMENTATION-GUIDE.md",
+    "line": 185
+   },
+   {
+    "file": "plan/docs/04-VERIFICATION.md",
+    "line": 71
+   },
+   {
+    "file": "legal/PRIVACY_NOTICE.md",
+    "line": 20
+   },
+   {
+    "file": "legal/PRIVACY_NOTICE.md",
+    "line": 39
+   }
+  ],
+  "question": "Plan 02 M3 says progress is reported to the Stremio library (and F23 expects sync); the privacy notice says history and places are not sent to your Stremio account. Which holds?",
+  "status": "unresolved",
+  "title": "Playback progress written to the Stremio library"
+ },
+ {
+  "boundaries": [],
+  "cases": [],
+  "expected": "",
+  "hold": "",
+  "id": "ADD-005",
+  "negative": [],
+  "precondition": "",
+  "provenance": [
+   {
+    "file": "plan/docs/01-ARCHITECTURE.md",
+    "line": 175
+   },
+   {
+    "file": "plan/docs/02-IMPLEMENTATION-GUIDE.md",
+    "line": 166
+   },
+   {
+    "file": "plan/docs/04-VERIFICATION.md",
+    "line": 97
+   },
+   {
+    "file": "crates/rightkit-stremio/README.md",
+    "line": 10
+   }
+  ],
+  "question": "Plan 01/02/04 allow private or loopback add-ons 'if you approve a local add-on'; the rightkit-stremio rules are public https only and no document describes an approval interface. Is local add-on approval still wanted?",
+  "status": "unresolved",
+  "title": "Approving a local add-on"
+ },
+ {
+  "boundaries": [],
+  "cases": [],
+  "expected": "",
+  "hold": "",
+  "id": "CAT-012",
+  "negative": [],
+  "precondition": "",
+  "provenance": [
+   {
+    "file": "plan/docs/02-IMPLEMENTATION-GUIDE.md",
+    "line": 236
+   }
+  ],
+  "question": "1 to 200 characters is specified for search_service; does it also bound search.unified?",
+  "status": "unresolved",
+  "title": "Unified search query length limit"
+ },
+ {
+  "boundaries": [],
+  "cases": [],
+  "expected": "",
+  "hold": "",
+  "id": "HUB-002",
+  "negative": [],
+  "precondition": "",
+  "provenance": [
+   {
+    "file": "docs/design/DESIGN.md",
+    "line": 18
+   },
+   {
+    "file": "plan/docs/01-ARCHITECTURE.md",
+    "line": 101
+   },
+   {
+    "file": "plan/docs/01-ARCHITECTURE.md",
+    "line": 120
+   },
+   {
+    "file": "plan/docs/04-VERIFICATION.md",
+    "line": 143
+   }
+  ],
+  "question": "DESIGN (2026-12-25) says the last three, for as long as Stream is open; plan 01 says one warm view with a 120 s timer; plan 04 records maxWarm=6 on Windows and 3 on macOS. Which is required?",
+  "status": "unresolved",
+  "title": "How many left service pages stay loaded, and for how long"
+ },
+ {
+  "boundaries": [],
+  "cases": [],
+  "expected": "",
+  "hold": "",
+  "id": "HUB-003",
+  "negative": [],
+  "precondition": "",
+  "provenance": [
+   {
+    "file": "docs/design/DESIGN.md",
+    "line": 18
+   },
+   {
+    "file": "plan/docs/01-ARCHITECTURE.md",
+    "line": 110
+   },
+   {
+    "file": "plan/docs/04-VERIFICATION.md",
+    "line": 82
+   },
+   {
+    "file": "plan/docs/04-VERIFICATION.md",
+    "line": 54
+   }
+  ],
+  "question": "DESIGN says leaving a source stops it; plan 01/04 give SoundCloud keep-playing on Home. Does background audio still exist?",
+  "status": "unresolved",
+  "title": "Music service keeps playing on Home"
+ },
+ {
+  "boundaries": [],
+  "cases": [],
+  "expected": "",
+  "hold": "",
+  "id": "OPS-003",
+  "negative": [],
+  "precondition": "",
+  "provenance": [
+   {
+    "file": "README.md",
+    "line": 34
+   },
+   {
+    "file": "plan/docs/01-ARCHITECTURE.md",
+    "line": 5
+   }
+  ],
+  "question": "README says macOS 15 or later; the plan says 14+. Which is the supported minimum?",
+  "status": "unresolved",
+  "title": "Minimum macOS version"
+ },
+ {
+  "boundaries": [],
+  "cases": [],
+  "expected": "",
+  "hold": "",
+  "id": "OPS-004",
+  "negative": [],
+  "precondition": "",
+  "provenance": [
+   {
+    "file": "plan/docs/05-RIGHTKIT-INTEGRATION.md",
+    "line": 13
+   }
+  ],
+  "question": "Code migrates data, keys and web stores from 'playright' once; no approved design document specifies it. What is required?",
+  "status": "unresolved",
+  "title": "Migration from the former PlayRight install"
+ },
+ {
+  "boundaries": [],
+  "cases": [],
+  "expected": "",
+  "hold": "",
+  "id": "OPS-005",
+  "negative": [],
+  "precondition": "",
+  "provenance": [
+   {
+    "file": "docs/IMPLEMENTATION-CONTRACT.md",
+    "line": 23
+   }
+  ],
+  "question": "The engine offers 'subtitles list' but neither the IC command table nor DESIGN describes it. What are its approved inputs, limits and output?",
+  "status": "unresolved",
+  "title": "External subtitles from subtitle add-ons"
+ },
+ {
+  "boundaries": [],
+  "cases": [],
+  "expected": "",
+  "hold": "",
+  "id": "PRG-005",
+  "negative": [],
+  "precondition": "",
+  "provenance": [
+   {
+    "file": "docs/IMPLEMENTATION-CONTRACT.md",
+    "line": 41
+   },
+   {
+    "file": "docs/IMPLEMENTATION-CONTRACT.md",
+    "line": 44
+   },
+   {
+    "file": "plan/docs/01-ARCHITECTURE.md",
+    "line": 206
+   }
+  ],
+  "question": "Is a title at >=95% excluded from progress.list and progress.resume? Is there a minimum position worth resuming (code uses 30 s)? Is continue watching one entry per title? No design document states any of these.",
+  "status": "unresolved",
+  "title": "Finished titles and very short positions in continue watching"
+ },
+ {
+  "boundaries": [],
+  "cases": [],
+  "expected": "",
+  "hold": "",
+  "id": "SRV-009",
+  "negative": [],
+  "precondition": "",
+  "provenance": [
+   {
+    "file": "plan/docs/01-ARCHITECTURE.md",
+    "line": 196
+   },
+   {
+    "file": "docs/IMPLEMENTATION-CONTRACT.md",
+    "line": 91
+   },
+   {
+    "file": "crates/rightkit-stream-server/CHANGELOG.md",
+    "line": 12
+   },
+   {
+    "file": "plan/docs/04-VERIFICATION.md",
+    "line": 70
+   }
+  ],
+  "question": "IC/plan 01 give a cache_limit_bytes cap; the sidecar changelog keeps a free-space amount instead. Which bound is required, and what size?",
+  "status": "unresolved",
+  "title": "Bounded torrent cache: cap or free-space floor"
+ },
+ {
+  "boundaries": [],
+  "cases": [],
+  "expected": "",
+  "hold": "",
+  "id": "WL-004",
+  "negative": [],
+  "precondition": "",
+  "provenance": [
+   {
+    "file": "plan/docs/01-ARCHITECTURE.md",
+    "line": 227
+   }
+  ],
+  "question": "The design only says add-on and artwork fetches are untrusted and scheme-checked. Should a non-https poster on watchlist/progress be refused, dropped silently, or kept?",
+  "status": "unresolved",
+  "title": "Non-https artwork handling"
+ }
+]

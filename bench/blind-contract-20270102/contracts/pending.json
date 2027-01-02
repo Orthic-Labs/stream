@@ -1,0 +1,24 @@
+[
+ {
+  "boundaries": [],
+  "cases": [],
+  "expected": "Explicit GUI_REQUIRED error (name marked as a proposal).",
+  "hold": "",
+  "id": "CLI-003",
+  "negative": [],
+  "precondition": "",
+  "provenance": [
+   {
+    "file": "plan/docs/02-IMPLEMENTATION-GUIDE.md",
+    "line": 251
+   },
+   {
+    "file": "plan/docs/05-RIGHTKIT-INTEGRATION.md",
+    "line": 124
+   }
+  ],
+  "question": "",
+  "status": "pending",
+  "title": "Window-bound commands answer GUI_REQUIRED when the GUI is closed"
+ }
+]

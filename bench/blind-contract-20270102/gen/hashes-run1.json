@@ -1,0 +1,27 @@
+{
+ "total_sha256": "64009b4d8851a4c1b87458e684880e68d7068e4d2ca6a751c1da5c639b10553e",
+ "files": {
+  "contracts/current.json": "d88ee4f13ed06cdab0960b7d5c2d887ecb3fff86d23f253f5b36304d3bf7c733",
+  "contracts/pending.json": "7d8091b8fdea77f57416c4d7d8f813c29761425a29ef97f1fb230ce36bc86a47",
+  "contracts/unresolved.json": "56ecb50b6de3c6bb2d030ff4547c58eb18a506e0c4501a4cff02c60eef868586",
+  "suite/current_acc_test.go": "b4857a0fa0933f19878037e40a372f947999085289d729ce2d0bba5ebc10a415",
+  "suite/current_add_test.go": "9d18e1f7d5d37f8f2887132231d7f8025bf35b54b4cc4e431e65f95974faa396",
+  "suite/current_cat_test.go": "d106ae0ff825f8c1749df089aa0bd42c248b4a802f85f871a93f31009343066d",
+  "suite/current_cli_test.go": "be8d5ed212eef26ce1c05dd496b5e5cee5a33f0b6e79bf7384bd823693f0d150",
+  "suite/current_his_test.go": "d21447a5cc79793e51a9af7d4d8231909306813c65725fcae4ee940bab9246d1",
+  "suite/current_hub_test.go": "5ba36306c60370fcdd11e08885d7edaa6a685fcd7b72c16a6dc231a279a65f5c",
+  "suite/current_ops_test.go": "db6bc17d110b92719ee39401a94a29ad3024926e2be15700e99297c756addb37",
+  "suite/current_ply_test.go": "3d7a7c46bad246a7488fcfcdae282b2932f86da728f45a24714a68c21aaae99e",
+  "suite/current_prg_test.go": "72d0a04a4b4ba4fcb0eb5c0cc2709b52c5315f7305caee8fb1e6e12aab041be4",
+  "suite/current_prv_test.go": "33ec8fe1bdb685159234123536b37fbeda0c688f6f240ae4f8a8ee3d171a8749",
+  "suite/current_sec_test.go": "0dbe3650953fc8b199375544d8e97807c89171e63e22b49286d3c17e6bbc9bfc",
+  "suite/current_srv_test.go": "cd054b05c8902900adc98e6cba274c826cc5d60d428ccc2c152466dc28bd1752",
+  "suite/current_tmd_test.go": "c88ed7c8875d15a5db1e2c238cfd5b6a126f3bc6432c07adae9825e0a68b8813",
+  "suite/current_ui_test.go": "06a1ab3f3fec7e6f4fca0b08d699ae92bc978d9020ddc95f0f079ef651244674",
+  "suite/current_wch_test.go": "bf671a7351571eb01f3427741e24c84d23788fdc5a65589979acdce74ea8a6f0",
+  "suite/current_wl_test.go": "96e8d705952d144b7440eae0ad9c4858b22d22fa109ebc5129dda2c98b8e9ab5",
+  "suite/go.mod": "fc223c087dbb76aa8d8d3573084c1cf2e3ba2c845c13ce6c094a0fa22d333e68",
+  "suite/pending_cli_test.go": "8bcca04672adc88f6af591070d8c87ad99b9d088add5ff8757d0547b68efdb71",
+  "suite/runtime_test.go": "67086832bdb10f4423f20cc1f3b25d93224af21b69f34c342453a4c883eb1891"
+ }
+}

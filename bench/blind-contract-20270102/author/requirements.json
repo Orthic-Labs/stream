@@ -1,0 +1,7386 @@
+[
+ {
+  "id": "WL-001",
+  "title": "Add and list a watchlist title",
+  "status": "current",
+  "provenance": [
+   {
+    "file": "docs/IMPLEMENTATION-CONTRACT.md",
+    "line": 47
+   },
+   {
+    "file": "docs/IMPLEMENTATION-CONTRACT.md",
+    "line": 49
+   },
+   {
+    "file": "plan/docs/01-ARCHITECTURE.md",
+    "line": 205
+   },
+   {
+    "file": "plan/docs/02-IMPLEMENTATION-GUIDE.md",
+    "line": 249
+   }
+  ],
+  "precondition": "Empty data folder",
+  "expected": "watchlist.add keeps the title by catalogue id; watchlist.list returns it in later processes.",
+  "negative": [
+   "A title without id, type or name is not added"
+  ],
+  "boundaries": [
+   "Non-ASCII name"
+  ],
+  "question": "",
+  "hold": "",
+  "cases": [
+   {
+    "id": "WL-001-P1",
+    "kind": "positive",
+    "why": "Added title is listed by a later run (IC line 47, 49)",
+    "steps": [
+     {
+      "mkdir": {
+       "path": "${tmp}/t/stream-qa-engine-c"
+      }
+     },
+     {
+      "write": {
+       "path": "${tmp}/t/stream-qa-engine-c/.stream-qa-engine",
+       "text": ""
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "watchlist",
+        "list",
+        "--input",
+        "{}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit": 0,
+        "matches": "\"items\"\\s*:\\s*\\[\\s*\\]"
+       }
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "watchlist",
+        "add",
+        "--input",
+        "{\"id\":\"tt0111161\",\"type\":\"movie\",\"name\":\"Fixture One\"}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit": 0
+       }
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "watchlist",
+        "list",
+        "--input",
+        "{}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit": 0,
+        "contains": [
+         "tt0111161",
+         "Fixture One"
+        ]
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "WL-001-B1",
+    "kind": "boundary",
+    "why": "A non-ASCII name round-trips unchanged (local list, plan 01 s9)",
+    "steps": [
+     {
+      "mkdir": {
+       "path": "${tmp}/t/stream-qa-engine-c"
+      }
+     },
+     {
+      "write": {
+       "path": "${tmp}/t/stream-qa-engine-c/.stream-qa-engine",
+       "text": ""
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "watchlist",
+        "add",
+        "--input",
+        "{\"id\":\"tt0000001\",\"type\":\"series\",\"name\":\"Amélie 東京\"}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit": 0
+       }
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "watchlist",
+        "list",
+        "--input",
+        "{}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit": 0,
+        "contains": [
+         "Amélie 東京"
+        ]
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "WL-001-N1",
+    "kind": "negative",
+    "why": "Missing name is refused and nothing is stored (input shape IC line 47)",
+    "steps": [
+     {
+      "mkdir": {
+       "path": "${tmp}/t/stream-qa-engine-c"
+      }
+     },
+     {
+      "write": {
+       "path": "${tmp}/t/stream-qa-engine-c/.stream-qa-engine",
+       "text": ""
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "watchlist",
+        "add",
+        "--input",
+        "{\"id\":\"tt0111161\",\"type\":\"movie\"}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit_not": 0,
+        "matches": "\"error\"\\s*:\\s*\\{"
+       }
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "watchlist",
+        "list",
+        "--input",
+        "{}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit": 0,
+        "matches": "\"items\"\\s*:\\s*\\[\\s*\\]"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "WL-001-N2",
+    "kind": "negative",
+    "why": "Missing id is refused (IC line 47)",
+    "steps": [
+     {
+      "mkdir": {
+       "path": "${tmp}/t/stream-qa-engine-c"
+      }
+     },
+     {
+      "write": {
+       "path": "${tmp}/t/stream-qa-engine-c/.stream-qa-engine",
+       "text": ""
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "watchlist",
+        "add",
+        "--input",
+        "{\"type\":\"movie\",\"name\":\"No Id\"}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit_not": 0,
+        "matches": "\"error\"\\s*:\\s*\\{"
+       }
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "watchlist",
+        "list",
+        "--input",
+        "{}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit": 0,
+        "matches": "\"items\"\\s*:\\s*\\[\\s*\\]"
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "WL-002",
+  "title": "Remove a watchlist title",
+  "status": "current",
+  "provenance": [
+   {
+    "file": "docs/IMPLEMENTATION-CONTRACT.md",
+    "line": 48
+   },
+   {
+    "file": "plan/docs/01-ARCHITECTURE.md",
+    "line": 205
+   }
+  ],
+  "precondition": "Two titles on the list",
+  "expected": "watchlist.remove removes exactly the named id.",
+  "negative": [
+   "Other titles stay"
+  ],
+  "boundaries": [],
+  "question": "",
+  "hold": "",
+  "cases": [
+   {
+    "id": "WL-002-P1",
+    "kind": "positive",
+    "why": "Only the named id is removed (IC line 48)",
+    "steps": [
+     {
+      "mkdir": {
+       "path": "${tmp}/t/stream-qa-engine-c"
+      }
+     },
+     {
+      "write": {
+       "path": "${tmp}/t/stream-qa-engine-c/.stream-qa-engine",
+       "text": ""
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "watchlist",
+        "add",
+        "--input",
+        "{\"id\":\"tt0111161\",\"type\":\"movie\",\"name\":\"Fixture One\"}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit": 0
+       }
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "watchlist",
+        "add",
+        "--input",
+        "{\"id\":\"tt0068646\",\"type\":\"movie\",\"name\":\"Fixture Two\"}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit": 0
+       }
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "watchlist",
+        "remove",
+        "--input",
+        "{\"id\":\"tt0111161\"}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit": 0
+       }
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "watchlist",
+        "list",
+        "--input",
+        "{}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit": 0,
+        "contains": [
+         "tt0068646"
+        ],
+        "not_contains": [
+         "tt0111161"
+        ]
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "WL-002-N1",
+    "kind": "negative",
+    "why": "Removing an absent id leaves the list unchanged (keyed list, plan 01 s9)",
+    "steps": [
+     {
+      "mkdir": {
+       "path": "${tmp}/t/stream-qa-engine-c"
+      }
+     },
+     {
+      "write": {
+       "path": "${tmp}/t/stream-qa-engine-c/.stream-qa-engine",
+       "text": ""
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "watchlist",
+        "add",
+        "--input",
+        "{\"id\":\"tt0068646\",\"type\":\"movie\",\"name\":\"Fixture Two\"}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit": 0
+       }
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "watchlist",
+        "remove",
+        "--input",
+        "{\"id\":\"tt9999999\"}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {}
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "watchlist",
+        "list",
+        "--input",
+        "{}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit": 0,
+        "contains": [
+         "tt0068646"
+        ]
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "WL-003",
+  "title": "Re-adding a title keeps the stored poster",
+  "status": "current",
+  "provenance": [
+   {
+    "file": "crates/rightkit-media-library/CHANGELOG.md",
+    "line": 13
+   }
+  ],
+  "precondition": "Title saved with an https poster",
+  "expected": "Adding it again without a poster keeps the poster.",
+  "negative": [],
+  "boundaries": [],
+  "question": "",
+  "hold": "",
+  "cases": [
+   {
+    "id": "WL-003-B1",
+    "kind": "boundary",
+    "why": "Changelog 0.1.0: re-add without poster keeps it",
+    "steps": [
+     {
+      "mkdir": {
+       "path": "${tmp}/t/stream-qa-engine-c"
+      }
+     },
+     {
+      "write": {
+       "path": "${tmp}/t/stream-qa-engine-c/.stream-qa-engine",
+       "text": ""
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "watchlist",
+        "add",
+        "--input",
+        "{\"id\":\"tt0111161\",\"type\":\"movie\",\"name\":\"Fixture One\",\"poster\":\"https://img.invalid/p-keep.jpg\"}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit": 0
+       }
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "watchlist",
+        "add",
+        "--input",
+        "{\"id\":\"tt0111161\",\"type\":\"movie\",\"name\":\"Fixture One\"}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit": 0
+       }
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "watchlist",
+        "list",
+        "--input",
+        "{}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit": 0,
+        "contains": [
+         "p-keep.jpg"
+        ]
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "WL-004",
+  "title": "Non-https artwork handling",
+  "status": "unresolved",
+  "provenance": [
+   {
+    "file": "plan/docs/01-ARCHITECTURE.md",
+    "line": 227
+   }
+  ],
+  "precondition": "",
+  "expected": "",
+  "negative": [],
+  "boundaries": [],
+  "question": "The design only says add-on and artwork fetches are untrusted and scheme-checked. Should a non-https poster on watchlist/progress be refused, dropped silently, or kept?",
+  "hold": "",
+  "cases": []
+ },
+ {
+  "id": "HIS-001",
+  "title": "Record an opened service page",
+  "status": "current",
+  "provenance": [
+   {
+    "file": "docs/IMPLEMENTATION-CONTRACT.md",
+    "line": 45
+   },
+   {
+    "file": "docs/IMPLEMENTATION-CONTRACT.md",
+    "line": 46
+   },
+   {
+    "file": "plan/docs/01-ARCHITECTURE.md",
+    "line": 204
+   },
+   {
+    "file": "crates/rightkit-media-library/README.md",
+    "line": 6
+   }
+  ],
+  "precondition": "Empty history",
+  "expected": "A stripped https URL is recorded with its service and title and listed by history.list.",
+  "negative": [
+   "http URL",
+   "fragment",
+   "user info",
+   "password without username"
+  ],
+  "boundaries": [
+   "limit"
+  ],
+  "question": "",
+  "hold": "",
+  "cases": [
+   {
+    "id": "HIS-001-P1",
+    "kind": "positive",
+    "why": "Stripped https URL is listed (MLR line 6, IC 45-46)",
+    "steps": [
+     {
+      "mkdir": {
+       "path": "${tmp}/t/stream-qa-engine-c"
+      }
+     },
+     {
+      "write": {
+       "path": "${tmp}/t/stream-qa-engine-c/.stream-qa-engine",
+       "text": ""
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "history",
+        "record",
+        "--input",
+        "{\"serviceId\":\"youtube\",\"url\":\"https://www.youtube.invalid/watch?v=abc\",\"title\":\"Opened Page\"}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit": 0
+       }
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "history",
+        "list",
+        "--input",
+        "{}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit": 0,
+        "contains": [
+         "youtube",
+         "https://www.youtube.invalid/watch?v=abc",
+         "Opened Page"
+        ]
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "HIS-001-N1",
+    "kind": "negative",
+    "why": "Non-https URL is refused (MLR line 6)",
+    "steps": [
+     {
+      "mkdir": {
+       "path": "${tmp}/t/stream-qa-engine-c"
+      }
+     },
+     {
+      "write": {
+       "path": "${tmp}/t/stream-qa-engine-c/.stream-qa-engine",
+       "text": ""
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "history",
+        "record",
+        "--input",
+        "{\"serviceId\":\"youtube\",\"url\":\"http://www.youtube.invalid/a\",\"title\":\"Opened Page\"}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit_not": 0,
+        "matches": "\"error\"\\s*:\\s*\\{"
+       }
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "history",
+        "list",
+        "--input",
+        "{}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit": 0,
+        "matches": "\"items\"\\s*:\\s*\\[\\s*\\]"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "HIS-001-N2",
+    "kind": "negative",
+    "why": "URL with a fragment is refused (MLR line 6; plan 01 s5.4)",
+    "steps": [
+     {
+      "mkdir": {
+       "path": "${tmp}/t/stream-qa-engine-c"
+      }
+     },
+     {
+      "write": {
+       "path": "${tmp}/t/stream-qa-engine-c/.stream-qa-engine",
+       "text": ""
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "history",
+        "record",
+        "--input",
+        "{\"serviceId\":\"youtube\",\"url\":\"https://www.youtube.invalid/a#frag\",\"title\":\"Opened Page\"}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit_not": 0,
+        "matches": "\"error\"\\s*:\\s*\\{"
+       }
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "history",
+        "list",
+        "--input",
+        "{}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit": 0,
+        "matches": "\"items\"\\s*:\\s*\\[\\s*\\]"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "HIS-001-N3",
+    "kind": "negative",
+    "why": "URL with user info is refused (MLR line 6)",
+    "steps": [
+     {
+      "mkdir": {
+       "path": "${tmp}/t/stream-qa-engine-c"
+      }
+     },
+     {
+      "write": {
+       "path": "${tmp}/t/stream-qa-engine-c/.stream-qa-engine",
+       "text": ""
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "history",
+        "record",
+        "--input",
+        "{\"serviceId\":\"youtube\",\"url\":\"https://user@www.youtube.invalid/a\",\"title\":\"Opened Page\"}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit_not": 0,
+        "matches": "\"error\"\\s*:\\s*\\{"
+       }
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "history",
+        "list",
+        "--input",
+        "{}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit": 0,
+        "matches": "\"items\"\\s*:\\s*\\[\\s*\\]"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "HIS-001-B1",
+    "kind": "boundary",
+    "why": "Password with no username is refused (MLC line 12)",
+    "steps": [
+     {
+      "mkdir": {
+       "path": "${tmp}/t/stream-qa-engine-c"
+      }
+     },
+     {
+      "write": {
+       "path": "${tmp}/t/stream-qa-engine-c/.stream-qa-engine",
+       "text": ""
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "history",
+        "record",
+        "--input",
+        "{\"serviceId\":\"youtube\",\"url\":\"https://:secretpw@www.youtube.invalid/a\",\"title\":\"Opened Page\"}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit_not": 0,
+        "matches": "\"error\"\\s*:\\s*\\{"
+       }
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "history",
+        "list",
+        "--input",
+        "{}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit": 0,
+        "matches": "\"items\"\\s*:\\s*\\[\\s*\\]"
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "HIS-002",
+  "title": "history.list honours its limit, newest opened first",
+  "status": "current",
+  "provenance": [
+   {
+    "file": "docs/IMPLEMENTATION-CONTRACT.md",
+    "line": 46
+   }
+  ],
+  "precondition": "Two pages recorded",
+  "expected": "With limit 1 only the most recently opened page is returned.",
+  "negative": [],
+  "boundaries": [
+   "limit=1"
+  ],
+  "question": "",
+  "hold": "",
+  "cases": [
+   {
+    "id": "HIS-002-B1",
+    "kind": "boundary",
+    "why": "IC line 46: {limit?} over recently opened",
+    "steps": [
+     {
+      "mkdir": {
+       "path": "${tmp}/t/stream-qa-engine-c"
+      }
+     },
+     {
+      "write": {
+       "path": "${tmp}/t/stream-qa-engine-c/.stream-qa-engine",
+       "text": ""
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "history",
+        "record",
+        "--input",
+        "{\"serviceId\":\"youtube\",\"url\":\"https://a.invalid/older\",\"title\":\"Opened Page\"}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit": 0
+       }
+      }
+     },
+     {
+      "sleep_ms": 50
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "history",
+        "record",
+        "--input",
+        "{\"serviceId\":\"youtube\",\"url\":\"https://a.invalid/newer\",\"title\":\"Opened Page\"}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit": 0
+       }
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "history",
+        "list",
+        "--input",
+        "{\"limit\":1}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit": 0,
+        "contains": [
+         "https://a.invalid/newer"
+        ],
+        "not_contains": [
+         "https://a.invalid/older"
+        ]
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "HIS-003",
+  "title": "An opened page is never recorded as watched or resumable",
+  "status": "current",
+  "provenance": [
+   {
+    "file": "plan/docs/01-ARCHITECTURE.md",
+    "line": 204
+   },
+   {
+    "file": "plan/docs/01-ARCHITECTURE.md",
+    "line": 19
+   }
+  ],
+  "precondition": "Empty data folder",
+  "expected": "Recording an opened page adds nothing to watched or continue-watching.",
+  "negative": [],
+  "boundaries": [],
+  "question": "",
+  "hold": "",
+  "cases": [
+   {
+    "id": "HIS-003-N1",
+    "kind": "negative",
+    "why": "Plan 01 s9: recorded as opened, never as watched",
+    "steps": [
+     {
+      "mkdir": {
+       "path": "${tmp}/t/stream-qa-engine-c"
+      }
+     },
+     {
+      "write": {
+       "path": "${tmp}/t/stream-qa-engine-c/.stream-qa-engine",
+       "text": ""
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "history",
+        "record",
+        "--input",
+        "{\"serviceId\":\"youtube\",\"url\":\"https://www.youtube.invalid/watch?v=abc\",\"title\":\"Opened Page\"}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit": 0
+       }
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "watched",
+        "list",
+        "--input",
+        "{}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit": 0,
+        "matches": "\"items\"\\s*:\\s*\\[\\s*\\]"
+       }
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "progress",
+        "list",
+        "--input",
+        "{}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit": 0,
+        "matches": "\"items\"\\s*:\\s*\\[\\s*\\]"
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "HIS-004",
+  "title": "Only registry-listed query keys are kept in stored URLs",
+  "status": "current",
+  "provenance": [
+   {
+    "file": "plan/docs/01-ARCHITECTURE.md",
+    "line": 141
+   }
+  ],
+  "precondition": "",
+  "expected": "URL is stripped of fragment, user info and unlisted query keys before it is kept.",
+  "negative": [],
+  "boundaries": [],
+  "question": "",
+  "hold": "Stripping happens in the shell when a service web view is hidden or closed; needs the running Tauri app with a service page (no contract program drives it).",
+  "cases": []
+ },
+ {
+  "id": "PRG-001",
+  "title": "Save a position and resume from it across processes",
+  "status": "current",
+  "provenance": [
+   {
+    "file": "docs/IMPLEMENTATION-CONTRACT.md",
+    "line": 40
+   },
+   {
+    "file": "docs/IMPLEMENTATION-CONTRACT.md",
+    "line": 42
+   },
+   {
+    "file": "plan/docs/02-IMPLEMENTATION-GUIDE.md",
+    "line": 185
+   }
+  ],
+  "precondition": "Empty data folder",
+  "expected": "progress.resume returns the last saved position; null when none.",
+  "negative": [
+   "Unknown title resumes nowhere"
+  ],
+  "boundaries": [
+   "Per-episode positions are separate"
+  ],
+  "question": "",
+  "hold": "",
+  "cases": [
+   {
+    "id": "PRG-001-P1",
+    "kind": "positive",
+    "why": "Saved position is returned by a later run (IC 40, 42)",
+    "steps": [
+     {
+      "mkdir": {
+       "path": "${tmp}/t/stream-qa-engine-c"
+      }
+     },
+     {
+      "write": {
+       "path": "${tmp}/t/stream-qa-engine-c/.stream-qa-engine",
+       "text": ""
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "progress",
+        "save",
+        "--input",
+        "{\"mediaId\":\"tt0111161\",\"type\":\"movie\",\"name\":\"Fixture One\",\"positionSec\":600,\"durationSec\":3600}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit": 0
+       }
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "progress",
+        "resume",
+        "--input",
+        "{\"mediaId\":\"tt0111161\"}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit": 0,
+        "matches": "\"positionSec\"\\s*:\\s*600(\\.0)?\\b"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "PRG-001-P2",
+    "kind": "positive",
+    "why": "A later save replaces the position (IC 40, 42)",
+    "steps": [
+     {
+      "mkdir": {
+       "path": "${tmp}/t/stream-qa-engine-c"
+      }
+     },
+     {
+      "write": {
+       "path": "${tmp}/t/stream-qa-engine-c/.stream-qa-engine",
+       "text": ""
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "progress",
+        "save",
+        "--input",
+        "{\"mediaId\":\"tt0111161\",\"type\":\"movie\",\"name\":\"Fixture One\",\"positionSec\":600,\"durationSec\":3600}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit": 0
+       }
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "progress",
+        "save",
+        "--input",
+        "{\"mediaId\":\"tt0111161\",\"type\":\"movie\",\"name\":\"Fixture One\",\"positionSec\":900,\"durationSec\":3600}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit": 0
+       }
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "progress",
+        "resume",
+        "--input",
+        "{\"mediaId\":\"tt0111161\"}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit": 0,
+        "matches": "\"positionSec\"\\s*:\\s*900(\\.0)?\\b"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "PRG-001-N1",
+    "kind": "negative",
+    "why": "A title never played has no position (IC 42: positionSec|null)",
+    "steps": [
+     {
+      "mkdir": {
+       "path": "${tmp}/t/stream-qa-engine-c"
+      }
+     },
+     {
+      "write": {
+       "path": "${tmp}/t/stream-qa-engine-c/.stream-qa-engine",
+       "text": ""
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "progress",
+        "resume",
+        "--input",
+        "{\"mediaId\":\"tt7777777\"}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit": 0,
+        "matches": "\"positionSec\"\\s*:\\s*null"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "PRG-001-B1",
+    "kind": "boundary",
+    "why": "Episodes keep separate positions (IC 42: {mediaId, videoId?})",
+    "steps": [
+     {
+      "mkdir": {
+       "path": "${tmp}/t/stream-qa-engine-c"
+      }
+     },
+     {
+      "write": {
+       "path": "${tmp}/t/stream-qa-engine-c/.stream-qa-engine",
+       "text": ""
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "progress",
+        "save",
+        "--input",
+        "{\"mediaId\":\"tt0111161\",\"type\":\"series\",\"name\":\"Fixture One\",\"positionSec\":600,\"durationSec\":3600,\"videoId\":\"tt0111161:1:1\"}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit": 0
+       }
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "progress",
+        "resume",
+        "--input",
+        "{\"mediaId\":\"tt0111161\",\"videoId\":\"tt0111161:1:2\"}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit": 0,
+        "matches": "\"positionSec\"\\s*:\\s*null"
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "PRG-002",
+  "title": "Continue watching lists saved places, newest first",
+  "status": "current",
+  "provenance": [
+   {
+    "file": "docs/IMPLEMENTATION-CONTRACT.md",
+    "line": 41
+   },
+   {
+    "file": "plan/docs/01-ARCHITECTURE.md",
+    "line": 206
+   }
+  ],
+  "precondition": "Two titles saved",
+  "expected": "progress.list returns items newest first.",
+  "negative": [],
+  "boundaries": [],
+  "question": "",
+  "hold": "",
+  "cases": [
+   {
+    "id": "PRG-002-P1",
+    "kind": "positive",
+    "why": "IC line 41",
+    "steps": [
+     {
+      "mkdir": {
+       "path": "${tmp}/t/stream-qa-engine-c"
+      }
+     },
+     {
+      "write": {
+       "path": "${tmp}/t/stream-qa-engine-c/.stream-qa-engine",
+       "text": ""
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "progress",
+        "list",
+        "--input",
+        "{}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit": 0,
+        "matches": "\"items\"\\s*:\\s*\\[\\s*\\]"
+       }
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "progress",
+        "save",
+        "--input",
+        "{\"mediaId\":\"tt0111161\",\"type\":\"movie\",\"name\":\"Fixture One\",\"positionSec\":600,\"durationSec\":3600}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit": 0
+       }
+      }
+     },
+     {
+      "sleep_ms": 50
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "progress",
+        "save",
+        "--input",
+        "{\"mediaId\":\"tt0068646\",\"type\":\"movie\",\"name\":\"Fixture Two\",\"positionSec\":600,\"durationSec\":3600}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit": 0
+       }
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "progress",
+        "list",
+        "--input",
+        "{}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit": 0,
+        "matches": "(?s)tt0068646.*tt0111161"
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "PRG-003",
+  "title": "Reaching 95% counts as watched",
+  "status": "current",
+  "provenance": [
+   {
+    "file": "docs/IMPLEMENTATION-CONTRACT.md",
+    "line": 44
+   },
+   {
+    "file": "crates/rightkit-media-library/CHANGELOG.md",
+    "line": 14
+   }
+  ],
+  "precondition": "Duration 1000 s",
+  "expected": "At 95% or more the title appears in watched.list; below it does not.",
+  "negative": [
+   "94.9% is not watched"
+  ],
+  "boundaries": [
+   "exactly 95%"
+  ],
+  "question": "",
+  "hold": "",
+  "cases": [
+   {
+    "id": "PRG-003-B1",
+    "kind": "boundary",
+    "why": "Exactly 95% counts (IC line 44)",
+    "steps": [
+     {
+      "mkdir": {
+       "path": "${tmp}/t/stream-qa-engine-c"
+      }
+     },
+     {
+      "write": {
+       "path": "${tmp}/t/stream-qa-engine-c/.stream-qa-engine",
+       "text": ""
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "progress",
+        "save",
+        "--input",
+        "{\"mediaId\":\"tt0111161\",\"type\":\"movie\",\"name\":\"Fixture One\",\"positionSec\":950,\"durationSec\":1000}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit": 0
+       }
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "watched",
+        "list",
+        "--input",
+        "{}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit": 0,
+        "contains": [
+         "tt0111161"
+        ]
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "PRG-003-N1",
+    "kind": "negative",
+    "why": "Just under 95% does not count (IC line 44)",
+    "steps": [
+     {
+      "mkdir": {
+       "path": "${tmp}/t/stream-qa-engine-c"
+      }
+     },
+     {
+      "write": {
+       "path": "${tmp}/t/stream-qa-engine-c/.stream-qa-engine",
+       "text": ""
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "progress",
+        "save",
+        "--input",
+        "{\"mediaId\":\"tt0111161\",\"type\":\"movie\",\"name\":\"Fixture One\",\"positionSec\":949,\"durationSec\":1000}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit": 0
+       }
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "watched",
+        "list",
+        "--input",
+        "{}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit": 0,
+        "matches": "\"items\"\\s*:\\s*\\[\\s*\\]"
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "PRG-004",
+  "title": "One play is counted once",
+  "status": "current",
+  "provenance": [
+   {
+    "file": "crates/rightkit-media-library/CHANGELOG.md",
+    "line": 5
+   },
+   {
+    "file": "crates/rightkit-media-library/CHANGELOG.md",
+    "line": 14
+   }
+  ],
+  "precondition": "Title finished",
+  "expected": "Further saves past the end do not add plays.",
+  "negative": [
+   "No double count"
+  ],
+  "boundaries": [],
+  "question": "",
+  "hold": "",
+  "cases": [
+   {
+    "id": "PRG-004-B1",
+    "kind": "boundary",
+    "why": "Changelog: reaching the end counts once",
+    "steps": [
+     {
+      "mkdir": {
+       "path": "${tmp}/t/stream-qa-engine-c"
+      }
+     },
+     {
+      "write": {
+       "path": "${tmp}/t/stream-qa-engine-c/.stream-qa-engine",
+       "text": ""
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "progress",
+        "save",
+        "--input",
+        "{\"mediaId\":\"tt0111161\",\"type\":\"movie\",\"name\":\"Fixture One\",\"positionSec\":960,\"durationSec\":1000}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit": 0
+       }
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "progress",
+        "save",
+        "--input",
+        "{\"mediaId\":\"tt0111161\",\"type\":\"movie\",\"name\":\"Fixture One\",\"positionSec\":990,\"durationSec\":1000}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit": 0
+       }
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "watched",
+        "list",
+        "--input",
+        "{}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit": 0,
+        "matches": "\"plays\"\\s*:\\s*1\\b"
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "PRG-005",
+  "title": "Finished titles and very short positions in continue watching",
+  "status": "unresolved",
+  "provenance": [
+   {
+    "file": "docs/IMPLEMENTATION-CONTRACT.md",
+    "line": 41
+   },
+   {
+    "file": "docs/IMPLEMENTATION-CONTRACT.md",
+    "line": 44
+   },
+   {
+    "file": "plan/docs/01-ARCHITECTURE.md",
+    "line": 206
+   }
+  ],
+  "precondition": "",
+  "expected": "",
+  "negative": [],
+  "boundaries": [],
+  "question": "Is a title at >=95% excluded from progress.list and progress.resume? Is there a minimum position worth resuming (code uses 30 s)? Is continue watching one entry per title? No design document states any of these.",
+  "hold": "",
+  "cases": []
+ },
+ {
+  "id": "PRG-006",
+  "title": "Position is checkpointed at pause, seek, stop and every 15 s during native playback",
+  "status": "current",
+  "provenance": [
+   {
+    "file": "plan/docs/01-ARCHITECTURE.md",
+    "line": 212
+   },
+   {
+    "file": "plan/docs/02-IMPLEMENTATION-GUIDE.md",
+    "line": 185
+   }
+  ],
+  "precondition": "",
+  "expected": "Forced quit resumes from the last checkpoint.",
+  "negative": [],
+  "boundaries": [],
+  "question": "",
+  "hold": "Needs a real playing mpv session inside the desktop app.",
+  "cases": []
+ },
+ {
+  "id": "WCH-001",
+  "title": "Mark a film watched or not watched",
+  "status": "current",
+  "provenance": [
+   {
+    "file": "docs/IMPLEMENTATION-CONTRACT.md",
+    "line": 43
+   },
+   {
+    "file": "docs/IMPLEMENTATION-CONTRACT.md",
+    "line": 44
+   },
+   {
+    "file": "crates/rightkit-media-library/README.md",
+    "line": 8
+   }
+  ],
+  "precondition": "A saved position exists",
+  "expected": "Marking watched lists it and drops the saved position; marking not watched removes it.",
+  "negative": [
+   "Missing watched flag is refused"
+  ],
+  "boundaries": [],
+  "question": "",
+  "hold": "",
+  "cases": [
+   {
+    "id": "WCH-001-P1",
+    "kind": "positive",
+    "why": "Mark drops the saved position (IC line 43)",
+    "steps": [
+     {
+      "mkdir": {
+       "path": "${tmp}/t/stream-qa-engine-c"
+      }
+     },
+     {
+      "write": {
+       "path": "${tmp}/t/stream-qa-engine-c/.stream-qa-engine",
+       "text": ""
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "progress",
+        "save",
+        "--input",
+        "{\"mediaId\":\"tt0111161\",\"type\":\"movie\",\"name\":\"Fixture One\",\"positionSec\":600,\"durationSec\":3600}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit": 0
+       }
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "watched",
+        "set",
+        "--input",
+        "{\"mediaId\":\"tt0111161\",\"type\":\"movie\",\"name\":\"Fixture One\",\"watched\":true}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit": 0
+       }
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "watched",
+        "list",
+        "--input",
+        "{\"mediaId\":\"tt0111161\"}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit": 0,
+        "contains": [
+         "tt0111161"
+        ]
+       }
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "progress",
+        "resume",
+        "--input",
+        "{\"mediaId\":\"tt0111161\"}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit": 0,
+        "matches": "\"positionSec\"\\s*:\\s*null"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "WCH-001-P2",
+    "kind": "positive",
+    "why": "watched:false removes the mark (IC line 43)",
+    "steps": [
+     {
+      "mkdir": {
+       "path": "${tmp}/t/stream-qa-engine-c"
+      }
+     },
+     {
+      "write": {
+       "path": "${tmp}/t/stream-qa-engine-c/.stream-qa-engine",
+       "text": ""
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "watched",
+        "set",
+        "--input",
+        "{\"mediaId\":\"tt0111161\",\"type\":\"movie\",\"name\":\"Fixture One\",\"watched\":true}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit": 0
+       }
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "watched",
+        "set",
+        "--input",
+        "{\"mediaId\":\"tt0111161\",\"type\":\"movie\",\"name\":\"Fixture One\",\"watched\":false}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit": 0
+       }
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "watched",
+        "list",
+        "--input",
+        "{}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit": 0,
+        "matches": "\"items\"\\s*:\\s*\\[\\s*\\]"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "WCH-001-N1",
+    "kind": "negative",
+    "why": "A request without the watched flag is refused (IC line 43)",
+    "steps": [
+     {
+      "mkdir": {
+       "path": "${tmp}/t/stream-qa-engine-c"
+      }
+     },
+     {
+      "write": {
+       "path": "${tmp}/t/stream-qa-engine-c/.stream-qa-engine",
+       "text": ""
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "watched",
+        "set",
+        "--input",
+        "{\"mediaId\":\"tt0111161\",\"type\":\"movie\",\"name\":\"Fixture One\"}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit_not": 0,
+        "matches": "\"error\"\\s*:\\s*\\{"
+       }
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "watched",
+        "list",
+        "--input",
+        "{}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit": 0,
+        "matches": "\"items\"\\s*:\\s*\\[\\s*\\]"
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "WCH-002",
+  "title": "Mark named episodes",
+  "status": "current",
+  "provenance": [
+   {
+    "file": "docs/IMPLEMENTATION-CONTRACT.md",
+    "line": 43
+   },
+   {
+    "file": "docs/IMPLEMENTATION-CONTRACT.md",
+    "line": 44
+   },
+   {
+    "file": "crates/rightkit-media-library/CHANGELOG.md",
+    "line": 6
+   }
+  ],
+  "precondition": "Series with episodes",
+  "expected": "Named episodes are marked; malformed videoIds are refused and change nothing.",
+  "negative": [
+   "videoIds not an array",
+   "empty or non-string entry"
+  ],
+  "boundaries": [
+   "mediaId filter"
+  ],
+  "question": "",
+  "hold": "",
+  "cases": [
+   {
+    "id": "WCH-002-P1",
+    "kind": "positive",
+    "why": "Both named episodes listed (IC line 43)",
+    "steps": [
+     {
+      "mkdir": {
+       "path": "${tmp}/t/stream-qa-engine-c"
+      }
+     },
+     {
+      "write": {
+       "path": "${tmp}/t/stream-qa-engine-c/.stream-qa-engine",
+       "text": ""
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "watched",
+        "set",
+        "--input",
+        "{\"mediaId\":\"tt5555555\",\"type\":\"series\",\"name\":\"Fixture Show\",\"watched\":true,\"videoIds\":[\"tt5555555:1:1\",\"tt5555555:1:2\"]}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit": 0
+       }
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "watched",
+        "list",
+        "--input",
+        "{\"mediaId\":\"tt5555555\"}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit": 0,
+        "contains": [
+         "tt5555555:1:1",
+         "tt5555555:1:2"
+        ]
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "WCH-002-B1",
+    "kind": "boundary",
+    "why": "Listing for another title is empty (IC line 44 {mediaId?})",
+    "steps": [
+     {
+      "mkdir": {
+       "path": "${tmp}/t/stream-qa-engine-c"
+      }
+     },
+     {
+      "write": {
+       "path": "${tmp}/t/stream-qa-engine-c/.stream-qa-engine",
+       "text": ""
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "watched",
+        "set",
+        "--input",
+        "{\"mediaId\":\"tt5555555\",\"type\":\"series\",\"name\":\"Fixture Show\",\"watched\":true,\"videoIds\":[\"tt5555555:1:1\",\"tt5555555:1:2\"]}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit": 0
+       }
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "watched",
+        "list",
+        "--input",
+        "{\"mediaId\":\"tt0000009\"}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit": 0,
+        "matches": "\"items\"\\s*:\\s*\\[\\s*\\]"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "WCH-002-N1",
+    "kind": "negative",
+    "why": "Non-array videoIds refused, saved position untouched (MLC line 6)",
+    "steps": [
+     {
+      "mkdir": {
+       "path": "${tmp}/t/stream-qa-engine-c"
+      }
+     },
+     {
+      "write": {
+       "path": "${tmp}/t/stream-qa-engine-c/.stream-qa-engine",
+       "text": ""
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "progress",
+        "save",
+        "--input",
+        "{\"mediaId\":\"tt0111161\",\"type\":\"movie\",\"name\":\"Fixture One\",\"positionSec\":600,\"durationSec\":3600}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit": 0
+       }
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "watched",
+        "set",
+        "--input",
+        "{\"mediaId\":\"tt0111161\",\"type\":\"movie\",\"name\":\"Fixture One\",\"watched\":true,\"videoIds\":\"tt0111161\"}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit_not": 0,
+        "matches": "\"error\"\\s*:\\s*\\{"
+       }
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "progress",
+        "resume",
+        "--input",
+        "{\"mediaId\":\"tt0111161\"}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit": 0,
+        "matches": "\"positionSec\"\\s*:\\s*600(\\.0)?\\b"
+       }
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "watched",
+        "list",
+        "--input",
+        "{}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit": 0,
+        "matches": "\"items\"\\s*:\\s*\\[\\s*\\]"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "WCH-002-N2",
+    "kind": "negative",
+    "why": "An empty entry refuses the whole call (MLC line 6)",
+    "steps": [
+     {
+      "mkdir": {
+       "path": "${tmp}/t/stream-qa-engine-c"
+      }
+     },
+     {
+      "write": {
+       "path": "${tmp}/t/stream-qa-engine-c/.stream-qa-engine",
+       "text": ""
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "watched",
+        "set",
+        "--input",
+        "{\"mediaId\":\"tt5555555\",\"type\":\"series\",\"name\":\"Fixture Show\",\"watched\":true,\"videoIds\":[\"tt5555555:1:1\",\"\"]}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit_not": 0,
+        "matches": "\"error\"\\s*:\\s*\\{"
+       }
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "watched",
+        "list",
+        "--input",
+        "{}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit": 0,
+        "matches": "\"items\"\\s*:\\s*\\[\\s*\\]"
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ADD-001",
+  "title": "List installed add-ons",
+  "status": "current",
+  "provenance": [
+   {
+    "file": "docs/IMPLEMENTATION-CONTRACT.md",
+    "line": 25
+   },
+   {
+    "file": "docs/IMPLEMENTATION-CONTRACT.md",
+    "line": 53
+   }
+  ],
+  "precondition": "Add-on collection already stored",
+  "expected": "addons.list returns each add-on with transportUrl, id, name, version.",
+  "negative": [],
+  "boundaries": [],
+  "question": "",
+  "hold": "",
+  "cases": [
+   {
+    "id": "ADD-001-P1",
+    "kind": "positive",
+    "why": "Stored add-on is listed with the IC Addon fields",
+    "steps": [
+     {
+      "mkdir": {
+       "path": "${tmp}/t/stream-qa-engine-c"
+      }
+     },
+     {
+      "write": {
+       "path": "${tmp}/t/stream-qa-engine-c/.stream-qa-engine",
+       "text": ""
+      }
+     },
+     {
+      "mkdir": {
+       "path": "${tmp}/t/stream-qa-engine-c/data/stremio"
+      }
+     },
+     {
+      "write": {
+       "path": "${tmp}/t/stream-qa-engine-c/data/stremio/installed_addons.json",
+       "text": "[{\"manifest\": {\"id\": \"test.alpha\", \"version\": \"1.0.0\", \"name\": \"Alpha Fixture\", \"types\": [\"movie\"], \"resources\": [\"catalog\"], \"catalogs\": [{\"type\": \"movie\", \"id\": \"needsgenre\", \"name\": \"Needs Genre\", \"extra\": [{\"name\": \"genre\", \"isRequired\": true, \"options\": [\"Drama\"]}]}]}, \"transportUrl\": \"https://127.0.0.1:9/manifest.json\", \"flags\": {\"official\": false, \"protected\": false}}]"
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "addons",
+        "list",
+        "--input",
+        "{}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit": 0,
+        "contains": [
+         "test.alpha",
+         "Alpha Fixture",
+         "https://127.0.0.1:9/manifest.json",
+         "1.0.0"
+        ]
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ADD-002",
+  "title": "Remove an installed add-on",
+  "status": "current",
+  "provenance": [
+   {
+    "file": "docs/IMPLEMENTATION-CONTRACT.md",
+    "line": 27
+   }
+  ],
+  "precondition": "Two stored add-ons",
+  "expected": "addons.remove removes only the named one, durably.",
+  "negative": [
+   "Non-URL argument refused"
+  ],
+  "boundaries": [],
+  "question": "",
+  "hold": "",
+  "cases": [
+   {
+    "id": "ADD-002-P1",
+    "kind": "positive",
+    "why": "IC line 27",
+    "steps": [
+     {
+      "mkdir": {
+       "path": "${tmp}/t/stream-qa-engine-c"
+      }
+     },
+     {
+      "write": {
+       "path": "${tmp}/t/stream-qa-engine-c/.stream-qa-engine",
+       "text": ""
+      }
+     },
+     {
+      "mkdir": {
+       "path": "${tmp}/t/stream-qa-engine-c/data/stremio"
+      }
+     },
+     {
+      "write": {
+       "path": "${tmp}/t/stream-qa-engine-c/data/stremio/installed_addons.json",
+       "text": "[{\"manifest\": {\"id\": \"test.alpha\", \"version\": \"1.0.0\", \"name\": \"Alpha Fixture\", \"types\": [\"movie\"], \"resources\": [\"catalog\"], \"catalogs\": [{\"type\": \"movie\", \"id\": \"needsgenre\", \"name\": \"Needs Genre\", \"extra\": [{\"name\": \"genre\", \"isRequired\": true, \"options\": [\"Drama\"]}]}]}, \"transportUrl\": \"https://127.0.0.1:9/manifest.json\", \"flags\": {\"official\": false, \"protected\": false}}, {\"manifest\": {\"id\": \"test.beta\", \"version\": \"1.0.0\", \"name\": \"Beta Fixture\", \"types\": [\"movie\"], \"resources\": [\"catalog\"], \"catalogs\": [{\"type\": \"movie\", \"id\": \"needsgenre\", \"name\": \"Needs Genre\", \"extra\": [{\"name\": \"genre\", \"isRequired\": true, \"options\": [\"Drama\"]}]}]}, \"transportUrl\": \"https://127.0.0.1:10/manifest.json\", \"flags\": {\"official\": false, \"protected\": false}}]"
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "addons",
+        "remove",
+        "--input",
+        "{\"transportUrl\":\"https://127.0.0.1:9/manifest.json\"}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit": 0
+       }
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "addons",
+        "list",
+        "--input",
+        "{}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit": 0,
+        "contains": [
+         "test.beta"
+        ],
+        "not_contains": [
+         "test.alpha"
+        ]
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "ADD-002-N1",
+    "kind": "negative",
+    "why": "A value that is not an add-on URL is refused and nothing is removed (STR line 10)",
+    "steps": [
+     {
+      "mkdir": {
+       "path": "${tmp}/t/stream-qa-engine-c"
+      }
+     },
+     {
+      "write": {
+       "path": "${tmp}/t/stream-qa-engine-c/.stream-qa-engine",
+       "text": ""
+      }
+     },
+     {
+      "mkdir": {
+       "path": "${tmp}/t/stream-qa-engine-c/data/stremio"
+      }
+     },
+     {
+      "write": {
+       "path": "${tmp}/t/stream-qa-engine-c/data/stremio/installed_addons.json",
+       "text": "[{\"manifest\": {\"id\": \"test.alpha\", \"version\": \"1.0.0\", \"name\": \"Alpha Fixture\", \"types\": [\"movie\"], \"resources\": [\"catalog\"], \"catalogs\": [{\"type\": \"movie\", \"id\": \"needsgenre\", \"name\": \"Needs Genre\", \"extra\": [{\"name\": \"genre\", \"isRequired\": true, \"options\": [\"Drama\"]}]}]}, \"transportUrl\": \"https://127.0.0.1:9/manifest.json\", \"flags\": {\"official\": false, \"protected\": false}}]"
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "addons",
+        "remove",
+        "--input",
+        "{\"transportUrl\":\"not a url\"}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit_not": 0,
+        "matches": "\"error\"\\s*:\\s*\\{"
+       }
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "addons",
+        "list",
+        "--input",
+        "{}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit": 0,
+        "contains": [
+         "test.alpha"
+        ]
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ADD-003",
+  "title": "Only https .../manifest.json without user info installs",
+  "status": "current",
+  "provenance": [
+   {
+    "file": "crates/rightkit-stremio/README.md",
+    "line": 10
+   },
+   {
+    "file": "plan/docs/01-ARCHITECTURE.md",
+    "line": 175
+   },
+   {
+    "file": "plan/docs/02-IMPLEMENTATION-GUIDE.md",
+    "line": 166
+   }
+  ],
+  "precondition": "Empty collection",
+  "expected": "Other addresses are refused and nothing is stored.",
+  "negative": [
+   "http",
+   "file scheme",
+   "wrong path",
+   "user info"
+  ],
+  "boundaries": [],
+  "question": "",
+  "hold": "",
+  "cases": [
+   {
+    "id": "ADD-003-N1",
+    "kind": "negative",
+    "why": "Plain http refused even with a valid manifest behind it (STR line 10)",
+    "steps": [
+     {
+      "fixture": {
+       "name": "addon",
+       "routes": {
+        "/manifest.json": {
+         "status": 200,
+         "headers": {
+          "content-type": "application/json"
+         },
+         "body": "{\"id\": \"test.alpha\", \"version\": \"1.0.0\", \"name\": \"Alpha Fixture\", \"types\": [\"movie\"], \"resources\": [\"catalog\"], \"catalogs\": [{\"type\": \"movie\", \"id\": \"needsgenre\", \"name\": \"Needs Genre\", \"extra\": [{\"name\": \"genre\", \"isRequired\": true, \"options\": [\"Drama\"]}]}]}"
+        }
+       }
+      }
+     },
+     {
+      "mkdir": {
+       "path": "${tmp}/t/stream-qa-engine-c"
+      }
+     },
+     {
+      "write": {
+       "path": "${tmp}/t/stream-qa-engine-c/.stream-qa-engine",
+       "text": ""
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "addons",
+        "install",
+        "--input",
+        "{\"transportUrl\":\"${addon}/manifest.json\"}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit_not": 0,
+        "matches": "\"error\"\\s*:\\s*\\{"
+       }
+      }
+     },
+     {
+      "file": {
+       "path": "${tmp}/t/stream-qa-engine-c/data/stremio/installed_addons.json",
+       "exists": false
+      }
+     }
+    ]
+   },
+   {
+    "id": "ADD-003-N2",
+    "kind": "negative",
+    "why": "file:// refused (plan 04 S08)",
+    "steps": [
+     {
+      "mkdir": {
+       "path": "${tmp}/t/stream-qa-engine-c"
+      }
+     },
+     {
+      "write": {
+       "path": "${tmp}/t/stream-qa-engine-c/.stream-qa-engine",
+       "text": ""
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "addons",
+        "install",
+        "--input",
+        "{\"transportUrl\":\"file:///manifest.json\"}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit_not": 0,
+        "matches": "\"error\"\\s*:\\s*\\{"
+       }
+      }
+     },
+     {
+      "file": {
+       "path": "${tmp}/t/stream-qa-engine-c/data/stremio/installed_addons.json",
+       "exists": false
+      }
+     }
+    ]
+   },
+   {
+    "id": "ADD-003-N3",
+    "kind": "negative",
+    "why": "Path not ending /manifest.json refused (STR line 10)",
+    "steps": [
+     {
+      "mkdir": {
+       "path": "${tmp}/t/stream-qa-engine-c"
+      }
+     },
+     {
+      "write": {
+       "path": "${tmp}/t/stream-qa-engine-c/.stream-qa-engine",
+       "text": ""
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "addons",
+        "install",
+        "--input",
+        "{\"transportUrl\":\"https://addon.invalid/other.json\"}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit_not": 0,
+        "matches": "\"error\"\\s*:\\s*\\{"
+       }
+      }
+     },
+     {
+      "file": {
+       "path": "${tmp}/t/stream-qa-engine-c/data/stremio/installed_addons.json",
+       "exists": false
+      }
+     }
+    ]
+   },
+   {
+    "id": "ADD-003-N4",
+    "kind": "negative",
+    "why": "User info refused (STR line 10)",
+    "steps": [
+     {
+      "mkdir": {
+       "path": "${tmp}/t/stream-qa-engine-c"
+      }
+     },
+     {
+      "write": {
+       "path": "${tmp}/t/stream-qa-engine-c/.stream-qa-engine",
+       "text": ""
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "addons",
+        "install",
+        "--input",
+        "{\"transportUrl\":\"https://user:pw@addon.invalid/manifest.json\"}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit_not": 0,
+        "matches": "\"error\"\\s*:\\s*\\{"
+       }
+      }
+     },
+     {
+      "file": {
+       "path": "${tmp}/t/stream-qa-engine-c/data/stremio/installed_addons.json",
+       "exists": false
+      }
+     }
+    ]
+   },
+   {
+    "id": "ADD-003-B1",
+    "kind": "boundary",
+    "why": "Empty address refused",
+    "steps": [
+     {
+      "mkdir": {
+       "path": "${tmp}/t/stream-qa-engine-c"
+      }
+     },
+     {
+      "write": {
+       "path": "${tmp}/t/stream-qa-engine-c/.stream-qa-engine",
+       "text": ""
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "addons",
+        "install",
+        "--input",
+        "{\"transportUrl\":\"\"}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit_not": 0,
+        "matches": "\"error\"\\s*:\\s*\\{"
+       }
+      }
+     },
+     {
+      "file": {
+       "path": "${tmp}/t/stream-qa-engine-c/data/stremio/installed_addons.json",
+       "exists": false
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ADD-004",
+  "title": "Add-on addresses on loopback, private, link-local or metadata ranges are refused",
+  "status": "current",
+  "provenance": [
+   {
+    "file": "plan/docs/02-IMPLEMENTATION-GUIDE.md",
+    "line": 166
+   },
+   {
+    "file": "plan/docs/04-VERIFICATION.md",
+    "line": 97
+   },
+   {
+    "file": "crates/rightkit-stremio/README.md",
+    "line": 9
+   }
+  ],
+  "precondition": "No local add-on approval",
+  "expected": "Refused without storing.",
+  "negative": [
+   "loopback",
+   "RFC1918",
+   "link-local / cloud metadata",
+   "IPv6 loopback"
+  ],
+  "boundaries": [],
+  "question": "",
+  "hold": "",
+  "cases": [
+   {
+    "id": "ADD-004-N1",
+    "kind": "negative",
+    "why": "Plan 02 M2 and S08: IPv4 loopback refused",
+    "steps": [
+     {
+      "mkdir": {
+       "path": "${tmp}/t/stream-qa-engine-c"
+      }
+     },
+     {
+      "write": {
+       "path": "${tmp}/t/stream-qa-engine-c/.stream-qa-engine",
+       "text": ""
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "addons",
+        "install",
+        "--input",
+        "{\"transportUrl\":\"https://127.0.0.1:9/manifest.json\"}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit_not": 0,
+        "matches": "\"error\"\\s*:\\s*\\{"
+       }
+      }
+     },
+     {
+      "file": {
+       "path": "${tmp}/t/stream-qa-engine-c/data/stremio/installed_addons.json",
+       "exists": false
+      }
+     }
+    ]
+   },
+   {
+    "id": "ADD-004-N2",
+    "kind": "negative",
+    "why": "Plan 02 M2 and S08: private range refused",
+    "steps": [
+     {
+      "mkdir": {
+       "path": "${tmp}/t/stream-qa-engine-c"
+      }
+     },
+     {
+      "write": {
+       "path": "${tmp}/t/stream-qa-engine-c/.stream-qa-engine",
+       "text": ""
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "addons",
+        "install",
+        "--input",
+        "{\"transportUrl\":\"https://10.255.255.1/manifest.json\"}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit_not": 0,
+        "matches": "\"error\"\\s*:\\s*\\{"
+       }
+      }
+     },
+     {
+      "file": {
+       "path": "${tmp}/t/stream-qa-engine-c/data/stremio/installed_addons.json",
+       "exists": false
+      }
+     }
+    ]
+   },
+   {
+    "id": "ADD-004-N3",
+    "kind": "negative",
+    "why": "Plan 02 M2 and S08: cloud metadata refused",
+    "steps": [
+     {
+      "mkdir": {
+       "path": "${tmp}/t/stream-qa-engine-c"
+      }
+     },
+     {
+      "write": {
+       "path": "${tmp}/t/stream-qa-engine-c/.stream-qa-engine",
+       "text": ""
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "addons",
+        "install",
+        "--input",
+        "{\"transportUrl\":\"https://169.254.169.254/manifest.json\"}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit_not": 0,
+        "matches": "\"error\"\\s*:\\s*\\{"
+       }
+      }
+     },
+     {
+      "file": {
+       "path": "${tmp}/t/stream-qa-engine-c/data/stremio/installed_addons.json",
+       "exists": false
+      }
+     }
+    ]
+   },
+   {
+    "id": "ADD-004-N4",
+    "kind": "negative",
+    "why": "Plan 02 M2 and S08: IPv6 loopback refused",
+    "steps": [
+     {
+      "mkdir": {
+       "path": "${tmp}/t/stream-qa-engine-c"
+      }
+     },
+     {
+      "write": {
+       "path": "${tmp}/t/stream-qa-engine-c/.stream-qa-engine",
+       "text": ""
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "addons",
+        "install",
+        "--input",
+        "{\"transportUrl\":\"https://[::1]:9/manifest.json\"}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit_not": 0,
+        "matches": "\"error\"\\s*:\\s*\\{"
+       }
+      }
+     },
+     {
+      "file": {
+       "path": "${tmp}/t/stream-qa-engine-c/data/stremio/installed_addons.json",
+       "exists": false
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ADD-005",
+  "title": "Approving a local add-on",
+  "status": "unresolved",
+  "provenance": [
+   {
+    "file": "plan/docs/01-ARCHITECTURE.md",
+    "line": 175
+   },
+   {
+    "file": "plan/docs/02-IMPLEMENTATION-GUIDE.md",
+    "line": 166
+   },
+   {
+    "file": "plan/docs/04-VERIFICATION.md",
+    "line": 97
+   },
+   {
+    "file": "crates/rightkit-stremio/README.md",
+    "line": 10
+   }
+  ],
+  "precondition": "",
+  "expected": "",
+  "negative": [],
+  "boundaries": [],
+  "question": "Plan 01/02/04 allow private or loopback add-ons 'if you approve a local add-on'; the rightkit-stremio rules are public https only and no document describes an approval interface. Is local add-on approval still wanted?",
+  "hold": "",
+  "cases": []
+ },
+ {
+  "id": "ADD-006",
+  "title": "Installing a reachable add-on stores it and re-installing refreshes it",
+  "status": "current",
+  "provenance": [
+   {
+    "file": "docs/IMPLEMENTATION-CONTRACT.md",
+    "line": 26
+   },
+   {
+    "file": "crates/rightkit-stremio/README.md",
+    "line": 13
+   }
+  ],
+  "precondition": "",
+  "expected": "addons.install returns the Addon; what was previewed is what is installed.",
+  "negative": [],
+  "boundaries": [],
+  "question": "",
+  "hold": "Needs a public https host serving a manifest; cases may not reach the internet and the product refuses loopback fixtures.",
+  "cases": []
+ },
+ {
+  "id": "ADD-007",
+  "title": "A manifest answered by another origin after a redirect is refused",
+  "status": "current",
+  "provenance": [
+   {
+    "file": "crates/rightkit-stremio/README.md",
+    "line": 13
+   },
+   {
+    "file": "plan/docs/04-VERIFICATION.md",
+    "line": 98
+   }
+  ],
+  "precondition": "",
+  "expected": "Refused as moved; every redirect hop revalidated.",
+  "negative": [],
+  "boundaries": [],
+  "question": "",
+  "hold": "Needs a public https redirecting host (loopback is refused, public internet is forbidden).",
+  "cases": []
+ },
+ {
+  "id": "ADD-008",
+  "title": "Oversized or malformed add-on responses are bounded",
+  "status": "current",
+  "provenance": [
+   {
+    "file": "plan/docs/04-VERIFICATION.md",
+    "line": 99
+   },
+   {
+    "file": "crates/rightkit-stremio/README.md",
+    "line": 9
+   }
+  ],
+  "precondition": "",
+  "expected": "",
+  "negative": [],
+  "boundaries": [],
+  "question": "",
+  "hold": "Needs a public https add-on; fixtures are loopback http which the product refuses.",
+  "cases": []
+ },
+ {
+  "id": "ADD-009",
+  "title": "Cinemeta is installed by default and no other add-on ships",
+  "status": "current",
+  "provenance": [
+   {
+    "file": "plan/docs/02-IMPLEMENTATION-GUIDE.md",
+    "line": 167
+   },
+   {
+    "file": "legal/PRIVACY_NOTICE.md",
+    "line": 29
+   },
+   {
+    "file": "plan/docs/01-ARCHITECTURE.md",
+    "line": 176
+   }
+  ],
+  "precondition": "",
+  "expected": "First use of add-on data fetches Cinemeta's manifest and installs it.",
+  "negative": [],
+  "boundaries": [],
+  "question": "",
+  "hold": "First-run behaviour fetches from Cinemeta on the public internet.",
+  "cases": []
+ },
+ {
+  "id": "ADD-010",
+  "title": "Add-on configuration page offers one manifest on its own host",
+  "status": "current",
+  "provenance": [
+   {
+    "file": "crates/rightkit-stremio/README.md",
+    "line": 14
+   }
+  ],
+  "precondition": "",
+  "expected": "",
+  "negative": [],
+  "boundaries": [],
+  "question": "",
+  "hold": "Runs in a child web view of the desktop app with a public https add-on page.",
+  "cases": []
+ },
+ {
+  "id": "CAT-001",
+  "title": "Home rows: first page of every catalogue with no required extra; a failing add-on is labelled, not fatal",
+  "status": "current",
+  "provenance": [
+   {
+    "file": "docs/IMPLEMENTATION-CONTRACT.md",
+    "line": 28
+   },
+   {
+    "file": "plan/docs/02-IMPLEMENTATION-GUIDE.md",
+    "line": 171
+   },
+   {
+    "file": "plan/docs/04-VERIFICATION.md",
+    "line": 61
+   }
+  ],
+  "precondition": "One add-on whose only catalogue requires an extra; one unreachable add-on",
+  "expected": "One row for the failing catalogue with an error; no row for the required-extra catalogue; command succeeds.",
+  "negative": [
+   "Required-extra catalogue is not requested"
+  ],
+  "boundaries": [
+   "Every add-on failing still returns rows"
+  ],
+  "question": "",
+  "hold": "",
+  "cases": [
+   {
+    "id": "CAT-001-P1",
+    "kind": "positive",
+    "why": "Failing add-on yields a labelled row, not a failed command (plan 04 F13)",
+    "steps": [
+     {
+      "mkdir": {
+       "path": "${tmp}/t/stream-qa-engine-c"
+      }
+     },
+     {
+      "write": {
+       "path": "${tmp}/t/stream-qa-engine-c/.stream-qa-engine",
+       "text": ""
+      }
+     },
+     {
+      "mkdir": {
+       "path": "${tmp}/t/stream-qa-engine-c/data/stremio"
+      }
+     },
+     {
+      "write": {
+       "path": "${tmp}/t/stream-qa-engine-c/data/stremio/installed_addons.json",
+       "text": "[{\"manifest\": {\"id\": \"test.alpha\", \"version\": \"1.0.0\", \"name\": \"Alpha Fixture\", \"types\": [\"movie\"], \"resources\": [\"catalog\"], \"catalogs\": [{\"type\": \"movie\", \"id\": \"needsgenre\", \"name\": \"Needs Genre\", \"extra\": [{\"name\": \"genre\", \"isRequired\": true, \"options\": [\"Drama\"]}]}]}, \"transportUrl\": \"https://127.0.0.1:9/manifest.json\", \"flags\": {\"official\": false, \"protected\": false}}, {\"manifest\": {\"id\": \"test.broken\", \"version\": \"1.0.0\", \"name\": \"Broken Fixture\", \"types\": [\"movie\"], \"resources\": [\"catalog\"], \"catalogs\": [{\"type\": \"movie\", \"id\": \"opencat\", \"name\": \"Open Cat\", \"extra\": []}]}, \"transportUrl\": \"https://127.0.0.1:11/manifest.json\", \"flags\": {\"official\": false, \"protected\": false}}]"
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "catalogs",
+        "home",
+        "--input",
+        "{}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit": 0,
+        "matches": "\"error\"\\s*:\\s*\"",
+        "contains": [
+         "opencat"
+        ],
+        "not_contains": [
+         "needsgenre"
+        ]
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "CAT-001-B1",
+    "kind": "boundary",
+    "why": "Only required-extra catalogues gives no rows (IC line 28)",
+    "steps": [
+     {
+      "mkdir": {
+       "path": "${tmp}/t/stream-qa-engine-c"
+      }
+     },
+     {
+      "write": {
+       "path": "${tmp}/t/stream-qa-engine-c/.stream-qa-engine",
+       "text": ""
+      }
+     },
+     {
+      "mkdir": {
+       "path": "${tmp}/t/stream-qa-engine-c/data/stremio"
+      }
+     },
+     {
+      "write": {
+       "path": "${tmp}/t/stream-qa-engine-c/data/stremio/installed_addons.json",
+       "text": "[{\"manifest\": {\"id\": \"test.alpha\", \"version\": \"1.0.0\", \"name\": \"Alpha Fixture\", \"types\": [\"movie\"], \"resources\": [\"catalog\"], \"catalogs\": [{\"type\": \"movie\", \"id\": \"needsgenre\", \"name\": \"Needs Genre\", \"extra\": [{\"name\": \"genre\", \"isRequired\": true, \"options\": [\"Drama\"]}]}]}, \"transportUrl\": \"https://127.0.0.1:9/manifest.json\", \"flags\": {\"official\": false, \"protected\": false}}]"
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "catalogs",
+        "home",
+        "--input",
+        "{}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit": 0,
+        "matches": "\"rows\"\\s*:\\s*\\[\\s*\\]"
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "CAT-002",
+  "title": "catalogs.page only serves installed add-ons' catalogues",
+  "status": "current",
+  "provenance": [
+   {
+    "file": "docs/IMPLEMENTATION-CONTRACT.md",
+    "line": 29
+   },
+   {
+    "file": "docs/IMPLEMENTATION-CONTRACT.md",
+    "line": 103
+   },
+   {
+    "file": "plan/docs/02-IMPLEMENTATION-GUIDE.md",
+    "line": 251
+   }
+  ],
+  "precondition": "One stored add-on",
+  "expected": "An address that is not installed is not fetched; the call fails.",
+  "negative": [
+   "Uninstalled add-on URL",
+   "Unknown catalogue id"
+  ],
+  "boundaries": [],
+  "question": "",
+  "hold": "",
+  "cases": [
+   {
+    "id": "CAT-002-N1",
+    "kind": "negative",
+    "why": "Not an installed add-on: no command fetches an arbitrary URL (IC line 103)",
+    "steps": [
+     {
+      "mkdir": {
+       "path": "${tmp}/t/stream-qa-engine-c"
+      }
+     },
+     {
+      "write": {
+       "path": "${tmp}/t/stream-qa-engine-c/.stream-qa-engine",
+       "text": ""
+      }
+     },
+     {
+      "mkdir": {
+       "path": "${tmp}/t/stream-qa-engine-c/data/stremio"
+      }
+     },
+     {
+      "write": {
+       "path": "${tmp}/t/stream-qa-engine-c/data/stremio/installed_addons.json",
+       "text": "[{\"manifest\": {\"id\": \"test.alpha\", \"version\": \"1.0.0\", \"name\": \"Alpha Fixture\", \"types\": [\"movie\"], \"resources\": [\"catalog\"], \"catalogs\": [{\"type\": \"movie\", \"id\": \"needsgenre\", \"name\": \"Needs Genre\", \"extra\": [{\"name\": \"genre\", \"isRequired\": true, \"options\": [\"Drama\"]}]}]}, \"transportUrl\": \"https://127.0.0.1:9/manifest.json\", \"flags\": {\"official\": false, \"protected\": false}}]"
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "catalogs",
+        "page",
+        "--input",
+        "{\"transportUrl\":\"https://other.invalid/manifest.json\",\"type\":\"movie\",\"id\":\"needsgenre\"}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit_not": 0,
+        "matches": "\"error\"\\s*:\\s*\\{"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "CAT-002-N2",
+    "kind": "negative",
+    "why": "Catalogue the add-on does not have (IC line 29)",
+    "steps": [
+     {
+      "mkdir": {
+       "path": "${tmp}/t/stream-qa-engine-c"
+      }
+     },
+     {
+      "write": {
+       "path": "${tmp}/t/stream-qa-engine-c/.stream-qa-engine",
+       "text": ""
+      }
+     },
+     {
+      "mkdir": {
+       "path": "${tmp}/t/stream-qa-engine-c/data/stremio"
+      }
+     },
+     {
+      "write": {
+       "path": "${tmp}/t/stream-qa-engine-c/data/stremio/installed_addons.json",
+       "text": "[{\"manifest\": {\"id\": \"test.alpha\", \"version\": \"1.0.0\", \"name\": \"Alpha Fixture\", \"types\": [\"movie\"], \"resources\": [\"catalog\"], \"catalogs\": [{\"type\": \"movie\", \"id\": \"needsgenre\", \"name\": \"Needs Genre\", \"extra\": [{\"name\": \"genre\", \"isRequired\": true, \"options\": [\"Drama\"]}]}]}, \"transportUrl\": \"https://127.0.0.1:9/manifest.json\", \"flags\": {\"official\": false, \"protected\": false}}]"
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "catalogs",
+        "page",
+        "--input",
+        "{\"transportUrl\":\"https://127.0.0.1:9/manifest.json\",\"type\":\"movie\",\"id\":\"nosuch\"}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit_not": 0,
+        "matches": "\"error\"\\s*:\\s*\\{"
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "CAT-003",
+  "title": "Catalogue paging and genre filtering return previews",
+  "status": "current",
+  "provenance": [
+   {
+    "file": "docs/IMPLEMENTATION-CONTRACT.md",
+    "line": 29
+   },
+   {
+    "file": "docs/IMPLEMENTATION-CONTRACT.md",
+    "line": 55
+   }
+  ],
+  "precondition": "",
+  "expected": "",
+  "negative": [],
+  "boundaries": [],
+  "question": "",
+  "hold": "Needs a reachable public https add-on.",
+  "cases": []
+ },
+ {
+  "id": "CAT-004",
+  "title": "Title details, episodes, next episode and release calendar",
+  "status": "current",
+  "provenance": [
+   {
+    "file": "docs/IMPLEMENTATION-CONTRACT.md",
+    "line": 30
+   },
+   {
+    "file": "docs/IMPLEMENTATION-CONTRACT.md",
+    "line": 31
+   },
+   {
+    "file": "docs/IMPLEMENTATION-CONTRACT.md",
+    "line": 32
+   },
+   {
+    "file": "docs/design/DESIGN.md",
+    "line": 26
+   },
+   {
+    "file": "docs/design/DESIGN.md",
+    "line": 27
+   }
+  ],
+  "precondition": "",
+  "expected": "meta.get, meta.next (same or next season, released) and catalogs.episodes answer per the IC table.",
+  "negative": [],
+  "boundaries": [],
+  "question": "",
+  "hold": "Needs a reachable public https add-on.",
+  "cases": []
+ },
+ {
+  "id": "CAT-005",
+  "title": "Stream list is empty when no installed add-on serves streams",
+  "status": "current",
+  "provenance": [
+   {
+    "file": "docs/IMPLEMENTATION-CONTRACT.md",
+    "line": 33
+   }
+  ],
+  "precondition": "Stored add-on with only a catalogue resource",
+  "expected": "streams is empty, lastUsed is null.",
+  "negative": [],
+  "boundaries": [
+   "no stream provider"
+  ],
+  "question": "",
+  "hold": "",
+  "cases": [
+   {
+    "id": "CAT-005-B1",
+    "kind": "boundary",
+    "why": "IC line 33 output shape",
+    "steps": [
+     {
+      "mkdir": {
+       "path": "${tmp}/t/stream-qa-engine-c"
+      }
+     },
+     {
+      "write": {
+       "path": "${tmp}/t/stream-qa-engine-c/.stream-qa-engine",
+       "text": ""
+      }
+     },
+     {
+      "mkdir": {
+       "path": "${tmp}/t/stream-qa-engine-c/data/stremio"
+      }
+     },
+     {
+      "write": {
+       "path": "${tmp}/t/stream-qa-engine-c/data/stremio/installed_addons.json",
+       "text": "[{\"manifest\": {\"id\": \"test.alpha\", \"version\": \"1.0.0\", \"name\": \"Alpha Fixture\", \"types\": [\"movie\"], \"resources\": [\"catalog\"], \"catalogs\": [{\"type\": \"movie\", \"id\": \"needsgenre\", \"name\": \"Needs Genre\", \"extra\": [{\"name\": \"genre\", \"isRequired\": true, \"options\": [\"Drama\"]}]}]}, \"transportUrl\": \"https://127.0.0.1:9/manifest.json\", \"flags\": {\"official\": false, \"protected\": false}}]"
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "streams",
+        "list",
+        "--input",
+        "{\"type\":\"movie\",\"id\":\"tt0111161\"}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit": 0,
+        "matches": "\"streams\"\\s*:\\s*\\[\\s*\\]"
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "CAT-006",
+  "title": "Streams are resolved and recorded only by an opaque id the engine listed",
+  "status": "current",
+  "provenance": [
+   {
+    "file": "docs/IMPLEMENTATION-CONTRACT.md",
+    "line": 34
+   },
+   {
+    "file": "docs/IMPLEMENTATION-CONTRACT.md",
+    "line": 35
+   },
+   {
+    "file": "docs/IMPLEMENTATION-CONTRACT.md",
+    "line": 58
+   },
+   {
+    "file": "docs/IMPLEMENTATION-CONTRACT.md",
+    "line": 103
+   },
+   {
+    "file": "crates/rightkit-stremio/README.md",
+    "line": 11
+   }
+  ],
+  "precondition": "Nothing listed in this run",
+  "expected": "An unknown id or a URL passed as id is refused.",
+  "negative": [
+   "URL as candidateId"
+  ],
+  "boundaries": [],
+  "question": "",
+  "hold": "",
+  "cases": [
+   {
+    "id": "CAT-006-N1",
+    "kind": "negative",
+    "why": "A URL is not a candidate id (IC 58, 103)",
+    "steps": [
+     {
+      "mkdir": {
+       "path": "${tmp}/t/stream-qa-engine-c"
+      }
+     },
+     {
+      "write": {
+       "path": "${tmp}/t/stream-qa-engine-c/.stream-qa-engine",
+       "text": ""
+      }
+     },
+     {
+      "mkdir": {
+       "path": "${tmp}/t/stream-qa-engine-c/data/stremio"
+      }
+     },
+     {
+      "write": {
+       "path": "${tmp}/t/stream-qa-engine-c/data/stremio/installed_addons.json",
+       "text": "[{\"manifest\": {\"id\": \"test.alpha\", \"version\": \"1.0.0\", \"name\": \"Alpha Fixture\", \"types\": [\"movie\"], \"resources\": [\"catalog\"], \"catalogs\": [{\"type\": \"movie\", \"id\": \"needsgenre\", \"name\": \"Needs Genre\", \"extra\": [{\"name\": \"genre\", \"isRequired\": true, \"options\": [\"Drama\"]}]}]}, \"transportUrl\": \"https://127.0.0.1:9/manifest.json\", \"flags\": {\"official\": false, \"protected\": false}}]"
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "streams",
+        "resolve",
+        "--input",
+        "{\"candidateId\":\"https://media.invalid/film.mkv\"}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit_not": 0,
+        "matches": "\"error\"\\s*:\\s*\\{"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "CAT-006-N2",
+    "kind": "negative",
+    "why": "Unknown id cannot be recorded as played (IC 35, 58)",
+    "steps": [
+     {
+      "mkdir": {
+       "path": "${tmp}/t/stream-qa-engine-c"
+      }
+     },
+     {
+      "write": {
+       "path": "${tmp}/t/stream-qa-engine-c/.stream-qa-engine",
+       "text": ""
+      }
+     },
+     {
+      "mkdir": {
+       "path": "${tmp}/t/stream-qa-engine-c/data/stremio"
+      }
+     },
+     {
+      "write": {
+       "path": "${tmp}/t/stream-qa-engine-c/data/stremio/installed_addons.json",
+       "text": "[{\"manifest\": {\"id\": \"test.alpha\", \"version\": \"1.0.0\", \"name\": \"Alpha Fixture\", \"types\": [\"movie\"], \"resources\": [\"catalog\"], \"catalogs\": [{\"type\": \"movie\", \"id\": \"needsgenre\", \"name\": \"Needs Genre\", \"extra\": [{\"name\": \"genre\", \"isRequired\": true, \"options\": [\"Drama\"]}]}]}, \"transportUrl\": \"https://127.0.0.1:9/manifest.json\", \"flags\": {\"official\": false, \"protected\": false}}]"
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "streams",
+        "played",
+        "--input",
+        "{\"candidateId\":\"00000000000000000000000000000000\",\"type\":\"movie\",\"metaId\":\"tt0111161\"}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit_not": 0,
+        "matches": "\"error\"\\s*:\\s*\\{"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "CAT-006-N3",
+    "kind": "negative",
+    "why": "Missing candidateId refused (IC 34)",
+    "steps": [
+     {
+      "mkdir": {
+       "path": "${tmp}/t/stream-qa-engine-c"
+      }
+     },
+     {
+      "write": {
+       "path": "${tmp}/t/stream-qa-engine-c/.stream-qa-engine",
+       "text": ""
+      }
+     },
+     {
+      "mkdir": {
+       "path": "${tmp}/t/stream-qa-engine-c/data/stremio"
+      }
+     },
+     {
+      "write": {
+       "path": "${tmp}/t/stream-qa-engine-c/data/stremio/installed_addons.json",
+       "text": "[{\"manifest\": {\"id\": \"test.alpha\", \"version\": \"1.0.0\", \"name\": \"Alpha Fixture\", \"types\": [\"movie\"], \"resources\": [\"catalog\"], \"catalogs\": [{\"type\": \"movie\", \"id\": \"needsgenre\", \"name\": \"Needs Genre\", \"extra\": [{\"name\": \"genre\", \"isRequired\": true, \"options\": [\"Drama\"]}]}]}, \"transportUrl\": \"https://127.0.0.1:9/manifest.json\", \"flags\": {\"official\": false, \"protected\": false}}]"
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "streams",
+        "resolve",
+        "--input",
+        "{}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit_not": 0,
+        "matches": "\"error\"\\s*:\\s*\\{"
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "CAT-007",
+  "title": "Stream classification, private-link refusal, torrent de-duplication, no URL in the list",
+  "status": "current",
+  "provenance": [
+   {
+    "file": "docs/IMPLEMENTATION-CONTRACT.md",
+    "line": 57
+   },
+   {
+    "file": "docs/IMPLEMENTATION-CONTRACT.md",
+    "line": 58
+   },
+   {
+    "file": "crates/rightkit-stremio/README.md",
+    "line": 11
+   },
+   {
+    "file": "crates/rightkit-stremio/README.md",
+    "line": 25
+   },
+   {
+    "file": "docs/design/DESIGN.md",
+    "line": 32
+   },
+   {
+    "file": "crates/rightkit-stremio/CHANGELOG.md",
+    "line": 13
+   }
+  ],
+  "precondition": "",
+  "expected": "direct/torrent/external/unsupported with reason; private or loopback links refused; same torrent listed once.",
+  "negative": [],
+  "boundaries": [],
+  "question": "",
+  "hold": "Needs a reachable public https add-on to list streams; loopback add-ons are refused.",
+  "cases": []
+ },
+ {
+  "id": "CAT-008",
+  "title": "Last-played stream is offered first for the title and next episode",
+  "status": "current",
+  "provenance": [
+   {
+    "file": "docs/IMPLEMENTATION-CONTRACT.md",
+    "line": 33
+   },
+   {
+    "file": "docs/IMPLEMENTATION-CONTRACT.md",
+    "line": 35
+   }
+  ],
+  "precondition": "",
+  "expected": "",
+  "negative": [],
+  "boundaries": [],
+  "question": "",
+  "hold": "Needs listed candidates from a reachable public https add-on.",
+  "cases": []
+ },
+ {
+  "id": "CAT-009",
+  "title": "Unified search echoes requestId and merges add-on results",
+  "status": "current",
+  "provenance": [
+   {
+    "file": "docs/IMPLEMENTATION-CONTRACT.md",
+    "line": 50
+   },
+   {
+    "file": "plan/docs/02-IMPLEMENTATION-GUIDE.md",
+    "line": 202
+   }
+  ],
+  "precondition": "Stored add-on without a search catalogue",
+  "expected": "requestId echoed, results empty, providers empty.",
+  "negative": [
+   "Missing query is refused"
+  ],
+  "boundaries": [
+   "No searchable catalogue"
+  ],
+  "question": "",
+  "hold": "",
+  "cases": [
+   {
+    "id": "CAT-009-B1",
+    "kind": "boundary",
+    "why": "IC line 50 output shape with nothing to search",
+    "steps": [
+     {
+      "mkdir": {
+       "path": "${tmp}/t/stream-qa-engine-c"
+      }
+     },
+     {
+      "write": {
+       "path": "${tmp}/t/stream-qa-engine-c/.stream-qa-engine",
+       "text": ""
+      }
+     },
+     {
+      "mkdir": {
+       "path": "${tmp}/t/stream-qa-engine-c/data/stremio"
+      }
+     },
+     {
+      "write": {
+       "path": "${tmp}/t/stream-qa-engine-c/data/stremio/installed_addons.json",
+       "text": "[{\"manifest\": {\"id\": \"test.alpha\", \"version\": \"1.0.0\", \"name\": \"Alpha Fixture\", \"types\": [\"movie\"], \"resources\": [\"catalog\"], \"catalogs\": [{\"type\": \"movie\", \"id\": \"needsgenre\", \"name\": \"Needs Genre\", \"extra\": [{\"name\": \"genre\", \"isRequired\": true, \"options\": [\"Drama\"]}]}]}, \"transportUrl\": \"https://127.0.0.1:9/manifest.json\", \"flags\": {\"official\": false, \"protected\": false}}]"
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "search",
+        "unified",
+        "--input",
+        "{\"query\":\"dune\",\"requestId\":\"req-77\"}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit": 0,
+        "matches": "\"results\"\\s*:\\s*\\[\\s*\\]",
+        "contains": [
+         "req-77"
+        ]
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "CAT-009-N1",
+    "kind": "negative",
+    "why": "No query (IC line 50)",
+    "steps": [
+     {
+      "mkdir": {
+       "path": "${tmp}/t/stream-qa-engine-c"
+      }
+     },
+     {
+      "write": {
+       "path": "${tmp}/t/stream-qa-engine-c/.stream-qa-engine",
+       "text": ""
+      }
+     },
+     {
+      "mkdir": {
+       "path": "${tmp}/t/stream-qa-engine-c/data/stremio"
+      }
+     },
+     {
+      "write": {
+       "path": "${tmp}/t/stream-qa-engine-c/data/stremio/installed_addons.json",
+       "text": "[{\"manifest\": {\"id\": \"test.alpha\", \"version\": \"1.0.0\", \"name\": \"Alpha Fixture\", \"types\": [\"movie\"], \"resources\": [\"catalog\"], \"catalogs\": [{\"type\": \"movie\", \"id\": \"needsgenre\", \"name\": \"Needs Genre\", \"extra\": [{\"name\": \"genre\", \"isRequired\": true, \"options\": [\"Drama\"]}]}]}, \"transportUrl\": \"https://127.0.0.1:9/manifest.json\", \"flags\": {\"official\": false, \"protected\": false}}]"
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "search",
+        "unified",
+        "--input",
+        "{\"requestId\":\"1\"}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit_not": 0,
+        "matches": "\"error\"\\s*:\\s*\\{"
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "CAT-010",
+  "title": "Results merge only by id and type; superseded searches never overwrite newer ones",
+  "status": "current",
+  "provenance": [
+   {
+    "file": "plan/docs/02-IMPLEMENTATION-GUIDE.md",
+    "line": 203
+   },
+   {
+    "file": "plan/docs/04-VERIFICATION.md",
+    "line": 63
+   },
+   {
+    "file": "plan/docs/04-VERIFICATION.md",
+    "line": 62
+   },
+   {
+    "file": "plan/docs/01-ARCHITECTURE.md",
+    "line": 174
+   }
+  ],
+  "precondition": "",
+  "expected": "",
+  "negative": [],
+  "boundaries": [],
+  "question": "",
+  "hold": "Needs two reachable public https add-ons, and the React UI for supersession.",
+  "cases": []
+ },
+ {
+  "id": "CAT-011",
+  "title": "TMDB watch providers appear for a region when a key is set",
+  "status": "current",
+  "provenance": [
+   {
+    "file": "docs/IMPLEMENTATION-CONTRACT.md",
+    "line": 50
+   },
+   {
+    "file": "plan/docs/01-ARCHITECTURE.md",
+    "line": 203
+   },
+   {
+    "file": "legal/PRIVACY_NOTICE.md",
+    "line": 40
+   }
+  ],
+  "precondition": "",
+  "expected": "",
+  "negative": [],
+  "boundaries": [],
+  "question": "",
+  "hold": "Needs an OS-keychain TMDB key and api.themoviedb.org; both forbidden.",
+  "cases": []
+ },
+ {
+  "id": "CAT-012",
+  "title": "Unified search query length limit",
+  "status": "unresolved",
+  "provenance": [
+   {
+    "file": "plan/docs/02-IMPLEMENTATION-GUIDE.md",
+    "line": 236
+   }
+  ],
+  "precondition": "",
+  "expected": "",
+  "negative": [],
+  "boundaries": [],
+  "question": "1 to 200 characters is specified for search_service; does it also bound search.unified?",
+  "hold": "",
+  "cases": []
+ },
+ {
+  "id": "ACC-001",
+  "title": "Signed-out account status",
+  "status": "current",
+  "provenance": [
+   {
+    "file": "docs/IMPLEMENTATION-CONTRACT.md",
+    "line": 36
+   }
+  ],
+  "precondition": "No account record",
+  "expected": "signedIn false.",
+  "negative": [],
+  "boundaries": [],
+  "question": "",
+  "hold": "",
+  "cases": [
+   {
+    "id": "ACC-001-P1",
+    "kind": "positive",
+    "why": "IC line 36",
+    "steps": [
+     {
+      "mkdir": {
+       "path": "${tmp}/t/stream-qa-engine-c"
+      }
+     },
+     {
+      "write": {
+       "path": "${tmp}/t/stream-qa-engine-c/.stream-qa-engine",
+       "text": ""
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "account",
+        "status",
+        "--input",
+        "{}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit": 0,
+        "matches": "\"signedIn\"\\s*:\\s*false"
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ACC-002",
+  "title": "Signing out clears the cached library",
+  "status": "current",
+  "provenance": [
+   {
+    "file": "docs/IMPLEMENTATION-CONTRACT.md",
+    "line": 38
+   },
+   {
+    "file": "crates/rightkit-stremio/README.md",
+    "line": 25
+   }
+  ],
+  "precondition": "A cached library copy exists, no account",
+  "expected": "signedIn false and the cached library is removed.",
+  "negative": [],
+  "boundaries": [],
+  "question": "",
+  "hold": "",
+  "cases": [
+   {
+    "id": "ACC-002-P1",
+    "kind": "positive",
+    "why": "IC line 38 and rightkit-stremio README (cache cleared on sign-out)",
+    "steps": [
+     {
+      "mkdir": {
+       "path": "${tmp}/t/stream-qa-engine-c"
+      }
+     },
+     {
+      "write": {
+       "path": "${tmp}/t/stream-qa-engine-c/.stream-qa-engine",
+       "text": ""
+      }
+     },
+     {
+      "mkdir": {
+       "path": "${tmp}/t/stream-qa-engine-c/data/stremio"
+      }
+     },
+     {
+      "write": {
+       "path": "${tmp}/t/stream-qa-engine-c/data/stremio/library_items.json",
+       "text": "[{\"id\":\"tt0111161\",\"name\":\"Cached\"}]"
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "account",
+        "logout",
+        "--input",
+        "{}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit": 0,
+        "matches": "\"signedIn\"\\s*:\\s*false"
+       }
+      }
+     },
+     {
+      "file": {
+       "path": "${tmp}/t/stream-qa-engine-c/data/stremio/library_items.json",
+       "exists": false
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ACC-003",
+  "title": "A session key is never left in the account file when no credential store keeps it",
+  "status": "current",
+  "provenance": [
+   {
+    "file": "crates/rightkit-stremio/CHANGELOG.md",
+    "line": 9
+   },
+   {
+    "file": "crates/rightkit-stremio/CHANGELOG.md",
+    "line": 14
+   },
+   {
+    "file": "crates/rightkit-stremio/README.md",
+    "line": 12
+   }
+  ],
+  "precondition": "Old-style record still holding a (fake) key; no credential store",
+  "expected": "Signed in for this run only (sessionOnly), key removed from the file and never printed.",
+  "negative": [
+   "Key must not appear in output"
+  ],
+  "boundaries": [],
+  "question": "",
+  "hold": "",
+  "cases": [
+   {
+    "id": "ACC-003-N1",
+    "kind": "negative",
+    "why": "Changelog 0.1.0: key never written to a file; sessionOnly says so",
+    "steps": [
+     {
+      "mkdir": {
+       "path": "${tmp}/t/stream-qa-engine-c"
+      }
+     },
+     {
+      "write": {
+       "path": "${tmp}/t/stream-qa-engine-c/.stream-qa-engine",
+       "text": ""
+      }
+     },
+     {
+      "mkdir": {
+       "path": "${tmp}/t/stream-qa-engine-c/data/stremio"
+      }
+     },
+     {
+      "write": {
+       "path": "${tmp}/t/stream-qa-engine-c/data/stremio/account.json",
+       "text": "{\"auth_key\":\"FAKEKEY0123456789\",\"email\":\"a@example.invalid\"}"
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "account",
+        "status",
+        "--input",
+        "{}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit": 0,
+        "matches": "\"sessionOnly\"\\s*:\\s*true",
+        "not_contains": [
+         "FAKEKEY0123456789"
+        ]
+       }
+      }
+     },
+     {
+      "file": {
+       "path": "${tmp}/t/stream-qa-engine-c/data/stremio/account.json",
+       "exists": true,
+       "contains": "\"auth_key\":\"\""
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ACC-004",
+  "title": "Sign in with email and password; password not stored; account add-ons and library read, nothing written back",
+  "status": "current",
+  "provenance": [
+   {
+    "file": "docs/IMPLEMENTATION-CONTRACT.md",
+    "line": 37
+   },
+   {
+    "file": "docs/IMPLEMENTATION-CONTRACT.md",
+    "line": 39
+   },
+   {
+    "file": "legal/PRIVACY_NOTICE.md",
+    "line": 38
+   }
+  ],
+  "precondition": "",
+  "expected": "",
+  "negative": [],
+  "boundaries": [],
+  "question": "",
+  "hold": "Needs the Stremio API on the public internet, real credentials and an OS keychain write.",
+  "cases": []
+ },
+ {
+  "id": "ACC-005",
+  "title": "library.list contents when signed out",
+  "status": "unresolved",
+  "provenance": [
+   {
+    "file": "docs/IMPLEMENTATION-CONTRACT.md",
+    "line": 39
+   }
+  ],
+  "precondition": "",
+  "expected": "",
+  "negative": [],
+  "boundaries": [],
+  "question": "IC says 'Stremio library, synced when signed in'. Signed out, should it return empty or a last copy?",
+  "hold": "",
+  "cases": []
+ },
+ {
+  "id": "ACC-006",
+  "title": "Playback progress written to the Stremio library",
+  "status": "unresolved",
+  "provenance": [
+   {
+    "file": "plan/docs/02-IMPLEMENTATION-GUIDE.md",
+    "line": 185
+   },
+   {
+    "file": "plan/docs/04-VERIFICATION.md",
+    "line": 71
+   },
+   {
+    "file": "legal/PRIVACY_NOTICE.md",
+    "line": 20
+   },
+   {
+    "file": "legal/PRIVACY_NOTICE.md",
+    "line": 39
+   }
+  ],
+  "precondition": "",
+  "expected": "",
+  "negative": [],
+  "boundaries": [],
+  "question": "Plan 02 M3 says progress is reported to the Stremio library (and F23 expects sync); the privacy notice says history and places are not sent to your Stremio account. Which holds?",
+  "hold": "",
+  "cases": []
+ },
+ {
+  "id": "TMD-001",
+  "title": "TMDB is unconfigured until the person adds a key",
+  "status": "current",
+  "provenance": [
+   {
+    "file": "docs/IMPLEMENTATION-CONTRACT.md",
+    "line": 51
+   },
+   {
+    "file": "legal/PRIVACY_NOTICE.md",
+    "line": 40
+   },
+   {
+    "file": "plan/docs/05-RIGHTKIT-INTEGRATION.md",
+    "line": 164
+   }
+  ],
+  "precondition": "No key",
+  "expected": "tmdb.status reports configured false.",
+  "negative": [],
+  "boundaries": [],
+  "question": "",
+  "hold": "",
+  "cases": [
+   {
+    "id": "TMD-001-P1",
+    "kind": "positive",
+    "why": "IC line 51; off by default (plan 05 s10)",
+    "steps": [
+     {
+      "mkdir": {
+       "path": "${tmp}/t/stream-qa-engine-c"
+      }
+     },
+     {
+      "write": {
+       "path": "${tmp}/t/stream-qa-engine-c/.stream-qa-engine",
+       "text": ""
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "tmdb",
+        "status",
+        "--input",
+        "{}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit": 0,
+        "matches": "\"configured\"\\s*:\\s*false"
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "TMD-002",
+  "title": "Without a credential store a TMDB key cannot be saved",
+  "status": "current",
+  "provenance": [
+   {
+    "file": "crates/rightkit-media-library/README.md",
+    "line": 5
+   },
+   {
+    "file": "plan/docs/01-ARCHITECTURE.md",
+    "line": 214
+   }
+  ],
+  "precondition": "No credential store",
+  "expected": "tmdb.set fails and the status stays unconfigured.",
+  "negative": [
+   "Key is not echoed"
+  ],
+  "boundaries": [],
+  "question": "",
+  "hold": "",
+  "cases": [
+   {
+    "id": "TMD-002-N1",
+    "kind": "negative",
+    "why": "README: store None disables TMDB; key only belongs in the OS store",
+    "steps": [
+     {
+      "mkdir": {
+       "path": "${tmp}/t/stream-qa-engine-c"
+      }
+     },
+     {
+      "write": {
+       "path": "${tmp}/t/stream-qa-engine-c/.stream-qa-engine",
+       "text": ""
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "tmdb",
+        "set",
+        "--input",
+        "{\"key\":\"FAKETMDBKEY123\"}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit_not": 0,
+        "matches": "\"error\"\\s*:\\s*\\{",
+        "not_contains": [
+         "FAKETMDBKEY123"
+        ]
+       }
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "tmdb",
+        "status",
+        "--input",
+        "{}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit": 0,
+        "matches": "\"configured\"\\s*:\\s*false"
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "TMD-003",
+  "title": "Set and clear the TMDB key in the OS credential store",
+  "status": "current",
+  "provenance": [
+   {
+    "file": "docs/IMPLEMENTATION-CONTRACT.md",
+    "line": 51
+   },
+   {
+    "file": "plan/docs/01-ARCHITECTURE.md",
+    "line": 214
+   }
+  ],
+  "precondition": "",
+  "expected": "",
+  "negative": [],
+  "boundaries": [],
+  "question": "",
+  "hold": "Requires writing the OS keychain, forbidden in cases.",
+  "cases": []
+ },
+ {
+  "id": "CLI-001",
+  "title": "Headless CLI publishes its contract without the app having run",
+  "status": "current",
+  "provenance": [
+   {
+    "file": "plan/docs/05-RIGHTKIT-INTEGRATION.md",
+    "line": 51
+   },
+   {
+    "file": "plan/docs/02-IMPLEMENTATION-GUIDE.md",
+    "line": 62
+   },
+   {
+    "file": "docs/IMPLEMENTATION-CONTRACT.md",
+    "line": 17
+   }
+  ],
+  "precondition": "Fresh profile",
+  "expected": "The engine describes its commands; domain commands of the IC table are present.",
+  "negative": [],
+  "boundaries": [],
+  "question": "",
+  "hold": "",
+  "cases": [
+   {
+    "id": "CLI-001-P1",
+    "kind": "positive",
+    "why": "M22 headless CLI (plan 05 s3), names from IC engine table",
+    "steps": [
+     {
+      "run": {
+       "program": "engine",
+       "args": [
+        "contract"
+       ],
+       "env": {},
+       "stdin": "",
+       "timeout_s": 30,
+       "expect": {
+        "exit": 0,
+        "contains": [
+         "addons list",
+         "catalogs home",
+         "search unified",
+         "watchlist add",
+         "progress save",
+         "history record"
+        ]
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "CLI-002",
+  "title": "No command fetches an arbitrary URL, evaluates a script or runs a player command",
+  "status": "current",
+  "provenance": [
+   {
+    "file": "docs/IMPLEMENTATION-CONTRACT.md",
+    "line": 103
+   },
+   {
+    "file": "plan/docs/02-IMPLEMENTATION-GUIDE.md",
+    "line": 251
+   },
+   {
+    "file": "plan/docs/05-RIGHTKIT-INTEGRATION.md",
+    "line": 171
+   }
+  ],
+  "precondition": "Scratch data",
+  "expected": "Such commands do not exist and are refused.",
+  "negative": [
+   "fetch",
+   "eval",
+   "mpv"
+  ],
+  "boundaries": [
+   "addons.install is the one designed URL input"
+  ],
+  "question": "",
+  "hold": "",
+  "cases": [
+   {
+    "id": "CLI-002-N1",
+    "kind": "negative",
+    "why": "IC line 103 / plan 02 s11: 'fetch' is not a command",
+    "steps": [
+     {
+      "mkdir": {
+       "path": "${tmp}/t/stream-qa-engine-c"
+      }
+     },
+     {
+      "write": {
+       "path": "${tmp}/t/stream-qa-engine-c/.stream-qa-engine",
+       "text": ""
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "fetch",
+        "--input",
+        "{\"url\":\"https://x.invalid/\",\"script\":\"1\",\"command\":\"quit\",\"path\":\"C:/x\"}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit_not": 0,
+        "matches": "\"error\""
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "CLI-002-N2",
+    "kind": "negative",
+    "why": "IC line 103 / plan 02 s11: 'eval' is not a command",
+    "steps": [
+     {
+      "mkdir": {
+       "path": "${tmp}/t/stream-qa-engine-c"
+      }
+     },
+     {
+      "write": {
+       "path": "${tmp}/t/stream-qa-engine-c/.stream-qa-engine",
+       "text": ""
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "eval",
+        "--input",
+        "{\"url\":\"https://x.invalid/\",\"script\":\"1\",\"command\":\"quit\",\"path\":\"C:/x\"}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit_not": 0,
+        "matches": "\"error\""
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "CLI-002-N3",
+    "kind": "negative",
+    "why": "IC line 103 / plan 02 s11: 'mpv command' is not a command",
+    "steps": [
+     {
+      "mkdir": {
+       "path": "${tmp}/t/stream-qa-engine-c"
+      }
+     },
+     {
+      "write": {
+       "path": "${tmp}/t/stream-qa-engine-c/.stream-qa-engine",
+       "text": ""
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "mpv",
+        "command",
+        "--input",
+        "{\"url\":\"https://x.invalid/\",\"script\":\"1\",\"command\":\"quit\",\"path\":\"C:/x\"}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit_not": 0,
+        "matches": "\"error\""
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "CLI-003",
+  "title": "Window-bound commands answer GUI_REQUIRED when the GUI is closed",
+  "status": "pending",
+  "provenance": [
+   {
+    "file": "plan/docs/02-IMPLEMENTATION-GUIDE.md",
+    "line": 251
+   },
+   {
+    "file": "plan/docs/05-RIGHTKIT-INTEGRATION.md",
+    "line": 124
+   }
+  ],
+  "precondition": "",
+  "expected": "Explicit GUI_REQUIRED error (name marked as a proposal).",
+  "negative": [],
+  "boundaries": [],
+  "question": "",
+  "hold": "",
+  "cases": []
+ },
+ {
+  "id": "CLI-004",
+  "title": "Installed CLI verifies the host signature and is callable by right-ctl with GUI closed",
+  "status": "current",
+  "provenance": [
+   {
+    "file": "plan/docs/05-RIGHTKIT-INTEGRATION.md",
+    "line": 171
+   },
+   {
+    "file": "plan/docs/04-VERIFICATION.md",
+    "line": 174
+   }
+  ],
+  "precondition": "",
+  "expected": "",
+  "negative": [],
+  "boundaries": [],
+  "question": "",
+  "hold": "Needs the signed installed release artifact on each OS.",
+  "cases": []
+ },
+ {
+  "id": "PRV-001",
+  "title": "History, watched marks, watchlist and positions stay in Stream's data folder",
+  "status": "current",
+  "provenance": [
+   {
+    "file": "legal/PRIVACY_NOTICE.md",
+    "line": 20
+   },
+   {
+    "file": "plan/docs/01-ARCHITECTURE.md",
+    "line": 212
+   }
+  ],
+  "precondition": "Empty data folder",
+  "expected": "Writes land in a database inside the data folder.",
+  "negative": [],
+  "boundaries": [],
+  "question": "",
+  "hold": "",
+  "cases": [
+   {
+    "id": "PRV-001-P1",
+    "kind": "positive",
+    "why": "Privacy notice: kept in Stream's own data folder",
+    "steps": [
+     {
+      "mkdir": {
+       "path": "${tmp}/t/stream-qa-engine-c"
+      }
+     },
+     {
+      "write": {
+       "path": "${tmp}/t/stream-qa-engine-c/.stream-qa-engine",
+       "text": ""
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "watchlist",
+        "add",
+        "--input",
+        "{\"id\":\"tt0111161\",\"type\":\"movie\",\"name\":\"Fixture One\"}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit": 0
+       }
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "progress",
+        "save",
+        "--input",
+        "{\"mediaId\":\"tt0111161\",\"type\":\"movie\",\"name\":\"Fixture One\",\"positionSec\":600,\"durationSec\":3600}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit": 0
+       }
+      }
+     },
+     {
+      "run": {
+       "program": "dev",
+       "args": [
+        "--qa-engine",
+        "${tmp}/t/stream-qa-engine-c",
+        "history",
+        "record",
+        "--input",
+        "{\"serviceId\":\"youtube\",\"url\":\"https://www.youtube.invalid/watch?v=abc\",\"title\":\"Opened Page\"}"
+       ],
+       "env": {
+        "TEMP": "${tmp}/t",
+        "TMP": "${tmp}/t"
+       },
+       "stdin": "",
+       "timeout_s": 60,
+       "expect": {
+        "exit": 0
+       }
+      }
+     },
+     {
+      "file": {
+       "path": "${tmp}/t/stream-qa-engine-c/data/library.db",
+       "exists": true
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "PRV-002",
+  "title": "Nothing of the person's history is sent to the publisher or anyone",
+  "status": "current",
+  "provenance": [
+   {
+    "file": "legal/PRIVACY_NOTICE.md",
+    "line": 7
+   },
+   {
+    "file": "legal/PRIVACY_NOTICE.md",
+    "line": 20
+   }
+  ],
+  "precondition": "",
+  "expected": "",
+  "negative": [],
+  "boundaries": [],
+  "question": "",
+  "hold": "Proving absence of network traffic needs OS-level capture around the whole app.",
+  "cases": []
+ },
+ {
+  "id": "PRV-003",
+  "title": "Update check after start and every six hours; can be turned off",
+  "status": "current",
+  "provenance": [
+   {
+    "file": "legal/PRIVACY_NOTICE.md",
+    "line": 9
+   },
+   {
+    "file": "legal/PRIVACY_NOTICE.md",
+    "line": 11
+   }
+  ],
+  "precondition": "",
+  "expected": "",
+  "negative": [],
+  "boundaries": [],
+  "question": "",
+  "hold": "Desktop app contacts the publisher's server (public internet) on a timer.",
+  "cases": []
+ },
+ {
+  "id": "PRV-004",
+  "title": "Crash reports: local only, ten newest kept",
+  "status": "current",
+  "provenance": [
+   {
+    "file": "legal/PRIVACY_NOTICE.md",
+    "line": 15
+   },
+   {
+    "file": "legal/PRIVACY_NOTICE.md",
+    "line": 17
+   }
+  ],
+  "precondition": "",
+  "expected": "",
+  "negative": [],
+  "boundaries": [],
+  "question": "",
+  "hold": "No interface induces a crash safely; needs a fault in a running program.",
+  "cases": []
+ },
+ {
+  "id": "PRV-005",
+  "title": "Bounded logs without credentials, query strings, signed URLs or home paths",
+  "status": "current",
+  "provenance": [
+   {
+    "file": "plan/docs/01-ARCHITECTURE.md",
+    "line": 216
+   },
+   {
+    "file": "plan/docs/04-VERIFICATION.md",
+    "line": 96
+   },
+   {
+    "file": "plan/docs/05-RIGHTKIT-INTEGRATION.md",
+    "line": 45
+   }
+  ],
+  "precondition": "",
+  "expected": "",
+  "negative": [],
+  "boundaries": [],
+  "question": "",
+  "hold": "Logs are written by the running desktop app; no contract step can inspect absence across a real session.",
+  "cases": []
+ },
+ {
+  "id": "PRV-006",
+  "title": "Trailers play from youtube-nocookie.com and can be turned off",
+  "status": "current",
+  "provenance": [
+   {
+    "file": "legal/PRIVACY_NOTICE.md",
+    "line": 34
+   }
+  ],
+  "precondition": "",
+  "expected": "",
+  "negative": [],
+  "boundaries": [],
+  "question": "",
+  "hold": "Desktop UI with a YouTube embed (public internet).",
+  "cases": []
+ },
+ {
+  "id": "SRV-001",
+  "title": "Sidecar announces a loopback HTTP port and exits when stdin closes or on shutdown",
+  "status": "current",
+  "provenance": [
+   {
+    "file": "crates/rightkit-stream-server/README.md",
+    "line": 15
+   },
+   {
+    "file": "crates/rightkit-stream-server/README.md",
+    "line": 16
+   },
+   {
+    "file": "plan/docs/05-RIGHTKIT-INTEGRATION.md",
+    "line": 127
+   },
+   {
+    "file": "plan/docs/01-ARCHITECTURE.md",
+    "line": 195
+   }
+  ],
+  "precondition": "--cache-dir in an empty folder",
+  "expected": "Ready line with a port that answers on 127.0.0.1; process exits on EOF and on shutdown.",
+  "negative": [],
+  "boundaries": [],
+  "question": "",
+  "hold": "",
+  "cases": [
+   {
+    "id": "SRV-001-P1",
+    "kind": "positive",
+    "why": "Ready, answers on loopback, exits on EOF (README lines 15-18)",
+    "steps": [
+     {
+      "start": {
+       "name": "s",
+       "program": "server",
+       "args": [
+        "--cache-dir",
+        "${tmp}/cache"
+       ],
+       "env": {},
+       "stdin_open": true,
+       "capture_line": {
+        "regex": "\"port\"\\s*:\\s*(\\d+)",
+        "var": "port",
+        "stream": "stdout"
+       }
+      }
+     },
+     {
+      "http": {
+       "method": "GET",
+       "url": "http://127.0.0.1:${port}/s/0000000000000000000000000000000000000000000000000000000000000000",
+       "headers": {},
+       "body": "",
+       "expect": {
+        "status_in": [
+         404
+        ]
+       }
+      }
+     },
+     {
+      "close_stdin": {
+       "name": "s"
+      }
+     },
+     {
+      "wait_exit": {
+       "name": "s",
+       "timeout_s": 15,
+       "expect": {
+        "exit": 0
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "SRV-001-P2",
+    "kind": "positive",
+    "why": "shutdown request ends the process (README line 16)",
+    "steps": [
+     {
+      "start": {
+       "name": "s",
+       "program": "server",
+       "args": [
+        "--cache-dir",
+        "${tmp}/cache"
+       ],
+       "env": {},
+       "stdin_open": true,
+       "capture_line": {
+        "regex": "\"port\"\\s*:\\s*(\\d+)",
+        "var": "port",
+        "stream": "stdout"
+       }
+      }
+     },
+     {
+      "send": {
+       "name": "s",
+       "line": "{\"id\":0,\"cmd\":\"shutdown\"}"
+      }
+     },
+     {
+      "wait_exit": {
+       "name": "s",
+       "timeout_s": 15,
+       "expect": {
+        "exit": 0
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "SRV-001-N1",
+    "kind": "negative",
+    "why": "Without --cache-dir it does not start (README line 15)",
+    "steps": [
+     {
+      "run": {
+       "program": "server",
+       "args": [],
+       "env": {},
+       "stdin": "",
+       "timeout_s": 30,
+       "expect": {
+        "exit_not": 0
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "SRV-002",
+  "title": "Only GET/HEAD of a live lease path is served",
+  "status": "current",
+  "provenance": [
+   {
+    "file": "crates/rightkit-stream-server/README.md",
+    "line": 17
+   },
+   {
+    "file": "crates/rightkit-stream-server/README.md",
+    "line": 18
+   },
+   {
+    "file": "plan/docs/05-RIGHTKIT-INTEGRATION.md",
+    "line": 127
+   },
+   {
+    "file": "plan/docs/04-VERIFICATION.md",
+    "line": 178
+   }
+  ],
+  "precondition": "Server ready, no lease",
+  "expected": "Unknown leases, other paths and other methods are refused.",
+  "negative": [
+   "unknown lease",
+   "other path",
+   "POST/PUT/DELETE"
+  ],
+  "boundaries": [
+   "63-character lease"
+  ],
+  "question": "",
+  "hold": "",
+  "cases": [
+   {
+    "id": "SRV-002-N1",
+    "kind": "negative",
+    "why": "Unknown lease refused, GET and HEAD (README 17-18)",
+    "steps": [
+     {
+      "start": {
+       "name": "s",
+       "program": "server",
+       "args": [
+        "--cache-dir",
+        "${tmp}/cache"
+       ],
+       "env": {},
+       "stdin_open": true,
+       "capture_line": {
+        "regex": "\"port\"\\s*:\\s*(\\d+)",
+        "var": "port",
+        "stream": "stdout"
+       }
+      }
+     },
+     {
+      "http": {
+       "method": "GET",
+       "url": "http://127.0.0.1:${port}/s/0000000000000000000000000000000000000000000000000000000000000000",
+       "headers": {},
+       "body": "",
+       "expect": {
+        "status_in": [
+         403,
+         404
+        ]
+       }
+      }
+     },
+     {
+      "http": {
+       "method": "HEAD",
+       "url": "http://127.0.0.1:${port}/s/0000000000000000000000000000000000000000000000000000000000000000",
+       "headers": {},
+       "body": "",
+       "expect": {
+        "status_in": [
+         403,
+         404
+        ]
+       }
+      }
+     },
+     {
+      "close_stdin": {
+       "name": "s"
+      }
+     },
+     {
+      "wait_exit": {
+       "name": "s",
+       "timeout_s": 15,
+       "expect": {
+        "exit": 0
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "SRV-002-N2",
+    "kind": "negative",
+    "why": "No directory or root access (plan 05 s7)",
+    "steps": [
+     {
+      "start": {
+       "name": "s",
+       "program": "server",
+       "args": [
+        "--cache-dir",
+        "${tmp}/cache"
+       ],
+       "env": {},
+       "stdin_open": true,
+       "capture_line": {
+        "regex": "\"port\"\\s*:\\s*(\\d+)",
+        "var": "port",
+        "stream": "stdout"
+       }
+      }
+     },
+     {
+      "http": {
+       "method": "GET",
+       "url": "http://127.0.0.1:${port}/",
+       "headers": {},
+       "body": "",
+       "expect": {
+        "status_in": [
+         403,
+         404
+        ]
+       }
+      }
+     },
+     {
+      "http": {
+       "method": "GET",
+       "url": "http://127.0.0.1:${port}/s/",
+       "headers": {},
+       "body": "",
+       "expect": {
+        "status_in": [
+         403,
+         404
+        ]
+       }
+      }
+     },
+     {
+      "http": {
+       "method": "GET",
+       "url": "http://127.0.0.1:${port}/s",
+       "headers": {},
+       "body": "",
+       "expect": {
+        "status_in": [
+         403,
+         404
+        ]
+       }
+      }
+     },
+     {
+      "close_stdin": {
+       "name": "s"
+      }
+     },
+     {
+      "wait_exit": {
+       "name": "s",
+       "timeout_s": 15,
+       "expect": {
+        "exit": 0
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "SRV-002-B1",
+    "kind": "boundary",
+    "why": "Lease one character short or traversal refused (README 17)",
+    "steps": [
+     {
+      "start": {
+       "name": "s",
+       "program": "server",
+       "args": [
+        "--cache-dir",
+        "${tmp}/cache"
+       ],
+       "env": {},
+       "stdin_open": true,
+       "capture_line": {
+        "regex": "\"port\"\\s*:\\s*(\\d+)",
+        "var": "port",
+        "stream": "stdout"
+       }
+      }
+     },
+     {
+      "http": {
+       "method": "GET",
+       "url": "http://127.0.0.1:${port}/s/000000000000000000000000000000000000000000000000000000000000000",
+       "headers": {},
+       "body": "",
+       "expect": {
+        "status_in": [
+         403,
+         404
+        ]
+       }
+      }
+     },
+     {
+      "http": {
+       "method": "GET",
+       "url": "http://127.0.0.1:${port}/s/0000000000000000000000000000000000000000000000000000000000000000/..",
+       "headers": {},
+       "body": "",
+       "expect": {
+        "status_in": [
+         400,
+         403,
+         404
+        ]
+       }
+      }
+     },
+     {
+      "close_stdin": {
+       "name": "s"
+      }
+     },
+     {
+      "wait_exit": {
+       "name": "s",
+       "timeout_s": 15,
+       "expect": {
+        "exit": 0
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "SRV-002-N3",
+    "kind": "negative",
+    "why": "Write methods refused (README 17)",
+    "steps": [
+     {
+      "start": {
+       "name": "s",
+       "program": "server",
+       "args": [
+        "--cache-dir",
+        "${tmp}/cache"
+       ],
+       "env": {},
+       "stdin_open": true,
+       "capture_line": {
+        "regex": "\"port\"\\s*:\\s*(\\d+)",
+        "var": "port",
+        "stream": "stdout"
+       }
+      }
+     },
+     {
+      "http": {
+       "method": "POST",
+       "url": "http://127.0.0.1:${port}/s/0000000000000000000000000000000000000000000000000000000000000000",
+       "headers": {},
+       "body": "",
+       "expect": {
+        "status_in": [
+         403,
+         405
+        ]
+       }
+      }
+     },
+     {
+      "http": {
+       "method": "PUT",
+       "url": "http://127.0.0.1:${port}/s/0000000000000000000000000000000000000000000000000000000000000000",
+       "headers": {},
+       "body": "",
+       "expect": {
+        "status_in": [
+         403,
+         405
+        ]
+       }
+      }
+     },
+     {
+      "http": {
+       "method": "DELETE",
+       "url": "http://127.0.0.1:${port}/s/0000000000000000000000000000000000000000000000000000000000000000",
+       "headers": {},
+       "body": "",
+       "expect": {
+        "status_in": [
+         403,
+         405
+        ]
+       }
+      }
+     },
+     {
+      "close_stdin": {
+       "name": "s"
+      }
+     },
+     {
+      "wait_exit": {
+       "name": "s",
+       "timeout_s": 15,
+       "expect": {
+        "exit": 0
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "SRV-003",
+  "title": "Web pages are refused: any Origin header or foreign Host",
+  "status": "current",
+  "provenance": [
+   {
+    "file": "crates/rightkit-stream-server/README.md",
+    "line": 18
+   },
+   {
+    "file": "plan/docs/05-RIGHTKIT-INTEGRATION.md",
+    "line": 127
+   },
+   {
+    "file": "plan/docs/04-VERIFICATION.md",
+    "line": 104
+   },
+   {
+    "file": "plan/docs/04-VERIFICATION.md",
+    "line": 178
+   }
+  ],
+  "precondition": "Server ready",
+  "expected": "Request is forbidden before any lease lookup.",
+  "negative": [
+   "Origin",
+   "foreign Host"
+  ],
+  "boundaries": [
+   "Origin: null",
+   "localhost as Host"
+  ],
+  "question": "",
+  "hold": "",
+  "cases": [
+   {
+    "id": "SRV-003-N1",
+    "kind": "negative",
+    "why": "Origin header forbidden (403 rather than not-found shows the refusal)",
+    "steps": [
+     {
+      "start": {
+       "name": "s",
+       "program": "server",
+       "args": [
+        "--cache-dir",
+        "${tmp}/cache"
+       ],
+       "env": {},
+       "stdin_open": true,
+       "capture_line": {
+        "regex": "\"port\"\\s*:\\s*(\\d+)",
+        "var": "port",
+        "stream": "stdout"
+       }
+      }
+     },
+     {
+      "http": {
+       "method": "GET",
+       "url": "http://127.0.0.1:${port}/s/0000000000000000000000000000000000000000000000000000000000000000",
+       "headers": {
+        "Origin": "https://evil.invalid"
+       },
+       "body": "",
+       "expect": {
+        "status_in": [
+         401,
+         403
+        ]
+       }
+      }
+     },
+     {
+      "close_stdin": {
+       "name": "s"
+      }
+     },
+     {
+      "wait_exit": {
+       "name": "s",
+       "timeout_s": 15,
+       "expect": {
+        "exit": 0
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "SRV-003-N2",
+    "kind": "negative",
+    "why": "Foreign Host forbidden",
+    "steps": [
+     {
+      "start": {
+       "name": "s",
+       "program": "server",
+       "args": [
+        "--cache-dir",
+        "${tmp}/cache"
+       ],
+       "env": {},
+       "stdin_open": true,
+       "capture_line": {
+        "regex": "\"port\"\\s*:\\s*(\\d+)",
+        "var": "port",
+        "stream": "stdout"
+       }
+      }
+     },
+     {
+      "http": {
+       "method": "GET",
+       "url": "http://127.0.0.1:${port}/s/0000000000000000000000000000000000000000000000000000000000000000",
+       "headers": {
+        "Host": "evil.invalid"
+       },
+       "body": "",
+       "expect": {
+        "status_in": [
+         401,
+         403
+        ]
+       }
+      }
+     },
+     {
+      "close_stdin": {
+       "name": "s"
+      }
+     },
+     {
+      "wait_exit": {
+       "name": "s",
+       "timeout_s": 15,
+       "expect": {
+        "exit": 0
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "SRV-003-B1",
+    "kind": "boundary",
+    "why": "Origin: null is still an Origin header",
+    "steps": [
+     {
+      "start": {
+       "name": "s",
+       "program": "server",
+       "args": [
+        "--cache-dir",
+        "${tmp}/cache"
+       ],
+       "env": {},
+       "stdin_open": true,
+       "capture_line": {
+        "regex": "\"port\"\\s*:\\s*(\\d+)",
+        "var": "port",
+        "stream": "stdout"
+       }
+      }
+     },
+     {
+      "http": {
+       "method": "GET",
+       "url": "http://127.0.0.1:${port}/s/0000000000000000000000000000000000000000000000000000000000000000",
+       "headers": {
+        "Origin": "null"
+       },
+       "body": "",
+       "expect": {
+        "status_in": [
+         401,
+         403
+        ]
+       }
+      }
+     },
+     {
+      "close_stdin": {
+       "name": "s"
+      }
+     },
+     {
+      "wait_exit": {
+       "name": "s",
+       "timeout_s": 15,
+       "expect": {
+        "exit": 0
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "SRV-003-B2",
+    "kind": "boundary",
+    "why": "Host localhost:port is not 127.0.0.1:port",
+    "steps": [
+     {
+      "start": {
+       "name": "s",
+       "program": "server",
+       "args": [
+        "--cache-dir",
+        "${tmp}/cache"
+       ],
+       "env": {},
+       "stdin_open": true,
+       "capture_line": {
+        "regex": "\"port\"\\s*:\\s*(\\d+)",
+        "var": "port",
+        "stream": "stdout"
+       }
+      }
+     },
+     {
+      "http": {
+       "method": "GET",
+       "url": "http://127.0.0.1:${port}/s/0000000000000000000000000000000000000000000000000000000000000000",
+       "headers": {
+        "Host": "localhost:${port}"
+       },
+       "body": "",
+       "expect": {
+        "status_in": [
+         401,
+         403
+        ]
+       }
+      }
+     },
+     {
+      "close_stdin": {
+       "name": "s"
+      }
+     },
+     {
+      "wait_exit": {
+       "name": "s",
+       "timeout_s": 15,
+       "expect": {
+        "exit": 0
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "SRV-004",
+  "title": "Control channel refuses a malformed info hash and unknown commands",
+  "status": "current",
+  "provenance": [
+   {
+    "file": "crates/rightkit-stream-server/README.md",
+    "line": 16
+   },
+   {
+    "file": "plan/docs/05-RIGHTKIT-INTEGRATION.md",
+    "line": 127
+   },
+   {
+    "file": "docs/IMPLEMENTATION-CONTRACT.md",
+    "line": 92
+   }
+  ],
+  "precondition": "Server ready",
+  "expected": "An error answer carrying the request id; the process keeps serving.",
+  "negative": [
+   "missing/short/long/non-hex hash",
+   "unknown command"
+  ],
+  "boundaries": [
+   "39 and 41 characters"
+  ],
+  "question": "",
+  "hold": "",
+  "cases": [
+   {
+    "id": "SRV-004-B1",
+    "kind": "boundary",
+    "why": "39 and 41 hex characters are not an info hash (40 required)",
+    "steps": [
+     {
+      "start": {
+       "name": "s",
+       "program": "server",
+       "args": [
+        "--cache-dir",
+        "${tmp}/cache"
+       ],
+       "env": {},
+       "stdin_open": true,
+       "capture_line": {
+        "regex": "\"port\"\\s*:\\s*(\\d+)",
+        "var": "port",
+        "stream": "stdout"
+       }
+      }
+     },
+     {
+      "send": {
+       "name": "s",
+       "line": "{\"id\":1,\"cmd\":\"open\",\"infoHash\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}",
+       "expect": {
+        "json": [
+         {
+          "path": "id",
+          "equals": 1
+         },
+         {
+          "path": "error.code",
+          "exists": true
+         }
+        ]
+       }
+      }
+     },
+     {
+      "send": {
+       "name": "s",
+       "line": "{\"id\":2,\"cmd\":\"open\",\"infoHash\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}",
+       "expect": {
+        "json": [
+         {
+          "path": "id",
+          "equals": 2
+         },
+         {
+          "path": "error.code",
+          "exists": true
+         }
+        ]
+       }
+      }
+     },
+     {
+      "close_stdin": {
+       "name": "s"
+      }
+     },
+     {
+      "wait_exit": {
+       "name": "s",
+       "timeout_s": 15,
+       "expect": {
+        "exit": 0
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "SRV-004-N1",
+    "kind": "negative",
+    "why": "Non-hex, URL and missing hash refused",
+    "steps": [
+     {
+      "start": {
+       "name": "s",
+       "program": "server",
+       "args": [
+        "--cache-dir",
+        "${tmp}/cache"
+       ],
+       "env": {},
+       "stdin_open": true,
+       "capture_line": {
+        "regex": "\"port\"\\s*:\\s*(\\d+)",
+        "var": "port",
+        "stream": "stdout"
+       }
+      }
+     },
+     {
+      "send": {
+       "name": "s",
+       "line": "{\"id\":3,\"cmd\":\"open\",\"infoHash\":\"zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz\"}",
+       "expect": {
+        "json": [
+         {
+          "path": "id",
+          "equals": 3
+         },
+         {
+          "path": "error.code",
+          "exists": true
+         }
+        ]
+       }
+      }
+     },
+     {
+      "send": {
+       "name": "s",
+       "line": "{\"id\":4,\"cmd\":\"open\",\"infoHash\":\"magnet:?xt=urn:btih:x\"}",
+       "expect": {
+        "json": [
+         {
+          "path": "id",
+          "equals": 4
+         },
+         {
+          "path": "error.code",
+          "exists": true
+         }
+        ]
+       }
+      }
+     },
+     {
+      "send": {
+       "name": "s",
+       "line": "{\"id\":5,\"cmd\":\"open\"}",
+       "expect": {
+        "json": [
+         {
+          "path": "id",
+          "equals": 5
+         },
+         {
+          "path": "error.code",
+          "exists": true
+         }
+        ]
+       }
+      }
+     },
+     {
+      "close_stdin": {
+       "name": "s"
+      }
+     },
+     {
+      "wait_exit": {
+       "name": "s",
+       "timeout_s": 15,
+       "expect": {
+        "exit": 0
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "SRV-004-N2",
+    "kind": "negative",
+    "why": "Unknown command answers an error and the next request still works",
+    "steps": [
+     {
+      "start": {
+       "name": "s",
+       "program": "server",
+       "args": [
+        "--cache-dir",
+        "${tmp}/cache"
+       ],
+       "env": {},
+       "stdin_open": true,
+       "capture_line": {
+        "regex": "\"port\"\\s*:\\s*(\\d+)",
+        "var": "port",
+        "stream": "stdout"
+       }
+      }
+     },
+     {
+      "send": {
+       "name": "s",
+       "line": "{\"id\":6,\"cmd\":\"list\"}",
+       "expect": {
+        "json": [
+         {
+          "path": "id",
+          "equals": 6
+         },
+         {
+          "path": "error.code",
+          "exists": true
+         }
+        ]
+       }
+      }
+     },
+     {
+      "send": {
+       "name": "s",
+       "line": "{\"id\":7,\"cmd\":\"revoke\",\"lease\":\"0000000000000000000000000000000000000000000000000000000000000000\"}",
+       "expect": {
+        "json": [
+         {
+          "path": "id",
+          "equals": 7
+         },
+         {
+          "path": "ok",
+          "exists": true
+         }
+        ]
+       }
+      }
+     },
+     {
+      "close_stdin": {
+       "name": "s"
+      }
+     },
+     {
+      "wait_exit": {
+       "name": "s",
+       "timeout_s": 15,
+       "expect": {
+        "exit": 0
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "SRV-005",
+  "title": "Opening a torrent gives a 256-bit lease; ranges and seek serve correct bytes; revoke ends serving",
+  "status": "current",
+  "provenance": [
+   {
+    "file": "crates/rightkit-stream-server/README.md",
+    "line": 17
+   },
+   {
+    "file": "plan/docs/04-VERIFICATION.md",
+    "line": 70
+   },
+   {
+    "file": "plan/docs/04-VERIFICATION.md",
+    "line": 178
+   },
+   {
+    "file": "docs/IMPLEMENTATION-CONTRACT.md",
+    "line": 93
+   }
+  ],
+  "precondition": "",
+  "expected": "",
+  "negative": [],
+  "boundaries": [],
+  "question": "",
+  "hold": "A valid open starts a torrent session (DHT and peer listener on all interfaces: Windows firewall prompt) and needs peers on the internet.",
+  "cases": []
+ },
+ {
+  "id": "SRV-006",
+  "title": "Only public udp trackers are used",
+  "status": "current",
+  "provenance": [
+   {
+    "file": "crates/rightkit-stream-server/CHANGELOG.md",
+    "line": 5
+   },
+   {
+    "file": "crates/rightkit-stream-server/CHANGELOG.md",
+    "line": 6
+   }
+  ],
+  "precondition": "",
+  "expected": "",
+  "negative": [],
+  "boundaries": [],
+  "question": "",
+  "hold": "Observable only through a valid open, which starts a torrent session.",
+  "cases": []
+ },
+ {
+  "id": "SRV-007",
+  "title": "Too little disk space refuses with no_space; reopening never deletes a playing file",
+  "status": "current",
+  "provenance": [
+   {
+    "file": "crates/rightkit-stream-server/CHANGELOG.md",
+    "line": 11
+   },
+   {
+    "file": "crates/rightkit-stream-server/CHANGELOG.md",
+    "line": 12
+   }
+  ],
+  "precondition": "",
+  "expected": "",
+  "negative": [],
+  "boundaries": [],
+  "question": "",
+  "hold": "Needs torrent metadata from a session; disk fill cannot be arranged safely.",
+  "cases": []
+ },
+ {
+  "id": "SRV-008",
+  "title": "Nothing listens off loopback; another machine is refused",
+  "status": "current",
+  "provenance": [
+   {
+    "file": "plan/docs/04-VERIFICATION.md",
+    "line": 103
+   },
+   {
+    "file": "plan/docs/02-IMPLEMENTATION-GUIDE.md",
+    "line": 198
+   }
+  ],
+  "precondition": "",
+  "expected": "",
+  "negative": [],
+  "boundaries": [],
+  "question": "",
+  "hold": "Needs a second machine or OS socket enumeration; no contract step does either.",
+  "cases": []
+ },
+ {
+  "id": "SRV-009",
+  "title": "Bounded torrent cache: cap or free-space floor",
+  "status": "unresolved",
+  "provenance": [
+   {
+    "file": "plan/docs/01-ARCHITECTURE.md",
+    "line": 196
+   },
+   {
+    "file": "docs/IMPLEMENTATION-CONTRACT.md",
+    "line": 91
+   },
+   {
+    "file": "crates/rightkit-stream-server/CHANGELOG.md",
+    "line": 12
+   },
+   {
+    "file": "plan/docs/04-VERIFICATION.md",
+    "line": 70
+   }
+  ],
+  "precondition": "",
+  "expected": "",
+  "negative": [],
+  "boundaries": [],
+  "question": "IC/plan 01 give a cache_limit_bytes cap; the sidecar changelog keeps a free-space amount instead. Which bound is required, and what size?",
+  "hold": "",
+  "cases": []
+ },
+ {
+  "id": "SRV-010",
+  "title": "Starts only for a torrent, stops after 10 idle minutes; direct links never start it",
+  "status": "current",
+  "provenance": [
+   {
+    "file": "docs/IMPLEMENTATION-CONTRACT.md",
+    "line": 93
+   },
+   {
+    "file": "plan/docs/02-IMPLEMENTATION-GUIDE.md",
+    "line": 193
+   },
+   {
+    "file": "plan/docs/02-IMPLEMENTATION-GUIDE.md",
+    "line": 198
+   },
+   {
+    "file": "plan/docs/01-ARCHITECTURE.md",
+    "line": 193
+   }
+  ],
+  "precondition": "",
+  "expected": "",
+  "negative": [],
+  "boundaries": [],
+  "question": "",
+  "hold": "Supervisor lives in the desktop shell; needs torrent leases and a ten-minute real wait.",
+  "cases": []
+ },
+ {
+  "id": "SRV-011",
+  "title": "Peer-to-peer only after explicit consent, changeable in Settings",
+  "status": "current",
+  "provenance": [
+   {
+    "file": "legal/PRIVACY_NOTICE.md",
+    "line": 42
+   },
+   {
+    "file": "plan/docs/01-ARCHITECTURE.md",
+    "line": 197
+   },
+   {
+    "file": "plan/docs/02-IMPLEMENTATION-GUIDE.md",
+    "line": 195
+   }
+  ],
+  "precondition": "",
+  "expected": "No torrent transfer before 'Allow and play' or the Settings switch.",
+  "negative": [],
+  "boundaries": [],
+  "question": "",
+  "hold": "Consent is a Tauri command and UI flow; verifying it needs a torrent session.",
+  "cases": []
+ },
+ {
+  "id": "UI-001",
+  "title": "One dark theme, bundled Inter and Instrument Serif, 44 px targets, reduced motion",
+  "status": "current",
+  "provenance": [
+   {
+    "file": "docs/design/DESIGN.md",
+    "line": 7
+   }
+  ],
+  "precondition": "",
+  "expected": "As DESIGN Look section; fonts never fetched.",
+  "negative": [],
+  "boundaries": [],
+  "question": "",
+  "hold": "Needs the running Tauri desktop app (WebView2/WKWebView); the contract programs expose no UI or shell-command interface.",
+  "cases": []
+ },
+ {
+  "id": "UI-002",
+  "title": "Title bar: one icon per source, joined active tab with name and page colour, hover/focus opens others",
+  "status": "current",
+  "provenance": [
+   {
+    "file": "docs/design/DESIGN.md",
+    "line": 11
+   },
+   {
+    "file": "docs/design/DESIGN.md",
+    "line": 12
+   },
+   {
+    "file": "docs/design/DESIGN.md",
+    "line": 13
+   }
+  ],
+  "precondition": "",
+  "expected": "As DESIGN Title bar.",
+  "negative": [],
+  "boundaries": [],
+  "question": "",
+  "hold": "Needs the running Tauri desktop app (WebView2/WKWebView); the contract programs expose no UI or shell-command interface.",
+  "cases": []
+ },
+ {
+  "id": "UI-003",
+  "title": "Ctrl/Cmd 1-9 selects a source; drag or Alt+arrow reorders (providers.order)",
+  "status": "current",
+  "provenance": [
+   {
+    "file": "docs/design/DESIGN.md",
+    "line": 14
+   }
+  ],
+  "precondition": "",
+  "expected": "Order persists and shortcuts reach sources.",
+  "negative": [],
+  "boundaries": [],
+  "question": "",
+  "hold": "Needs the running Tauri desktop app (WebView2/WKWebView); the contract programs expose no UI or shell-command interface.",
+  "cases": []
+ },
+ {
+  "id": "UI-004",
+  "title": "Home order: newest saved place, next episodes, moods, shelves; popular title when no history",
+  "status": "current",
+  "provenance": [
+   {
+    "file": "docs/design/DESIGN.md",
+    "line": 24
+   }
+  ],
+  "precondition": "",
+  "expected": "As DESIGN Screens/Home.",
+  "negative": [],
+  "boundaries": [],
+  "question": "",
+  "hold": "Needs the running Tauri desktop app (WebView2/WKWebView); the contract programs expose no UI or shell-command interface.",
+  "cases": []
+ },
+ {
+  "id": "UI-005",
+  "title": "Discover: type, order, genre; remembered per type; Back keeps place; says when sorting only loaded items",
+  "status": "current",
+  "provenance": [
+   {
+    "file": "docs/design/DESIGN.md",
+    "line": 25
+   }
+  ],
+  "precondition": "",
+  "expected": "As DESIGN.",
+  "negative": [],
+  "boundaries": [],
+  "question": "",
+  "hold": "Needs the running Tauri desktop app (WebView2/WKWebView); the contract programs expose no UI or shell-command interface.",
+  "cases": []
+ },
+ {
+  "id": "UI-006",
+  "title": "Calendar: followed series, past week and scheduled",
+  "status": "current",
+  "provenance": [
+   {
+    "file": "docs/design/DESIGN.md",
+    "line": 26
+   }
+  ],
+  "precondition": "",
+  "expected": "As DESIGN.",
+  "negative": [],
+  "boundaries": [],
+  "question": "",
+  "hold": "Needs the running Tauri desktop app (WebView2/WKWebView); the contract programs expose no UI or shell-command interface.",
+  "cases": []
+ },
+ {
+  "id": "UI-007",
+  "title": "Title page: due episode, one play button, quality tiles only with sources, explanation of the pick",
+  "status": "current",
+  "provenance": [
+   {
+    "file": "docs/design/DESIGN.md",
+    "line": 27
+   }
+  ],
+  "precondition": "",
+  "expected": "As DESIGN.",
+  "negative": [],
+  "boundaries": [],
+  "question": "",
+  "hold": "Needs the running Tauri desktop app (WebView2/WKWebView); the contract programs expose no UI or shell-command interface.",
+  "cases": []
+ },
+ {
+  "id": "UI-008",
+  "title": "Keyboard, focus and screen-reader accessibility",
+  "status": "current",
+  "provenance": [
+   {
+    "file": "plan/docs/04-VERIFICATION.md",
+    "line": 74
+   }
+  ],
+  "precondition": "",
+  "expected": "Visible focus, labelled controls, usable without a mouse.",
+  "negative": [],
+  "boundaries": [],
+  "question": "",
+  "hold": "Needs the running Tauri desktop app (WebView2/WKWebView); the contract programs expose no UI or shell-command interface.",
+  "cases": []
+ },
+ {
+  "id": "PLY-001",
+  "title": "Player layout: title above, controls under, panels beside; hide after 3 s",
+  "status": "current",
+  "provenance": [
+   {
+    "file": "docs/design/DESIGN.md",
+    "line": 28
+   },
+   {
+    "file": "docs/design/DESIGN.md",
+    "line": 42
+   }
+  ],
+  "precondition": "",
+  "expected": "Controls never drawn over the video.",
+  "negative": [],
+  "boundaries": [],
+  "question": "",
+  "hold": "Needs the desktop app with libmpv, real media and a display.",
+  "cases": []
+ },
+ {
+  "id": "PLY-002",
+  "title": "Source ranking, de-duplication, failover after 25 s (60 s torrent) at same second, at most four times",
+  "status": "current",
+  "provenance": [
+   {
+    "file": "docs/design/DESIGN.md",
+    "line": 32
+   },
+   {
+    "file": "docs/design/DESIGN.md",
+    "line": 47
+   }
+  ],
+  "precondition": "",
+  "expected": "One source starts, others stand by; cinema recordings and dead torrents last.",
+  "negative": [],
+  "boundaries": [],
+  "question": "",
+  "hold": "Logic is TypeScript in the UI (src/lib); no contract program executes it, and real failover needs media playback.",
+  "cases": []
+ },
+ {
+  "id": "PLY-003",
+  "title": "Player keys and mouse gestures",
+  "status": "current",
+  "provenance": [
+   {
+    "file": "docs/design/DESIGN.md",
+    "line": 36
+   }
+  ],
+  "precondition": "",
+  "expected": "Space/K, arrows, M, F, Esc, N, S, click and double click as listed.",
+  "negative": [],
+  "boundaries": [],
+  "question": "",
+  "hold": "Needs the desktop app with libmpv, real media and a display.",
+  "cases": []
+ },
+ {
+  "id": "PLY-004",
+  "title": "Skip intro only when the file marks an intro chapter",
+  "status": "current",
+  "provenance": [
+   {
+    "file": "docs/design/DESIGN.md",
+    "line": 49
+   }
+  ],
+  "precondition": "",
+  "expected": "Button appears only with a chapter.",
+  "negative": [],
+  "boundaries": [],
+  "question": "",
+  "hold": "Needs the desktop app with libmpv, real media and a display.",
+  "cases": []
+ },
+ {
+  "id": "PLY-005",
+  "title": "IMDb score with browser button to reviews; no scraping; no 'Not in English' mood",
+  "status": "current",
+  "provenance": [
+   {
+    "file": "docs/design/DESIGN.md",
+    "line": 43
+   },
+   {
+    "file": "docs/design/DESIGN.md",
+    "line": 44
+   }
+  ],
+  "precondition": "",
+  "expected": "As DESIGN deviations table.",
+  "negative": [],
+  "boundaries": [],
+  "question": "",
+  "hold": "Needs the running Tauri desktop app (WebView2/WKWebView); the contract programs expose no UI or shell-command interface.",
+  "cases": []
+ },
+ {
+  "id": "PLY-006",
+  "title": "Native playback: inside the window on Windows, separate player window on macOS; tracks, subtitles, seek, speed, resume",
+  "status": "current",
+  "provenance": [
+   {
+    "file": "README.md",
+    "line": 28
+   },
+   {
+    "file": "plan/docs/02-IMPLEMENTATION-GUIDE.md",
+    "line": 177
+   },
+   {
+    "file": "plan/docs/04-VERIFICATION.md",
+    "line": 64
+   }
+  ],
+  "precondition": "",
+  "expected": "Local, direct and torrent sources play.",
+  "negative": [],
+  "boundaries": [],
+  "question": "",
+  "hold": "Needs the desktop app with libmpv, real media and a display. OS-specific (Windows and macOS).",
+  "cases": []
+ },
+ {
+  "id": "PLY-007",
+  "title": "Typed player commands only; private control channel; crash of the player leaves the app up",
+  "status": "current",
+  "provenance": [
+   {
+    "file": "plan/docs/01-ARCHITECTURE.md",
+    "line": 184
+   },
+   {
+    "file": "plan/docs/01-ARCHITECTURE.md",
+    "line": 185
+   },
+   {
+    "file": "plan/docs/04-VERIFICATION.md",
+    "line": 81
+   },
+   {
+    "file": "plan/docs/04-VERIFICATION.md",
+    "line": 100
+   }
+  ],
+  "precondition": "",
+  "expected": "No raw mpv command from the UI; no orphan process.",
+  "negative": [],
+  "boundaries": [],
+  "question": "",
+  "hold": "Needs the desktop app with libmpv, real media and a display.",
+  "cases": []
+ },
+ {
+  "id": "PLY-008",
+  "title": "Local files only through the native dialog; the UI never names a path",
+  "status": "current",
+  "provenance": [
+   {
+    "file": "docs/IMPLEMENTATION-CONTRACT.md",
+    "line": 64
+   },
+   {
+    "file": "plan/docs/02-IMPLEMENTATION-GUIDE.md",
+    "line": 178
+   }
+  ],
+  "precondition": "",
+  "expected": "Opaque file id only.",
+  "negative": [],
+  "boundaries": [],
+  "question": "",
+  "hold": "Native file dialog in the desktop app.",
+  "cases": []
+ },
+ {
+  "id": "PLY-009",
+  "title": "OS media keys act on what is showing",
+  "status": "current",
+  "provenance": [
+   {
+    "file": "docs/design/DESIGN.md",
+    "line": 18
+   },
+   {
+    "file": "plan/docs/04-VERIFICATION.md",
+    "line": 69
+   }
+  ],
+  "precondition": "",
+  "expected": "Keys control the shown source.",
+  "negative": [],
+  "boundaries": [],
+  "question": "",
+  "hold": "Needs the desktop app with libmpv, real media and a display. OS media-session behaviour.",
+  "cases": []
+ },
+ {
+  "id": "HUB-001",
+  "title": "Leaving a source stops it: services paused and held paused, player stops and saves place; minimise stops nothing",
+  "status": "current",
+  "provenance": [
+   {
+    "file": "docs/design/DESIGN.md",
+    "line": 18
+   },
+   {
+    "file": "README.md",
+    "line": 15
+   }
+  ],
+  "precondition": "",
+  "expected": "Never two audible sources.",
+  "negative": [],
+  "boundaries": [],
+  "question": "",
+  "hold": "Needs the desktop app, a real signed-in service account, the public internet and human observation.",
+  "cases": []
+ },
+ {
+  "id": "HUB-002",
+  "title": "How many left service pages stay loaded, and for how long",
+  "status": "unresolved",
+  "provenance": [
+   {
+    "file": "docs/design/DESIGN.md",
+    "line": 18
+   },
+   {
+    "file": "plan/docs/01-ARCHITECTURE.md",
+    "line": 101
+   },
+   {
+    "file": "plan/docs/01-ARCHITECTURE.md",
+    "line": 120
+   },
+   {
+    "file": "plan/docs/04-VERIFICATION.md",
+    "line": 143
+   }
+  ],
+  "precondition": "",
+  "expected": "",
+  "negative": [],
+  "boundaries": [],
+  "question": "DESIGN (2026-12-25) says the last three, for as long as Stream is open; plan 01 says one warm view with a 120 s timer; plan 04 records maxWarm=6 on Windows and 3 on macOS. Which is required?",
+  "hold": "",
+  "cases": []
+ },
+ {
+  "id": "HUB-003",
+  "title": "Music service keeps playing on Home",
+  "status": "unresolved",
+  "provenance": [
+   {
+    "file": "docs/design/DESIGN.md",
+    "line": 18
+   },
+   {
+    "file": "plan/docs/01-ARCHITECTURE.md",
+    "line": 110
+   },
+   {
+    "file": "plan/docs/04-VERIFICATION.md",
+    "line": 82
+   },
+   {
+    "file": "plan/docs/04-VERIFICATION.md",
+    "line": 54
+   }
+  ],
+  "precondition": "",
+  "expected": "",
+  "negative": [],
+  "boundaries": [],
+  "question": "DESIGN says leaving a source stops it; plan 01/04 give SoundCloud keep-playing on Home. Does background audio still exist?",
+  "hold": "",
+  "cases": []
+ },
+ {
+  "id": "HUB-004",
+  "title": "Services open as their own sites, signed in, in one window, returning where you were",
+  "status": "current",
+  "provenance": [
+   {
+    "file": "README.md",
+    "line": 13
+   },
+   {
+    "file": "plan/docs/01-ARCHITECTURE.md",
+    "line": 11
+   },
+   {
+    "file": "plan/docs/01-ARCHITECTURE.md",
+    "line": 122
+   }
+  ],
+  "precondition": "",
+  "expected": "Sign-in survives restart and view destruction.",
+  "negative": [],
+  "boundaries": [],
+  "question": "",
+  "hold": "Needs the desktop app, a real signed-in service account, the public internet and human observation.",
+  "cases": []
+ },
+ {
+  "id": "HUB-005",
+  "title": "Service set: Netflix, Prime Video, JioHotstar, Apple TV, YouTube, SoundCloud, YouTube Music",
+  "status": "current",
+  "provenance": [
+   {
+    "file": "README.md",
+    "line": 21
+   },
+   {
+    "file": "README.md",
+    "line": 26
+   },
+   {
+    "file": "README.md",
+    "line": 27
+   }
+  ],
+  "precondition": "",
+  "expected": "Each offered; play status per OS as recorded, Netflix untested.",
+  "negative": [],
+  "boundaries": [],
+  "question": "",
+  "hold": "Needs the desktop app, a real signed-in service account, the public internet and human observation. OS-specific.",
+  "cases": []
+ },
+ {
+  "id": "HUB-006",
+  "title": "Per-service isolated profile; reset signs out only that service",
+  "status": "current",
+  "provenance": [
+   {
+    "file": "plan/docs/01-ARCHITECTURE.md",
+    "line": 129
+   },
+   {
+    "file": "plan/docs/01-ARCHITECTURE.md",
+    "line": 132
+   },
+   {
+    "file": "plan/docs/04-VERIFICATION.md",
+    "line": 52
+   },
+   {
+    "file": "plan/docs/04-VERIFICATION.md",
+    "line": 94
+   }
+  ],
+  "precondition": "",
+  "expected": "Cookies invisible across profiles.",
+  "negative": [],
+  "boundaries": [],
+  "question": "",
+  "hold": "Needs the running Tauri desktop app (WebView2/WKWebView); the contract programs expose no UI or shell-command interface. OS-specific profile stores.",
+  "cases": []
+ },
+ {
+  "id": "HUB-007",
+  "title": "Failed open leaves the previous service showing; close failures reported and retried; one operation at a time",
+  "status": "current",
+  "provenance": [
+   {
+    "file": "plan/docs/01-ARCHITECTURE.md",
+    "line": 117
+   },
+   {
+    "file": "plan/docs/01-ARCHITECTURE.md",
+    "line": 118
+   },
+   {
+    "file": "plan/docs/01-ARCHITECTURE.md",
+    "line": 119
+   },
+   {
+    "file": "plan/docs/04-VERIFICATION.md",
+    "line": 76
+   }
+  ],
+  "precondition": "",
+  "expected": "State matches real views.",
+  "negative": [],
+  "boundaries": [],
+  "question": "",
+  "hold": "Needs the running Tauri desktop app (WebView2/WKWebView); the contract programs expose no UI or shell-command interface.",
+  "cases": []
+ },
+ {
+  "id": "HUB-008",
+  "title": "Open in browser destroys the embedded copy",
+  "status": "current",
+  "provenance": [
+   {
+    "file": "plan/docs/04-VERIFICATION.md",
+    "line": 77
+   }
+  ],
+  "precondition": "",
+  "expected": "No second audible copy.",
+  "negative": [],
+  "boundaries": [],
+  "question": "",
+  "hold": "Needs the running Tauri desktop app (WebView2/WKWebView); the contract programs expose no UI or shell-command interface. Launches the system browser.",
+  "cases": []
+ },
+ {
+  "id": "SEC-001",
+  "title": "Navigation allow-list (https, exact domain or subdomain); look-alikes refused; popups same profile without IPC",
+  "status": "current",
+  "provenance": [
+   {
+    "file": "plan/docs/01-ARCHITECTURE.md",
+    "line": 138
+   },
+   {
+    "file": "plan/docs/01-ARCHITECTURE.md",
+    "line": 142
+   },
+   {
+    "file": "plan/docs/04-VERIFICATION.md",
+    "line": 92
+   },
+   {
+    "file": "plan/docs/04-VERIFICATION.md",
+    "line": 93
+   },
+   {
+    "file": "plan/docs/02-IMPLEMENTATION-GUIDE.md",
+    "line": 134
+   }
+  ],
+  "precondition": "",
+  "expected": "Off-list navigation refused in enforce mode.",
+  "negative": [],
+  "boundaries": [],
+  "question": "",
+  "hold": "Needs the running Tauri desktop app (WebView2/WKWebView); the contract programs expose no UI or shell-command interface.",
+  "cases": []
+ },
+ {
+  "id": "SEC-002",
+  "title": "Service pages and popups cannot call any app command; shell page never navigates remotely",
+  "status": "current",
+  "provenance": [
+   {
+    "file": "plan/docs/01-ARCHITECTURE.md",
+    "line": 223
+   },
+   {
+    "file": "plan/docs/01-ARCHITECTURE.md",
+    "line": 224
+   },
+   {
+    "file": "docs/IMPLEMENTATION-CONTRACT.md",
+    "line": 60
+   },
+   {
+    "file": "plan/docs/04-VERIFICATION.md",
+    "line": 90
+   },
+   {
+    "file": "plan/docs/04-VERIFICATION.md",
+    "line": 91
+   }
+  ],
+  "precondition": "",
+  "expected": "invoke from a service view is rejected.",
+  "negative": [],
+  "boundaries": [],
+  "question": "",
+  "hold": "Needs the running Tauri desktop app (WebView2/WKWebView); the contract programs expose no UI or shell-command interface.",
+  "cases": []
+ },
+ {
+  "id": "SEC-003",
+  "title": "Service pages: downloads and permission prompts denied; only fixed pause and history scripts; nothing read back",
+  "status": "current",
+  "provenance": [
+   {
+    "file": "plan/docs/01-ARCHITECTURE.md",
+    "line": 143
+   },
+   {
+    "file": "plan/docs/01-ARCHITECTURE.md",
+    "line": 225
+   },
+   {
+    "file": "plan/docs/04-VERIFICATION.md",
+    "line": 95
+   }
+  ],
+  "precondition": "",
+  "expected": "As plan 01 s11.",
+  "negative": [],
+  "boundaries": [],
+  "question": "",
+  "hold": "Needs the running Tauri desktop app (WebView2/WKWebView); the contract programs expose no UI or shell-command interface.",
+  "cases": []
+ },
+ {
+  "id": "SEC-004",
+  "title": "DevTools denied in every build",
+  "status": "current",
+  "provenance": [
+   {
+    "file": "plan/docs/02-IMPLEMENTATION-GUIDE.md",
+    "line": 15
+   }
+  ],
+  "precondition": "",
+  "expected": "No inspector available.",
+  "negative": [],
+  "boundaries": [],
+  "question": "",
+  "hold": "Needs the running Tauri desktop app (WebView2/WKWebView); the contract programs expose no UI or shell-command interface. Installed release build.",
+  "cases": []
+ },
+ {
+  "id": "SEC-005",
+  "title": "Tampered binary or update manifest is rejected",
+  "status": "current",
+  "provenance": [
+   {
+    "file": "plan/docs/04-VERIFICATION.md",
+    "line": 106
+   }
+  ],
+  "precondition": "",
+  "expected": "Nothing runs.",
+  "negative": [],
+  "boundaries": [],
+  "question": "",
+  "hold": "Needs signed release artifacts and an update server.",
+  "cases": []
+ },
+ {
+  "id": "SEC-006",
+  "title": "Signed releases only from the release-candidate lane; no hand-written build workflow; pins and lint without waivers",
+  "status": "current",
+  "provenance": [
+   {
+    "file": "docs/IMPLEMENTATION-CONTRACT.md",
+    "line": 107
+   },
+   {
+    "file": "docs/IMPLEMENTATION-CONTRACT.md",
+    "line": 108
+   },
+   {
+    "file": "docs/IMPLEMENTATION-CONTRACT.md",
+    "line": 109
+   },
+   {
+    "file": "docs/IMPLEMENTATION-CONTRACT.md",
+    "line": 110
+   },
+   {
+    "file": "docs/IMPLEMENTATION-CONTRACT.md",
+    "line": 111
+   }
+  ],
+  "precondition": "",
+  "expected": "Process rules.",
+  "negative": [],
+  "boundaries": [],
+  "question": "",
+  "hold": "Build and CI process requirement, not runtime behaviour.",
+  "cases": []
+ },
+ {
+  "id": "SEC-007",
+  "title": "Legal notices from committed lockfiles; LGPL libraries loaded dynamically",
+  "status": "current",
+  "provenance": [
+   {
+    "file": "docs/IMPLEMENTATION-CONTRACT.md",
+    "line": 112
+   },
+   {
+    "file": "README.md",
+    "line": 61
+   }
+  ],
+  "precondition": "",
+  "expected": "Notices present and match the shipped build.",
+  "negative": [],
+  "boundaries": [],
+  "question": "",
+  "hold": "Needs the packaged release to audit.",
+  "cases": []
+ },
+ {
+  "id": "OPS-001",
+  "title": "Resource budgets (cold launch, idle memory and CPU, warm switch, no wakeups when idle)",
+  "status": "current",
+  "provenance": [
+   {
+    "file": "plan/docs/01-ARCHITECTURE.md",
+    "line": 237
+   },
+   {
+    "file": "plan/docs/01-ARCHITECTURE.md",
+    "line": 238
+   },
+   {
+    "file": "plan/docs/01-ARCHITECTURE.md",
+    "line": 239
+   },
+   {
+    "file": "plan/docs/01-ARCHITECTURE.md",
+    "line": 240
+   },
+   {
+    "file": "plan/docs/01-ARCHITECTURE.md",
+    "line": 245
+   }
+  ],
+  "precondition": "",
+  "expected": "Targets of plan 01 s12 over the whole process tree.",
+  "negative": [],
+  "boundaries": [],
+  "question": "",
+  "hold": "Performance measurement on reference hardware with the installed app.",
+  "cases": []
+ },
+ {
+  "id": "OPS-002",
+  "title": "Supported platforms Windows 11 x64 and Apple-silicon macOS",
+  "status": "current",
+  "provenance": [
+   {
+    "file": "README.md",
+    "line": 34
+   }
+  ],
+  "precondition": "",
+  "expected": "Installs and runs on both.",
+  "negative": [],
+  "boundaries": [],
+  "question": "",
+  "hold": "OS-specific install on real hardware.",
+  "cases": []
+ },
+ {
+  "id": "OPS-003",
+  "title": "Minimum macOS version",
+  "status": "unresolved",
+  "provenance": [
+   {
+    "file": "README.md",
+    "line": 34
+   },
+   {
+    "file": "plan/docs/01-ARCHITECTURE.md",
+    "line": 5
+   }
+  ],
+  "precondition": "",
+  "expected": "",
+  "negative": [],
+  "boundaries": [],
+  "question": "README says macOS 15 or later; the plan says 14+. Which is the supported minimum?",
+  "hold": "",
+  "cases": []
+ },
+ {
+  "id": "OPS-004",
+  "title": "Migration from the former PlayRight install",
+  "status": "unresolved",
+  "provenance": [
+   {
+    "file": "plan/docs/05-RIGHTKIT-INTEGRATION.md",
+    "line": 13
+   }
+  ],
+  "precondition": "",
+  "expected": "",
+  "negative": [],
+  "boundaries": [],
+  "question": "Code migrates data, keys and web stores from 'playright' once; no approved design document specifies it. What is required?",
+  "hold": "",
+  "cases": []
+ },
+ {
+  "id": "OPS-005",
+  "title": "External subtitles from subtitle add-ons",
+  "status": "unresolved",
+  "provenance": [
+   {
+    "file": "docs/IMPLEMENTATION-CONTRACT.md",
+    "line": 23
+   }
+  ],
+  "precondition": "",
+  "expected": "",
+  "negative": [],
+  "boundaries": [],
+  "question": "The engine offers 'subtitles list' but neither the IC command table nor DESIGN describes it. What are its approved inputs, limits and output?",
+  "hold": "",
+  "cases": []
+ }
+]
