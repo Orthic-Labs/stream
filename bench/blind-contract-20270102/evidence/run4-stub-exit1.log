@@ -1,0 +1,872 @@
+$ set "STUB_EXIT=1"&& set "STUB_OUT="&& set "SUT_DEV=D:\scratch\stream-blind2\work\stub.exe"&& set "SUT_SERVER=D:\scratch\stream-blind2\work\stub.exe"&& set "SUT_ENGINE=D:\scratch\stream-blind2\work\stub.exe"&& go test -count=1 -v ./... || ver>nul
+=== RUN   TestACC_001
+=== RUN   TestACC_001/ACC-001-P1_positive
+    runtime_test.go:66: step 0 mkdir
+    runtime_test.go:66: step 1 write
+    runtime_test.go:66: step 2 run
+    runtime_test.go:406: exit = 1, want 0; out "" err ""
+    runtime_test.go:450: output "" does not match "\"signedIn\"\\s*:\\s*false"
+--- FAIL: TestACC_001 (0.14s)
+    --- FAIL: TestACC_001/ACC-001-P1_positive (0.14s)
+=== RUN   TestACC_002
+=== RUN   TestACC_002/ACC-002-P1_positive
+    runtime_test.go:66: step 0 mkdir
+    runtime_test.go:66: step 1 write
+    runtime_test.go:66: step 2 mkdir
+    runtime_test.go:66: step 3 write
+    runtime_test.go:66: step 4 run
+    runtime_test.go:406: exit = 1, want 0; out "" err ""
+    runtime_test.go:450: output "" does not match "\"signedIn\"\\s*:\\s*false"
+    runtime_test.go:66: step 5 file
+    runtime_test.go:202: file D:/agent-cache/tmp/TestACC_002ACC-002-P1_positive1333941432/001/t/stream-qa-engine-c/data/stremio/library_items.json exists = true, want false
+--- FAIL: TestACC_002 (0.13s)
+    --- FAIL: TestACC_002/ACC-002-P1_positive (0.13s)
+=== RUN   TestACC_003
+=== RUN   TestACC_003/ACC-003-N1_negative
+    runtime_test.go:66: step 0 mkdir
+    runtime_test.go:66: step 1 write
+    runtime_test.go:66: step 2 mkdir
+    runtime_test.go:66: step 3 write
+    runtime_test.go:66: step 4 run
+    runtime_test.go:406: exit = 1, want 0; out "" err ""
+    runtime_test.go:450: output "" does not match "\"sessionOnly\"\\s*:\\s*true"
+    runtime_test.go:66: step 5 file
+    runtime_test.go:205: file D:/agent-cache/tmp/TestACC_003ACC-003-N1_negative154095152/001/t/stream-qa-engine-c/data/stremio/account.json does not contain "\"auth_key\":\"\""
+--- FAIL: TestACC_003 (0.17s)
+    --- FAIL: TestACC_003/ACC-003-N1_negative (0.17s)
+=== RUN   TestACC_004
+    current_acc_test.go:30: HOLD: Needs the Stremio API on the public internet, real credentials and an OS keychain write.
+--- SKIP: TestACC_004 (0.00s)
+=== RUN   TestADD_001
+=== RUN   TestADD_001/ADD-001-P1_positive
+    runtime_test.go:66: step 0 mkdir
+    runtime_test.go:66: step 1 write
+    runtime_test.go:66: step 2 mkdir
+    runtime_test.go:66: step 3 write
+    runtime_test.go:66: step 4 run
+    runtime_test.go:433: output "" lacks "test.alpha"
+    runtime_test.go:433: output "" lacks "Alpha Fixture"
+    runtime_test.go:433: output "" lacks "https://127.0.0.1:9/manifest.json"
+    runtime_test.go:433: output "" lacks "1.0.0"
+    runtime_test.go:406: exit = 1, want 0; out "" err ""
+--- FAIL: TestADD_001 (0.28s)
+    --- FAIL: TestADD_001/ADD-001-P1_positive (0.28s)
+=== RUN   TestADD_002
+=== RUN   TestADD_002/ADD-002-P1_positive
+    runtime_test.go:66: step 0 mkdir
+    runtime_test.go:66: step 1 write
+    runtime_test.go:66: step 2 mkdir
+    runtime_test.go:66: step 3 write
+    runtime_test.go:66: step 4 run
+    runtime_test.go:406: exit = 1, want 0; out "" err ""
+    runtime_test.go:66: step 5 run
+    runtime_test.go:406: exit = 1, want 0; out "" err ""
+    runtime_test.go:433: output "" lacks "test.beta"
+=== RUN   TestADD_002/ADD-002-N1_negative
+    runtime_test.go:66: step 0 mkdir
+    runtime_test.go:66: step 1 write
+    runtime_test.go:66: step 2 mkdir
+    runtime_test.go:66: step 3 write
+    runtime_test.go:66: step 4 run
+    runtime_test.go:450: output "" does not match "\"error\"\\s*:\\s*\\{"
+    runtime_test.go:66: step 5 run
+    runtime_test.go:433: output "" lacks "test.alpha"
+    runtime_test.go:406: exit = 1, want 0; out "" err ""
+--- FAIL: TestADD_002 (0.99s)
+    --- FAIL: TestADD_002/ADD-002-P1_positive (0.49s)
+    --- FAIL: TestADD_002/ADD-002-N1_negative (0.50s)
+=== RUN   TestADD_003
+=== RUN   TestADD_003/ADD-003-N1_negative
+    runtime_test.go:66: step 0 fixture
+    runtime_test.go:66: step 1 mkdir
+    runtime_test.go:66: step 2 write
+    runtime_test.go:66: step 3 run
+    runtime_test.go:450: output "" does not match "\"error\"\\s*:\\s*\\{"
+    runtime_test.go:66: step 4 file
+=== RUN   TestADD_003/ADD-003-N2_negative
+    runtime_test.go:66: step 0 mkdir
+    runtime_test.go:66: step 1 write
+    runtime_test.go:66: step 2 run
+    runtime_test.go:450: output "" does not match "\"error\"\\s*:\\s*\\{"
+    runtime_test.go:66: step 3 file
+=== RUN   TestADD_003/ADD-003-N3_negative
+    runtime_test.go:66: step 0 mkdir
+    runtime_test.go:66: step 1 write
+    runtime_test.go:66: step 2 run
+    runtime_test.go:450: output "" does not match "\"error\"\\s*:\\s*\\{"
+    runtime_test.go:66: step 3 file
+=== RUN   TestADD_003/ADD-003-N4_negative
+    runtime_test.go:66: step 0 mkdir
+    runtime_test.go:66: step 1 write
+    runtime_test.go:66: step 2 run
+    runtime_test.go:450: output "" does not match "\"error\"\\s*:\\s*\\{"
+    runtime_test.go:66: step 3 file
+=== RUN   TestADD_003/ADD-003-B1_boundary
+    runtime_test.go:66: step 0 mkdir
+    runtime_test.go:66: step 1 write
+    runtime_test.go:66: step 2 run
+    runtime_test.go:450: output "" does not match "\"error\"\\s*:\\s*\\{"
+    runtime_test.go:66: step 3 file
+--- FAIL: TestADD_003 (1.57s)
+    --- FAIL: TestADD_003/ADD-003-N1_negative (0.44s)
+    --- FAIL: TestADD_003/ADD-003-N2_negative (0.15s)
+    --- FAIL: TestADD_003/ADD-003-N3_negative (0.17s)
+    --- FAIL: TestADD_003/ADD-003-N4_negative (0.48s)
+    --- FAIL: TestADD_003/ADD-003-B1_boundary (0.32s)
+=== RUN   TestADD_004
+=== RUN   TestADD_004/ADD-004-N1_negative
+    runtime_test.go:66: step 0 mkdir
+    runtime_test.go:66: step 1 write
+    runtime_test.go:66: step 2 run
+    runtime_test.go:450: output "" does not match "\"error\"\\s*:\\s*\\{"
+    runtime_test.go:66: step 3 file
+=== RUN   TestADD_004/ADD-004-N2_negative
+    runtime_test.go:66: step 0 mkdir
+    runtime_test.go:66: step 1 write
+    runtime_test.go:66: step 2 run
+    runtime_test.go:450: output "" does not match "\"error\"\\s*:\\s*\\{"
+    runtime_test.go:66: step 3 file
+=== RUN   TestADD_004/ADD-004-N3_negative
+    runtime_test.go:66: step 0 mkdir
+    runtime_test.go:66: step 1 write
+    runtime_test.go:66: step 2 run
+    runtime_test.go:450: output "" does not match "\"error\"\\s*:\\s*\\{"
+    runtime_test.go:66: step 3 file
+=== RUN   TestADD_004/ADD-004-N4_negative
+    runtime_test.go:66: step 0 mkdir
+    runtime_test.go:66: step 1 write
+    runtime_test.go:66: step 2 run
+    runtime_test.go:450: output "" does not match "\"error\"\\s*:\\s*\\{"
+    runtime_test.go:66: step 3 file
+--- FAIL: TestADD_004 (1.14s)
+    --- FAIL: TestADD_004/ADD-004-N1_negative (0.26s)
+    --- FAIL: TestADD_004/ADD-004-N2_negative (0.49s)
+    --- FAIL: TestADD_004/ADD-004-N3_negative (0.17s)
+    --- FAIL: TestADD_004/ADD-004-N4_negative (0.23s)
+=== RUN   TestADD_006
+    current_add_test.go:61: HOLD: Needs a public https host serving a manifest; cases may not reach the internet and the product refuses loopback fixtures.
+--- SKIP: TestADD_006 (0.00s)
+=== RUN   TestADD_007
+    current_add_test.go:66: HOLD: Needs a public https redirecting host (loopback is refused, public internet is forbidden).
+--- SKIP: TestADD_007 (0.00s)
+=== RUN   TestADD_008
+    current_add_test.go:71: HOLD: Needs a public https add-on; fixtures are loopback http which the product refuses.
+--- SKIP: TestADD_008 (0.00s)
+=== RUN   TestADD_009
+    current_add_test.go:76: HOLD: First-run behaviour fetches from Cinemeta on the public internet.
+--- SKIP: TestADD_009 (0.00s)
+=== RUN   TestADD_010
+    current_add_test.go:81: HOLD: Runs in a child web view of the desktop app with a public https add-on page.
+--- SKIP: TestADD_010 (0.00s)
+=== RUN   TestCAT_001
+=== RUN   TestCAT_001/CAT-001-P1_positive
+    runtime_test.go:66: step 0 mkdir
+    runtime_test.go:66: step 1 write
+    runtime_test.go:66: step 2 mkdir
+    runtime_test.go:66: step 3 write
+    runtime_test.go:66: step 4 run
+    runtime_test.go:433: output "" lacks "opencat"
+    runtime_test.go:406: exit = 1, want 0; out "" err ""
+    runtime_test.go:450: output "" does not match "\"error\"\\s*:\\s*\""
+=== RUN   TestCAT_001/CAT-001-B1_boundary
+    runtime_test.go:66: step 0 mkdir
+    runtime_test.go:66: step 1 write
+    runtime_test.go:66: step 2 mkdir
+    runtime_test.go:66: step 3 write
+    runtime_test.go:66: step 4 run
+    runtime_test.go:450: output "" does not match "\"rows\"\\s*:\\s*\\[\\s*\\]"
+    runtime_test.go:406: exit = 1, want 0; out "" err ""
+--- FAIL: TestCAT_001 (0.83s)
+    --- FAIL: TestCAT_001/CAT-001-P1_positive (0.49s)
+    --- FAIL: TestCAT_001/CAT-001-B1_boundary (0.34s)
+=== RUN   TestCAT_002
+=== RUN   TestCAT_002/CAT-002-N1_negative
+    runtime_test.go:66: step 0 mkdir
+    runtime_test.go:66: step 1 write
+    runtime_test.go:66: step 2 mkdir
+    runtime_test.go:66: step 3 write
+    runtime_test.go:66: step 4 run
+    runtime_test.go:450: output "" does not match "\"error\"\\s*:\\s*\\{"
+=== RUN   TestCAT_002/CAT-002-N2_negative
+    runtime_test.go:66: step 0 mkdir
+    runtime_test.go:66: step 1 write
+    runtime_test.go:66: step 2 mkdir
+    runtime_test.go:66: step 3 write
+    runtime_test.go:66: step 4 run
+    runtime_test.go:450: output "" does not match "\"error\"\\s*:\\s*\\{"
+--- FAIL: TestCAT_002 (0.54s)
+    --- FAIL: TestCAT_002/CAT-002-N1_negative (0.17s)
+    --- FAIL: TestCAT_002/CAT-002-N2_negative (0.37s)
+=== RUN   TestCAT_003
+    current_cat_test.go:29: HOLD: Needs a reachable public https add-on.
+--- SKIP: TestCAT_003 (0.00s)
+=== RUN   TestCAT_004
+    current_cat_test.go:34: HOLD: Needs a reachable public https add-on.
+--- SKIP: TestCAT_004 (0.00s)
+=== RUN   TestCAT_005
+=== RUN   TestCAT_005/CAT-005-B1_boundary
+    runtime_test.go:66: step 0 mkdir
+    runtime_test.go:66: step 1 write
+    runtime_test.go:66: step 2 mkdir
+    runtime_test.go:66: step 3 write
+    runtime_test.go:66: step 4 run
+    runtime_test.go:406: exit = 1, want 0; out "" err ""
+    runtime_test.go:450: output "" does not match "\"streams\"\\s*:\\s*\\[\\s*\\]"
+--- FAIL: TestCAT_005 (0.46s)
+    --- FAIL: TestCAT_005/CAT-005-B1_boundary (0.46s)
+=== RUN   TestCAT_006
+=== RUN   TestCAT_006/CAT-006-N1_negative
+    runtime_test.go:66: step 0 mkdir
+    runtime_test.go:66: step 1 write
+    runtime_test.go:66: step 2 mkdir
+    runtime_test.go:66: step 3 write
+    runtime_test.go:66: step 4 run
+    runtime_test.go:450: output "" does not match "\"error\"\\s*:\\s*\\{"
+=== RUN   TestCAT_006/CAT-006-N2_negative
+    runtime_test.go:66: step 0 mkdir
+    runtime_test.go:66: step 1 write
+    runtime_test.go:66: step 2 mkdir
+    runtime_test.go:66: step 3 write
+    runtime_test.go:66: step 4 run
+    runtime_test.go:450: output "" does not match "\"error\"\\s*:\\s*\\{"
+=== RUN   TestCAT_006/CAT-006-N3_negative
+    runtime_test.go:66: step 0 mkdir
+    runtime_test.go:66: step 1 write
+    runtime_test.go:66: step 2 mkdir
+    runtime_test.go:66: step 3 write
+    runtime_test.go:66: step 4 run
+    runtime_test.go:450: output "" does not match "\"error\"\\s*:\\s*\\{"
+--- FAIL: TestCAT_006 (0.34s)
+    --- FAIL: TestCAT_006/CAT-006-N1_negative (0.09s)
+    --- FAIL: TestCAT_006/CAT-006-N2_negative (0.10s)
+    --- FAIL: TestCAT_006/CAT-006-N3_negative (0.15s)
+=== RUN   TestCAT_007
+    current_cat_test.go:59: HOLD: Needs a reachable public https add-on to list streams; loopback add-ons are refused.
+--- SKIP: TestCAT_007 (0.00s)
+=== RUN   TestCAT_008
+    current_cat_test.go:64: HOLD: Needs listed candidates from a reachable public https add-on.
+--- SKIP: TestCAT_008 (0.00s)
+=== RUN   TestCAT_009
+=== RUN   TestCAT_009/CAT-009-B1_boundary
+    runtime_test.go:66: step 0 mkdir
+    runtime_test.go:66: step 1 write
+    runtime_test.go:66: step 2 mkdir
+    runtime_test.go:66: step 3 write
+    runtime_test.go:66: step 4 run
+    runtime_test.go:406: exit = 1, want 0; out "" err ""
+    runtime_test.go:450: output "" does not match "\"results\"\\s*:\\s*\\[\\s*\\]"
+    runtime_test.go:433: output "" lacks "req-77"
+=== RUN   TestCAT_009/CAT-009-N1_negative
+    runtime_test.go:66: step 0 mkdir
+    runtime_test.go:66: step 1 write
+    runtime_test.go:66: step 2 mkdir
+    runtime_test.go:66: step 3 write
+    runtime_test.go:66: step 4 run
+    runtime_test.go:450: output "" does not match "\"error\"\\s*:\\s*\\{"
+--- FAIL: TestCAT_009 (0.74s)
+    --- FAIL: TestCAT_009/CAT-009-B1_boundary (0.53s)
+    --- FAIL: TestCAT_009/CAT-009-N1_negative (0.22s)
+=== RUN   TestCAT_010
+    current_cat_test.go:79: HOLD: Needs two reachable public https add-ons, and the React UI for supersession.
+--- SKIP: TestCAT_010 (0.00s)
+=== RUN   TestCAT_011
+    current_cat_test.go:84: HOLD: Needs an OS-keychain TMDB key and api.themoviedb.org; both forbidden.
+--- SKIP: TestCAT_011 (0.00s)
+=== RUN   TestCLI_001
+=== RUN   TestCLI_001/CLI-001-P1_positive
+    runtime_test.go:66: step 0 run
+    runtime_test.go:406: exit = 1, want 0; out "" err ""
+    runtime_test.go:433: output "" lacks "addons list"
+    runtime_test.go:433: output "" lacks "catalogs home"
+    runtime_test.go:433: output "" lacks "search unified"
+    runtime_test.go:433: output "" lacks "watchlist add"
+    runtime_test.go:433: output "" lacks "progress save"
+    runtime_test.go:433: output "" lacks "history record"
+--- FAIL: TestCLI_001 (0.70s)
+    --- FAIL: TestCLI_001/CLI-001-P1_positive (0.70s)
+=== RUN   TestCLI_002
+=== RUN   TestCLI_002/CLI-002-N1_negative
+    runtime_test.go:66: step 0 mkdir
+    runtime_test.go:66: step 1 write
+    runtime_test.go:66: step 2 run
+    runtime_test.go:450: output "" does not match "\"error\""
+=== RUN   TestCLI_002/CLI-002-N2_negative
+    runtime_test.go:66: step 0 mkdir
+    runtime_test.go:66: step 1 write
+    runtime_test.go:66: step 2 run
+    runtime_test.go:450: output "" does not match "\"error\""
+=== RUN   TestCLI_002/CLI-002-N3_negative
+    runtime_test.go:66: step 0 mkdir
+    runtime_test.go:66: step 1 write
+    runtime_test.go:66: step 2 run
+    runtime_test.go:450: output "" does not match "\"error\""
+--- FAIL: TestCLI_002 (1.14s)
+    --- FAIL: TestCLI_002/CLI-002-N1_negative (0.28s)
+    --- FAIL: TestCLI_002/CLI-002-N2_negative (0.67s)
+    --- FAIL: TestCLI_002/CLI-002-N3_negative (0.19s)
+=== RUN   TestCLI_004
+    current_cli_test.go:29: HOLD: Needs the signed installed release artifact on each OS.
+--- SKIP: TestCLI_004 (0.00s)
+=== RUN   TestHIS_001
+=== RUN   TestHIS_001/HIS-001-P1_positive
+    runtime_test.go:66: step 0 mkdir
+    runtime_test.go:66: step 1 write
+    runtime_test.go:66: step 2 run
+    runtime_test.go:406: exit = 1, want 0; out "" err ""
+    runtime_test.go:66: step 3 run
+    runtime_test.go:433: output "" lacks "youtube"
+    runtime_test.go:433: output "" lacks "https://www.youtube.invalid/watch?v=abc"
+    runtime_test.go:433: output "" lacks "Opened Page"
+    runtime_test.go:406: exit = 1, want 0; out "" err ""
+=== RUN   TestHIS_001/HIS-001-N1_negative
+    runtime_test.go:66: step 0 mkdir
+    runtime_test.go:66: step 1 write
+    runtime_test.go:66: step 2 run
+    runtime_test.go:450: output "" does not match "\"error\"\\s*:\\s*\\{"
+    runtime_test.go:66: step 3 run
+    runtime_test.go:406: exit = 1, want 0; out "" err ""
+    runtime_test.go:450: output "" does not match "\"items\"\\s*:\\s*\\[\\s*\\]"
+=== RUN   TestHIS_001/HIS-001-N2_negative
+    runtime_test.go:66: step 0 mkdir
+    runtime_test.go:66: step 1 write
+    runtime_test.go:66: step 2 run
+    runtime_test.go:450: output "" does not match "\"error\"\\s*:\\s*\\{"
+    runtime_test.go:66: step 3 run
+    runtime_test.go:450: output "" does not match "\"items\"\\s*:\\s*\\[\\s*\\]"
+    runtime_test.go:406: exit = 1, want 0; out "" err ""
+=== RUN   TestHIS_001/HIS-001-N3_negative
+    runtime_test.go:66: step 0 mkdir
+    runtime_test.go:66: step 1 write
+    runtime_test.go:66: step 2 run
+    runtime_test.go:450: output "" does not match "\"error\"\\s*:\\s*\\{"
+    runtime_test.go:66: step 3 run
+    runtime_test.go:450: output "" does not match "\"items\"\\s*:\\s*\\[\\s*\\]"
+    runtime_test.go:406: exit = 1, want 0; out "" err ""
+=== RUN   TestHIS_001/HIS-001-B1_boundary
+    runtime_test.go:66: step 0 mkdir
+    runtime_test.go:66: step 1 write
+    runtime_test.go:66: step 2 run
+    runtime_test.go:450: output "" does not match "\"error\"\\s*:\\s*\\{"
+    runtime_test.go:66: step 3 run
+    runtime_test.go:406: exit = 1, want 0; out "" err ""
+    runtime_test.go:450: output "" does not match "\"items\"\\s*:\\s*\\[\\s*\\]"
+--- FAIL: TestHIS_001 (2.17s)
+    --- FAIL: TestHIS_001/HIS-001-P1_positive (0.31s)
+    --- FAIL: TestHIS_001/HIS-001-N1_negative (0.51s)
+    --- FAIL: TestHIS_001/HIS-001-N2_negative (0.44s)
+    --- FAIL: TestHIS_001/HIS-001-N3_negative (0.58s)
+    --- FAIL: TestHIS_001/HIS-001-B1_boundary (0.32s)
+=== RUN   TestHIS_002
+=== RUN   TestHIS_002/HIS-002-B1_boundary
+    runtime_test.go:66: step 0 mkdir
+    runtime_test.go:66: step 1 write
+    runtime_test.go:66: step 2 run
+    runtime_test.go:406: exit = 1, want 0; out "" err ""
+    runtime_test.go:66: step 3 sleep_ms
+    runtime_test.go:66: step 4 run
+    runtime_test.go:406: exit = 1, want 0; out "" err ""
+    runtime_test.go:66: step 5 run
+    runtime_test.go:433: output "" lacks "https://a.invalid/newer"
+    runtime_test.go:406: exit = 1, want 0; out "" err ""
+--- FAIL: TestHIS_002 (1.10s)
+    --- FAIL: TestHIS_002/HIS-002-B1_boundary (1.10s)
+=== RUN   TestHIS_003
+=== RUN   TestHIS_003/HIS-003-N1_negative
+    runtime_test.go:66: step 0 mkdir
+    runtime_test.go:66: step 1 write
+    runtime_test.go:66: step 2 run
+    runtime_test.go:406: exit = 1, want 0; out "" err ""
+    runtime_test.go:66: step 3 run
+    runtime_test.go:406: exit = 1, want 0; out "" err ""
+    runtime_test.go:450: output "" does not match "\"items\"\\s*:\\s*\\[\\s*\\]"
+    runtime_test.go:66: step 4 run
+    runtime_test.go:406: exit = 1, want 0; out "" err ""
+    runtime_test.go:450: output "" does not match "\"items\"\\s*:\\s*\\[\\s*\\]"
+--- FAIL: TestHIS_003 (0.84s)
+    --- FAIL: TestHIS_003/HIS-003-N1_negative (0.84s)
+=== RUN   TestHIS_004
+    current_his_test.go:42: HOLD: Stripping happens in the shell when a service web view is hidden or closed; needs the running Tauri app with a service page (no contract program drives it).
+--- SKIP: TestHIS_004 (0.00s)
+=== RUN   TestHUB_001
+    current_hub_test.go:9: HOLD: Needs the desktop app, a real signed-in service account, the public internet and human observation.
+--- SKIP: TestHUB_001 (0.00s)
+=== RUN   TestHUB_004
+    current_hub_test.go:14: HOLD: Needs the desktop app, a real signed-in service account, the public internet and human observation.
+--- SKIP: TestHUB_004 (0.00s)
+=== RUN   TestHUB_005
+    current_hub_test.go:19: HOLD: Needs the desktop app, a real signed-in service account, the public internet and human observation. OS-specific.
+--- SKIP: TestHUB_005 (0.00s)
+=== RUN   TestHUB_006
+    current_hub_test.go:24: HOLD: Needs the running Tauri desktop app (WebView2/WKWebView); the contract programs expose no UI or shell-command interface. OS-specific profile stores.
+--- SKIP: TestHUB_006 (0.00s)
+=== RUN   TestHUB_007
+    current_hub_test.go:29: HOLD: Needs the running Tauri desktop app (WebView2/WKWebView); the contract programs expose no UI or shell-command interface.
+--- SKIP: TestHUB_007 (0.00s)
+=== RUN   TestHUB_008
+    current_hub_test.go:34: HOLD: Needs the running Tauri desktop app (WebView2/WKWebView); the contract programs expose no UI or shell-command interface. Launches the system browser.
+--- SKIP: TestHUB_008 (0.00s)
+=== RUN   TestOPS_001
+    current_ops_test.go:9: HOLD: Performance measurement on reference hardware with the installed app.
+--- SKIP: TestOPS_001 (0.00s)
+=== RUN   TestOPS_002
+    current_ops_test.go:14: HOLD: OS-specific install on real hardware.
+--- SKIP: TestOPS_002 (0.00s)
+=== RUN   TestPLY_001
+    current_ply_test.go:9: HOLD: Needs the desktop app with libmpv, real media and a display.
+--- SKIP: TestPLY_001 (0.00s)
+=== RUN   TestPLY_002
+    current_ply_test.go:14: HOLD: Logic is TypeScript in the UI (src/lib); no contract program executes it, and real failover needs media playback.
+--- SKIP: TestPLY_002 (0.00s)
+=== RUN   TestPLY_003
+    current_ply_test.go:19: HOLD: Needs the desktop app with libmpv, real media and a display.
+--- SKIP: TestPLY_003 (0.00s)
+=== RUN   TestPLY_004
+    current_ply_test.go:24: HOLD: Needs the desktop app with libmpv, real media and a display.
+--- SKIP: TestPLY_004 (0.00s)
+=== RUN   TestPLY_005
+    current_ply_test.go:29: HOLD: Needs the running Tauri desktop app (WebView2/WKWebView); the contract programs expose no UI or shell-command interface.
+--- SKIP: TestPLY_005 (0.00s)
+=== RUN   TestPLY_006
+    current_ply_test.go:34: HOLD: Needs the desktop app with libmpv, real media and a display. OS-specific (Windows and macOS).
+--- SKIP: TestPLY_006 (0.00s)
+=== RUN   TestPLY_007
+    current_ply_test.go:39: HOLD: Needs the desktop app with libmpv, real media and a display.
+--- SKIP: TestPLY_007 (0.00s)
+=== RUN   TestPLY_008
+    current_ply_test.go:44: HOLD: Native file dialog in the desktop app.
+--- SKIP: TestPLY_008 (0.00s)
+=== RUN   TestPLY_009
+    current_ply_test.go:49: HOLD: Needs the desktop app with libmpv, real media and a display. OS media-session behaviour.
+--- SKIP: TestPLY_009 (0.00s)
+=== RUN   TestPRG_001
+=== RUN   TestPRG_001/PRG-001-P1_positive
+    runtime_test.go:66: step 0 mkdir
+    runtime_test.go:66: step 1 write
+    runtime_test.go:66: step 2 run
+    runtime_test.go:406: exit = 1, want 0; out "" err ""
+    runtime_test.go:66: step 3 run
+    runtime_test.go:406: exit = 1, want 0; out "" err ""
+    runtime_test.go:450: output "" does not match "\"positionSec\"\\s*:\\s*600(\\.0)?\\b"
+=== RUN   TestPRG_001/PRG-001-P2_positive
+    runtime_test.go:66: step 0 mkdir
+    runtime_test.go:66: step 1 write
+    runtime_test.go:66: step 2 run
+    runtime_test.go:406: exit = 1, want 0; out "" err ""
+    runtime_test.go:66: step 3 run
+    runtime_test.go:406: exit = 1, want 0; out "" err ""
+    runtime_test.go:66: step 4 run
+    runtime_test.go:450: output "" does not match "\"positionSec\"\\s*:\\s*900(\\.0)?\\b"
+    runtime_test.go:406: exit = 1, want 0; out "" err ""
+=== RUN   TestPRG_001/PRG-001-N1_negative
+    runtime_test.go:66: step 0 mkdir
+    runtime_test.go:66: step 1 write
+    runtime_test.go:66: step 2 run
+    runtime_test.go:406: exit = 1, want 0; out "" err ""
+    runtime_test.go:450: output "" does not match "\"positionSec\"\\s*:\\s*null"
+=== RUN   TestPRG_001/PRG-001-B1_boundary
+    runtime_test.go:66: step 0 mkdir
+    runtime_test.go:66: step 1 write
+    runtime_test.go:66: step 2 run
+    runtime_test.go:406: exit = 1, want 0; out "" err ""
+    runtime_test.go:66: step 3 run
+    runtime_test.go:406: exit = 1, want 0; out "" err ""
+    runtime_test.go:450: output "" does not match "\"positionSec\"\\s*:\\s*null"
+--- FAIL: TestPRG_001 (2.07s)
+    --- FAIL: TestPRG_001/PRG-001-P1_positive (0.31s)
+    --- FAIL: TestPRG_001/PRG-001-P2_positive (0.94s)
+    --- FAIL: TestPRG_001/PRG-001-N1_negative (0.52s)
+    --- FAIL: TestPRG_001/PRG-001-B1_boundary (0.30s)
+=== RUN   TestPRG_002
+=== RUN   TestPRG_002/PRG-002-P1_positive
+    runtime_test.go:66: step 0 mkdir
+    runtime_test.go:66: step 1 write
+    runtime_test.go:66: step 2 run
+    runtime_test.go:406: exit = 1, want 0; out "" err ""
+    runtime_test.go:450: output "" does not match "\"items\"\\s*:\\s*\\[\\s*\\]"
+    runtime_test.go:66: step 3 run
+    runtime_test.go:406: exit = 1, want 0; out "" err ""
+    runtime_test.go:66: step 4 sleep_ms
+    runtime_test.go:66: step 5 run
+    runtime_test.go:406: exit = 1, want 0; out "" err ""
+    runtime_test.go:66: step 6 run
+    runtime_test.go:406: exit = 1, want 0; out "" err ""
+    runtime_test.go:450: output "" does not match "(?s)tt0068646.*tt0111161"
+--- FAIL: TestPRG_002 (1.00s)
+    --- FAIL: TestPRG_002/PRG-002-P1_positive (1.00s)
+=== RUN   TestPRG_003
+=== RUN   TestPRG_003/PRG-003-B1_boundary
+    runtime_test.go:66: step 0 mkdir
+    runtime_test.go:66: step 1 write
+    runtime_test.go:66: step 2 run
+    runtime_test.go:406: exit = 1, want 0; out "" err ""
+    runtime_test.go:66: step 3 run
+    runtime_test.go:433: output "" lacks "tt0111161"
+    runtime_test.go:406: exit = 1, want 0; out "" err ""
+=== RUN   TestPRG_003/PRG-003-N1_negative
+    runtime_test.go:66: step 0 mkdir
+    runtime_test.go:66: step 1 write
+    runtime_test.go:66: step 2 run
+    runtime_test.go:406: exit = 1, want 0; out "" err ""
+    runtime_test.go:66: step 3 run
+    runtime_test.go:406: exit = 1, want 0; out "" err ""
+    runtime_test.go:450: output "" does not match "\"items\"\\s*:\\s*\\[\\s*\\]"
+--- FAIL: TestPRG_003 (1.90s)
+    --- FAIL: TestPRG_003/PRG-003-B1_boundary (0.89s)
+    --- FAIL: TestPRG_003/PRG-003-N1_negative (1.01s)
+=== RUN   TestPRG_004
+=== RUN   TestPRG_004/PRG-004-B1_boundary
+    runtime_test.go:66: step 0 mkdir
+    runtime_test.go:66: step 1 write
+    runtime_test.go:66: step 2 run
+    runtime_test.go:406: exit = 1, want 0; out "" err ""
+    runtime_test.go:66: step 3 run
+    runtime_test.go:406: exit = 1, want 0; out "" err ""
+    runtime_test.go:66: step 4 run
+    runtime_test.go:406: exit = 1, want 0; out "" err ""
+    runtime_test.go:450: output "" does not match "\"plays\"\\s*:\\s*1\\b"
+--- FAIL: TestPRG_004 (1.01s)
+    --- FAIL: TestPRG_004/PRG-004-B1_boundary (1.01s)
+=== RUN   TestPRG_006
+    current_prg_test.go:49: HOLD: Needs a real playing mpv session inside the desktop app.
+--- SKIP: TestPRG_006 (0.00s)
+=== RUN   TestPRV_001
+=== RUN   TestPRV_001/PRV-001-P1_positive
+    runtime_test.go:66: step 0 mkdir
+    runtime_test.go:66: step 1 write
+    runtime_test.go:66: step 2 run
+    runtime_test.go:406: exit = 1, want 0; out "" err ""
+    runtime_test.go:66: step 3 run
+    runtime_test.go:406: exit = 1, want 0; out "" err ""
+    runtime_test.go:66: step 4 run
+    runtime_test.go:406: exit = 1, want 0; out "" err ""
+    runtime_test.go:66: step 5 file
+    runtime_test.go:202: file D:/agent-cache/tmp/TestPRV_001PRV-001-P1_positive686252548/001/t/stream-qa-engine-c/data/library.db exists = false, want true
+--- FAIL: TestPRV_001 (0.98s)
+    --- FAIL: TestPRV_001/PRV-001-P1_positive (0.98s)
+=== RUN   TestPRV_002
+    current_prv_test.go:16: HOLD: Proving absence of network traffic needs OS-level capture around the whole app.
+--- SKIP: TestPRV_002 (0.00s)
+=== RUN   TestPRV_003
+    current_prv_test.go:21: HOLD: Desktop app contacts the publisher's server (public internet) on a timer.
+--- SKIP: TestPRV_003 (0.00s)
+=== RUN   TestPRV_004
+    current_prv_test.go:26: HOLD: No interface induces a crash safely; needs a fault in a running program.
+--- SKIP: TestPRV_004 (0.00s)
+=== RUN   TestPRV_005
+    current_prv_test.go:31: HOLD: Logs are written by the running desktop app; no contract step can inspect absence across a real session.
+--- SKIP: TestPRV_005 (0.00s)
+=== RUN   TestPRV_006
+    current_prv_test.go:36: HOLD: Desktop UI with a YouTube embed (public internet).
+--- SKIP: TestPRV_006 (0.00s)
+=== RUN   TestSEC_001
+    current_sec_test.go:9: HOLD: Needs the running Tauri desktop app (WebView2/WKWebView); the contract programs expose no UI or shell-command interface.
+--- SKIP: TestSEC_001 (0.00s)
+=== RUN   TestSEC_002
+    current_sec_test.go:14: HOLD: Needs the running Tauri desktop app (WebView2/WKWebView); the contract programs expose no UI or shell-command interface.
+--- SKIP: TestSEC_002 (0.00s)
+=== RUN   TestSEC_003
+    current_sec_test.go:19: HOLD: Needs the running Tauri desktop app (WebView2/WKWebView); the contract programs expose no UI or shell-command interface.
+--- SKIP: TestSEC_003 (0.00s)
+=== RUN   TestSEC_004
+    current_sec_test.go:24: HOLD: Needs the running Tauri desktop app (WebView2/WKWebView); the contract programs expose no UI or shell-command interface. Installed release build.
+--- SKIP: TestSEC_004 (0.00s)
+=== RUN   TestSEC_005
+    current_sec_test.go:29: HOLD: Needs signed release artifacts and an update server.
+--- SKIP: TestSEC_005 (0.00s)
+=== RUN   TestSEC_006
+    current_sec_test.go:34: HOLD: Build and CI process requirement, not runtime behaviour.
+--- SKIP: TestSEC_006 (0.00s)
+=== RUN   TestSEC_007
+    current_sec_test.go:39: HOLD: Needs the packaged release to audit.
+--- SKIP: TestSEC_007 (0.00s)
+=== RUN   TestSRV_001
+=== RUN   TestSRV_001/SRV-001-P1_positive
+    runtime_test.go:66: step 0 start
+    runtime_test.go:260: process ended before a line matched "\"port\"\\s*:\\s*(\\d+)"; stderr: 
+=== RUN   TestSRV_001/SRV-001-P2_positive
+    runtime_test.go:66: step 0 start
+    runtime_test.go:260: process ended before a line matched "\"port\"\\s*:\\s*(\\d+)"; stderr: 
+=== RUN   TestSRV_001/SRV-001-N1_negative
+    runtime_test.go:66: step 0 run
+--- FAIL: TestSRV_001 (0.18s)
+    --- FAIL: TestSRV_001/SRV-001-P1_positive (0.08s)
+    --- FAIL: TestSRV_001/SRV-001-P2_positive (0.06s)
+    --- PASS: TestSRV_001/SRV-001-N1_negative (0.04s)
+=== RUN   TestSRV_002
+=== RUN   TestSRV_002/SRV-002-N1_negative
+    runtime_test.go:66: step 0 start
+    runtime_test.go:260: process ended before a line matched "\"port\"\\s*:\\s*(\\d+)"; stderr: 
+=== RUN   TestSRV_002/SRV-002-N2_negative
+    runtime_test.go:66: step 0 start
+    runtime_test.go:260: process ended before a line matched "\"port\"\\s*:\\s*(\\d+)"; stderr: 
+=== RUN   TestSRV_002/SRV-002-B1_boundary
+    runtime_test.go:66: step 0 start
+    runtime_test.go:260: process ended before a line matched "\"port\"\\s*:\\s*(\\d+)"; stderr: 
+=== RUN   TestSRV_002/SRV-002-N3_negative
+    runtime_test.go:66: step 0 start
+    runtime_test.go:260: process ended before a line matched "\"port\"\\s*:\\s*(\\d+)"; stderr: 
+--- FAIL: TestSRV_002 (0.13s)
+    --- FAIL: TestSRV_002/SRV-002-N1_negative (0.04s)
+    --- FAIL: TestSRV_002/SRV-002-N2_negative (0.03s)
+    --- FAIL: TestSRV_002/SRV-002-B1_boundary (0.03s)
+    --- FAIL: TestSRV_002/SRV-002-N3_negative (0.03s)
+=== RUN   TestSRV_003
+=== RUN   TestSRV_003/SRV-003-N1_negative
+    runtime_test.go:66: step 0 start
+    runtime_test.go:260: process ended before a line matched "\"port\"\\s*:\\s*(\\d+)"; stderr: 
+=== RUN   TestSRV_003/SRV-003-N2_negative
+    runtime_test.go:66: step 0 start
+    runtime_test.go:260: process ended before a line matched "\"port\"\\s*:\\s*(\\d+)"; stderr: 
+=== RUN   TestSRV_003/SRV-003-B1_boundary
+    runtime_test.go:66: step 0 start
+    runtime_test.go:260: process ended before a line matched "\"port\"\\s*:\\s*(\\d+)"; stderr: 
+=== RUN   TestSRV_003/SRV-003-B2_boundary
+    runtime_test.go:66: step 0 start
+    runtime_test.go:260: process ended before a line matched "\"port\"\\s*:\\s*(\\d+)"; stderr: 
+--- FAIL: TestSRV_003 (0.14s)
+    --- FAIL: TestSRV_003/SRV-003-N1_negative (0.04s)
+    --- FAIL: TestSRV_003/SRV-003-N2_negative (0.03s)
+    --- FAIL: TestSRV_003/SRV-003-B1_boundary (0.03s)
+    --- FAIL: TestSRV_003/SRV-003-B2_boundary (0.04s)
+=== RUN   TestSRV_004
+=== RUN   TestSRV_004/SRV-004-B1_boundary
+    runtime_test.go:66: step 0 start
+    runtime_test.go:260: process ended before a line matched "\"port\"\\s*:\\s*(\\d+)"; stderr: 
+=== RUN   TestSRV_004/SRV-004-N1_negative
+    runtime_test.go:66: step 0 start
+    runtime_test.go:260: process ended before a line matched "\"port\"\\s*:\\s*(\\d+)"; stderr: 
+=== RUN   TestSRV_004/SRV-004-N2_negative
+    runtime_test.go:66: step 0 start
+    runtime_test.go:260: process ended before a line matched "\"port\"\\s*:\\s*(\\d+)"; stderr: 
+--- FAIL: TestSRV_004 (0.18s)
+    --- FAIL: TestSRV_004/SRV-004-B1_boundary (0.07s)
+    --- FAIL: TestSRV_004/SRV-004-N1_negative (0.06s)
+    --- FAIL: TestSRV_004/SRV-004-N2_negative (0.05s)
+=== RUN   TestSRV_005
+    current_srv_test.go:67: HOLD: A valid open starts a torrent session (DHT and peer listener on all interfaces: Windows firewall prompt) and needs peers on the internet.
+--- SKIP: TestSRV_005 (0.00s)
+=== RUN   TestSRV_006
+    current_srv_test.go:72: HOLD: Observable only through a valid open, which starts a torrent session.
+--- SKIP: TestSRV_006 (0.00s)
+=== RUN   TestSRV_007
+    current_srv_test.go:77: HOLD: Needs torrent metadata from a session; disk fill cannot be arranged safely.
+--- SKIP: TestSRV_007 (0.00s)
+=== RUN   TestSRV_008
+    current_srv_test.go:82: HOLD: Needs a second machine or OS socket enumeration; no contract step does either.
+--- SKIP: TestSRV_008 (0.00s)
+=== RUN   TestSRV_010
+    current_srv_test.go:87: HOLD: Supervisor lives in the desktop shell; needs torrent leases and a ten-minute real wait.
+--- SKIP: TestSRV_010 (0.00s)
+=== RUN   TestSRV_011
+    current_srv_test.go:92: HOLD: Consent is a Tauri command and UI flow; verifying it needs a torrent session.
+--- SKIP: TestSRV_011 (0.00s)
+=== RUN   TestTMD_001
+=== RUN   TestTMD_001/TMD-001-P1_positive
+    runtime_test.go:66: step 0 mkdir
+    runtime_test.go:66: step 1 write
+    runtime_test.go:66: step 2 run
+    runtime_test.go:406: exit = 1, want 0; out "" err ""
+    runtime_test.go:450: output "" does not match "\"configured\"\\s*:\\s*false"
+--- FAIL: TestTMD_001 (0.04s)
+    --- FAIL: TestTMD_001/TMD-001-P1_positive (0.04s)
+=== RUN   TestTMD_002
+=== RUN   TestTMD_002/TMD-002-N1_negative
+    runtime_test.go:66: step 0 mkdir
+    runtime_test.go:66: step 1 write
+    runtime_test.go:66: step 2 run
+    runtime_test.go:450: output "" does not match "\"error\"\\s*:\\s*\\{"
+    runtime_test.go:66: step 3 run
+    runtime_test.go:450: output "" does not match "\"configured\"\\s*:\\s*false"
+    runtime_test.go:406: exit = 1, want 0; out "" err ""
+--- FAIL: TestTMD_002 (0.09s)
+    --- FAIL: TestTMD_002/TMD-002-N1_negative (0.09s)
+=== RUN   TestTMD_003
+    current_tmd_test.go:23: HOLD: Requires writing the OS keychain, forbidden in cases.
+--- SKIP: TestTMD_003 (0.00s)
+=== RUN   TestUI_001
+    current_ui_test.go:9: HOLD: Needs the running Tauri desktop app (WebView2/WKWebView); the contract programs expose no UI or shell-command interface.
+--- SKIP: TestUI_001 (0.00s)
+=== RUN   TestUI_002
+    current_ui_test.go:14: HOLD: Needs the running Tauri desktop app (WebView2/WKWebView); the contract programs expose no UI or shell-command interface.
+--- SKIP: TestUI_002 (0.00s)
+=== RUN   TestUI_003
+    current_ui_test.go:19: HOLD: Needs the running Tauri desktop app (WebView2/WKWebView); the contract programs expose no UI or shell-command interface.
+--- SKIP: TestUI_003 (0.00s)
+=== RUN   TestUI_004
+    current_ui_test.go:24: HOLD: Needs the running Tauri desktop app (WebView2/WKWebView); the contract programs expose no UI or shell-command interface.
+--- SKIP: TestUI_004 (0.00s)
+=== RUN   TestUI_005
+    current_ui_test.go:29: HOLD: Needs the running Tauri desktop app (WebView2/WKWebView); the contract programs expose no UI or shell-command interface.
+--- SKIP: TestUI_005 (0.00s)
+=== RUN   TestUI_006
+    current_ui_test.go:34: HOLD: Needs the running Tauri desktop app (WebView2/WKWebView); the contract programs expose no UI or shell-command interface.
+--- SKIP: TestUI_006 (0.00s)
+=== RUN   TestUI_007
+    current_ui_test.go:39: HOLD: Needs the running Tauri desktop app (WebView2/WKWebView); the contract programs expose no UI or shell-command interface.
+--- SKIP: TestUI_007 (0.00s)
+=== RUN   TestUI_008
+    current_ui_test.go:44: HOLD: Needs the running Tauri desktop app (WebView2/WKWebView); the contract programs expose no UI or shell-command interface.
+--- SKIP: TestUI_008 (0.00s)
+=== RUN   TestWCH_001
+=== RUN   TestWCH_001/WCH-001-P1_positive
+    runtime_test.go:66: step 0 mkdir
+    runtime_test.go:66: step 1 write
+    runtime_test.go:66: step 2 run
+    runtime_test.go:406: exit = 1, want 0; out "" err ""
+    runtime_test.go:66: step 3 run
+    runtime_test.go:406: exit = 1, want 0; out "" err ""
+    runtime_test.go:66: step 4 run
+    runtime_test.go:433: output "" lacks "tt0111161"
+    runtime_test.go:406: exit = 1, want 0; out "" err ""
+    runtime_test.go:66: step 5 run
+    runtime_test.go:406: exit = 1, want 0; out "" err ""
+    runtime_test.go:450: output "" does not match "\"positionSec\"\\s*:\\s*null"
+=== RUN   TestWCH_001/WCH-001-P2_positive
+    runtime_test.go:66: step 0 mkdir
+    runtime_test.go:66: step 1 write
+    runtime_test.go:66: step 2 run
+    runtime_test.go:406: exit = 1, want 0; out "" err ""
+    runtime_test.go:66: step 3 run
+    runtime_test.go:406: exit = 1, want 0; out "" err ""
+    runtime_test.go:66: step 4 run
+    runtime_test.go:406: exit = 1, want 0; out "" err ""
+    runtime_test.go:450: output "" does not match "\"items\"\\s*:\\s*\\[\\s*\\]"
+=== RUN   TestWCH_001/WCH-001-N1_negative
+    runtime_test.go:66: step 0 mkdir
+    runtime_test.go:66: step 1 write
+    runtime_test.go:66: step 2 run
+    runtime_test.go:450: output "" does not match "\"error\"\\s*:\\s*\\{"
+    runtime_test.go:66: step 3 run
+    runtime_test.go:406: exit = 1, want 0; out "" err ""
+    runtime_test.go:450: output "" does not match "\"items\"\\s*:\\s*\\[\\s*\\]"
+--- FAIL: TestWCH_001 (0.33s)
+    --- FAIL: TestWCH_001/WCH-001-P1_positive (0.14s)
+    --- FAIL: TestWCH_001/WCH-001-P2_positive (0.11s)
+    --- FAIL: TestWCH_001/WCH-001-N1_negative (0.07s)
+=== RUN   TestWCH_002
+=== RUN   TestWCH_002/WCH-002-P1_positive
+    runtime_test.go:66: step 0 mkdir
+    runtime_test.go:66: step 1 write
+    runtime_test.go:66: step 2 run
+    runtime_test.go:406: exit = 1, want 0; out "" err ""
+    runtime_test.go:66: step 3 run
+    runtime_test.go:433: output "" lacks "tt5555555:1:1"
+    runtime_test.go:433: output "" lacks "tt5555555:1:2"
+    runtime_test.go:406: exit = 1, want 0; out "" err ""
+=== RUN   TestWCH_002/WCH-002-B1_boundary
+    runtime_test.go:66: step 0 mkdir
+    runtime_test.go:66: step 1 write
+    runtime_test.go:66: step 2 run
+    runtime_test.go:406: exit = 1, want 0; out "" err ""
+    runtime_test.go:66: step 3 run
+    runtime_test.go:406: exit = 1, want 0; out "" err ""
+    runtime_test.go:450: output "" does not match "\"items\"\\s*:\\s*\\[\\s*\\]"
+=== RUN   TestWCH_002/WCH-002-N1_negative
+    runtime_test.go:66: step 0 mkdir
+    runtime_test.go:66: step 1 write
+    runtime_test.go:66: step 2 run
+    runtime_test.go:406: exit = 1, want 0; out "" err ""
+    runtime_test.go:66: step 3 run
+    runtime_test.go:450: output "" does not match "\"error\"\\s*:\\s*\\{"
+    runtime_test.go:66: step 4 run
+    runtime_test.go:406: exit = 1, want 0; out "" err ""
+    runtime_test.go:450: output "" does not match "\"positionSec\"\\s*:\\s*600(\\.0)?\\b"
+    runtime_test.go:66: step 5 run
+    runtime_test.go:406: exit = 1, want 0; out "" err ""
+    runtime_test.go:450: output "" does not match "\"items\"\\s*:\\s*\\[\\s*\\]"
+=== RUN   TestWCH_002/WCH-002-N2_negative
+    runtime_test.go:66: step 0 mkdir
+    runtime_test.go:66: step 1 write
+    runtime_test.go:66: step 2 run
+    runtime_test.go:450: output "" does not match "\"error\"\\s*:\\s*\\{"
+    runtime_test.go:66: step 3 run
+    runtime_test.go:406: exit = 1, want 0; out "" err ""
+    runtime_test.go:450: output "" does not match "\"items\"\\s*:\\s*\\[\\s*\\]"
+--- FAIL: TestWCH_002 (0.26s)
+    --- FAIL: TestWCH_002/WCH-002-P1_positive (0.05s)
+    --- FAIL: TestWCH_002/WCH-002-B1_boundary (0.06s)
+    --- FAIL: TestWCH_002/WCH-002-N1_negative (0.10s)
+    --- FAIL: TestWCH_002/WCH-002-N2_negative (0.05s)
+=== RUN   TestWL_001
+=== RUN   TestWL_001/WL-001-P1_positive
+    runtime_test.go:66: step 0 mkdir
+    runtime_test.go:66: step 1 write
+    runtime_test.go:66: step 2 run
+    runtime_test.go:406: exit = 1, want 0; out "" err ""
+    runtime_test.go:450: output "" does not match "\"items\"\\s*:\\s*\\[\\s*\\]"
+    runtime_test.go:66: step 3 run
+    runtime_test.go:406: exit = 1, want 0; out "" err ""
+    runtime_test.go:66: step 4 run
+    runtime_test.go:433: output "" lacks "tt0111161"
+    runtime_test.go:433: output "" lacks "Fixture One"
+    runtime_test.go:406: exit = 1, want 0; out "" err ""
+=== RUN   TestWL_001/WL-001-B1_boundary
+    runtime_test.go:66: step 0 mkdir
+    runtime_test.go:66: step 1 write
+    runtime_test.go:66: step 2 run
+    runtime_test.go:406: exit = 1, want 0; out "" err ""
+    runtime_test.go:66: step 3 run
+    runtime_test.go:433: output "" lacks "Amélie 東京"
+    runtime_test.go:406: exit = 1, want 0; out "" err ""
+=== RUN   TestWL_001/WL-001-N1_negative
+    runtime_test.go:66: step 0 mkdir
+    runtime_test.go:66: step 1 write
+    runtime_test.go:66: step 2 run
+    runtime_test.go:450: output "" does not match "\"error\"\\s*:\\s*\\{"
+    runtime_test.go:66: step 3 run
+    runtime_test.go:406: exit = 1, want 0; out "" err ""
+    runtime_test.go:450: output "" does not match "\"items\"\\s*:\\s*\\[\\s*\\]"
+=== RUN   TestWL_001/WL-001-N2_negative
+    runtime_test.go:66: step 0 mkdir
+    runtime_test.go:66: step 1 write
+    runtime_test.go:66: step 2 run
+    runtime_test.go:450: output "" does not match "\"error\"\\s*:\\s*\\{"
+    runtime_test.go:66: step 3 run
+    runtime_test.go:406: exit = 1, want 0; out "" err ""
+    runtime_test.go:450: output "" does not match "\"items\"\\s*:\\s*\\[\\s*\\]"
+--- FAIL: TestWL_001 (0.23s)
+    --- FAIL: TestWL_001/WL-001-P1_positive (0.07s)
+    --- FAIL: TestWL_001/WL-001-B1_boundary (0.05s)
+    --- FAIL: TestWL_001/WL-001-N1_negative (0.06s)
+    --- FAIL: TestWL_001/WL-001-N2_negative (0.06s)
+=== RUN   TestWL_002
+=== RUN   TestWL_002/WL-002-P1_positive
+    runtime_test.go:66: step 0 mkdir
+    runtime_test.go:66: step 1 write
+    runtime_test.go:66: step 2 run
+    runtime_test.go:406: exit = 1, want 0; out "" err ""
+    runtime_test.go:66: step 3 run
+    runtime_test.go:406: exit = 1, want 0; out "" err ""
+    runtime_test.go:66: step 4 run
+    runtime_test.go:406: exit = 1, want 0; out "" err ""
+    runtime_test.go:66: step 5 run
+    runtime_test.go:433: output "" lacks "tt0068646"
+    runtime_test.go:406: exit = 1, want 0; out "" err ""
+=== RUN   TestWL_002/WL-002-N1_negative
+    runtime_test.go:66: step 0 mkdir
+    runtime_test.go:66: step 1 write
+    runtime_test.go:66: step 2 run
+    runtime_test.go:406: exit = 1, want 0; out "" err ""
+    runtime_test.go:66: step 3 run
+    runtime_test.go:66: step 4 run
+    runtime_test.go:433: output "" lacks "tt0068646"
+    runtime_test.go:406: exit = 1, want 0; out "" err ""
+--- FAIL: TestWL_002 (0.20s)
+    --- FAIL: TestWL_002/WL-002-P1_positive (0.10s)
+    --- FAIL: TestWL_002/WL-002-N1_negative (0.10s)
+=== RUN   TestWL_003
+=== RUN   TestWL_003/WL-003-B1_boundary
+    runtime_test.go:66: step 0 mkdir
+    runtime_test.go:66: step 1 write
+    runtime_test.go:66: step 2 run
+    runtime_test.go:406: exit = 1, want 0; out "" err ""
+    runtime_test.go:66: step 3 run
+    runtime_test.go:406: exit = 1, want 0; out "" err ""
+    runtime_test.go:66: step 4 run
+    runtime_test.go:433: output "" lacks "p-keep.jpg"
+    runtime_test.go:406: exit = 1, want 0; out "" err ""
+--- FAIL: TestWL_003 (0.07s)
+    --- FAIL: TestWL_003/WL-003-B1_boundary (0.07s)
+FAIL
+FAIL	contracts	22.680s
+FAIL

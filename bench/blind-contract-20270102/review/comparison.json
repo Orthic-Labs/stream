@@ -1,0 +1,2177 @@
+{
+ "existing": [
+  {
+   "id": "E001",
+   "behavior": "Engine doctor reports ok, app version and the scratch data folder (one-shot and sidecar)",
+   "where": [
+    "qa/go/engine/engine_test.go:100"
+   ],
+   "generated": "missing",
+   "contract_ids": [],
+   "note": ""
+  },
+  {
+   "id": "E002",
+   "behavior": "Engine echo returns input unchanged (CLI and sidecar)",
+   "where": [
+    "qa/go/engine/engine_test.go:109"
+   ],
+   "generated": "missing",
+   "contract_ids": [],
+   "note": ""
+  },
+  {
+   "id": "E003",
+   "behavior": "Unknown command exits 2 with error code unknown_command",
+   "where": [
+    "qa/go/engine/engine_test.go:112"
+   ],
+   "generated": "partial",
+   "contract_ids": [
+    "CLI-002"
+   ],
+   "note": "Generated asserts non-zero and \"error\" only"
+  },
+  {
+   "id": "E004",
+   "behavior": "CLI contract schema id and contract_version 2",
+   "where": [
+    "qa/go/engine/engine_test.go:116"
+   ],
+   "generated": "partial",
+   "contract_ids": [
+    "CLI-001"
+   ],
+   "note": "Generated checks command names; existing checks schema/version. Complementary"
+  },
+  {
+   "id": "E005",
+   "behavior": "Malformed --input JSON is a usage error (exit 2)",
+   "where": [
+    "qa/go/engine/engine_test.go:121"
+   ],
+   "generated": "missing",
+   "contract_ids": [],
+   "note": ""
+  },
+  {
+   "id": "E006",
+   "behavior": "Sidecar hello names engine and version, serves calls, stops cleanly",
+   "where": [
+    "qa/go/engine/engine_test.go:123"
+   ],
+   "generated": "missing",
+   "contract_ids": [],
+   "note": ""
+  },
+  {
+   "id": "E007",
+   "behavior": "history.record refuses http, fragment, password without username",
+   "where": [
+    "crates/rightkit-media-library/src/lib.rs:799"
+   ],
+   "generated": "full",
+   "contract_ids": [
+    "HIS-001"
+   ],
+   "note": "Generated also refuses user@"
+  },
+  {
+   "id": "E008",
+   "behavior": "History de-duplicates by URL; re-open moves to top; newest first",
+   "where": [
+    "crates/rightkit-media-library/src/lib.rs:813"
+   ],
+   "generated": "partial",
+   "contract_ids": [
+    "HIS-002"
+   ],
+   "note": "Newest-first covered; de-duplication missing"
+  },
+  {
+   "id": "E009",
+   "behavior": "Watchlist add, list, remove",
+   "where": [
+    "crates/rightkit-media-library/src/lib.rs:833"
+   ],
+   "generated": "full",
+   "contract_ids": [
+    "WL-001",
+    "WL-002"
+   ],
+   "note": ""
+  },
+  {
+   "id": "E010",
+   "behavior": "Unsafe (javascript:) poster dropped to null, title kept",
+   "where": [
+    "crates/rightkit-media-library/src/lib.rs:836"
+   ],
+   "generated": "unresolved",
+   "contract_ids": [
+    "WL-004"
+   ],
+   "note": ""
+  },
+  {
+   "id": "E011",
+   "behavior": "Adding again without a poster keeps the poster",
+   "where": [
+    "crates/rightkit-media-library/src/lib.rs:1109"
+   ],
+   "generated": "full",
+   "contract_ids": [
+    "WL-003"
+   ],
+   "note": ""
+  },
+  {
+   "id": "E012",
+   "behavior": "progress.resume returns position for an unfinished title",
+   "where": [
+    "crates/rightkit-media-library/src/lib.rs:856"
+   ],
+   "generated": "full",
+   "contract_ids": [
+    "PRG-001"
+   ],
+   "note": ""
+  },
+  {
+   "id": "E013",
+   "behavior": "Finished (99%) title neither resumes nor appears in continue watching",
+   "where": [
+    "crates/rightkit-media-library/src/lib.rs:866"
+   ],
+   "generated": "unresolved",
+   "contract_ids": [
+    "PRG-005"
+   ],
+   "note": ""
+  },
+  {
+   "id": "E014",
+   "behavior": "Very short position (5 s) not listed in continue watching",
+   "where": [
+    "crates/rightkit-media-library/src/lib.rs:864"
+   ],
+   "generated": "unresolved",
+   "contract_ids": [
+    "PRG-005"
+   ],
+   "note": ""
+  },
+  {
+   "id": "E015",
+   "behavior": "Negative position refused",
+   "where": [
+    "crates/rightkit-media-library/src/lib.rs:870"
+   ],
+   "generated": "missing",
+   "contract_ids": [],
+   "note": "No input-validation case on progress.save"
+  },
+  {
+   "id": "E016",
+   "behavior": "Unfinished save is not watched; reaching the end counts once",
+   "where": [
+    "crates/rightkit-media-library/src/lib.rs:875"
+   ],
+   "generated": "full",
+   "contract_ids": [
+    "PRG-003",
+    "PRG-004"
+   ],
+   "note": ""
+  },
+  {
+   "id": "E017",
+   "behavior": "A second viewing (rewind, finish again) counts plays=2",
+   "where": [
+    "crates/rightkit-media-library/src/lib.rs:893"
+   ],
+   "generated": "missing",
+   "contract_ids": [],
+   "note": "An engine that never increments passes PRG-004"
+  },
+  {
+   "id": "E018",
+   "behavior": "watched.set marks named episodes; unmarking one leaves the other",
+   "where": [
+    "crates/rightkit-media-library/src/lib.rs:897"
+   ],
+   "generated": "partial",
+   "contract_ids": [
+    "WCH-002",
+    "WCH-001"
+   ],
+   "note": "Per-episode unmark not run (WCH-001-P2 is a film)"
+  },
+  {
+   "id": "E019",
+   "behavior": "Marking an episode watched drops its saved position",
+   "where": [
+    "crates/rightkit-media-library/src/lib.rs:906"
+   ],
+   "generated": "partial",
+   "contract_ids": [
+    "WCH-001"
+   ],
+   "note": "Film only, not per videoId"
+  },
+  {
+   "id": "E020",
+   "behavior": "Cap on videoIds per call; oversize call refused, changes nothing",
+   "where": [
+    "crates/rightkit-media-library/src/lib.rs:909"
+   ],
+   "generated": "missing",
+   "contract_ids": [],
+   "note": ""
+  },
+  {
+   "id": "E021",
+   "behavior": "Failed progress write rolls back watched; retry counts one play",
+   "where": [
+    "crates/rightkit-media-library/src/lib.rs:921"
+   ],
+   "generated": "missing",
+   "contract_ids": [],
+   "note": "Needs DB fault injection; no generated case or hold"
+  },
+  {
+   "id": "E022",
+   "behavior": "Non-array / non-string / empty videoIds refused invalid_input; watched and positions unchanged",
+   "where": [
+    "crates/rightkit-media-library/src/lib.rs:971"
+   ],
+   "generated": "partial",
+   "contract_ids": [
+    "WCH-002"
+   ],
+   "note": "Only string and empty entry; number, object, numeric/null entry and error code not checked"
+  },
+  {
+   "id": "E023",
+   "behavior": "TMDB provider answers flattened per region",
+   "where": [
+    "crates/rightkit-media-library/src/lib.rs:1026"
+   ],
+   "generated": "held",
+   "contract_ids": [
+    "CAT-011"
+   ],
+   "note": ""
+  },
+  {
+   "id": "E024",
+   "behavior": "IMDb id recognised, tmdb: id rejected",
+   "where": [
+    "crates/rightkit-media-library/src/lib.rs:1035"
+   ],
+   "generated": "missing",
+   "contract_ids": [],
+   "note": ""
+  },
+  {
+   "id": "E025",
+   "behavior": "Unified search without TMDB key: results only, providers empty",
+   "where": [
+    "crates/rightkit-media-library/src/lib.rs:1041"
+   ],
+   "generated": "partial",
+   "contract_ids": [
+    "CAT-009",
+    "TMD-001"
+   ],
+   "note": "providers never asserted; results always empty"
+  },
+  {
+   "id": "E026",
+   "behavior": "A database with the shipped v1 schema stays readable; finished rows back-fill watched",
+   "where": [
+    "crates/rightkit-media-library/src/lib.rs:1053"
+   ],
+   "generated": "missing",
+   "contract_ids": [],
+   "note": "Upgrade data safety; testable by seeding library.db"
+  },
+  {
+   "id": "E027",
+   "behavior": "Finished latest episode keeps the series off continue watching",
+   "where": [
+    "crates/rightkit-media-library/src/lib.rs:1088"
+   ],
+   "generated": "unresolved",
+   "contract_ids": [
+    "PRG-005"
+   ],
+   "note": ""
+  },
+  {
+   "id": "E028",
+   "behavior": "Legacy data copied once, legacy kept, pending markers armed, second run no-op",
+   "where": [
+    "crates/protocol/src/lib.rs:455"
+   ],
+   "generated": "unresolved",
+   "contract_ids": [
+    "OPS-004"
+   ],
+   "note": ""
+  },
+  {
+   "id": "E029",
+   "behavior": "Migration refuses while the legacy app runs, succeeds after",
+   "where": [
+    "crates/protocol/src/lib.rs:511"
+   ],
+   "generated": "unresolved",
+   "contract_ids": [
+    "OPS-004"
+   ],
+   "note": ""
+  },
+  {
+   "id": "E030",
+   "behavior": "Legacy data never overwrites existing Stream settings",
+   "where": [
+    "crates/protocol/src/lib.rs:554"
+   ],
+   "generated": "unresolved",
+   "contract_ids": [
+    "OPS-004"
+   ],
+   "note": ""
+  },
+  {
+   "id": "E031",
+   "behavior": "Credentials migrate once; failed write retries; sign-out not undone on reopen",
+   "where": [
+    "crates/protocol/src/lib.rs:585"
+   ],
+   "generated": "unresolved",
+   "contract_ids": [
+    "OPS-004"
+   ],
+   "note": ""
+  },
+  {
+   "id": "E032",
+   "behavior": "Already-migrated profile never reads legacy keys",
+   "where": [
+    "crates/protocol/src/lib.rs:664"
+   ],
+   "generated": "unresolved",
+   "contract_ids": [
+    "OPS-004"
+   ],
+   "note": ""
+  },
+  {
+   "id": "E033",
+   "behavior": "WebKit stores migrate once; cleared store stays empty",
+   "where": [
+    "crates/protocol/src/lib.rs:696"
+   ],
+   "generated": "unresolved",
+   "contract_ids": [
+    "OPS-004"
+   ],
+   "note": ""
+  },
+  {
+   "id": "E034",
+   "behavior": "Already-migrated profile never restores a cleared web store",
+   "where": [
+    "crates/protocol/src/lib.rs:751"
+   ],
+   "generated": "unresolved",
+   "contract_ids": [
+    "OPS-004"
+   ],
+   "note": ""
+  },
+  {
+   "id": "E035",
+   "behavior": "Credentials stay pending on store error (no new device id), clear on success",
+   "where": [
+    "crates/protocol/src/lib.rs:802",
+    "tests/regression/check-case.mjs:41"
+   ],
+   "generated": "unresolved",
+   "contract_ids": [
+    "OPS-004"
+   ],
+   "note": "R3"
+  },
+  {
+   "id": "E036",
+   "behavior": "Settings/legal documents renamed from old namespaces and committable; foreign namespace never rewritten",
+   "where": [
+    "src-tauri/src/services.rs:277",
+    "tests/regression/check-case.mjs:24"
+   ],
+   "generated": "unresolved",
+   "contract_ids": [
+    "OPS-004"
+   ],
+   "note": "R1"
+  },
+  {
+   "id": "E037",
+   "behavior": "Supervisor: open in flight is not idle; doubtful state waits for last lease",
+   "where": [
+    "crates/rightkit-stream-server/src/client.rs:639"
+   ],
+   "generated": "held",
+   "contract_ids": [
+    "SRV-010"
+   ],
+   "note": ""
+  },
+  {
+   "id": "E038",
+   "behavior": "Supervisor: failed open leaves nothing in flight",
+   "where": [
+    "crates/rightkit-stream-server/src/client.rs:661"
+   ],
+   "generated": "missing",
+   "contract_ids": [],
+   "note": ""
+  },
+  {
+   "id": "E039",
+   "behavior": "Supervisor parses ready/reply/error; ignores bad ports and garbage",
+   "where": [
+    "crates/rightkit-stream-server/src/client.rs:670"
+   ],
+   "generated": "missing",
+   "contract_ids": [],
+   "note": ""
+  },
+  {
+   "id": "E040",
+   "behavior": "Supervisor skips bad lines; gives up after too many",
+   "where": [
+    "crates/rightkit-stream-server/src/client.rs:702",
+    "crates/rightkit-stream-server/src/client.rs:715"
+   ],
+   "generated": "missing",
+   "contract_ids": [],
+   "note": ""
+  },
+  {
+   "id": "E041",
+   "behavior": "Supervisor error shows message, keeps code separate",
+   "where": [
+    "crates/rightkit-stream-server/src/client.rs:727"
+   ],
+   "generated": "missing",
+   "contract_ids": [],
+   "note": ""
+  },
+  {
+   "id": "E042",
+   "behavior": "Sidecar not started until a lease; invalid hash never starts it",
+   "where": [
+    "crates/rightkit-stream-server/src/client.rs:737"
+   ],
+   "generated": "held",
+   "contract_ids": [
+    "SRV-010"
+   ],
+   "note": ""
+  },
+  {
+   "id": "E043",
+   "behavior": "Lease Debug output hides the capability URL",
+   "where": [
+    "crates/rightkit-stream-server/src/client.rs:755"
+   ],
+   "generated": "missing",
+   "contract_ids": [],
+   "note": "Capability leak into logs"
+  },
+  {
+   "id": "E044",
+   "behavior": "Supervisor survives a faulty sidecar (bad bytes, endless line, closed output, silent open, chatter) and restarts it",
+   "where": [
+    "crates/rightkit-stream-server/tests/sidecar.rs:86"
+   ],
+   "generated": "missing",
+   "contract_ids": [],
+   "note": ""
+  },
+  {
+   "id": "E045",
+   "behavior": "Shutdown during a slow start leaves no sidecar running",
+   "where": [
+    "crates/rightkit-stream-server/tests/sidecar.rs:116"
+   ],
+   "generated": "missing",
+   "contract_ids": [],
+   "note": ""
+  },
+  {
+   "id": "E046",
+   "behavior": "Any Origin header, including null, refused 403",
+   "where": [
+    "crates/rightkit-stream-server/src/server/http.rs:302",
+    "crates/stream-server/tests/http_guard.rs:41"
+   ],
+   "generated": "full",
+   "contract_ids": [
+    "SRV-003"
+   ],
+   "note": ""
+  },
+  {
+   "id": "E047",
+   "behavior": "Foreign Host or localhost refused 403",
+   "where": [
+    "crates/rightkit-stream-server/src/server/http.rs:311",
+    "crates/rightkit-stream-server/src/server.rs:791"
+   ],
+   "generated": "full",
+   "contract_ids": [
+    "SRV-003"
+   ],
+   "note": ""
+  },
+  {
+   "id": "E048",
+   "behavior": "Wrong port, portless or absent Host refused",
+   "where": [
+    "crates/rightkit-stream-server/src/server/http.rs:311"
+   ],
+   "generated": "missing",
+   "contract_ids": [],
+   "note": ""
+  },
+  {
+   "id": "E049",
+   "behavior": "Unknown lease and other paths 404; other methods 405",
+   "where": [
+    "crates/rightkit-stream-server/src/server/http.rs:323",
+    "crates/rightkit-stream-server/src/server.rs:786"
+   ],
+   "generated": "partial",
+   "contract_ids": [
+    "SRV-002"
+   ],
+   "note": "403 accepted in place of 404/405; query, suffix, uppercase paths absent"
+  },
+  {
+   "id": "E050",
+   "behavior": "Malformed request line answers 400; duplicate Host/Origin/Range invalid",
+   "where": [
+    "crates/rightkit-stream-server/src/server/http.rs:340",
+    "crates/rightkit-stream-server/src/server.rs:798"
+   ],
+   "generated": "missing",
+   "contract_ids": [],
+   "note": ""
+  },
+  {
+   "id": "E051",
+   "behavior": "No Access-Control headers in any response",
+   "where": [
+    "crates/rightkit-stream-server/src/server.rs:802"
+   ],
+   "generated": "missing",
+   "contract_ids": [],
+   "note": "No case asserts absence"
+  },
+  {
+   "id": "E052",
+   "behavior": "Byte-range parsing (prefix, suffix, clamp, unsatisfiable, multi)",
+   "where": [
+    "crates/rightkit-stream-server/src/server/http.rs:347"
+   ],
+   "generated": "held",
+   "contract_ids": [
+    "SRV-005"
+   ],
+   "note": ""
+  },
+  {
+   "id": "E053",
+   "behavior": "Content type from file extension",
+   "where": [
+    "crates/rightkit-stream-server/src/server/http.rs:365"
+   ],
+   "generated": "missing",
+   "contract_ids": [],
+   "note": ""
+  },
+  {
+   "id": "E054",
+   "behavior": "Info hash validated and lower-cased; trackers cleaned, capped, encoded into magnet",
+   "where": [
+    "crates/rightkit-stream-server/src/server.rs:619"
+   ],
+   "generated": "partial",
+   "contract_ids": [
+    "SRV-004",
+    "SRV-006"
+   ],
+   "note": "Only hash rejection"
+  },
+  {
+   "id": "E055",
+   "behavior": "Only public udp trackers reach the torrent (private, mixed DNS, http(s), userinfo refused)",
+   "where": [
+    "crates/rightkit-stream-server/src/server.rs:660"
+   ],
+   "generated": "held",
+   "contract_ids": [
+    "SRV-006"
+   ],
+   "note": ""
+  },
+  {
+   "id": "E056",
+   "behavior": "Command line: absolute --cache-dir required; --version; no --listen",
+   "where": [
+    "crates/rightkit-stream-server/src/server.rs:714"
+   ],
+   "generated": "partial",
+   "contract_ids": [
+    "SRV-001"
+   ],
+   "note": "Only no-argument case, any non-zero exit"
+  },
+  {
+   "id": "E057",
+   "behavior": "Disk-room rule; refusal states need and free space",
+   "where": [
+    "crates/rightkit-stream-server/src/server.rs:731"
+   ],
+   "generated": "held",
+   "contract_ids": [
+    "SRV-007"
+   ],
+   "note": ""
+  },
+  {
+   "id": "E058",
+   "behavior": "Stale cache contents removed at start",
+   "where": [
+    "crates/rightkit-stream-server/src/server.rs:781"
+   ],
+   "generated": "missing",
+   "contract_ids": [],
+   "note": "Directly testable with a file in --cache-dir"
+  },
+  {
+   "id": "E059",
+   "behavior": "Junk or oversized control line dropped; next request answered with its id and open_failed",
+   "where": [
+    "crates/rightkit-stream-server/src/server.rs:805",
+    "crates/stream-server/tests/http_guard.rs:74"
+   ],
+   "generated": "partial",
+   "contract_ids": [
+    "SRV-004"
+   ],
+   "note": "Junk/oversize never sent"
+  },
+  {
+   "id": "E060",
+   "behavior": "Closing stdin ends the sidecar successfully",
+   "where": [
+    "crates/rightkit-stream-server/src/server.rs:814",
+    "crates/stream-server/tests/http_guard.rs:84"
+   ],
+   "generated": "full",
+   "contract_ids": [
+    "SRV-001"
+   ],
+   "note": ""
+  },
+  {
+   "id": "E061",
+   "behavior": "Stored key in the account record moves to the credential store",
+   "where": [
+    "crates/rightkit-stremio/src/account.rs:317"
+   ],
+   "generated": "held",
+   "contract_ids": [
+    "ACC-004"
+   ],
+   "note": ""
+  },
+  {
+   "id": "E062",
+   "behavior": "With no durable store the key lasts this run and leaves the record",
+   "where": [
+    "crates/rightkit-stremio/src/account.rs:332"
+   ],
+   "generated": "full",
+   "contract_ids": [
+    "ACC-003"
+   ],
+   "note": ""
+  },
+  {
+   "id": "E063",
+   "behavior": "Email and key of one sign-in stay together",
+   "where": [
+    "crates/rightkit-stremio/src/account.rs:346"
+   ],
+   "generated": "held",
+   "contract_ids": [
+    "ACC-004"
+   ],
+   "note": ""
+  },
+  {
+   "id": "E064",
+   "behavior": "Sign-in the store cannot keep is session-only, writes nothing, can sign out",
+   "where": [
+    "crates/rightkit-stremio/src/account.rs:370"
+   ],
+   "generated": "held",
+   "contract_ids": [
+    "ACC-004",
+    "ACC-002"
+   ],
+   "note": "ACC-002 never signs in"
+  },
+  {
+   "id": "E065",
+   "behavior": "Failed key read not permanent; failed delete keeps sign-in; failed record rewrite retried",
+   "where": [
+    "crates/rightkit-stremio/src/account.rs:394"
+   ],
+   "generated": "missing",
+   "contract_ids": [],
+   "note": "Needs a faulting store"
+  },
+  {
+   "id": "E066",
+   "behavior": "Add-on URL: accepts https .../manifest.json and stremio://; refuses http, other path, userinfo, file",
+   "where": [
+    "crates/rightkit-stremio/src/addons.rs:57"
+   ],
+   "generated": "partial",
+   "contract_ids": [
+    "ADD-003",
+    "ADD-002"
+   ],
+   "note": "Negatives pass on any failure; acceptance and stremio:// absent"
+  },
+  {
+   "id": "E067",
+   "behavior": "Synced account collection keeps only installable add-ons, capped",
+   "where": [
+    "crates/rightkit-stremio/src/addons.rs:73"
+   ],
+   "generated": "held",
+   "contract_ids": [
+    "ACC-004"
+   ],
+   "note": ""
+  },
+  {
+   "id": "E068",
+   "behavior": "Private/loopback/link-local stream links not played; such trackers dropped",
+   "where": [
+    "crates/rightkit-stremio/src/map.rs:438",
+    "crates/rightkit-stremio/src/map.rs:475"
+   ],
+   "generated": "held",
+   "contract_ids": [
+    "CAT-007"
+   ],
+   "note": "ADD-004 covers install addresses, a different check"
+  },
+  {
+   "id": "E069",
+   "behavior": "Link whose host does not resolve to a public address is not resolved for playback",
+   "where": [
+    "crates/rightkit-stremio/src/streams.rs:56"
+   ],
+   "generated": "held",
+   "contract_ids": [
+    "CAT-007"
+   ],
+   "note": ""
+  },
+  {
+   "id": "E070",
+   "behavior": "Streams classified direct/torrent/external/unsupported",
+   "where": [
+    "crates/rightkit-stremio/src/map.rs:389"
+   ],
+   "generated": "held",
+   "contract_ids": [
+    "CAT-007"
+   ],
+   "note": ""
+  },
+  {
+   "id": "E071",
+   "behavior": "Every unsupported reason is worded for the person",
+   "where": [
+    "crates/engine/src/stremio.rs:946"
+   ],
+   "generated": "held",
+   "contract_ids": [
+    "CAT-007"
+   ],
+   "note": ""
+  },
+  {
+   "id": "E072",
+   "behavior": "Debug output of candidates and manifest preview shows hosts only",
+   "where": [
+    "crates/rightkit-stremio/src/map.rs:495",
+    "crates/rightkit-stremio/src/inspect.rs:173"
+   ],
+   "generated": "missing",
+   "contract_ids": [],
+   "note": "Add-on config secrets in logs"
+  },
+  {
+   "id": "E073",
+   "behavior": "Refused add-on request does not repeat the address",
+   "where": [
+    "crates/rightkit-stremio/src/env.rs:203"
+   ],
+   "generated": "missing",
+   "contract_ids": [],
+   "note": "Testable via addons install with not_contains"
+  },
+  {
+   "id": "E074",
+   "behavior": "Candidate view carries no URL",
+   "where": [
+    "crates/rightkit-stremio/src/map.rs:509"
+   ],
+   "generated": "held",
+   "contract_ids": [
+    "CAT-007"
+   ],
+   "note": ""
+  },
+  {
+   "id": "E075",
+   "behavior": "Candidate ids are 32-char random and unique",
+   "where": [
+    "crates/rightkit-stremio/src/streams.rs:48"
+   ],
+   "generated": "held",
+   "contract_ids": [
+    "CAT-006",
+    "CAT-007"
+   ],
+   "note": "Only unknown-id refusal is run"
+  },
+  {
+   "id": "E076",
+   "behavior": "Making room never drops the candidate list being added",
+   "where": [
+    "crates/rightkit-stremio/src/candidates_store.rs:70"
+   ],
+   "generated": "missing",
+   "contract_ids": [],
+   "note": ""
+  },
+  {
+   "id": "E077",
+   "behavior": "Title preview keeps rating, genres, runtime, release, trailer, episode overview",
+   "where": [
+    "crates/rightkit-stremio/src/map.rs:518"
+   ],
+   "generated": "held",
+   "contract_ids": [
+    "CAT-004"
+   ],
+   "note": ""
+  },
+  {
+   "id": "E078",
+   "behavior": "Episodes of one title merged, junk skipped, caps applied",
+   "where": [
+    "crates/rightkit-stremio/src/map.rs:540"
+   ],
+   "generated": "held",
+   "contract_ids": [
+    "CAT-004"
+   ],
+   "note": ""
+  },
+  {
+   "id": "E079",
+   "behavior": "Search results merge by type and id only",
+   "where": [
+    "crates/rightkit-stremio/src/map.rs:564"
+   ],
+   "generated": "held",
+   "contract_ids": [
+    "CAT-010"
+   ],
+   "note": ""
+  },
+  {
+   "id": "E080",
+   "behavior": "Bounded parallel catalogue runner keeps order",
+   "where": [
+    "crates/rightkit-stremio/src/catalogues.rs:38"
+   ],
+   "generated": "missing",
+   "contract_ids": [],
+   "note": ""
+  },
+  {
+   "id": "E081",
+   "behavior": "Metadata cache drops oldest above cap; zero clamps to one",
+   "where": [
+    "crates/rightkit-stremio/src/meta_cache.rs:82",
+    "crates/rightkit-stremio/src/meta_cache.rs:100",
+    "crates/engine/src/stremio.rs:925"
+   ],
+   "generated": "missing",
+   "contract_ids": [],
+   "note": ""
+  },
+  {
+   "id": "E082",
+   "behavior": "Configure page sits beside the manifest; non-https or userinfo refused",
+   "where": [
+    "crates/rightkit-stremio/src/configure.rs:55",
+    "src-tauri/src/addon_config.rs:145"
+   ],
+   "generated": "held",
+   "contract_ids": [
+    "ADD-010"
+   ],
+   "note": ""
+  },
+  {
+   "id": "E083",
+   "behavior": "Configuration page makes one offer, only on its own host",
+   "where": [
+    "crates/rightkit-stremio/src/configure.rs:82",
+    "src-tauri/src/addon_config.rs:172",
+    "src-tauri/src/addon_config.rs:190"
+   ],
+   "generated": "held",
+   "contract_ids": [
+    "ADD-010"
+   ],
+   "note": ""
+  },
+  {
+   "id": "E084",
+   "behavior": "Manifest answered by another origin, or nameless, is refused",
+   "where": [
+    "crates/rightkit-stremio/src/inspect.rs:138"
+   ],
+   "generated": "held",
+   "contract_ids": [
+    "ADD-007"
+   ],
+   "note": ""
+  },
+  {
+   "id": "E085",
+   "behavior": "Manifest texts bounded, control/direction chars stripped, non-https logo dropped, zero-width-only empty",
+   "where": [
+    "crates/rightkit-stremio/src/inspect.rs:160",
+    "crates/rightkit-stremio/src/inspect.rs:178"
+   ],
+   "generated": "held",
+   "contract_ids": [
+    "ADD-008"
+   ],
+   "note": "Testable offline by seeding installed_addons.json"
+  },
+  {
+   "id": "E086",
+   "behavior": "Storage keys become plain file names (no traversal)",
+   "where": [
+    "crates/rightkit-stremio/src/env.rs:195"
+   ],
+   "generated": "missing",
+   "contract_ids": [],
+   "note": ""
+  },
+  {
+   "id": "E087",
+   "behavior": "Only the youtube-nocookie embed frame stays in the app",
+   "where": [
+    "src-tauri/src/main_guard.rs:62"
+   ],
+   "generated": "held",
+   "contract_ids": [
+    "PRV-006",
+    "SEC-001"
+   ],
+   "note": ""
+  },
+  {
+   "id": "E088",
+   "behavior": "Mini window corner, never off screen; corner and clamped size remembered",
+   "where": [
+    "src-tauri/src/mini.rs:310",
+    "src-tauri/src/mini.rs:338",
+    "qa/go/desktop/shell_test.go:239"
+   ],
+   "generated": "missing",
+   "contract_ids": [],
+   "note": "No generated requirement for mini mode"
+  },
+  {
+   "id": "E089",
+   "behavior": "Granted local files map is bounded, oldest evicted",
+   "where": [
+    "src-tauri/src/player.rs:709",
+    "tests/regression/check-case.mjs:66"
+   ],
+   "generated": "missing",
+   "contract_ids": [],
+   "note": "R6"
+  },
+  {
+   "id": "E090",
+   "behavior": "Player controls clamp volume, speed, seek",
+   "where": [
+    "src-tauri/src/player.rs:728"
+   ],
+   "generated": "held",
+   "contract_ids": [
+    "PLY-007"
+   ],
+   "note": ""
+  },
+  {
+   "id": "E091",
+   "behavior": "A player that fails to start revokes its stream lease",
+   "where": [
+    "src-tauri/src/player.rs:763"
+   ],
+   "generated": "missing",
+   "contract_ids": [],
+   "note": ""
+  },
+  {
+   "id": "E092",
+   "behavior": "macOS user agent carries the installed Safari version",
+   "where": [
+    "src-tauri/src/services_hub.rs:812"
+   ],
+   "generated": "missing",
+   "contract_ids": [],
+   "note": ""
+  },
+  {
+   "id": "E093",
+   "behavior": "Google services and SoundCloud share the YouTube profile; Prime has its own",
+   "where": [
+    "src-tauri/src/services_hub.rs:826"
+   ],
+   "generated": "missing",
+   "contract_ids": [],
+   "note": "Conflicts with HUB-006 per-service isolation; author did not surface it"
+  },
+  {
+   "id": "E094",
+   "behavior": "Enforced allow-lists keep sign-in/captcha hosts and refuse look-alikes",
+   "where": [
+    "src-tauri/src/services_hub.rs:839"
+   ],
+   "generated": "held",
+   "contract_ids": [
+    "SEC-001"
+   ],
+   "note": ""
+  },
+  {
+   "id": "E095",
+   "behavior": "Every service pauses on switch; warm cap is six",
+   "where": [
+    "src-tauri/src/services_hub.rs:877",
+    "tests/regression/check-case.mjs:77"
+   ],
+   "generated": "unresolved",
+   "contract_ids": [
+    "HUB-002",
+    "HUB-003"
+   ],
+   "note": "R7"
+  },
+  {
+   "id": "E096",
+   "behavior": "Cold service view not hidden before load; default rect under title bar",
+   "where": [
+    "src-tauri/src/services_hub.rs:899",
+    "tests/regression/check-case.mjs:52"
+   ],
+   "generated": "missing",
+   "contract_ids": [],
+   "note": "R4"
+  },
+  {
+   "id": "E097",
+   "behavior": "Service page, next page and popup see nothing of the app; off-list blocked; popup can close",
+   "where": [
+    "src-tauri/tests/service_page.rs:179"
+   ],
+   "generated": "held",
+   "contract_ids": [
+    "SEC-002",
+    "SEC-001"
+   ],
+   "note": ""
+  },
+  {
+   "id": "E098",
+   "behavior": "Window buttons maximise/minimise/close-to-tray; second launch and tray restore; views kept",
+   "where": [
+    "src-tauri/tests/window_buttons.rs:276"
+   ],
+   "generated": "missing",
+   "contract_ids": [],
+   "note": "No requirement extracted"
+  },
+  {
+   "id": "E099",
+   "behavior": "All manifests share one version",
+   "where": [
+    "src-tauri/tests/invariants.rs:58"
+   ],
+   "generated": "missing",
+   "contract_ids": [],
+   "note": ""
+  },
+  {
+   "id": "E100",
+   "behavior": "Tauri capabilities grant only the main window",
+   "where": [
+    "src-tauri/tests/invariants.rs:87"
+   ],
+   "generated": "held",
+   "contract_ids": [
+    "SEC-002"
+   ],
+   "note": ""
+  },
+  {
+   "id": "E101",
+   "behavior": "CSP denies framing and unsafe-eval",
+   "where": [
+    "src-tauri/tests/invariants.rs:128"
+   ],
+   "generated": "held",
+   "contract_ids": [
+    "SEC-002"
+   ],
+   "note": ""
+  },
+  {
+   "id": "E102",
+   "behavior": "macOS minimum version stays 15.0",
+   "where": [
+    "src-tauri/tests/invariants.rs:141"
+   ],
+   "generated": "unresolved",
+   "contract_ids": [
+    "OPS-003"
+   ],
+   "note": ""
+  },
+  {
+   "id": "E103",
+   "behavior": "Installer hooks, macOS overlay title bar, LGPL libmpv staging",
+   "where": [
+    "src-tauri/tests/invariants.rs:151"
+   ],
+   "generated": "held",
+   "contract_ids": [
+    "SEC-007",
+    "OPS-002"
+   ],
+   "note": ""
+  },
+  {
+   "id": "E104",
+   "behavior": "No GPL mpv artifacts",
+   "where": [
+    "src-tauri/tests/invariants.rs:223"
+   ],
+   "generated": "held",
+   "contract_ids": [
+    "SEC-007"
+   ],
+   "note": ""
+  },
+  {
+   "id": "E105",
+   "behavior": "Build cache config tracks the frontend",
+   "where": [
+    "src-tauri/tests/invariants.rs:259"
+   ],
+   "generated": "missing",
+   "contract_ids": [],
+   "note": ""
+  },
+  {
+   "id": "E106",
+   "behavior": "Zero unsafe; no stray get_webview_window",
+   "where": [
+    "src-tauri/tests/invariants.rs:281"
+   ],
+   "generated": "missing",
+   "contract_ids": [],
+   "note": ""
+  },
+  {
+   "id": "E107",
+   "behavior": "Fullscreen and title bar CSS rules",
+   "where": [
+    "src-tauri/tests/invariants.rs:334",
+    "tests/regression/check-case.mjs:83"
+   ],
+   "generated": "missing",
+   "contract_ids": [],
+   "note": "R8"
+  },
+  {
+   "id": "E108",
+   "behavior": "Shipped app has no QA dependencies; dev entry never packaged; no legacy naming",
+   "where": [
+    "src-tauri/tests/invariants.rs:349"
+   ],
+   "generated": "held",
+   "contract_ids": [
+    "SEC-006"
+   ],
+   "note": ""
+  },
+  {
+   "id": "E109",
+   "behavior": "Third-party notices match lockfiles",
+   "where": [
+    "tests/unit/invariants.test.ts:12"
+   ],
+   "generated": "held",
+   "contract_ids": [
+    "SEC-007"
+   ],
+   "note": ""
+  },
+  {
+   "id": "E110",
+   "behavior": "Player view rect reporting and fullscreen class",
+   "where": [
+    "tests/unit/invariants.test.ts:25"
+   ],
+   "generated": "held",
+   "contract_ids": [
+    "PLY-001"
+   ],
+   "note": ""
+  },
+  {
+   "id": "E111",
+   "behavior": "libmpv SHA-256 pins cover and verify every staged library",
+   "where": [
+    "tests/unit/invariants.test.ts:32",
+    "tests/regression/check-case.mjs:32"
+   ],
+   "generated": "missing",
+   "contract_ids": [],
+   "note": "R2, supply chain"
+  },
+  {
+   "id": "E112",
+   "behavior": "Packaging, listings, updater endpoint/key and release workflow shape",
+   "where": [
+    "tests/unit/invariants.test.ts:51"
+   ],
+   "generated": "held",
+   "contract_ids": [
+    "SEC-006",
+    "SEC-005"
+   ],
+   "note": ""
+  },
+  {
+   "id": "E113",
+   "behavior": "Private-executable guard and journey manifest check",
+   "where": [
+    "qa/go/desktop/main_test.go:149"
+   ],
+   "generated": "missing",
+   "contract_ids": [],
+   "note": ""
+  },
+  {
+   "id": "E114",
+   "behavior": "Subtitle language normalisation and preferred track (embedded, external, off)",
+   "where": [
+    "tests/unit/subtitles.test.ts:12"
+   ],
+   "generated": "unresolved",
+   "contract_ids": [
+    "OPS-005"
+   ],
+   "note": ""
+  },
+  {
+   "id": "E115",
+   "behavior": "Subtitle scale, position, delay formatting",
+   "where": [
+    "tests/unit/subtitles.test.ts:44"
+   ],
+   "generated": "missing",
+   "contract_ids": [],
+   "note": ""
+  },
+  {
+   "id": "E116",
+   "behavior": "Release text parsed; sources ranked for the asked quality",
+   "where": [
+    "tests/unit/titles.test.ts:10"
+   ],
+   "generated": "held",
+   "contract_ids": [
+    "PLY-002"
+   ],
+   "note": ""
+  },
+  {
+   "id": "E117",
+   "behavior": "Due episode follows what was watched; season summary",
+   "where": [
+    "tests/unit/titles.test.ts:28"
+   ],
+   "generated": "held",
+   "contract_ids": [
+    "UI-007"
+   ],
+   "note": ""
+  },
+  {
+   "id": "E118",
+   "behavior": "List sorting and card labels",
+   "where": [
+    "tests/unit/titles.test.ts:40"
+   ],
+   "generated": "held",
+   "contract_ids": [
+    "UI-005"
+   ],
+   "note": ""
+  },
+  {
+   "id": "E119",
+   "behavior": "Intro and credits from file chapters",
+   "where": [
+    "tests/unit/titles.test.ts:53"
+   ],
+   "generated": "held",
+   "contract_ids": [
+    "PLY-004"
+   ],
+   "note": ""
+  },
+  {
+   "id": "E120",
+   "behavior": "Rewatched titles first",
+   "where": [
+    "tests/unit/titles.test.ts:60"
+   ],
+   "generated": "missing",
+   "contract_ids": [],
+   "note": ""
+  },
+  {
+   "id": "E121",
+   "behavior": "Dead or stalling source is taken over; closed player is not",
+   "where": [
+    "tests/unit/sourceWatch.test.ts:9"
+   ],
+   "generated": "held",
+   "contract_ids": [
+    "PLY-002"
+   ],
+   "note": ""
+  },
+  {
+   "id": "E122",
+   "behavior": "Any update tier installable; a check installs nothing",
+   "where": [
+    "tests/unit/updates.test.ts:7"
+   ],
+   "generated": "held",
+   "contract_ids": [
+    "PRV-003"
+   ],
+   "note": ""
+  },
+  {
+   "id": "E123",
+   "behavior": "Splash hides internal notes; dev script honours CARGO_TARGET_DIR; workflow fetch flags; trailer interval cleared",
+   "where": [
+    "tests/regression/check-case.mjs:60",
+    "tests/regression/check-case.mjs:66",
+    "tests/regression/check-case.mjs:97",
+    "tests/regression/check-case.mjs:104"
+   ],
+   "generated": "missing",
+   "contract_ids": [],
+   "note": "R5, R6, R9, R10"
+  },
+  {
+   "id": "E124",
+   "behavior": "App launches hidden; Home shows Cinemeta rows with art",
+   "where": [
+    "qa/go/desktop/launch_test.go:19"
+   ],
+   "generated": "held",
+   "contract_ids": [
+    "ADD-009",
+    "UI-004"
+   ],
+   "note": ""
+  },
+  {
+   "id": "E125",
+   "behavior": "First run shows notices, asks no acceptance, keeps progress, not shown again",
+   "where": [
+    "qa/go/desktop/launch_test.go:49"
+   ],
+   "generated": "missing",
+   "contract_ids": [],
+   "note": "No requirement extracted"
+  },
+  {
+   "id": "E126",
+   "behavior": "Every service opens from its title bar button",
+   "where": [
+    "qa/go/desktop/shell_test.go:62"
+   ],
+   "generated": "held",
+   "contract_ids": [
+    "HUB-005",
+    "HUB-004"
+   ],
+   "note": ""
+  },
+  {
+   "id": "E127",
+   "behavior": "Repeated service switching does not freeze; mini mode over a page",
+   "where": [
+    "qa/go/desktop/shell_test.go:84"
+   ],
+   "generated": "held",
+   "contract_ids": [
+    "HUB-007"
+   ],
+   "note": ""
+  },
+  {
+   "id": "E128",
+   "behavior": "Hidden platform stays hidden after restart and returns; log policy per run; settings sections; update check answers",
+   "where": [
+    "qa/go/desktop/shell_test.go:109"
+   ],
+   "generated": "missing",
+   "contract_ids": [],
+   "note": "No requirement for platform visibility or per-run log policy"
+  },
+  {
+   "id": "E129",
+   "behavior": "Direct playback in window: seek, pause, subtitles panel, mini and back",
+   "where": [
+    "qa/go/desktop/stremio_test.go:162"
+   ],
+   "generated": "held",
+   "contract_ids": [
+    "PLY-006",
+    "PLY-003"
+   ],
+   "note": ""
+  },
+  {
+   "id": "E130",
+   "behavior": "Torrent asks consent, resumes same position, labelled peer-to-peer, cache deleted on stop",
+   "where": [
+    "qa/go/desktop/stremio_test.go:192"
+   ],
+   "generated": "held",
+   "contract_ids": [
+    "SRV-011",
+    "SRV-010",
+    "SRV-005"
+   ],
+   "note": ""
+  },
+  {
+   "id": "E131",
+   "behavior": "Torrentio options saved and shown again",
+   "where": [
+    "qa/go/desktop/stremio_test.go:259"
+   ],
+   "generated": "missing",
+   "contract_ids": [],
+   "note": "No requirement extracted"
+  },
+  {
+   "id": "E132",
+   "behavior": "Discover genre filter survives Back; episode mark remembered; dead source replaced; leaving player stops it",
+   "where": [
+    "qa/go/desktop/stremio_test.go:303"
+   ],
+   "generated": "held",
+   "contract_ids": [
+    "UI-005",
+    "PLY-002",
+    "HUB-001"
+   ],
+   "note": ""
+  }
+ ],
+ "generated_only": [
+  {
+   "contract_id": "ACC-001",
+   "behavior": "Signed-out account.status says signedIn false"
+  },
+  {
+   "contract_id": "ACC-002",
+   "behavior": "account.logout deletes the cached library file"
+  },
+  {
+   "contract_id": "ADD-001",
+   "behavior": "addons.list returns transportUrl, id, name, version"
+  },
+  {
+   "contract_id": "ADD-002",
+   "behavior": "Removal by exact URL leaves the other add-on, across processes (goonly also checks)"
+  },
+  {
+   "contract_id": "ADD-004",
+   "behavior": "Install of loopback/private/link-local/metadata addresses errors, stores nothing (cannot isolate the guard)"
+  },
+  {
+   "contract_id": "CAT-001",
+   "behavior": "Home rows: failing catalogue labelled not fatal; required-extra catalogue omitted"
+  },
+  {
+   "contract_id": "CAT-002",
+   "behavior": "catalogs.page refuses uninstalled add-on or unknown catalogue (false-pass risk)"
+  },
+  {
+   "contract_id": "CAT-005",
+   "behavior": "No stream provider gives an empty stream list"
+  },
+  {
+   "contract_id": "CAT-006",
+   "behavior": "streams.resolve/played refuse a URL, unknown or missing candidate id"
+  },
+  {
+   "contract_id": "CAT-009",
+   "behavior": "search.unified echoes requestId; missing query refused"
+  },
+  {
+   "contract_id": "CLI-002",
+   "behavior": "No fetch, eval or mpv command exists"
+  },
+  {
+   "contract_id": "HIS-001",
+   "behavior": "user@ URL refused; service and title round-trip"
+  },
+  {
+   "contract_id": "HIS-002",
+   "behavior": "history.list limit"
+  },
+  {
+   "contract_id": "HIS-003",
+   "behavior": "An opened page never becomes watched or resumable"
+  },
+  {
+   "contract_id": "PRG-001",
+   "behavior": "Latest position wins across processes; unknown title null; per-episode separation"
+  },
+  {
+   "contract_id": "PRG-002",
+   "behavior": "Continue watching is newest first"
+  },
+  {
+   "contract_id": "PRG-003",
+   "behavior": "Exact 95% boundary: 950/1000 counts, 949 does not"
+  },
+  {
+   "contract_id": "PRV-001",
+   "behavior": "library.db is inside the data folder"
+  },
+  {
+   "contract_id": "TMD-001",
+   "behavior": "TMDB unconfigured by default"
+  },
+  {
+   "contract_id": "TMD-002",
+   "behavior": "Without a credential store tmdb.set fails and does not echo the key"
+  },
+  {
+   "contract_id": "WCH-001",
+   "behavior": "Unmark a film; missing watched flag refused"
+  },
+  {
+   "contract_id": "WL-001",
+   "behavior": "Missing name or id refused; non-ASCII names round-trip"
+  },
+  {
+   "contract_id": "WL-002",
+   "behavior": "Removing leaves other titles; unknown id harmless"
+  },
+  {
+   "contract_id": "SRV-001",
+   "behavior": "shutdown command exits 0; announced port answers"
+  },
+  {
+   "contract_id": "SRV-004",
+   "behavior": "39/41-char, magnet and missing hash refused; unknown command answered; revoke of unknown lease ok"
+  }
+ ],
+ "duplicates": [
+  {
+   "ids": [
+    "SRV-001-P1",
+    "SRV-002-N1"
+   ],
+   "note": "Both GET the zero lease and expect refusal."
+  },
+  {
+   "ids": [
+    "PRG-003-B1",
+    "PRG-004-B1"
+   ],
+   "note": "PRG-004-B1 repeats the counted-as-watched step; related, not identical."
+  },
+  {
+   "ids": [
+    "ADD-003-N3",
+    "ADD-003-N4",
+    "ADD-004-N1",
+    "ADD-004-N2",
+    "ADD-004-N3",
+    "ADD-004-N4"
+   ],
+   "note": "As asserted, all reduce to 'installing an unreachable address errors'."
+  },
+  {
+   "ids": [
+    "E082",
+    "E083",
+    "E081"
+   ],
+   "note": "Existing suite repeats these across crate and app. Not a reason to delete."
+  }
+ ],
+ "weak_assertions": [
+  {
+   "case_id": "ADD-003-N1_negative",
+   "why": "The loopback-http fixture is also refused by the private-address rule, and any error passes. Assert error.code == invalid_addon_url and zero fixture requests (needs a hit-count step)."
+  },
+  {
+   "case_id": "ADD-003-N2_negative",
+   "why": "file:///manifest.json does not exist, so a loader accepting file: still fails. Point at a real valid manifest in the case folder and assert invalid_addon_url."
+  },
+  {
+   "case_id": "ADD-003-N3_negative",
+   "why": "addon.invalid never resolves, so the path rule is untested. Any error passes. Assert error.code == invalid_addon_url."
+  },
+  {
+   "case_id": "ADD-003-N4_negative",
+   "why": "DNS failure satisfies it. Any error passes. Assert error.code == invalid_addon_url."
+  },
+  {
+   "case_id": "ADD-003-B1_boundary",
+   "why": "Any error passes. Assert error.code == invalid_addon_url."
+  },
+  {
+   "case_id": "ADD-004-N1_negative",
+   "why": "Nothing listens on 127.0.0.1:9: connection refused passes with the address guard removed. Use a listening loopback HTTPS fixture with zero hits, or assert the message names the address policy (the code addon_request_failed covers both)."
+  },
+  {
+   "case_id": "ADD-004-N2_negative",
+   "why": "10.255.255.1 fails without any guard. Same fix as N1."
+  },
+  {
+   "case_id": "ADD-004-N3_negative",
+   "why": "169.254.169.254 is unreachable on a desktop without any guard. Same fix."
+  },
+  {
+   "case_id": "ADD-004-N4_negative",
+   "why": "[::1]:9 refuses the connection without any guard. Same fix."
+  },
+  {
+   "case_id": "CAT-002-N1_negative",
+   "why": "other.invalid cannot resolve, so it fails even if uninstalled add-ons are fetched. Assert the not-installed error code."
+  },
+  {
+   "case_id": "CAT-002-N2_negative",
+   "why": "The installed add-on is on a dead port, so a known catalogue id fails too. Assert the unknown-catalogue code."
+  },
+  {
+   "case_id": "CAT-006-N1_negative",
+   "why": "Any error passes. Assert the unknown-candidate code."
+  },
+  {
+   "case_id": "CAT-006-N2_negative",
+   "why": "Any error passes. Assert the unknown-candidate code."
+  },
+  {
+   "case_id": "CAT-006-N3_negative",
+   "why": "Any error passes. Assert error.code == invalid_input."
+  },
+  {
+   "case_id": "CAT-009-N1_negative",
+   "why": "Any error passes. Assert error.code == invalid_input."
+  },
+  {
+   "case_id": "CAT-009-B1_boundary",
+   "why": "providers empty is expected but not asserted. Match \"providers\":{}."
+  },
+  {
+   "case_id": "CAT-005-B1_boundary",
+   "why": "lastUsed null is expected but not asserted. Match \"lastUsed\":null."
+  },
+  {
+   "case_id": "CAT-001-B1_boundary",
+   "why": "No add-on is requested, so rows [] says nothing about failures. Seed two failing open catalogues; expect two rows each with error."
+  },
+  {
+   "case_id": "CAT-001-P1_positive",
+   "why": "\"error\":\" may match anything. Assert exactly one row, for opencat, carrying an error."
+  },
+  {
+   "case_id": "CLI-002-N1_negative",
+   "why": "A real fetch command failing on x.invalid also passes. Assert error.code == unknown_command and exit 2."
+  },
+  {
+   "case_id": "CLI-002-N2_negative",
+   "why": "Assert error.code == unknown_command and exit 2."
+  },
+  {
+   "case_id": "CLI-002-N3_negative",
+   "why": "Assert error.code == unknown_command and exit 2."
+  },
+  {
+   "case_id": "ADD-002-N1_negative",
+   "why": "Any error passes. Assert error.code == invalid_addon_url."
+  },
+  {
+   "case_id": "SRV-001-N1_negative",
+   "why": "A crash passes. Assert exit 1, empty stdout, stderr begins \"stream-server:\"."
+  },
+  {
+   "case_id": "SRV-002-N1_negative",
+   "why": "Accepts 403, so a server refusing everything passes. Expect 404."
+  },
+  {
+   "case_id": "SRV-002-N2_negative",
+   "why": "Same. Expect 404."
+  },
+  {
+   "case_id": "SRV-002-N3_negative",
+   "why": "Accepts 403. Expect 405."
+  },
+  {
+   "case_id": "SRV-002-B1_boundary",
+   "why": "404 is certain because nothing is leased; length check untested. Needs a live lease or a unit seam."
+  },
+  {
+   "case_id": "SRV-004-B1_boundary",
+   "why": "Only error.code exists. Assert open_failed and \"40 hex\" so a session or timeout error cannot pass."
+  },
+  {
+   "case_id": "SRV-004-N1_negative",
+   "why": "Assert open_failed and \"40 hex\"."
+  },
+  {
+   "case_id": "SRV-004-N2_negative",
+   "why": "Assert unknown_command for list."
+  },
+  {
+   "case_id": "HIS-001-N1_negative",
+   "why": "A record command that always fails passes this case alone. Assert invalid_input."
+  },
+  {
+   "case_id": "PRV-001-P1_positive",
+   "why": "library.db exists once opened, even if writes go elsewhere. Read all three items back from later processes."
+  },
+  {
+   "case_id": "PRG-004-B1_boundary",
+   "why": "plays:1 also passes if plays never increments. Rewind, finish again, expect 2."
+  },
+  {
+   "case_id": "ACC-003-N1_negative",
+   "why": "Checks stdout and one run only. Check stderr too and a second status expecting signedIn false."
+  },
+  {
+   "case_id": "ACC-002-P1_positive",
+   "why": "Starts signed out, so signedIn:false proves nothing about sign-out. Seed a session record first, then check status after."
+  }
+ ],
+ "incorrect_expectations": [
+  {
+   "id": "CAT-001-B1",
+   "why": "Claims 'every add-on failing still returns rows' but expects rows [] with no failing catalogue; the expectation is what happens for an unrequestable catalogue, not the stated boundary.",
+   "evidence": "current.json CAT-001 boundaries vs CAT-001-B1 seed; docs/IMPLEMENTATION-CONTRACT.md:28"
+  },
+  {
+   "id": "SRV-002",
+   "why": "Status sets 403/404/405 are not in the cited design; they come from implementation knowledge.",
+   "evidence": "crates/rightkit-stream-server/README.md:17-18 names no status"
+  },
+  {
+   "id": "SRV-003",
+   "why": "401/403 is not in the cited design ('refuses'). Useful discriminator, not design-derived; author notes admit it.",
+   "evidence": "crates/rightkit-stream-server/README.md:18; NOTES.md Limitations"
+  },
+  {
+   "id": "ACC-003",
+   "why": "Exact text \"auth_key\":\"\" comes from source; design says only that the key is not written. A correct product omitting the field would fail.",
+   "evidence": "crates/rightkit-stremio/README.md:12. Fix: assert the file does not contain the key."
+  },
+  {
+   "id": "ACC-002",
+   "why": "File name library_items.json comes from source. The clear-on-sign-out duty is design, the file name is not.",
+   "evidence": "crates/rightkit-stremio/README.md:25"
+  },
+  {
+   "id": "HIS-001",
+   "why": "Password-without-username rule is cited from a change record, not design (same for WL-003, PRG-004, WCH-002 negatives). Weaker provenance, not shown wrong.",
+   "evidence": "crates/rightkit-media-library/CHANGELOG.md:5-14"
+  }
+ ],
+ "wrongly_held": [
+  {
+   "id": "PLY-002",
+   "why": "Ranking and takeover are pure TypeScript already run by node --test (tests/unit/titles.test.ts, sourceWatch.test.ts). A runner limit, not a product constraint."
+  },
+  {
+   "id": "SEC-007",
+   "why": "Notice digests, libmpv pins and GPL absence are checked from repository files today (tests/unit/invariants.test.ts:12, src-tauri/tests/invariants.rs:223)."
+  },
+  {
+   "id": "SEC-001",
+   "why": "Allow-list matching is testable against the registry (src-tauri/src/services_hub.rs:839); blocking by src-tauri/tests/service_page.rs."
+  },
+  {
+   "id": "SEC-002",
+   "why": "Static capability/CSP checks and a hidden-webview probe exist (invariants.rs:87, service_page.rs)."
+  },
+  {
+   "id": "SRV-006",
+   "why": "Testable offline with an injected resolver (server.rs:660). Genuine only for black-box cases."
+  },
+  {
+   "id": "CAT-007",
+   "why": "Classification is unit-testable; goonly lists the pinned public QA add-on (qa/go/engine/addons_test.go:116). Held by the no-network policy."
+  },
+  {
+   "id": "CAT-004",
+   "why": "goonly asserts live Cinemeta shapes (addons_test.go:169). Held by network policy."
+  },
+  {
+   "id": "ADD-008",
+   "why": "Text bounding is testable offline by seeding installed_addons.json (goonly addons_test.go:38). Only transfer-size bounds need a server."
+  },
+  {
+   "id": "UI-005",
+   "why": "A driven desktop lane exists (stream-dev + right-ctl); stremio_test.go:303 asserts Back keeps the list."
+  },
+  {
+   "id": "UI-007",
+   "why": "Due-episode logic is a pure function (tests/unit/titles.test.ts:28)."
+  },
+  {
+   "id": "SRV-011",
+   "why": "The consent prompt is driven by J-007 (stremio_test.go:192)."
+  },
+  {
+   "id": "HUB-006",
+   "why": "Profile folders are observable on Windows (goonly shell_test.go:83); cookie isolation still needs a signed-in page."
+  }
+ ],
+ "genuine_constraints": [
+  {
+   "ids": [
+    "SRV-005",
+    "SRV-007",
+    "SRV-010"
+   ],
+   "constraint": "A valid open starts a real torrent session; black-box testing needs a fake-engine seam."
+  },
+  {
+   "ids": [
+    "ACC-004",
+    "TMD-003",
+    "CAT-011"
+   ],
+   "constraint": "Real credentials, OS keychain and public services."
+  },
+  {
+   "ids": [
+    "ADD-006",
+    "ADD-007",
+    "CAT-003",
+    "CAT-008",
+    "CAT-010",
+    "ADD-009"
+   ],
+   "constraint": "Loopback http is refused and the run forbids internet; needs a network lane or test-only fetch seam."
+  },
+  {
+   "ids": [
+    "HUB-001",
+    "HUB-004",
+    "PLY-006",
+    "PLY-009",
+    "OPS-001",
+    "OPS-002"
+   ],
+   "constraint": "Real accounts, audio/video, reference hardware or human observation."
+  },
+  {
+   "ids": [
+    "CLI-004",
+    "SEC-004",
+    "SEC-005",
+    "PRV-003"
+   ],
+   "constraint": "Signed installed release artifacts or an update server."
+  },
+  {
+   "ids": [
+    "PRV-002",
+    "SRV-008",
+    "PRV-004",
+    "PRV-005"
+   ],
+   "constraint": "OS-level socket/network capture or fault injection."
+  },
+  {
+   "ids": [
+    "HIS-004"
+   ],
+   "constraint": "URL stripping happens in the shell on view hide/close."
+  }
+ ],
+ "design_gaps": [
+  {
+   "id": "ACC-005",
+   "question": "library.list signed out: empty or last copy?"
+  },
+  {
+   "id": "ACC-006",
+   "question": "Is progress written to the Stremio library (plan) or not (privacy notice)?"
+  },
+  {
+   "id": "ADD-005",
+   "question": "Is local add-on approval still wanted?"
+  },
+  {
+   "id": "CAT-012",
+   "question": "Does the 1-200 character bound apply to unified search?"
+  },
+  {
+   "id": "HUB-002",
+   "question": "How many pages stay loaded, and for how long?"
+  },
+  {
+   "id": "HUB-003",
+   "question": "Does background music on Home still exist? (R7 says no.)"
+  },
+  {
+   "id": "HUB-006",
+   "question": "Design says per-service profiles; the product shares one for YouTube, YouTube Music, SoundCloud (services_hub.rs:826). Which is intended?"
+  },
+  {
+   "id": "PRG-005",
+   "question": "Finished and very short positions: existing tests fix them; no design line found."
+  },
+  {
+   "id": "WL-004",
+   "question": "Non-https artwork: drop (existing tests) or refuse?"
+  },
+  {
+   "id": "SRV-009",
+   "question": "Cache cap or free-space floor?"
+  },
+  {
+   "id": "OPS-003",
+   "question": "macOS 14 or 15? (invariants enforce 15.0.)"
+  },
+  {
+   "id": "OPS-004",
+   "question": "No design for the old-app migration, though nine existing tests and R1/R3 guard it."
+  },
+  {
+   "id": "OPS-005",
+   "question": "External subtitles are undocumented."
+  },
+  {
+   "id": "none",
+   "question": "Mini mode, first run, platform hiding, window buttons/tray and Torrentio setup are tested but no requirement was extracted. Where is their design?"
+  }
+ ],
+ "leaks": [
+  "Author context held a git status block with another checkout's commit titles (journey folder, J-012 engine journey, manifest test) (work/author/NOTES.md, 'Possible leaked test material'). No generated expectation appears to use it.",
+  "Author reports plan/docs/04-VERIFICATION.md:136-149 still naming a QA journey and selector, despite 9 lines of that file being redacted.",
+  "crates/stream-dev mentions an engine journey; the --qa-engine entry the suite relies on was learned there (interface, not expectations).",
+  "work/freeze.json, read by the author, lists excluded test file names (names only).",
+  "Crate CHANGELOG entries describe fixes that mirror existing tests, so WCH-002, HIS-001-B1, WL-003 and PRG-004 are not fully independent of the old tests. Inline Rust test items were removed by the freeze."
+ ],
+ "goonly": {
+  "covered": [
+   "E001",
+   "E002",
+   "E003",
+   "E004",
+   "E005",
+   "E006",
+   "E007",
+   "E008",
+   "E009",
+   "E010",
+   "E011",
+   "E012",
+   "E013",
+   "E014",
+   "E015",
+   "E016",
+   "E017",
+   "E018",
+   "E019",
+   "E020",
+   "E022",
+   "E025",
+   "E027",
+   "E028",
+   "E029",
+   "E030",
+   "E031",
+   "E032",
+   "E033",
+   "E034",
+   "E035",
+   "E036",
+   "E046",
+   "E047",
+   "E048",
+   "E049",
+   "E050",
+   "E051",
+   "E052",
+   "E054",
+   "E055",
+   "E056",
+   "E057",
+   "E058",
+   "E059",
+   "E060",
+   "E062",
+   "E066",
+   "E073",
+   "E074",
+   "E075",
+   "E085",
+   "E088",
+   "E093",
+   "E099",
+   "E100",
+   "E101",
+   "E102",
+   "E103",
+   "E104",
+   "E105",
+   "E106",
+   "E107",
+   "E108",
+   "E109",
+   "E110",
+   "E111",
+   "E112",
+   "E113",
+   "E114",
+   "E115",
+   "E116",
+   "E117",
+   "E118",
+   "E119",
+   "E120",
+   "E121",
+   "E122",
+   "E123",
+   "E124",
+   "E125",
+   "E126",
+   "E127",
+   "E128",
+   "E129",
+   "E130",
+   "E131",
+   "E132"
+  ],
+  "partial": [
+   "E070",
+   "E077",
+   "E078",
+   "E079",
+   "E082",
+   "E089",
+   "E095",
+   "E096"
+  ],
+  "not_covered": [
+   "E021",
+   "E023",
+   "E024",
+   "E026",
+   "E037",
+   "E038",
+   "E039",
+   "E040",
+   "E041",
+   "E042",
+   "E043",
+   "E044",
+   "E045",
+   "E053",
+   "E061",
+   "E063",
+   "E064",
+   "E065",
+   "E067",
+   "E068",
+   "E069",
+   "E071",
+   "E072",
+   "E076",
+   "E080",
+   "E081",
+   "E083",
+   "E084",
+   "E086",
+   "E087",
+   "E090",
+   "E091",
+   "E092",
+   "E094",
+   "E097",
+   "E098"
+  ],
+  "note": "Judged by reading; nothing was run. goonly has no Rust tests. Coverage = qa/go (engine, repo, streamserver, desktop), crates/rightkit-stream-server/go/server_test.go, tests/unit, tests/regression. server_test.go tests a Go port of the sidecar, so what only it covers (ranges, tracker policy, disk refusal) does not protect the Rust binary.",
+  "new_in_goonly": [
+   "A torrent lives as long as any lease; a failed reopen keeps the playing file; a revoked lease is not served (server_test.go:84, Go port)"
+  ]
+ }
+}
