@@ -50,9 +50,27 @@ type record struct {
 	At       string `json:"at"`
 }
 
+// session is the part of rightctl.Session a step uses, so engine_test.go can check this file without an app.
+type session interface {
+	Dom(selector string, styles ...string) []rightctl.Match
+	Nth(selector string, n int, ok func(string) bool) (rightctl.Match, bool)
+	Texts(selector string) []string
+	Screenshot(name string)
+	Click(selector string)
+	ClickIn(container, selector, what string, n int, ok func(string) bool)
+	Write(text string)
+	Key(key string)
+	FocusByTab(selector string)
+	Drag(from, to rightctl.Match)
+	Wheel(container string, dy float64)
+	Restart()
+	RequireHealth()
+	Until(what string, limit time.Duration, done func() bool)
+}
+
 type player struct {
-	t    *testing.T
-	s    *rightctl.Session
+	t    interface{ Fatalf(string, ...any) }
+	s    session
 	id   string
 	log  *os.File
 	kept map[string]string
@@ -128,7 +146,7 @@ func (p *player) enter() {
 			return
 		}
 	}
-	p.t.Fatal("SETUP: the screens before the main page do not end")
+	p.t.Fatalf("SETUP: the screens before the main page do not end")
 }
 
 // reveal makes the one extra click the real app needs before a target shows.
@@ -359,18 +377,21 @@ func (p *player) look(o see) (holds bool, observed string) {
 	return false, ""
 }
 
+// actWithin is how many seconds the thing the user acts on may take to show. Only engine_test.go shortens it.
+var actWithin = 30
+
 // ready waits for the thing the user acts on.
 func (p *player) ready(n int, setup bool, name string) rightctl.Match {
 	p.reveal(name)
-	holds, _ := p.await(see{check: "visible", target: name, withinS: 30})
+	holds, _ := p.await(see{check: "visible", target: name, withinS: actWithin})
 	if !holds {
 		kind := "ACTION"
 		if setup {
 			kind = "SETUP"
 		}
 		p.picture(n, 0)
-		p.write(record{Step: n, Phase: "before", Check: "can act on", Target: name, Observed: "not on the screen within 30 s"})
-		p.t.Fatalf("%s: step %d: %s is not on the screen within 30 s", kind, n, name)
+		p.write(record{Step: n, Phase: "before", Check: "can act on", Target: name, Observed: fmt.Sprintf("not on the screen within %d s", actWithin)})
+		p.t.Fatalf("%s: step %d: %s is not on the screen within %d s", kind, n, name, actWithin)
 	}
 	return p.shown(name, "")[0]
 }

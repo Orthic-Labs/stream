@@ -1,0 +1,182 @@
+[
+ {
+  "id": "F01",
+  "group": 1,
+  "file": "src/App.tsx",
+  "old": "void setPref(\"providers.order\", ids).catch",
+  "new": "void setPref(\"providers.order\", ids.length > 1 ? order : ids).catch",
+  "behaviour": "Dragging or Alt+arrow on a title-bar source snaps back; the new order is not kept.",
+  "doc": "blind/docs/DESIGN.md:14"
+ },
+ {
+  "id": "F02",
+  "group": 2,
+  "file": "src/App.tsx",
+  "old": "void hub.action(id, \"home\").catch",
+  "new": "void hub.action(id, \"reload\").catch",
+  "behaviour": "Clicking the source already showing reloads the page instead of going to the service home.",
+  "doc": "none"
+ },
+ {
+  "id": "F03",
+  "group": 3,
+  "file": "src/App.tsx",
+  "old": "route.kind in PAGE_NAME) setTrail([route]);",
+  "new": "route.kind in PAGE_NAME) setTrail([{ kind: \"home\" }]);",
+  "behaviour": "Back on a title opened from Discover, Calendar, Search or Library says Home and goes Home.",
+  "doc": "none"
+ },
+ {
+  "id": "F04",
+  "group": 1,
+  "file": "src/views/Discover.tsx",
+  "old": "localStorage.setItem(`${SORT_KEY}.${kind}`, s);",
+  "new": "localStorage.setItem(SORT_KEY, s);",
+  "behaviour": "The chosen Discover order is forgotten after switching type (or restart).",
+  "doc": "blind/docs/DESIGN.md:25"
+ },
+ {
+  "id": "F05",
+  "group": 2,
+  "file": "src/views/Calendar.tsx",
+  "old": ".filter((e) => e.at > now - 7 * DAY)",
+  "new": ".filter((e) => e.at > now - DAY)",
+  "behaviour": "Calendar drops the past week; only the last day and upcoming episodes show.",
+  "doc": "blind/docs/DESIGN.md:26"
+ },
+ {
+  "id": "F06",
+  "group": 1,
+  "file": "src/views/Search.tsx",
+  "old": "kind === \"all\" || m.type === kind",
+  "new": "kind !== \"movie\" || m.type === kind",
+  "behaviour": "The Series filter in search still shows films.",
+  "doc": "none"
+ },
+ {
+  "id": "F07",
+  "group": 2,
+  "file": "src/views/Detail.tsx",
+  "old": "choice, resume, first })",
+  "new": "choice, resume: first ? resume : null, first })",
+  "behaviour": "The main Resume/Play button starts a partly watched title from the beginning.",
+  "doc": "blind/docs/README.md:14"
+ },
+ {
+  "id": "F08",
+  "group": 1,
+  "file": "src/views/Detail.tsx",
+  "old": "void setPref(\"playback.quality\", t.tier)",
+  "new": "void setPref(\"playback.quality\", t.tier === \"auto\" ? choice : t.tier)",
+  "behaviour": "After picking a quality, the \"best for this screen\" tile cannot be selected again.",
+  "doc": "none"
+ },
+ {
+  "id": "F09",
+  "group": 3,
+  "file": "src/views/Detail.tsx",
+  "old": ".map((name) => ({ name, items:",
+  "new": ".slice(0, 1).map((name) => ({ name, items:",
+  "behaviour": "\"Show all N sources\" lists only the first add-on's sources.",
+  "doc": "blind/docs/DESIGN.md:27"
+ },
+ {
+  "id": "F10",
+  "group": 2,
+  "file": "src/views/Detail.tsx",
+  "old": "w.some((x) => x.id === props.id)",
+  "new": "w.some((x) => x.id === props.videoId)",
+  "behaviour": "Reopening a title that is in the watchlist shows \"+ Watchlist\".",
+  "doc": "none"
+ },
+ {
+  "id": "F11",
+  "group": 1,
+  "file": "src/views/Detail.tsx",
+  "old": "reviews.current?.scrollIntoView({ behavior: \"smooth\" })",
+  "new": "reviews.current?.focus()",
+  "behaviour": "The score \"Reviews\" button does nothing; the page does not move to the ratings section.",
+  "doc": "none"
+ },
+ {
+  "id": "F12",
+  "group": 1,
+  "file": "src/views/Addons.tsx",
+  "old": "      setUrl(\"\");\n      await load();",
+  "new": "      setUrl(\"\");",
+  "behaviour": "An installed add-on is missing from the list until the page is reopened.",
+  "doc": "none"
+ },
+ {
+  "id": "F13",
+  "group": 2,
+  "file": "src/views/Addons.tsx",
+  "old": "    } catch (e) {\n      setError(errorText(e));\n    } finally {",
+  "new": "    } catch (e) {\n      setError(\"\");\n    } finally {",
+  "behaviour": "A refused or failed add-on install shows no message.",
+  "doc": "blind/docs/01-ARCHITECTURE.md:162"
+ },
+ {
+  "id": "F14",
+  "group": 3,
+  "file": "src/views/Addons.tsx",
+  "old": "await api.removeAddon(a.transportUrl); await load();",
+  "new": "await api.removeAddon(a.transportUrl);",
+  "behaviour": "A removed add-on stays in the list until the page is reopened.",
+  "doc": "none"
+ },
+ {
+  "id": "F15",
+  "group": 3,
+  "file": "src/views/Detail.tsx",
+  "old": "await play(chosen);",
+  "new": "if (chosen) await play(chosen);",
+  "behaviour": "\"Allow and play\" reached from the main play button closes the dialog but nothing plays.",
+  "doc": "blind/docs/PRIVACY_NOTICE.md:42"
+ },
+ {
+  "id": "F16",
+  "group": 1,
+  "file": "src/App.tsx",
+  "old": "void setPref(\"updates.check\", v).catch",
+  "new": "void setPref(\"updates.check\", v || on).catch",
+  "behaviour": "\"Check for updates automatically\" cannot be switched off.",
+  "doc": "none"
+ },
+ {
+  "id": "F17",
+  "group": 2,
+  "file": "src/components/Trailer.tsx",
+  "old": "return !off && !still;",
+  "new": "return !off || !still;",
+  "behaviour": "Muted trailers still play after the trailers setting is turned off.",
+  "doc": "blind/docs/PRIVACY_NOTICE.md:34"
+ },
+ {
+  "id": "F18",
+  "group": 2,
+  "file": "src/App.tsx",
+  "old": "const next = show ? hidden.filter((x) => x !== id) : [...hidden, id];",
+  "new": "const next = show ? hidden : [...hidden, id];",
+  "behaviour": "A platform turned off cannot be turned back on, though the message says it is back.",
+  "doc": "none"
+ },
+ {
+  "id": "F19",
+  "group": 1,
+  "file": "src/views/AppSettings.tsx",
+  "old": "setP2p(await player.consent(e.target.checked))",
+  "new": "setP2p(await player.consent(false))",
+  "behaviour": "Ticking \"Allow torrent-backed streams\" stays unticked while the message says allowed.",
+  "doc": "blind/docs/PRIVACY_NOTICE.md:42"
+ },
+ {
+  "id": "F20",
+  "group": 3,
+  "file": "src/Setup.tsx",
+  "old": "!done.includes(\"notice\") && !done.includes(\"legal\")",
+  "new": "!done.includes(\"legal\")",
+  "behaviour": "The first-run notice comes back on every start after it was completed.",
+  "doc": "none"
+ }
+]
