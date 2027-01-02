@@ -4,6 +4,8 @@ include_go = false
 # The app crate compiles without its sidecars; the package step builds them first. right-package (RightKit) signs and packs
 # the app that step stores, from right-package.json.
 [workspace.stream]
+b = ["cargo clippy --locked --release -p stream --no-deps -- -D warnings"]
+tests = []
 clear_tauri_bundle = true
 features = "custom-protocol"
 # The pages and config invariants are read by the build and tests: changes to any of them invalidate cached builds.
@@ -28,6 +30,7 @@ ditto "$CARGO_TARGET_DIR/$T/release/bundle/macos/Stream.app" "$GATE_TARGET_DIR/a
 # The private tester entry a desktop journey drives, with the sidecars and libraries it runs beside.
 # It embeds the built web page, so vite runs first. Never packaged.
 [workspace.stream-dev]
+tests = []
 clear_tauri_bundle = true
 dir = "."
 kind = "cargo"
@@ -60,3 +63,14 @@ build = [
   { systems = ["windows"], cmd = "go test -c -trimpath -buildvcs=false -o \"%GATE_TARGET_DIR%\\qa-streamserver.exe\" ./streamserver", outputs = ["qa-streamserver{exe}"] },
 ]
 tests = ["go vet ./...", "go test -count=1 ./..."]
+
+
+# No Rust tests: the checks are Go (qa/go).
+[workspace.stream-engine]
+b = ["cargo clippy --locked --release -p stream-engine --no-deps -- -D warnings"]
+tests = []
+
+# No Rust tests: the checks are Go (qa/go).
+[workspace.stream-server]
+b = ["cargo clippy --locked --release -p stream-server --no-deps -- -D warnings"]
+tests = []
