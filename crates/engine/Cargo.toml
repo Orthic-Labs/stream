@@ -18,7 +18,7 @@ stream-protocol = { path = "../protocol" }
 # Serves the rightkit-job-queue contract: one command table for the sidecar and the CLI (M3, M4).
 rightkit-job-queue = { version = "=0.6.9", default-features = false, features = ["contract"] }
 # The engine is a process boundary: it installs its own crash hook (M16).
-rightkit-crash = { version = "=0.4.7", default-features = false }
+rightkit-crash = { version = "=0.4.7", default-features = false, features = ["window-errors"] }
 # Owners the job store and the serve contract reach through rightkit-job-queue, declared here so the mandatory set sees them:
 # rightkit-db is the job store's SQLite owner (M9); rightkit-sidecar is the framed JSON-line transport (M4).
 rightkit-db = "=0.5.16"
@@ -33,12 +33,12 @@ stream-media-library = { path = "../rightkit-media-library" }
 # section 6, point 2): consumed from git at a pinned commit.
 stream-stremio = { path = "../rightkit-stremio" }
 stremio-core = { git = "https://github.com/Stremio/stremio-core", rev = "59be1830c26bb8a14ea11177a0a97930a2f44095" }
-http = "1"
-url = "2"
+http = "1.6.0"
+url = "2.5.9"
 futures = "0.3"
-chrono = "0.4"
-serde = { version = "1", features = ["derive"] }
-serde_json = "1"
+chrono = { version = "0.4.46", features = ["serde"] }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = { version = "1.0.158", features = ["raw_value"] }
 
 [lints]
 workspace = true

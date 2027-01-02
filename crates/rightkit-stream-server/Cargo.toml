@@ -30,8 +30,8 @@ server = [
 [dependencies]
 rightkit-child-process = { version = "=0.5.25" }
 rightkit-sidecar = { version = "=0.3.6" }
-serde_json = "1"
-anyhow = { version = "1", optional = true }
+serde_json = { version = "1.0.158", features = ["raw_value"] }
+anyhow = { version = "=1.0.105", optional = true }
 # Free disk space, asked before a file is downloaded.
 fs4 = { version = "1.1.1", default-features = false, features = ["sync"], optional = true }
 # rust-tls: rustls on aws-lc-rs for trackers and SHA-1, no OpenSSL anywhere.
@@ -40,7 +40,16 @@ rightkit-crypto = { version = "=0.1.4", optional = true }
 rightkit-fs = { version = "=0.5.11", default-features = false, features = ["fs"], optional = true }
 # Tracker addresses are held to the public-web policy before the torrent sees them.
 rightkit-http = { version = "=0.4.5", default-features = false, optional = true }
-tokio = { version = "1", features = ["rt-multi-thread", "net", "io-util", "io-std", "sync", "time", "macros"], optional = true }
+tokio = { version = "1.55.1", optional = true, features = [
+  "full",
+  "io-std",
+  "io-util",
+  "macros",
+  "net",
+  "rt-multi-thread",
+  "sync",
+  "time",
+] }
 
 [package.metadata.rightkit]
 continuous = true
