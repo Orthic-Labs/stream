@@ -25,7 +25,7 @@ func audit(transcript string, allowed []string) error {
 	lines := bufio.NewScanner(file)
 	lines.Buffer(nil, 64<<20)
 	calls, outside := 0, 0
-	used, models, seen := map[string]int{}, map[string]bool{}, map[string]bool{}
+	used, models, last := map[string]int{}, map[string]bool{}, map[string]map[string]any{}
 	for lines.Scan() {
 		var l struct {
 			Message struct {
@@ -41,13 +41,8 @@ func audit(transcript string, allowed []string) error {
 		if l.Message.Model != "" {
 			models[l.Message.Model] = true
 		}
-		if l.Message.ID != "" && !seen[l.Message.ID] {
-			seen[l.Message.ID] = true
-			for _, k := range []string{"input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens", "output_tokens"} {
-				if n, ok := l.Message.Usage[k].(float64); ok {
-					used[k] += int(n)
-				}
-			}
+		if l.Message.ID != "" && l.Message.Usage != nil {
+			last[l.Message.ID] = l.Message.Usage // a message is logged in parts; the last has the full count
 		}
 		var content []struct {
 			Type  string          `json:"type"`
@@ -88,6 +83,13 @@ func audit(transcript string, allowed []string) error {
 	}
 	if err := lines.Err(); err != nil {
 		return err
+	}
+	for _, usage := range last {
+		for _, k := range []string{"input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens", "output_tokens"} {
+			if n, ok := usage[k].(float64); ok {
+				used[k] += int(n)
+			}
+		}
 	}
 	fmt.Printf("tool calls %d, to look at %d, models %v, tokens %v\n", calls, outside, models, used)
 	return nil

@@ -2,489 +2,580 @@
 
 package ux
 
-import "testing"
+import (
+	"testing"
 
-var targets = map[string]target{
-	"bar":                    {"header.rk-top", "", "", 0, ""},
-	"bar.stremio":            {"[data-testid=\"providers\"] button[aria-label=\"Stremio\"]", "", "", 0, ""},
-	"bar.netflix":            {"[data-testid=\"providers\"] button[aria-label=\"Netflix\"]", "", "", 0, ""},
-	"bar.prime":              {"[data-testid=\"providers\"] button[aria-label=\"Prime Video\"]", "", "", 0, ""},
-	"bar.hotstar":            {"[data-testid=\"providers\"] button[aria-label=\"JioHotstar\"]", "", "", 0, ""},
-	"bar.appletv":            {"[data-testid=\"providers\"] button[aria-label=\"Apple TV\"]", "", "", 0, ""},
-	"bar.youtube":            {"[data-testid=\"providers\"] button[aria-label=\"YouTube\"]", "", "", 0, ""},
-	"bar.soundcloud":         {"[data-testid=\"providers\"] button[aria-label=\"SoundCloud\"]", "", "", 0, ""},
-	"bar.open":               {"[data-testid=\"providers\"] button[aria-current=\"page\"]", "", "", 0, ""},
-	"bar.first":              {"[data-testid=\"providers\"] button[data-source]", "", "", 0, ""},
-	"bar.second":             {"[data-testid=\"providers\"] button[data-source]", "", "", 1, ""},
-	"bar.third":              {"[data-testid=\"providers\"] button[data-source]", "", "", 2, ""},
-	"nav.discover":           {"[data-testid=\"nav-discover\"]", "", "", 0, ""},
-	"nav.calendar":           {"[data-testid=\"nav-calendar\"]", "", "", 0, ""},
-	"nav.addons":             {"[data-testid=\"nav-addons\"]", "", "", 0, ""},
-	"nav.settings":           {".pr-bar-end button[aria-label^=\"Settings\"]", "", "", 0, ""},
-	"nav.search":             {"[data-testid=\"search-input\"]", "", "", 0, "[data-testid=\"providers\"] button[aria-label=\"Stremio\"]"},
-	"service.controls":       {".pr-bar-end button[aria-label=\"Back\"], .pr-bar-end button[aria-label=\"Forward\"], .pr-bar-end button[aria-label=\"Reload\"], .pr-bar-end button[aria-label$=\" in your browser\"]", "", "", 0, ""},
-	"service.page":           {"[data-testid=\"service-area\"]", "", "", 0, ""},
-	"home.hero":              {"[data-testid=\"home\"] section.pr-hero", "", "", 0, ""},
-	"home.saved":             {"[data-testid=\"home\"] section.pr-hero[aria-label=\"Continue watching\"]", "", "", 0, ""},
-	"home.moods":             {"[data-testid=\"home\"] section[aria-label=\"Tonight\"] .pr-chips", "", "", 0, ""},
-	"home.mood":              {"[data-testid=\"home\"] section[aria-label=\"Tonight\"] .pr-chips button", "", "", 0, ""},
-	"home.notenglish":        {"[data-testid=\"home\"] section[aria-label=\"Tonight\"] .pr-chips button", "Not in English", "contains", 0, ""},
-	"home.shelves":           {"[data-testid=\"home\"] .pr-section:not([aria-busy]) > .pr-shelf", "", "", 0, ""},
-	"home.qa":                {"[data-testid=\"home\"] .pr-section:has([data-testid=\"poster\"]) > .pr-section-head > h2", "QA film", "starts", 0, ""},
-	"home.bbb":               {"[data-testid=\"home\"] .pr-shelf .pr-hover [data-testid=\"poster\"][aria-label^=\"Big Buck Bunny\"]", "", "", 0, ""},
-	"home.next":              {"[data-testid=\"home\"] aside[aria-label=\"Up next for you\"]", "", "", 0, ""},
-	"discover.screen":        {"[data-testid=\"discover\"]", "", "", 0, ""},
-	"discover.type":          {"[data-testid=\"discover\"] [role=\"radiogroup\"][aria-label=\"Type\"]", "", "", 0, ""},
-	"discover.order":         {"[data-testid=\"discover\"] [role=\"radiogroup\"][aria-label=\"Sort by\"]", "", "", 0, ""},
-	"discover.genre":         {"[data-testid=\"discover\"] [role=\"group\"][aria-label=\"Genre\"]", "", "", 0, ""},
-	"discover.grid":          {"[data-testid=\"discover\"] .pr-grid [data-testid=\"poster\"]", "", "", 0, ""},
-	"discover.summary":       {"[data-testid=\"discover\"]:has(.pr-grid [data-testid=\"poster\"]) .pr-summary", "", "", 0, ""},
-	"calendar.screen":        {"[data-testid=\"calendar\"]", "", "", 0, ""},
-	"search.inception":       {"[data-testid=\"search\"] article[aria-label=\"Best match\"]:has(img[src*=\"tt1375666\"]) button.pr-btn-primary, [data-testid=\"search\"] [data-testid=\"poster\"][data-meta-id=\"tt1375666\"]", "", "", 0, ""},
-	"title.heading":          {"[data-testid=\"detail\"] h1", "", "", 0, ""},
-	"title.play":             {"[data-testid=\"play-best\"]", "", "", 0, ""},
-	"title.tile720":          {"[data-testid=\"tier-720\"]", "", "", 0, ""},
-	"title.tile1080":         {"[data-testid=\"tier-1080\"]", "", "", 0, ""},
-	"title.tile4k":           {"[data-testid=\"tier-4k\"]", "", "", 0, ""},
-	"title.how":              {"[data-testid=\"how-picked\"]", "", "", 0, ""},
-	"title.sources":          {"[data-testid=\"detail\"] .pr-how:has(.pr-stream-list)", "", "", 0, "[data-testid=\"all-sources\"]"},
-	"title.src.silent":       {"[data-testid=\"detail\"] [data-testid=\"stream\"] .pr-stream-text > strong", "Silent", "is", 0, "[data-testid=\"all-sources\"]"},
-	"title.src.direct":       {"[data-testid=\"detail\"] [data-testid=\"stream\"] .pr-stream-text > strong", "Direct", "is", 0, "[data-testid=\"all-sources\"]"},
-	"title.src.torrent":      {"[data-testid=\"detail\"] [data-testid=\"stream\"] .pr-stream-text > strong", "Torrent", "is", 0, "[data-testid=\"all-sources\"]"},
-	"title.src.dead":         {"[data-testid=\"detail\"] [data-testid=\"stream\"] .pr-stream-text > strong", "Dead", "is", 0, "[data-testid=\"all-sources\"]"},
-	"title.watchlist":        {"[data-testid=\"watchlist-toggle\"]", "", "", 0, ""},
-	"title.score":            {"[data-testid=\"detail\"] button.pr-score", "", "", 0, ""},
-	"title.reviews":          {"[data-testid=\"detail\"] section[aria-label=\"Ratings and reviews\"] button", "", "", 0, ""},
-	"title.trailer":          {"[data-testid=\"detail\"] .pr-trailer-on iframe[title^=\"Trailer of \"]", "", "", 0, ""},
-	"title.searchnetflix":    {"[data-testid=\"detail\"] .pr-aside button.pr-link", "Search Netflix ↗", "is", 0, ""},
-	"title.back":             {"[data-testid=\"detail\"] button.pr-back", "", "", 0, ""},
-	"p2p.allow":              {"[data-testid=\"p2p-allow\"]", "", "", 0, ""},
-	"player.title":           {"[data-testid=\"player\"] .pr-now", "", "", 0, ""},
-	"player.picture":         {"[data-testid=\"player\"] .pr-video", "", "", 0, ""},
-	"player.controls":        {"[data-testid=\"player\"] .pr-dock-row", "", "", 0, ""},
-	"player.clock":           {"[data-testid=\"player\"] .pr-time", "", "", 0, ""},
-	"player.seek":            {"[data-testid=\"player\"] input.pr-seek", "", "", 0, ""},
-	"player.seekmid":         {"[data-testid=\"player\"] input.pr-seek", "", "", 0, ""},
-	"player.volume":          {"[data-testid=\"player\"] input[aria-label=\"Volume\"]", "", "", 0, ""},
-	"player.back":            {"[data-testid=\"player-back\"]", "", "", 0, ""},
-	"player.tracks":          {"[data-testid=\"open-subtitles\"]", "", "", 0, ""},
-	"player.trackpanel":      {"[data-testid=\"player\"] aside.pr-panel[aria-label=\"audio\"], [data-testid=\"player\"] aside.pr-panel[aria-label=\"subtitles\"]", "", "", 0, ""},
-	"addons.address":         {"[data-testid=\"addon-url\"]", "", "", 0, ""},
-	"addons.install":         {"[data-testid=\"addon-install\"]", "", "", 0, ""},
-	"addons.cinemeta":        {"[data-testid=\"addons\"] li.pr-addon strong", "Cinemeta", "is", 0, ""},
-	"addons.qa":              {"[data-testid=\"addons\"] li.pr-addon strong", "PlayRight QA", "is", 0, ""},
-	"addons.qaremove":        {"[data-testid=\"addons\"] li.pr-addon button.pr-btn-danger", "", "", 0, ""},
-	"addons.entries":         {"[data-testid=\"addons\"] ul.pr-addon-list > li:nth-child(n+2)", "", "", 0, ""},
-	"settings.updates":       {"[data-testid=\"settings-panel\"] button[role=\"switch\"][aria-label=\"Check for updates automatically\"]", "", "", 0, ""},
-	"settings.checknow":      {"[data-testid=\"settings-panel\"] button", "Check now", "is", 0, ""},
-	"settings.trailers":      {"[data-testid=\"trailers\"]", "", "", 0, ""},
-	"settings.p2p":           {"[data-testid=\"app-settings\"] > section:nth-of-type(5) input[type=\"checkbox\"]", "", "", 0, ""},
-	"settings.hidenetflix":   {"[data-testid=\"show-netflix\"]", "", "", 0, ""},
-	"settings.reset":         {"[data-testid=\"app-settings\"] .pr-reset-list button.pr-btn-danger", "Reset sign-in", "is", 0, ".pr-bar-end button[aria-label^=\"Settings\"]"},
-	"mini.max":               {"html:hover [data-testid=\"mini-restore\"], [data-testid=\"mini-restore\"]:focus-visible", "", "", 0, ""},
-	"mini.controls":          {"html.pr-bare [data-testid=\"player\"] .pr-dock-row", "", "", 0, ""},
-	"mini.seek":              {"html.pr-bare [data-testid=\"player\"] input.pr-seek", "", "", 0, ""},
-	"mini.seekmid":           {"html.pr-bare [data-testid=\"player\"] input.pr-seek", "", "", 0, ""},
-	"mini.clock":             {"html.pr-bare [data-testid=\"player\"] .pr-time", "", "", 0, ""},
-	"mini.picture":           {"html.pr-bare [data-testid=\"player\"] .pr-video", "", "", 0, ""},
-	"signin.stremio":         {"[data-testid=\"app-settings\"] > section:nth-of-type(3) button", "Sign in", "is", 0, ".pr-bar-end button[aria-label^=\"Settings\"]"},
-	"palette":                {"[role=\"dialog\"].rk-palette", "", "", 0, ""},
-	"service.error":          {"[data-testid=\"service-area\"] .pr-service-behind:has([role=\"alert\"])", "", "", 0, ""},
-	"title.searchprime":      {"[data-testid=\"detail\"] .pr-aside button.pr-link", "Search Prime Video ↗", "is", 0, ""},
-	"title.searchhotstar":    {"[data-testid=\"detail\"] .pr-aside button.pr-link", "Search JioHotstar ↗", "is", 0, ""},
-	"title.searchappletv":    {"[data-testid=\"detail\"] .pr-aside button.pr-link", "Search Apple TV ↗", "is", 0, ""},
-	"title.searchyoutube":    {"[data-testid=\"detail\"] .pr-aside button.pr-link", "Search YouTube ↗", "is", 0, ""},
-	"title.searchsoundcloud": {"[data-testid=\"detail\"] .pr-aside button.pr-link", "Search SoundCloud ↗", "is", 0, ""},
-}
+	"github.com/Orthic-Labs/stream/qa/internal/uxplay"
+)
 
-// What the app shows before its main page on a new profile. Found by the binder, in no approved document.
-var entries = []entry{
-	{"[data-testid=\"onboarding\"][data-step-id=\"notice\"]", "[data-testid=\"onboarding\"][data-step-id=\"notice\"] footer button.rk-btn--primary"},
-}
+var app = uxplay.NewMap().
+	Target("bar", "header.rk-top", "", "", 0, "").
+	Target("bar.stremio", "[data-testid=\"providers\"] button[aria-label=\"Stremio\"]", "", "", 0, "").
+	Target("bar.netflix", "[data-testid=\"providers\"] button[aria-label=\"Netflix\"]", "", "", 0, "").
+	Target("bar.prime", "[data-testid=\"providers\"] button[aria-label=\"Prime Video\"]", "", "", 0, "").
+	Target("bar.hotstar", "[data-testid=\"providers\"] button[aria-label=\"JioHotstar\"]", "", "", 0, "").
+	Target("bar.appletv", "[data-testid=\"providers\"] button[aria-label=\"Apple TV\"]", "", "", 0, "").
+	Target("bar.youtube", "[data-testid=\"providers\"] button[aria-label=\"YouTube\"]", "", "", 0, "").
+	Target("bar.soundcloud", "[data-testid=\"providers\"] button[aria-label=\"SoundCloud\"]", "", "", 0, "").
+	Target("bar.open", "[data-testid=\"providers\"] button[aria-current=\"page\"]", "", "", 0, "").
+	Target("bar.first", "[data-testid=\"providers\"] button[data-source]", "", "", 0, "").
+	Target("bar.second", "[data-testid=\"providers\"] button[data-source]", "", "", 1, "").
+	Target("bar.third", "[data-testid=\"providers\"] button[data-source]", "", "", 2, "").
+	Target("nav.discover", "[data-testid=\"nav-discover\"]", "", "", 0, "").
+	Target("nav.calendar", "[data-testid=\"nav-calendar\"]", "", "", 0, "").
+	Target("nav.addons", "[data-testid=\"nav-addons\"]", "", "", 0, "").
+	Target("nav.settings", ".pr-bar-end button[aria-label^=\"Settings\"]", "", "", 0, "").
+	Target("nav.search", "[data-testid=\"search-input\"]", "", "", 0, "[data-testid=\"providers\"] button[aria-label=\"Stremio\"]").
+	Target("service.controls", ".pr-bar-end button[aria-label=\"Back\"], .pr-bar-end button[aria-label=\"Forward\"], .pr-bar-end button[aria-label=\"Reload\"], .pr-bar-end button[aria-label$=\" in your browser\"]", "", "", 0, "").
+	Target("service.page", "[data-testid=\"service-area\"]", "", "", 0, "").
+	Target("home.hero", "[data-testid=\"home\"] section.pr-hero", "", "", 0, "").
+	Target("home.saved", "[data-testid=\"home\"] section.pr-hero[aria-label=\"Continue watching\"]", "", "", 0, "").
+	Target("home.moods", "[data-testid=\"home\"] section[aria-label=\"Tonight\"] .pr-chips", "", "", 0, "").
+	Target("home.mood", "[data-testid=\"home\"] section[aria-label=\"Tonight\"] .pr-chips button", "", "", 0, "").
+	Target("home.notenglish", "[data-testid=\"home\"] section[aria-label=\"Tonight\"] .pr-chips button", "Not in English", "contains", 0, "").
+	Target("home.shelves", "[data-testid=\"home\"] .pr-section:not([aria-busy]) > .pr-shelf", "", "", 0, "").
+	Target("home.qa", "[data-testid=\"home\"] .pr-section:has([data-testid=\"poster\"]) > .pr-section-head > h2", "QA film", "starts", 0, "").
+	Target("home.bbb", "[data-testid=\"home\"] .pr-shelf .pr-hover [data-testid=\"poster\"][aria-label^=\"Big Buck Bunny\"]", "", "", 0, "").
+	Target("home.next", "[data-testid=\"home\"] aside[aria-label=\"Up next for you\"]", "", "", 0, "").
+	Target("discover.screen", "[data-testid=\"discover\"]", "", "", 0, "").
+	Target("discover.type", "[data-testid=\"discover\"] [role=\"radiogroup\"][aria-label=\"Type\"]", "", "", 0, "").
+	Target("discover.order", "[data-testid=\"discover\"] [role=\"radiogroup\"][aria-label=\"Sort by\"]", "", "", 0, "").
+	Target("discover.genre", "[data-testid=\"discover\"] [role=\"group\"][aria-label=\"Genre\"]", "", "", 0, "").
+	Target("discover.grid", "[data-testid=\"discover\"] .pr-grid [data-testid=\"poster\"]", "", "", 0, "").
+	Target("discover.summary", "[data-testid=\"discover\"]:has(.pr-grid [data-testid=\"poster\"]) .pr-summary", "", "", 0, "").
+	Target("calendar.screen", "[data-testid=\"calendar\"]", "", "", 0, "").
+	Target("search.inception", "[data-testid=\"search\"] article[aria-label=\"Best match\"]:has(img[src*=\"tt1375666\"]) button.pr-btn-primary, [data-testid=\"search\"] [data-testid=\"poster\"][data-meta-id=\"tt1375666\"]", "", "", 0, "").
+	Target("title.heading", "[data-testid=\"detail\"] h1", "", "", 0, "").
+	Target("title.play", "[data-testid=\"play-best\"]", "", "", 0, "").
+	Target("title.tile720", "[data-testid=\"tier-720\"]", "", "", 0, "").
+	Target("title.tile1080", "[data-testid=\"tier-1080\"]", "", "", 0, "").
+	Target("title.tile4k", "[data-testid=\"tier-4k\"]", "", "", 0, "").
+	Target("title.how", "[data-testid=\"how-picked\"]", "", "", 0, "").
+	Target("title.sources", "[data-testid=\"detail\"] .pr-how:has(.pr-stream-list)", "", "", 0, "[data-testid=\"all-sources\"]").
+	Target("title.src.silent", "[data-testid=\"detail\"] [data-testid=\"stream\"] .pr-stream-text > strong", "Silent", "is", 0, "[data-testid=\"all-sources\"]").
+	Target("title.src.direct", "[data-testid=\"detail\"] [data-testid=\"stream\"] .pr-stream-text > strong", "Direct", "is", 0, "[data-testid=\"all-sources\"]").
+	Target("title.src.torrent", "[data-testid=\"detail\"] [data-testid=\"stream\"] .pr-stream-text > strong", "Torrent", "is", 0, "[data-testid=\"all-sources\"]").
+	Target("title.src.dead", "[data-testid=\"detail\"] [data-testid=\"stream\"] .pr-stream-text > strong", "Dead", "is", 0, "[data-testid=\"all-sources\"]").
+	Target("title.watchlist", "[data-testid=\"watchlist-toggle\"]", "", "", 0, "").
+	Target("title.score", "[data-testid=\"detail\"] button.pr-score", "", "", 0, "").
+	Target("title.reviews", "[data-testid=\"detail\"] section[aria-label=\"Ratings and reviews\"] button", "", "", 0, "").
+	Target("title.trailer", "[data-testid=\"detail\"] .pr-trailer-on iframe[title^=\"Trailer of \"]", "", "", 0, "").
+	Target("title.searchnetflix", "[data-testid=\"detail\"] .pr-aside button.pr-link", "Search Netflix ↗", "is", 0, "").
+	Target("title.back", "[data-testid=\"detail\"] button.pr-back", "", "", 0, "").
+	Target("p2p.allow", "[data-testid=\"p2p-allow\"]", "", "", 0, "").
+	Target("player.title", "[data-testid=\"player\"] .pr-now", "", "", 0, "").
+	Target("player.picture", "[data-testid=\"player\"] .pr-video", "", "", 0, "").
+	Target("player.controls", "[data-testid=\"player\"] .pr-dock-row", "", "", 0, "").
+	Target("player.clock", "[data-testid=\"player\"] .pr-time", "", "", 0, "").
+	Target("player.seek", "[data-testid=\"player\"] input.pr-seek", "", "", 0, "").
+	Target("player.seekmid", "[data-testid=\"player\"] input.pr-seek", "", "", 0, "").
+	Target("player.volume", "[data-testid=\"player\"] input[aria-label=\"Volume\"]", "", "", 0, "").
+	Target("player.back", "[data-testid=\"player-back\"]", "", "", 0, "").
+	Target("player.tracks", "[data-testid=\"open-subtitles\"]", "", "", 0, "").
+	Target("player.trackpanel", "[data-testid=\"player\"] aside.pr-panel[aria-label=\"audio\"], [data-testid=\"player\"] aside.pr-panel[aria-label=\"subtitles\"]", "", "", 0, "").
+	Target("addons.address", "[data-testid=\"addon-url\"]", "", "", 0, "").
+	Target("addons.install", "[data-testid=\"addon-install\"]", "", "", 0, "").
+	Target("addons.cinemeta", "[data-testid=\"addons\"] li.pr-addon strong", "Cinemeta", "is", 0, "").
+	Target("addons.qa", "[data-testid=\"addons\"] li.pr-addon strong", "PlayRight QA", "is", 0, "").
+	Target("addons.qaremove", "[data-testid=\"addons\"] li.pr-addon button.pr-btn-danger", "", "", 0, "").
+	Target("addons.entries", "[data-testid=\"addons\"] ul.pr-addon-list > li:nth-child(n+2)", "", "", 0, "").
+	Target("settings.updates", "[data-testid=\"settings-panel\"] button[role=\"switch\"][aria-label=\"Check for updates automatically\"]", "", "", 0, "").
+	Target("settings.checknow", "[data-testid=\"settings-panel\"] button", "Check now", "is", 0, "").
+	Target("settings.trailers", "[data-testid=\"trailers\"]", "", "", 0, "").
+	Target("settings.p2p", "[data-testid=\"app-settings\"] > section:nth-of-type(5) input[type=\"checkbox\"]", "", "", 0, "").
+	Target("settings.hidenetflix", "[data-testid=\"show-netflix\"]", "", "", 0, "").
+	Target("settings.reset", "[data-testid=\"app-settings\"] .pr-reset-list button.pr-btn-danger", "Reset sign-in", "is", 0, ".pr-bar-end button[aria-label^=\"Settings\"]").
+	Target("mini.max", "html:hover [data-testid=\"mini-restore\"], [data-testid=\"mini-restore\"]:focus-visible", "", "", 0, "").
+	Target("mini.controls", "html.pr-bare [data-testid=\"player\"] .pr-dock-row", "", "", 0, "").
+	Target("mini.seek", "html.pr-bare [data-testid=\"player\"] input.pr-seek", "", "", 0, "").
+	Target("mini.seekmid", "html.pr-bare [data-testid=\"player\"] input.pr-seek", "", "", 0, "").
+	Target("mini.clock", "html.pr-bare [data-testid=\"player\"] .pr-time", "", "", 0, "").
+	Target("mini.picture", "html.pr-bare [data-testid=\"player\"] .pr-video", "", "", 0, "").
+	Target("signin.stremio", "[data-testid=\"app-settings\"] > section:nth-of-type(3) button", "Sign in", "is", 0, ".pr-bar-end button[aria-label^=\"Settings\"]").
+	Target("palette", "[role=\"dialog\"].rk-palette", "", "", 0, "").
+	Target("service.error", "[data-testid=\"service-area\"] .pr-service-behind:has([role=\"alert\"])", "", "", 0, "").
+	Target("title.searchprime", "[data-testid=\"detail\"] .pr-aside button.pr-link", "Search Prime Video ↗", "is", 0, "").
+	Target("title.searchhotstar", "[data-testid=\"detail\"] .pr-aside button.pr-link", "Search JioHotstar ↗", "is", 0, "").
+	Target("title.searchappletv", "[data-testid=\"detail\"] .pr-aside button.pr-link", "Search Apple TV ↗", "is", 0, "").
+	Target("title.searchyoutube", "[data-testid=\"detail\"] .pr-aside button.pr-link", "Search YouTube ↗", "is", 0, "").
+	Target("title.searchsoundcloud", "[data-testid=\"detail\"] .pr-aside button.pr-link", "Search SoundCloud ↗", "is", 0, "").
+	Entry("[data-testid=\"onboarding\"][data-step-id=\"notice\"]", "[data-testid=\"onboarding\"][data-step-id=\"notice\"] footer button.rk-btn--primary")
 
 // UX-002: Home with no history opens on a popular title
 func TestUX002(t *testing.T) {
-	run(t, "UX-002", 0, []step{
-		{"click", "bar.stremio", "", "", []see{{"visible", "home.hero", "", 0, 30, true, "the app may already open on Home"}, {"state", "bar.stremio", "selected", 0, 30, false, ""}, {"picture", "", "Does the top of Home show a named film or series as a featured title?", 0, 30, false, ""}, {"absent", "home.saved", "", 0, 30, false, ""}}},
-	})
+	uxplay.Run(t, suite, app, "UX-002", 0,
+		uxplay.Do("click", "bar.stremio", "", "",
+			uxplay.Sees("visible", "home.hero", "", 0, 30, true, "the app may already open on Home"),
+			uxplay.Sees("state", "bar.stremio", "selected", 0, 30, false, ""),
+			uxplay.Sees("picture", "", "Does the top of Home show a named film or series as a featured title?", 0, 30, false, ""),
+			uxplay.Sees("absent", "home.saved", "", 0, 30, false, "")),
+	)
 }
 
 // UX-003: Open Netflix from the title bar
 func TestUX003(t *testing.T) {
-	run(t, "UX-003", 0, []step{
-		{"click", "bar.netflix", "", "", []see{{"text_contains", "bar.open", "Netflix", 0, 30, true, "the app may reopen on this source"}}},
-	})
+	uxplay.Run(t, suite, app, "UX-003", 0,
+		uxplay.Do("click", "bar.netflix", "", "",
+			uxplay.Sees("text_contains", "bar.open", "Netflix", 0, 30, true, "the app may reopen on this source")),
+	)
 }
 
 // UX-004: Open Prime Video from the title bar
 func TestUX004(t *testing.T) {
-	run(t, "UX-004", 0, []step{
-		{"click", "bar.prime", "", "", []see{{"text_contains", "bar.open", "Prime Video", 0, 30, true, "the app may reopen on this source"}}},
-	})
+	uxplay.Run(t, suite, app, "UX-004", 0,
+		uxplay.Do("click", "bar.prime", "", "",
+			uxplay.Sees("text_contains", "bar.open", "Prime Video", 0, 30, true, "the app may reopen on this source")),
+	)
 }
 
 // UX-005: Open JioHotstar from the title bar
 func TestUX005(t *testing.T) {
-	run(t, "UX-005", 0, []step{
-		{"click", "bar.hotstar", "", "", []see{{"text_contains", "bar.open", "JioHotstar", 0, 30, true, "the app may reopen on this source"}}},
-	})
+	uxplay.Run(t, suite, app, "UX-005", 0,
+		uxplay.Do("click", "bar.hotstar", "", "",
+			uxplay.Sees("text_contains", "bar.open", "JioHotstar", 0, 30, true, "the app may reopen on this source")),
+	)
 }
 
 // UX-006: Open Apple TV from the title bar
 func TestUX006(t *testing.T) {
-	run(t, "UX-006", 0, []step{
-		{"click", "bar.appletv", "", "", []see{{"text_contains", "bar.open", "Apple TV", 0, 30, true, "the app may reopen on this source"}}},
-	})
+	uxplay.Run(t, suite, app, "UX-006", 0,
+		uxplay.Do("click", "bar.appletv", "", "",
+			uxplay.Sees("text_contains", "bar.open", "Apple TV", 0, 30, true, "the app may reopen on this source")),
+	)
 }
 
 // UX-007: Open YouTube from the title bar
 func TestUX007(t *testing.T) {
-	run(t, "UX-007", 0, []step{
-		{"click", "bar.youtube", "", "", []see{{"text_contains", "bar.open", "YouTube", 0, 30, true, "the app may reopen on this source"}}},
-	})
+	uxplay.Run(t, suite, app, "UX-007", 0,
+		uxplay.Do("click", "bar.youtube", "", "",
+			uxplay.Sees("text_contains", "bar.open", "YouTube", 0, 30, true, "the app may reopen on this source")),
+	)
 }
 
 // UX-008: Open SoundCloud from the title bar
 func TestUX008(t *testing.T) {
-	run(t, "UX-008", 0, []step{
-		{"click", "bar.soundcloud", "", "", []see{{"text_contains", "bar.open", "SoundCloud", 0, 30, true, "the app may reopen on this source"}}},
-	})
+	uxplay.Run(t, suite, app, "UX-008", 0,
+		uxplay.Do("click", "bar.soundcloud", "", "",
+			uxplay.Sees("text_contains", "bar.open", "SoundCloud", 0, 30, true, "the app may reopen on this source")),
+	)
 }
 
 // UX-010: Come back to Home from a service
 func TestUX010(t *testing.T) {
-	run(t, "UX-010", 1, []step{
-		{"click", "bar.stremio", "", "", []see{}},
-		{"click", "bar.netflix", "", "", []see{}},
-		{"click", "bar.stremio", "", "", []see{{"state", "bar.stremio", "selected", 0, 30, true, ""}, {"visible", "home.hero", "", 0, 30, false, ""}}},
-	})
+	uxplay.Run(t, suite, app, "UX-010", 1,
+		uxplay.Do("click", "bar.stremio", "", ""),
+		uxplay.Do("click", "bar.netflix", "", ""),
+		uxplay.Do("click", "bar.stremio", "", "",
+			uxplay.Sees("state", "bar.stremio", "selected", 0, 30, true, ""),
+			uxplay.Sees("visible", "home.hero", "", 0, 30, false, "")),
+	)
 }
 
 // UX-011: Go to a source by number
 func TestUX011(t *testing.T) {
-	run(t, "UX-011", 1, []step{
-		{"click", "bar.stremio", "", "", []see{}},
-		{"key", "", "", "primary+1", []see{{"state", "bar.first", "selected", 0, 30, false, ""}}},
-		{"key", "", "", "primary+2", []see{{"state", "bar.second", "selected", 0, 30, true, ""}}},
-	})
+	uxplay.Run(t, suite, app, "UX-011", 1,
+		uxplay.Do("click", "bar.stremio", "", ""),
+		uxplay.Do("key", "", "", "primary+1",
+			uxplay.Sees("state", "bar.first", "selected", 0, 30, false, "")),
+		uxplay.Do("key", "", "", "primary+2",
+			uxplay.Sees("state", "bar.second", "selected", 0, 30, true, "")),
+	)
 }
 
 // UX-013: Reorder sources by dragging
 func TestUX013(t *testing.T) {
-	run(t, "UX-013", 1, []step{
-		{"click", "bar.stremio", "", "", []see{}},
-		{"key", "", "", "primary+1", []see{}},
-		{"remember", "bar.open", "", "dragged", []see{}},
-		{"drag", "bar.first", "bar.third", "", []see{{"state", "bar.third", "selected", 0, 30, true, ""}}},
-	})
+	uxplay.Run(t, suite, app, "UX-013", 1,
+		uxplay.Do("click", "bar.stremio", "", ""),
+		uxplay.Do("key", "", "", "primary+1"),
+		uxplay.Do("remember", "bar.open", "", "dragged"),
+		uxplay.Do("drag", "bar.first", "bar.third", "",
+			uxplay.Sees("state", "bar.third", "selected", 0, 30, true, "")),
+	)
 }
 
 // UX-016: Title bar and theme look
 func TestUX016(t *testing.T) {
-	run(t, "UX-016", 0, []step{
-		{"click", "bar.stremio", "", "", []see{{"text_contains", "bar.open", "Stremio", 0, 30, true, "Stremio may already be open"}, {"picture", "", "Is the theme dark, with one icon per source, the open one a near-black tab with colour icon and name joined to the page, the others grey icons without names, all on one centre line and with no playing dot?", 0, 30, false, ""}}},
-	})
+	uxplay.Run(t, suite, app, "UX-016", 0,
+		uxplay.Do("click", "bar.stremio", "", "",
+			uxplay.Sees("text_contains", "bar.open", "Stremio", 0, 30, true, "Stremio may already be open"),
+			uxplay.Sees("picture", "", "Is the theme dark, with one icon per source, the open one a near-black tab with colour icon and name joined to the page, the others grey icons without names, all on one centre line and with no playing dot?", 0, 30, false, "")),
+	)
 }
 
 // UX-039: There is no "Not in English" mood
 func TestUX039(t *testing.T) {
-	run(t, "UX-039", 1, []step{
-		{"click", "bar.stremio", "", "", []see{}},
-		{"none", "", "", "", []see{{"visible", "home.moods", "", 0, 30, false, ""}, {"absent", "home.notenglish", "", 0, 30, true, "it is never offered"}}},
-	})
+	uxplay.Run(t, suite, app, "UX-039", 1,
+		uxplay.Do("click", "bar.stremio", "", ""),
+		uxplay.Do("none", "", "", "",
+			uxplay.Sees("visible", "home.moods", "", 0, 30, false, ""),
+			uxplay.Sees("absent", "home.notenglish", "", 0, 30, true, "it is never offered")),
+	)
 }
 
 // UX-043: Open Discover
 func TestUX043(t *testing.T) {
-	run(t, "UX-043", 1, []step{
-		{"click", "bar.stremio", "", "", []see{}},
-		{"click", "nav.discover", "", "", []see{{"visible", "discover.screen", "", 0, 30, true, ""}, {"count_at_least", "discover.grid", "1", 0, 30, false, ""}}},
-	})
+	uxplay.Run(t, suite, app, "UX-043", 1,
+		uxplay.Do("click", "bar.stremio", "", ""),
+		uxplay.Do("click", "nav.discover", "", "",
+			uxplay.Sees("visible", "discover.screen", "", 0, 30, true, ""),
+			uxplay.Sees("count_at_least", "discover.grid", "1", 0, 30, false, "")),
+	)
 }
 
 // UX-048: Open Calendar
 func TestUX048(t *testing.T) {
-	run(t, "UX-048", 1, []step{
-		{"click", "bar.stremio", "", "", []see{}},
-		{"click", "nav.calendar", "", "", []see{{"visible", "calendar.screen", "", 0, 30, true, ""}}},
-	})
+	uxplay.Run(t, suite, app, "UX-048", 1,
+		uxplay.Do("click", "bar.stremio", "", ""),
+		uxplay.Do("click", "nav.calendar", "", "",
+			uxplay.Sees("visible", "calendar.screen", "", 0, 30, true, "")),
+	)
 }
 
 // UX-050: Search for a film
 func TestUX050(t *testing.T) {
-	run(t, "UX-050", 1, []step{
-		{"click", "bar.stremio", "", "", []see{}},
-		{"type", "nav.search", "", "Inception", []see{}},
-		{"key", "", "", "enter", []see{{"visible", "search.inception", "", 0, 30, true, "results may appear while typing"}}},
-		{"click", "search.inception", "", "", []see{{"text_contains", "title.heading", "Inception", 0, 30, true, ""}}},
-	})
+	uxplay.Run(t, suite, app, "UX-050", 1,
+		uxplay.Do("click", "bar.stremio", "", ""),
+		uxplay.Do("type", "nav.search", "", "Inception"),
+		uxplay.Do("key", "", "", "enter",
+			uxplay.Sees("visible", "search.inception", "", 0, 30, true, "results may appear while typing")),
+		uxplay.Do("click", "search.inception", "", "",
+			uxplay.Sees("text_contains", "title.heading", "Inception", 0, 30, true, "")),
+	)
 }
 
 // UX-052: Search a service from the title page
 func TestUX052(t *testing.T) {
-	run(t, "UX-052", 1, []step{
-		{"click", "bar.stremio", "", "", []see{}},
-		{"type", "nav.search", "", "Inception", []see{}},
-		{"key", "", "", "enter", []see{}},
-		{"click", "search.inception", "", "", []see{{"visible", "title.searchnetflix", "", 0, 30, false, ""}}},
-		{"click", "title.searchnetflix", "", "", []see{{"text_contains", "bar.open", "Netflix", 0, 30, true, ""}}},
-	})
+	uxplay.Run(t, suite, app, "UX-052", 1,
+		uxplay.Do("click", "bar.stremio", "", ""),
+		uxplay.Do("type", "nav.search", "", "Inception"),
+		uxplay.Do("key", "", "", "enter"),
+		uxplay.Do("click", "search.inception", "", "",
+			uxplay.Sees("visible", "title.searchnetflix", "", 0, 30, false, "")),
+		uxplay.Do("click", "title.searchnetflix", "", "",
+			uxplay.Sees("text_contains", "bar.open", "Netflix", 0, 30, true, "")),
+	)
 }
 
 // UX-055: Title page has a play button and only real qualities
 func TestUX055(t *testing.T) {
-	run(t, "UX-055", 6, []step{
-		{"click", "bar.stremio", "", "", []see{}},
-		{"click", "nav.addons", "", "", []see{}},
-		{"type", "addons.address", "", "https://raw.githubusercontent.com/Orthic-Labs/stream/c2cc48655796a3a8df4bcbbc5c9c719be8ba072a/qa-e2e/addon/manifest.json", []see{}},
-		{"click", "addons.install", "", "", []see{{"visible", "addons.qa", "", 0, 30, false, ""}}},
-		{"click", "bar.stremio", "", "", []see{}},
-		{"click", "home.bbb", "", "", []see{{"text_contains", "title.heading", "Big Buck Bunny", 0, 30, false, ""}}},
-		{"none", "", "", "", []see{{"visible", "title.play", "", 0, 30, true, "shown when the page opened"}, {"picture", "", "Is there exactly one play button on the title page?", 0, 30, false, ""}, {"visible", "title.tile720", "", 0, 30, false, ""}, {"absent", "title.tile1080", "", 0, 30, false, ""}, {"absent", "title.tile4k", "", 0, 30, false, ""}}},
-	})
+	uxplay.Run(t, suite, app, "UX-055", 6,
+		uxplay.Do("click", "bar.stremio", "", ""),
+		uxplay.Do("click", "nav.addons", "", ""),
+		uxplay.Do("type", "addons.address", "", "https://raw.githubusercontent.com/Orthic-Labs/stream/c2cc48655796a3a8df4bcbbc5c9c719be8ba072a/qa-e2e/addon/manifest.json"),
+		uxplay.Do("click", "addons.install", "", "",
+			uxplay.Sees("visible", "addons.qa", "", 0, 30, false, "")),
+		uxplay.Do("click", "bar.stremio", "", ""),
+		uxplay.Do("click", "home.bbb", "", "",
+			uxplay.Sees("text_contains", "title.heading", "Big Buck Bunny", 0, 30, false, "")),
+		uxplay.Do("none", "", "", "",
+			uxplay.Sees("visible", "title.play", "", 0, 30, true, "shown when the page opened"),
+			uxplay.Sees("picture", "", "Is there exactly one play button on the title page?", 0, 30, false, ""),
+			uxplay.Sees("visible", "title.tile720", "", 0, 30, false, ""),
+			uxplay.Sees("absent", "title.tile1080", "", 0, 30, false, ""),
+			uxplay.Sees("absent", "title.tile4k", "", 0, 30, false, "")),
+	)
 }
 
 // UX-056: How was this picked lists every source
 func TestUX056(t *testing.T) {
-	run(t, "UX-056", 6, []step{
-		{"click", "bar.stremio", "", "", []see{}},
-		{"click", "nav.addons", "", "", []see{}},
-		{"type", "addons.address", "", "https://raw.githubusercontent.com/Orthic-Labs/stream/c2cc48655796a3a8df4bcbbc5c9c719be8ba072a/qa-e2e/addon/manifest.json", []see{}},
-		{"click", "addons.install", "", "", []see{{"visible", "addons.qa", "", 0, 30, false, ""}}},
-		{"click", "bar.stremio", "", "", []see{}},
-		{"click", "home.bbb", "", "", []see{{"text_contains", "title.heading", "Big Buck Bunny", 0, 30, false, ""}}},
-		{"click", "title.how", "", "", []see{{"visible", "title.sources", "", 0, 30, true, ""}, {"text_contains", "title.sources", "Silent", 0, 30, true, ""}, {"text_contains", "title.sources", "Direct", 0, 30, false, ""}, {"text_contains", "title.sources", "Torrent", 0, 30, false, ""}, {"text_contains", "title.sources", "Dead", 0, 30, false, ""}, {"picture", "", "Does the panel explain why a source was picked, not only list names?", 0, 30, false, ""}}},
-	})
+	uxplay.Run(t, suite, app, "UX-056", 6,
+		uxplay.Do("click", "bar.stremio", "", ""),
+		uxplay.Do("click", "nav.addons", "", ""),
+		uxplay.Do("type", "addons.address", "", "https://raw.githubusercontent.com/Orthic-Labs/stream/c2cc48655796a3a8df4bcbbc5c9c719be8ba072a/qa-e2e/addon/manifest.json"),
+		uxplay.Do("click", "addons.install", "", "",
+			uxplay.Sees("visible", "addons.qa", "", 0, 30, false, "")),
+		uxplay.Do("click", "bar.stremio", "", ""),
+		uxplay.Do("click", "home.bbb", "", "",
+			uxplay.Sees("text_contains", "title.heading", "Big Buck Bunny", 0, 30, false, "")),
+		uxplay.Do("click", "title.how", "", "",
+			uxplay.Sees("visible", "title.sources", "", 0, 30, true, ""),
+			uxplay.Sees("text_contains", "title.sources", "Silent", 0, 30, true, ""),
+			uxplay.Sees("text_contains", "title.sources", "Direct", 0, 30, false, ""),
+			uxplay.Sees("text_contains", "title.sources", "Torrent", 0, 30, false, ""),
+			uxplay.Sees("text_contains", "title.sources", "Dead", 0, 30, false, ""),
+			uxplay.Sees("picture", "", "Does the panel explain why a source was picked, not only list names?", 0, 30, false, "")),
+	)
 }
 
 // UX-061: Score and reviews button on the title page
 func TestUX061(t *testing.T) {
-	run(t, "UX-061", 1, []step{
-		{"click", "bar.stremio", "", "", []see{}},
-		{"type", "nav.search", "", "Inception", []see{}},
-		{"key", "", "", "enter", []see{}},
-		{"click", "search.inception", "", "", []see{{"visible", "title.score", "", 0, 30, true, ""}, {"visible", "title.reviews", "", 0, 30, false, ""}}},
-	})
+	uxplay.Run(t, suite, app, "UX-061", 1,
+		uxplay.Do("click", "bar.stremio", "", ""),
+		uxplay.Do("type", "nav.search", "", "Inception"),
+		uxplay.Do("key", "", "", "enter"),
+		uxplay.Do("click", "search.inception", "", "",
+			uxplay.Sees("visible", "title.score", "", 0, 30, true, ""),
+			uxplay.Sees("visible", "title.reviews", "", 0, 30, false, "")),
+	)
 }
 
 // UX-063: Add a title to the watchlist and keep it
 func TestUX063(t *testing.T) {
-	run(t, "UX-063", 6, []step{
-		{"click", "bar.stremio", "", "", []see{}},
-		{"click", "nav.addons", "", "", []see{}},
-		{"type", "addons.address", "", "https://raw.githubusercontent.com/Orthic-Labs/stream/c2cc48655796a3a8df4bcbbc5c9c719be8ba072a/qa-e2e/addon/manifest.json", []see{}},
-		{"click", "addons.install", "", "", []see{{"visible", "addons.qa", "", 0, 30, false, ""}}},
-		{"click", "bar.stremio", "", "", []see{}},
-		{"click", "home.bbb", "", "", []see{{"text_contains", "title.heading", "Big Buck Bunny", 0, 30, false, ""}}},
-		{"remember", "title.watchlist", "", "off", []see{}},
-		{"click", "title.watchlist", "", "", []see{{"differs_from", "title.watchlist", "off", 0, 30, true, ""}}},
-		{"remember", "title.watchlist", "", "on", []see{}},
-		{"restart_app", "", "", "", []see{}},
-		{"click", "bar.stremio", "", "", []see{}},
-		{"click", "home.bbb", "", "", []see{{"same_as", "title.watchlist", "on", 0, 30, true, ""}}},
-	})
+	uxplay.Run(t, suite, app, "UX-063", 6,
+		uxplay.Do("click", "bar.stremio", "", ""),
+		uxplay.Do("click", "nav.addons", "", ""),
+		uxplay.Do("type", "addons.address", "", "https://raw.githubusercontent.com/Orthic-Labs/stream/c2cc48655796a3a8df4bcbbc5c9c719be8ba072a/qa-e2e/addon/manifest.json"),
+		uxplay.Do("click", "addons.install", "", "",
+			uxplay.Sees("visible", "addons.qa", "", 0, 30, false, "")),
+		uxplay.Do("click", "bar.stremio", "", ""),
+		uxplay.Do("click", "home.bbb", "", "",
+			uxplay.Sees("text_contains", "title.heading", "Big Buck Bunny", 0, 30, false, "")),
+		uxplay.Do("remember", "title.watchlist", "", "off"),
+		uxplay.Do("click", "title.watchlist", "", "",
+			uxplay.Sees("differs_from", "title.watchlist", "off", 0, 30, true, "")),
+		uxplay.Do("remember", "title.watchlist", "", "on"),
+		uxplay.Do("restart_app", "", "", ""),
+		uxplay.Do("click", "bar.stremio", "", ""),
+		uxplay.Do("click", "home.bbb", "", "",
+			uxplay.Sees("same_as", "title.watchlist", "on", 0, 30, true, "")),
+	)
 }
 
 // UX-065: Cinemeta is the only add-on at first
 func TestUX065(t *testing.T) {
-	run(t, "UX-065", 1, []step{
-		{"click", "bar.stremio", "", "", []see{}},
-		{"click", "nav.addons", "", "", []see{{"visible", "addons.cinemeta", "", 0, 30, true, ""}, {"absent", "addons.entries", "", 0, 30, false, ""}}},
-	})
+	uxplay.Run(t, suite, app, "UX-065", 1,
+		uxplay.Do("click", "bar.stremio", "", ""),
+		uxplay.Do("click", "nav.addons", "", "",
+			uxplay.Sees("visible", "addons.cinemeta", "", 0, 30, true, ""),
+			uxplay.Sees("absent", "addons.entries", "", 0, 30, false, "")),
+	)
 }
 
 // UX-066: Install an add-on by its address
 func TestUX066(t *testing.T) {
-	run(t, "UX-066", 1, []step{
-		{"click", "bar.stremio", "", "", []see{}},
-		{"click", "nav.addons", "", "", []see{}},
-		{"type", "addons.address", "", "https://raw.githubusercontent.com/Orthic-Labs/stream/c2cc48655796a3a8df4bcbbc5c9c719be8ba072a/qa-e2e/addon/manifest.json", []see{}},
-		{"click", "addons.install", "", "", []see{{"visible", "addons.qa", "", 0, 30, true, ""}}},
-	})
+	uxplay.Run(t, suite, app, "UX-066", 1,
+		uxplay.Do("click", "bar.stremio", "", ""),
+		uxplay.Do("click", "nav.addons", "", ""),
+		uxplay.Do("type", "addons.address", "", "https://raw.githubusercontent.com/Orthic-Labs/stream/c2cc48655796a3a8df4bcbbc5c9c719be8ba072a/qa-e2e/addon/manifest.json"),
+		uxplay.Do("click", "addons.install", "", "",
+			uxplay.Sees("visible", "addons.qa", "", 0, 30, true, "")),
+	)
 }
 
 // UX-067: An installed add-on is still there after reopening
 func TestUX067(t *testing.T) {
-	run(t, "UX-067", 4, []step{
-		{"click", "bar.stremio", "", "", []see{}},
-		{"click", "nav.addons", "", "", []see{}},
-		{"type", "addons.address", "", "https://raw.githubusercontent.com/Orthic-Labs/stream/c2cc48655796a3a8df4bcbbc5c9c719be8ba072a/qa-e2e/addon/manifest.json", []see{}},
-		{"click", "addons.install", "", "", []see{{"visible", "addons.qa", "", 0, 30, false, ""}}},
-		{"restart_app", "", "", "", []see{}},
-		{"click", "nav.addons", "", "", []see{{"visible", "addons.qa", "", 0, 30, true, ""}}},
-	})
+	uxplay.Run(t, suite, app, "UX-067", 4,
+		uxplay.Do("click", "bar.stremio", "", ""),
+		uxplay.Do("click", "nav.addons", "", ""),
+		uxplay.Do("type", "addons.address", "", "https://raw.githubusercontent.com/Orthic-Labs/stream/c2cc48655796a3a8df4bcbbc5c9c719be8ba072a/qa-e2e/addon/manifest.json"),
+		uxplay.Do("click", "addons.install", "", "",
+			uxplay.Sees("visible", "addons.qa", "", 0, 30, false, "")),
+		uxplay.Do("restart_app", "", "", ""),
+		uxplay.Do("click", "nav.addons", "", "",
+			uxplay.Sees("visible", "addons.qa", "", 0, 30, true, "")),
+	)
 }
 
 // UX-068: Remove an add-on
 func TestUX068(t *testing.T) {
-	run(t, "UX-068", 4, []step{
-		{"click", "bar.stremio", "", "", []see{}},
-		{"click", "nav.addons", "", "", []see{}},
-		{"type", "addons.address", "", "https://raw.githubusercontent.com/Orthic-Labs/stream/c2cc48655796a3a8df4bcbbc5c9c719be8ba072a/qa-e2e/addon/manifest.json", []see{}},
-		{"click", "addons.install", "", "", []see{{"visible", "addons.qa", "", 0, 30, false, ""}}},
-		{"click", "addons.qaremove", "", "", []see{{"absent", "addons.qa", "", 0, 30, true, ""}}},
-		{"restart_app", "", "", "", []see{}},
-		{"click", "nav.addons", "", "", []see{{"stays_absent", "addons.qa", "", 5, 30, true, "removed before quitting; it must stay removed"}}},
-	})
+	uxplay.Run(t, suite, app, "UX-068", 4,
+		uxplay.Do("click", "bar.stremio", "", ""),
+		uxplay.Do("click", "nav.addons", "", ""),
+		uxplay.Do("type", "addons.address", "", "https://raw.githubusercontent.com/Orthic-Labs/stream/c2cc48655796a3a8df4bcbbc5c9c719be8ba072a/qa-e2e/addon/manifest.json"),
+		uxplay.Do("click", "addons.install", "", "",
+			uxplay.Sees("visible", "addons.qa", "", 0, 30, false, "")),
+		uxplay.Do("click", "addons.qaremove", "", "",
+			uxplay.Sees("absent", "addons.qa", "", 0, 30, true, "")),
+		uxplay.Do("restart_app", "", "", ""),
+		uxplay.Do("click", "nav.addons", "", "",
+			uxplay.Sees("stays_absent", "addons.qa", "", 5, 30, true, "removed before quitting; it must stay removed")),
+	)
 }
 
 // UX-069: A plain http add-on address is refused
 func TestUX069(t *testing.T) {
-	run(t, "UX-069", 1, []step{
-		{"click", "bar.stremio", "", "", []see{}},
-		{"click", "nav.addons", "", "", []see{}},
-		{"type", "addons.address", "", "http://raw.githubusercontent.com/Orthic-Labs/stream/c2cc48655796a3a8df4bcbbc5c9c719be8ba072a/qa-e2e/addon/manifest.json", []see{}},
-		{"click", "addons.install", "", "", []see{{"stays_absent", "addons.qa", "", 10, 30, true, "not installed before; it must stay so"}}},
-		{"type", "addons.address", "", "https://raw.githubusercontent.com/Orthic-Labs/stream/c2cc48655796a3a8df4bcbbc5c9c719be8ba072a/qa-e2e/addon/manifest.json", []see{}},
-		{"click", "addons.install", "", "", []see{{"visible", "addons.qa", "", 0, 30, true, ""}}},
-	})
+	uxplay.Run(t, suite, app, "UX-069", 1,
+		uxplay.Do("click", "bar.stremio", "", ""),
+		uxplay.Do("click", "nav.addons", "", ""),
+		uxplay.Do("type", "addons.address", "", "http://raw.githubusercontent.com/Orthic-Labs/stream/c2cc48655796a3a8df4bcbbc5c9c719be8ba072a/qa-e2e/addon/manifest.json"),
+		uxplay.Do("click", "addons.install", "", "",
+			uxplay.Sees("stays_absent", "addons.qa", "", 10, 30, true, "not installed before; it must stay so")),
+		uxplay.Do("type", "addons.address", "", "https://raw.githubusercontent.com/Orthic-Labs/stream/c2cc48655796a3a8df4bcbbc5c9c719be8ba072a/qa-e2e/addon/manifest.json"),
+		uxplay.Do("click", "addons.install", "", "",
+			uxplay.Sees("visible", "addons.qa", "", 0, 30, true, "")),
+	)
 }
 
 // UX-102: A torrent asks before it connects
 func TestUX102(t *testing.T) {
-	run(t, "UX-102", 6, []step{
-		{"click", "bar.stremio", "", "", []see{}},
-		{"click", "nav.addons", "", "", []see{}},
-		{"type", "addons.address", "", "https://raw.githubusercontent.com/Orthic-Labs/stream/c2cc48655796a3a8df4bcbbc5c9c719be8ba072a/qa-e2e/addon/manifest.json", []see{}},
-		{"click", "addons.install", "", "", []see{{"visible", "addons.qa", "", 0, 30, false, ""}}},
-		{"click", "bar.stremio", "", "", []see{}},
-		{"click", "home.bbb", "", "", []see{{"text_contains", "title.heading", "Big Buck Bunny", 0, 30, false, ""}}},
-		{"click", "title.how", "", "", []see{{"visible", "title.sources", "", 0, 30, false, ""}}},
-		{"click", "title.src.torrent", "", "", []see{{"visible", "p2p.allow", "", 0, 30, true, ""}, {"absent", "player.picture", "", 0, 30, false, ""}, {"picture", "", "Does the warning say that it uploads and exposes the IP address?", 0, 30, false, ""}}},
-	})
+	uxplay.Run(t, suite, app, "UX-102", 6,
+		uxplay.Do("click", "bar.stremio", "", ""),
+		uxplay.Do("click", "nav.addons", "", ""),
+		uxplay.Do("type", "addons.address", "", "https://raw.githubusercontent.com/Orthic-Labs/stream/c2cc48655796a3a8df4bcbbc5c9c719be8ba072a/qa-e2e/addon/manifest.json"),
+		uxplay.Do("click", "addons.install", "", "",
+			uxplay.Sees("visible", "addons.qa", "", 0, 30, false, "")),
+		uxplay.Do("click", "bar.stremio", "", ""),
+		uxplay.Do("click", "home.bbb", "", "",
+			uxplay.Sees("text_contains", "title.heading", "Big Buck Bunny", 0, 30, false, "")),
+		uxplay.Do("click", "title.how", "", "",
+			uxplay.Sees("visible", "title.sources", "", 0, 30, false, "")),
+		uxplay.Do("click", "title.src.torrent", "", "",
+			uxplay.Sees("visible", "p2p.allow", "", 0, 30, true, ""),
+			uxplay.Sees("absent", "player.picture", "", 0, 30, false, ""),
+			uxplay.Sees("picture", "", "Does the warning say that it uploads and exposes the IP address?", 0, 30, false, "")),
+	)
 }
 
 // UX-104: Peer-to-peer is off until allowed, and can be turned off
 func TestUX104(t *testing.T) {
-	run(t, "UX-104", 1, []step{
-		{"click", "bar.stremio", "", "", []see{}},
-		{"click", "nav.settings", "", "", []see{{"state", "settings.p2p", "not_checked", 0, 30, false, ""}}},
-		{"click", "settings.p2p", "", "", []see{{"state", "settings.p2p", "checked", 0, 30, true, ""}}},
-		{"click", "settings.p2p", "", "", []see{{"state", "settings.p2p", "not_checked", 0, 30, true, ""}}},
-	})
+	uxplay.Run(t, suite, app, "UX-104", 1,
+		uxplay.Do("click", "bar.stremio", "", ""),
+		uxplay.Do("click", "nav.settings", "", "",
+			uxplay.Sees("state", "settings.p2p", "not_checked", 0, 30, false, "")),
+		uxplay.Do("click", "settings.p2p", "", "",
+			uxplay.Sees("state", "settings.p2p", "checked", 0, 30, true, "")),
+		uxplay.Do("click", "settings.p2p", "", "",
+			uxplay.Sees("state", "settings.p2p", "not_checked", 0, 30, true, "")),
+	)
 }
 
 // UX-105: Turn off automatic update checks
 func TestUX105(t *testing.T) {
-	run(t, "UX-105", 1, []step{
-		{"click", "bar.stremio", "", "", []see{}},
-		{"click", "nav.settings", "", "", []see{{"state", "settings.updates", "checked", 0, 30, false, ""}, {"visible", "settings.checknow", "", 0, 30, false, ""}}},
-		{"click", "settings.updates", "", "", []see{{"state", "settings.updates", "not_checked", 0, 30, true, ""}}},
-		{"restart_app", "", "", "", []see{}},
-		{"click", "nav.settings", "", "", []see{{"state", "settings.updates", "not_checked", 0, 30, true, "Settings may reopen where it was"}}},
-	})
+	uxplay.Run(t, suite, app, "UX-105", 1,
+		uxplay.Do("click", "bar.stremio", "", ""),
+		uxplay.Do("click", "nav.settings", "", "",
+			uxplay.Sees("state", "settings.updates", "checked", 0, 30, false, ""),
+			uxplay.Sees("visible", "settings.checknow", "", 0, 30, false, "")),
+		uxplay.Do("click", "settings.updates", "", "",
+			uxplay.Sees("state", "settings.updates", "not_checked", 0, 30, true, "")),
+		uxplay.Do("restart_app", "", "", ""),
+		uxplay.Do("click", "nav.settings", "", "",
+			uxplay.Sees("state", "settings.updates", "not_checked", 0, 30, true, "Settings may reopen where it was")),
+	)
 }
 
 // UX-107: A title has a trailer by default
 func TestUX107(t *testing.T) {
-	run(t, "UX-107", 1, []step{
-		{"click", "bar.stremio", "", "", []see{}},
-		{"type", "nav.search", "", "Inception", []see{}},
-		{"key", "", "", "enter", []see{}},
-		{"click", "search.inception", "", "", []see{{"visible", "title.trailer", "", 0, 30, true, ""}}},
-	})
+	uxplay.Run(t, suite, app, "UX-107", 1,
+		uxplay.Do("click", "bar.stremio", "", ""),
+		uxplay.Do("type", "nav.search", "", "Inception"),
+		uxplay.Do("key", "", "", "enter"),
+		uxplay.Do("click", "search.inception", "", "",
+			uxplay.Sees("visible", "title.trailer", "", 0, 30, true, "")),
+	)
 }
 
 // UX-108: Turn trailers off
 func TestUX108(t *testing.T) {
-	run(t, "UX-108", 1, []step{
-		{"click", "bar.stremio", "", "", []see{}},
-		{"click", "nav.settings", "", "", []see{}},
-		{"click", "settings.trailers", "", "", []see{{"state", "settings.trailers", "not_checked", 0, 30, true, ""}}},
-		{"type", "nav.search", "", "Inception", []see{}},
-		{"key", "", "", "enter", []see{}},
-		{"click", "search.inception", "", "", []see{{"visible", "title.heading", "", 0, 30, false, ""}, {"stays_absent", "title.trailer", "", 5, 30, true, ""}}},
-	})
+	uxplay.Run(t, suite, app, "UX-108", 1,
+		uxplay.Do("click", "bar.stremio", "", ""),
+		uxplay.Do("click", "nav.settings", "", ""),
+		uxplay.Do("click", "settings.trailers", "", "",
+			uxplay.Sees("state", "settings.trailers", "not_checked", 0, 30, true, "")),
+		uxplay.Do("type", "nav.search", "", "Inception"),
+		uxplay.Do("key", "", "", "enter"),
+		uxplay.Do("click", "search.inception", "", "",
+			uxplay.Sees("visible", "title.heading", "", 0, 30, false, ""),
+			uxplay.Sees("stays_absent", "title.trailer", "", 5, 30, true, "")),
+	)
 }
 
 // UX-110: Hide a service from the title bar
 func TestUX110(t *testing.T) {
-	run(t, "UX-110", 1, []step{
-		{"click", "bar.stremio", "", "", []see{}},
-		{"click", "nav.settings", "", "", []see{}},
-		{"click", "settings.hidenetflix", "", "", []see{{"absent", "bar.netflix", "", 0, 30, true, ""}}},
-	})
+	uxplay.Run(t, suite, app, "UX-110", 1,
+		uxplay.Do("click", "bar.stremio", "", ""),
+		uxplay.Do("click", "nav.settings", "", ""),
+		uxplay.Do("click", "settings.hidenetflix", "", "",
+			uxplay.Sees("absent", "bar.netflix", "", 0, 30, true, "")),
+	)
 }
 
 // UX-132: Remove a title from the watchlist
 func TestUX132(t *testing.T) {
-	run(t, "UX-132", 6, []step{
-		{"click", "bar.stremio", "", "", []see{}},
-		{"click", "nav.addons", "", "", []see{}},
-		{"type", "addons.address", "", "https://raw.githubusercontent.com/Orthic-Labs/stream/c2cc48655796a3a8df4bcbbc5c9c719be8ba072a/qa-e2e/addon/manifest.json", []see{}},
-		{"click", "addons.install", "", "", []see{{"visible", "addons.qa", "", 0, 30, false, ""}}},
-		{"click", "bar.stremio", "", "", []see{}},
-		{"click", "home.bbb", "", "", []see{{"text_contains", "title.heading", "Big Buck Bunny", 0, 30, false, ""}}},
-		{"remember", "title.watchlist", "", "off", []see{}},
-		{"click", "title.watchlist", "", "", []see{{"differs_from", "title.watchlist", "off", 0, 30, false, ""}}},
-		{"click", "title.watchlist", "", "", []see{{"same_as", "title.watchlist", "off", 0, 30, true, ""}}},
-		{"restart_app", "", "", "", []see{}},
-		{"click", "bar.stremio", "", "", []see{}},
-		{"click", "home.bbb", "", "", []see{{"same_as", "title.watchlist", "off", 0, 30, true, ""}}},
-	})
+	uxplay.Run(t, suite, app, "UX-132", 6,
+		uxplay.Do("click", "bar.stremio", "", ""),
+		uxplay.Do("click", "nav.addons", "", ""),
+		uxplay.Do("type", "addons.address", "", "https://raw.githubusercontent.com/Orthic-Labs/stream/c2cc48655796a3a8df4bcbbc5c9c719be8ba072a/qa-e2e/addon/manifest.json"),
+		uxplay.Do("click", "addons.install", "", "",
+			uxplay.Sees("visible", "addons.qa", "", 0, 30, false, "")),
+		uxplay.Do("click", "bar.stremio", "", ""),
+		uxplay.Do("click", "home.bbb", "", "",
+			uxplay.Sees("text_contains", "title.heading", "Big Buck Bunny", 0, 30, false, "")),
+		uxplay.Do("remember", "title.watchlist", "", "off"),
+		uxplay.Do("click", "title.watchlist", "", "",
+			uxplay.Sees("differs_from", "title.watchlist", "off", 0, 30, false, "")),
+		uxplay.Do("click", "title.watchlist", "", "",
+			uxplay.Sees("same_as", "title.watchlist", "off", 0, 30, true, "")),
+		uxplay.Do("restart_app", "", "", ""),
+		uxplay.Do("click", "bar.stremio", "", ""),
+		uxplay.Do("click", "home.bbb", "", "",
+			uxplay.Sees("same_as", "title.watchlist", "off", 0, 30, true, "")),
+	)
 }
 
 // UX-137: Search Prime Video from the title page
 func TestUX137(t *testing.T) {
-	run(t, "UX-137", 1, []step{
-		{"click", "bar.stremio", "", "", []see{}},
-		{"type", "nav.search", "", "Inception", []see{}},
-		{"key", "", "", "enter", []see{}},
-		{"click", "search.inception", "", "", []see{{"visible", "title.searchprime", "", 0, 30, false, ""}}},
-		{"click", "title.searchprime", "", "", []see{{"text_contains", "bar.open", "Prime Video", 0, 30, true, ""}}},
-	})
+	uxplay.Run(t, suite, app, "UX-137", 1,
+		uxplay.Do("click", "bar.stremio", "", ""),
+		uxplay.Do("type", "nav.search", "", "Inception"),
+		uxplay.Do("key", "", "", "enter"),
+		uxplay.Do("click", "search.inception", "", "",
+			uxplay.Sees("visible", "title.searchprime", "", 0, 30, false, "")),
+		uxplay.Do("click", "title.searchprime", "", "",
+			uxplay.Sees("text_contains", "bar.open", "Prime Video", 0, 30, true, "")),
+	)
 }
 
 // UX-138: Search JioHotstar from the title page
 func TestUX138(t *testing.T) {
-	run(t, "UX-138", 1, []step{
-		{"click", "bar.stremio", "", "", []see{}},
-		{"type", "nav.search", "", "Inception", []see{}},
-		{"key", "", "", "enter", []see{}},
-		{"click", "search.inception", "", "", []see{{"visible", "title.searchhotstar", "", 0, 30, false, ""}}},
-		{"click", "title.searchhotstar", "", "", []see{{"text_contains", "bar.open", "JioHotstar", 0, 30, true, ""}}},
-	})
+	uxplay.Run(t, suite, app, "UX-138", 1,
+		uxplay.Do("click", "bar.stremio", "", ""),
+		uxplay.Do("type", "nav.search", "", "Inception"),
+		uxplay.Do("key", "", "", "enter"),
+		uxplay.Do("click", "search.inception", "", "",
+			uxplay.Sees("visible", "title.searchhotstar", "", 0, 30, false, "")),
+		uxplay.Do("click", "title.searchhotstar", "", "",
+			uxplay.Sees("text_contains", "bar.open", "JioHotstar", 0, 30, true, "")),
+	)
 }
 
 // UX-139: Search Apple TV from the title page
 func TestUX139(t *testing.T) {
-	run(t, "UX-139", 1, []step{
-		{"click", "bar.stremio", "", "", []see{}},
-		{"type", "nav.search", "", "Inception", []see{}},
-		{"key", "", "", "enter", []see{}},
-		{"click", "search.inception", "", "", []see{{"visible", "title.searchappletv", "", 0, 30, false, ""}}},
-		{"click", "title.searchappletv", "", "", []see{{"text_contains", "bar.open", "Apple TV", 0, 30, true, ""}}},
-	})
+	uxplay.Run(t, suite, app, "UX-139", 1,
+		uxplay.Do("click", "bar.stremio", "", ""),
+		uxplay.Do("type", "nav.search", "", "Inception"),
+		uxplay.Do("key", "", "", "enter"),
+		uxplay.Do("click", "search.inception", "", "",
+			uxplay.Sees("visible", "title.searchappletv", "", 0, 30, false, "")),
+		uxplay.Do("click", "title.searchappletv", "", "",
+			uxplay.Sees("text_contains", "bar.open", "Apple TV", 0, 30, true, "")),
+	)
 }
 
 // UX-140: Search YouTube from the title page
 func TestUX140(t *testing.T) {
-	run(t, "UX-140", 1, []step{
-		{"click", "bar.stremio", "", "", []see{}},
-		{"type", "nav.search", "", "Inception", []see{}},
-		{"key", "", "", "enter", []see{}},
-		{"click", "search.inception", "", "", []see{{"visible", "title.searchyoutube", "", 0, 30, false, ""}}},
-		{"click", "title.searchyoutube", "", "", []see{{"text_contains", "bar.open", "YouTube", 0, 30, true, ""}}},
-	})
+	uxplay.Run(t, suite, app, "UX-140", 1,
+		uxplay.Do("click", "bar.stremio", "", ""),
+		uxplay.Do("type", "nav.search", "", "Inception"),
+		uxplay.Do("key", "", "", "enter"),
+		uxplay.Do("click", "search.inception", "", "",
+			uxplay.Sees("visible", "title.searchyoutube", "", 0, 30, false, "")),
+		uxplay.Do("click", "title.searchyoutube", "", "",
+			uxplay.Sees("text_contains", "bar.open", "YouTube", 0, 30, true, "")),
+	)
 }
 
 // UX-141: Search SoundCloud from the title page
 func TestUX141(t *testing.T) {
-	run(t, "UX-141", 1, []step{
-		{"click", "bar.stremio", "", "", []see{}},
-		{"type", "nav.search", "", "Inception", []see{}},
-		{"key", "", "", "enter", []see{}},
-		{"click", "search.inception", "", "", []see{{"visible", "title.searchsoundcloud", "", 0, 30, false, ""}}},
-		{"click", "title.searchsoundcloud", "", "", []see{{"text_contains", "bar.open", "SoundCloud", 0, 30, true, ""}}},
-	})
+	uxplay.Run(t, suite, app, "UX-141", 1,
+		uxplay.Do("click", "bar.stremio", "", ""),
+		uxplay.Do("type", "nav.search", "", "Inception"),
+		uxplay.Do("key", "", "", "enter"),
+		uxplay.Do("click", "search.inception", "", "",
+			uxplay.Sees("visible", "title.searchsoundcloud", "", 0, 30, false, "")),
+		uxplay.Do("click", "title.searchsoundcloud", "", "",
+			uxplay.Sees("text_contains", "bar.open", "SoundCloud", 0, 30, true, "")),
+	)
 }
 
 // UX-144: Show a hidden service again
 func TestUX144(t *testing.T) {
-	run(t, "UX-144", 1, []step{
-		{"click", "bar.stremio", "", "", []see{}},
-		{"click", "nav.settings", "", "", []see{}},
-		{"click", "settings.hidenetflix", "", "", []see{{"absent", "bar.netflix", "", 0, 30, false, ""}}},
-		{"click", "settings.hidenetflix", "", "", []see{{"visible", "bar.netflix", "", 0, 30, true, ""}}},
-	})
+	uxplay.Run(t, suite, app, "UX-144", 1,
+		uxplay.Do("click", "bar.stremio", "", ""),
+		uxplay.Do("click", "nav.settings", "", ""),
+		uxplay.Do("click", "settings.hidenetflix", "", "",
+			uxplay.Sees("absent", "bar.netflix", "", 0, 30, false, "")),
+		uxplay.Do("click", "settings.hidenetflix", "", "",
+			uxplay.Sees("visible", "bar.netflix", "", 0, 30, true, "")),
+	)
 }

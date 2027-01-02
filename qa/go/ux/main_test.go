@@ -1,5 +1,5 @@
-// Package ux holds Stream's user-flow journeys. flows_gen_test.go is generated from flows.json by uxflow; the other files
-// are the same for every flow.
+// Package ux holds Stream's user-flow journeys. flows_gen_test.go is generated from flows.json by uxflow and played
+// by qa/go/internal/uxplay.
 package ux
 
 import (

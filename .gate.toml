@@ -82,5 +82,8 @@ dir = "bench/blind-qa-20270102/uxflow"
 kind = "go"
 toolchain = "go1.27.5"
 extra_reads = ["bench/blind-qa-20270102/input"]
-build = [{ cmd = "go build ./..." }]
+build = [
+  { systems = ["macos"], cmd = "go build -trimpath -buildvcs=false -o \"$GATE_TARGET_DIR/uxflow\" .", outputs = ["uxflow{exe}"] },
+  { systems = ["windows"], cmd = "go build -trimpath -buildvcs=false -o \"%GATE_TARGET_DIR%\\uxflow.exe\" .", outputs = ["uxflow{exe}"] },
+]
 tests = ["go vet ./...", "go test -count=1 ./..."]

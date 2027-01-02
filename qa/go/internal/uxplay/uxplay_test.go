@@ -1,6 +1,6 @@
-package ux
+package uxplay
 
-// Controls of the shared engine (runtime_test.go) on a made-up page. They show that the engine can fail; they say nothing
+// Controls of this engine on a made-up page. They show that the engine can fail; they say nothing
 // about Stream. Each starts nothing and needs no app.
 
 import (
@@ -63,15 +63,13 @@ func (stopper) Fatalf(format string, a ...any) { panic(stopped(fmt.Sprintf(forma
 // play runs one step on a page and returns why it failed, "" for a pass, and what was written down.
 func play(t *testing.T, page *fakePage, setup bool, st step) (failure, written string) {
 	t.Helper()
-	old := targets
-	targets = map[string]target{"button": {css: "button"}, "title": {css: "h1"}, "clock": {css: "time"}, "row": {css: "li", text: "Direct", match: "is", via: "more"}}
+	m := &Map{targets: map[string]target{"button": {css: "button"}, "title": {css: "h1"}, "clock": {css: "time"}, "row": {css: "li", text: "Direct", match: "is", via: "more"}}}
 	name := filepath.Join(t.TempDir(), "observations.jsonl")
 	file, err := os.Create(name)
 	if err != nil {
 		t.Fatal(err)
 	}
 	defer func() {
-		targets = old
 		file.Close()
 		raw, _ := os.ReadFile(name)
 		written = string(raw)
@@ -83,7 +81,7 @@ func play(t *testing.T, page *fakePage, setup bool, st step) (failure, written s
 			failure = string(s)
 		}
 	}()
-	p := &player{t: stopper{}, s: page, id: "UX-000", log: file, kept: map[string]string{"was": "Film"}}
+	p := &player{m: m, t: stopper{}, s: page, id: "UX-000", log: file, kept: map[string]string{"was": "Film"}}
 	p.step(1, setup, st)
 	return "", ""
 }

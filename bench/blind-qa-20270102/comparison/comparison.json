@@ -1,0 +1,1463 @@
+{
+ "schema": "stream-qa-comparison/1",
+ "head": "ff3d0667614ad24a6837225a458269c698859c44",
+ "method": "source reading only; nothing built or run",
+ "counts": {
+  "flow_states": {
+   "unresolved": 17,
+   "executable": 38,
+   "held": 101,
+   "unbound": 5,
+   "pending": 2
+  },
+  "old_behaviours": 61,
+  "old_coverage": {
+   "complete": 5,
+   "partial": 8,
+   "absent": 31,
+   "conflicting": 1,
+   "held": 16
+  },
+  "executable_verdicts": {
+   "can_pass_when_broken": 22,
+   "adequate": 12,
+   "fails_on_correct_app": 4
+  },
+  "held_primary_cause": {
+   "safety rules (silence, no account, no torrent)": 13,
+   "product shape (service page is a separate native view the runner cannot read or press)": 17,
+   "document does not give the label, key or way": 8,
+   "test material or environment not provided": 14,
+   "runner action or observation list": 49
+  }
+ },
+ "old_behaviours": [
+  {
+   "journey": "J-002",
+   "location": "qa/go/desktop/launch_test.go:22",
+   "behaviour": "App launches and draws its page",
+   "coverage": "complete",
+   "new_flows": [
+    "UX-002"
+   ],
+   "note": "Every executable flow also waits for the page.",
+   "id": "OLD-01"
+  },
+  {
+   "journey": "J-002",
+   "location": "qa/go/desktop/launch_test.go:24",
+   "behaviour": "Home shows a Cinemeta shelf with posters",
+   "coverage": "partial",
+   "new_flows": [
+    "UX-002",
+    "UX-043"
+   ],
+   "note": "UX-002 sees only the hero; UX-043 sees posters in Discover, not Home shelves.",
+   "id": "OLD-02"
+  },
+  {
+   "journey": "J-002",
+   "location": "qa/go/desktop/launch_test.go:27",
+   "behaviour": "Home is drawn with poster art, not blank",
+   "coverage": "absent",
+   "new_flows": [],
+   "note": "UX-002 saves a picture about the featured title; nothing fails on blank art.",
+   "id": "OLD-03"
+  },
+  {
+   "journey": "J-003",
+   "location": "qa/go/desktop/shell_test.go:99",
+   "behaviour": "First run links licence, privacy notice and third-party notices",
+   "coverage": "absent",
+   "new_flows": [
+    "UX-001",
+    "UX-158"
+   ],
+   "note": "UX-001 unresolved, UX-158 unbound. The new runtime only presses the button.",
+   "id": "OLD-04"
+  },
+  {
+   "journey": "J-003",
+   "location": "qa/go/desktop/shell_test.go:105",
+   "behaviour": "First run asks nothing to be accepted",
+   "coverage": "absent",
+   "new_flows": [],
+   "note": "",
+   "id": "OLD-05"
+  },
+  {
+   "journey": "J-003",
+   "location": "qa/go/desktop/launch_test.go:105",
+   "behaviour": "No acceptance is recorded",
+   "coverage": "absent",
+   "new_flows": [],
+   "note": "",
+   "id": "OLD-06"
+  },
+  {
+   "journey": "J-003",
+   "location": "qa/go/desktop/launch_test.go:109",
+   "behaviour": "Setup is saved and not shown again on relaunch",
+   "coverage": "absent",
+   "new_flows": [],
+   "note": "enter() silently presses through a repeated first-run screen after restart_app (runtime_test.go:101-132,414).",
+   "id": "OLD-07"
+  },
+  {
+   "journey": "J-003",
+   "location": "qa/go/desktop/launch_test.go:119",
+   "behaviour": "A settings file owned by another app is not rewritten",
+   "coverage": "absent",
+   "new_flows": [],
+   "note": "",
+   "id": "OLD-08"
+  },
+  {
+   "journey": "J-004",
+   "location": "qa/go/desktop/shell_test.go:64",
+   "behaviour": "Netflix, Prime, JioHotstar, Apple TV, YouTube, SoundCloud load from the title bar without a failure notice",
+   "coverage": "partial",
+   "new_flows": [
+    "UX-003",
+    "UX-004",
+    "UX-005",
+    "UX-006",
+    "UX-007",
+    "UX-008"
+   ],
+   "note": "New only checks the tab is selected; loading, failure alert and open-in-browser button are not looked at. UX-009 held.",
+   "id": "OLD-09"
+  },
+  {
+   "journey": "J-004",
+   "location": "qa/go/desktop/shell_test.go:68",
+   "behaviour": "YouTube Music opens from the title bar",
+   "coverage": "absent",
+   "new_flows": [],
+   "note": "No new flow or target for YouTube Music.",
+   "id": "OLD-10"
+  },
+  {
+   "journey": "J-004",
+   "location": "qa/go/desktop/shell_test.go:83",
+   "behaviour": "Google services and SoundCloud share one sign-in profile (Windows)",
+   "coverage": "absent",
+   "new_flows": [],
+   "note": "Folder-name assertion; user effect is one shared sign-in.",
+   "id": "OLD-11"
+  },
+  {
+   "journey": "J-005",
+   "location": "qa/go/desktop/shell_test.go:104",
+   "behaviour": "Repeated switching between services keeps working without a freeze",
+   "coverage": "partial",
+   "new_flows": [
+    "UX-010",
+    "UX-022",
+    "UX-023",
+    "UX-123"
+   ],
+   "note": "UX-010 switches once and does not check loading; the others are held.",
+   "id": "OLD-12"
+  },
+  {
+   "journey": "J-005",
+   "location": "qa/go/desktop/shell_test.go:110",
+   "behaviour": "Mini mode can be turned on over a service page",
+   "coverage": "absent",
+   "new_flows": [
+    "UX-118"
+   ],
+   "note": "UX-118 unresolved.",
+   "id": "OLD-13"
+  },
+  {
+   "journey": "J-008",
+   "location": "qa/go/desktop/shell_test.go:135",
+   "behaviour": "A service turned off in Settings leaves the title bar at once",
+   "coverage": "complete",
+   "new_flows": [
+    "UX-110"
+   ],
+   "note": "",
+   "id": "OLD-14"
+  },
+  {
+   "journey": "J-008",
+   "location": "qa/go/desktop/shell_test.go:138",
+   "behaviour": "Settings confirms the choice was stored",
+   "coverage": "absent",
+   "new_flows": [],
+   "note": "",
+   "id": "OLD-15"
+  },
+  {
+   "journey": "J-008",
+   "location": "qa/go/desktop/shell_test.go:145",
+   "behaviour": "A hidden service stays hidden after restart",
+   "coverage": "absent",
+   "new_flows": [
+    "UX-110"
+   ],
+   "note": "UX-110 never restarts.",
+   "id": "OLD-16"
+  },
+  {
+   "journey": "J-008",
+   "location": "qa/go/desktop/shell_test.go:155",
+   "behaviour": "A hidden service can be shown again",
+   "coverage": "complete",
+   "new_flows": [
+    "UX-144"
+   ],
+   "note": "",
+   "id": "OLD-17"
+  },
+  {
+   "journey": "J-008",
+   "location": "qa/go/desktop/shell_test.go:134",
+   "behaviour": "Log-only navigation switch starts off and resets on restart",
+   "coverage": "absent",
+   "new_flows": [],
+   "note": "Also 152-154.",
+   "id": "OLD-18"
+  },
+  {
+   "journey": "J-008",
+   "location": "qa/go/desktop/shell_test.go:143",
+   "behaviour": "Settings and legal receipt stored under the app's former name are kept",
+   "coverage": "absent",
+   "new_flows": [],
+   "note": "",
+   "id": "OLD-19"
+  },
+  {
+   "journey": "J-008",
+   "location": "qa/go/desktop/shell_test.go:157",
+   "behaviour": "Legal, About and Updates settings sections are visible",
+   "coverage": "partial",
+   "new_flows": [
+    "UX-105"
+   ],
+   "note": "Only the Updates controls are seen.",
+   "id": "OLD-20"
+  },
+  {
+   "journey": "J-008",
+   "location": "qa/go/desktop/shell_test.go:163",
+   "behaviour": "Check now gets an answer",
+   "coverage": "absent",
+   "new_flows": [
+    "UX-105",
+    "UX-106"
+   ],
+   "note": "UX-105 sees the button; UX-106 unresolved.",
+   "id": "OLD-21"
+  },
+  {
+   "journey": "J-011",
+   "location": "qa/go/desktop/shell_test.go:224",
+   "behaviour": "The mini button makes the window small over a service page",
+   "coverage": "conflicting",
+   "new_flows": [
+    "UX-114",
+    "UX-115",
+    "UX-116",
+    "UX-118"
+   ],
+   "note": "Held flows enter mini size by resizing; the product has a button. No document says how it is entered (UX-118 unresolved), so neither side is supported.",
+   "id": "OLD-22"
+  },
+  {
+   "journey": "J-011",
+   "location": "qa/go/desktop/shell_test.go:217",
+   "behaviour": "A remembered mini size outside the limits is held to them",
+   "coverage": "absent",
+   "new_flows": [],
+   "note": "",
+   "id": "OLD-23"
+  },
+  {
+   "journey": "J-011",
+   "location": "qa/go/desktop/shell_test.go:228",
+   "behaviour": "The mini button reports that mini mode is on",
+   "coverage": "absent",
+   "new_flows": [],
+   "note": "",
+   "id": "OLD-24"
+  },
+  {
+   "journey": "J-011",
+   "location": "qa/go/desktop/shell_test.go:232",
+   "behaviour": "Mini mode has no title bar, service buttons or settings button",
+   "coverage": "held",
+   "new_flows": [
+    "UX-114"
+   ],
+   "note": "OD-01 supports it.",
+   "id": "OLD-25"
+  },
+  {
+   "journey": "J-011",
+   "location": "qa/go/desktop/shell_test.go:239",
+   "behaviour": "Restart brings the normal window back",
+   "coverage": "held",
+   "new_flows": [
+    "UX-117"
+   ],
+   "note": "UX-117 is weaker: it also accepts mini with the last video.",
+   "id": "OLD-26"
+  },
+  {
+   "journey": "J-007",
+   "location": "qa/go/desktop/stremio_test.go:81",
+   "behaviour": "A stream add-on installs by address and is listed",
+   "coverage": "complete",
+   "new_flows": [
+    "UX-066"
+   ],
+   "note": "",
+   "id": "OLD-27"
+  },
+  {
+   "journey": "J-007",
+   "location": "qa/go/desktop/stremio_test.go:148",
+   "behaviour": "A source plays and its clock advances",
+   "coverage": "held",
+   "new_flows": [
+    "UX-072",
+    "UX-073"
+   ],
+   "note": "UX-072 unbound, UX-073 held.",
+   "id": "OLD-28"
+  },
+  {
+   "journey": "J-007",
+   "location": "qa/go/desktop/stremio_test.go:175",
+   "behaviour": "The film plays inside Stream, not in a separate window",
+   "coverage": "held",
+   "new_flows": [
+    "UX-072",
+    "UX-073"
+   ],
+   "note": "The separate-window notice itself is not checked.",
+   "id": "OLD-29"
+  },
+  {
+   "journey": "J-007",
+   "location": "qa/go/desktop/stremio_test.go:176",
+   "behaviour": "Forward 30 seconds button seeks",
+   "coverage": "held",
+   "new_flows": [
+    "UX-080",
+    "UX-082"
+   ],
+   "note": "Held flows use keys and the seek bar, not this button.",
+   "id": "OLD-30"
+  },
+  {
+   "journey": "J-007",
+   "location": "qa/go/desktop/stremio_test.go:181",
+   "behaviour": "Pause and resume with the player button",
+   "coverage": "held",
+   "new_flows": [
+    "UX-077",
+    "UX-078",
+    "UX-079"
+   ],
+   "note": "Keys and picture click, not the button.",
+   "id": "OLD-31"
+  },
+  {
+   "journey": "J-007",
+   "location": "qa/go/desktop/stremio_test.go:185",
+   "behaviour": "The subtitles button opens its panel",
+   "coverage": "held",
+   "new_flows": [
+    "UX-088"
+   ],
+   "note": "",
+   "id": "OLD-32"
+  },
+  {
+   "journey": "J-007",
+   "location": "qa/go/desktop/stremio_test.go:236",
+   "behaviour": "Mini player from the player: small window, no title bar, small restore button, full size again",
+   "coverage": "held",
+   "new_flows": [
+    "UX-114",
+    "UX-115"
+   ],
+   "note": "",
+   "id": "OLD-33"
+  },
+  {
+   "journey": "J-007",
+   "location": "qa/go/desktop/stremio_test.go:227",
+   "behaviour": "Mini player remembers corner and size and applies limits",
+   "coverage": "absent",
+   "new_flows": [],
+   "note": "",
+   "id": "OLD-34"
+  },
+  {
+   "journey": "J-007",
+   "location": "qa/go/desktop/stremio_test.go:192",
+   "behaviour": "A torrent asks for consent before it connects",
+   "coverage": "complete",
+   "new_flows": [
+    "UX-102"
+   ],
+   "note": "UX-102 also checks the player did not open.",
+   "id": "OLD-35"
+  },
+  {
+   "journey": "J-007",
+   "location": "qa/go/desktop/stremio_test.go:194",
+   "behaviour": "Allow and play: the torrent plays and resumes where the direct stream was",
+   "coverage": "held",
+   "new_flows": [
+    "UX-103",
+    "UX-099"
+   ],
+   "note": "Torrent forbidden for new flows.",
+   "id": "OLD-36"
+  },
+  {
+   "journey": "J-007",
+   "location": "qa/go/desktop/stremio_test.go:197",
+   "behaviour": "The player says the stream is peer-to-peer",
+   "coverage": "absent",
+   "new_flows": [],
+   "note": "",
+   "id": "OLD-37"
+  },
+  {
+   "journey": "J-007",
+   "location": "qa/go/desktop/stremio_test.go:202",
+   "behaviour": "The torrent's cache is deleted when playback stops",
+   "coverage": "absent",
+   "new_flows": [],
+   "note": "",
+   "id": "OLD-38"
+  },
+  {
+   "journey": "J-007",
+   "location": "qa/go/desktop/stremio_test.go:206",
+   "behaviour": "Home offers to resume after watching",
+   "coverage": "held",
+   "new_flows": [
+    "UX-040",
+    "UX-101",
+    "UX-129"
+   ],
+   "note": "",
+   "id": "OLD-39"
+  },
+  {
+   "journey": "J-007",
+   "location": "qa/go/desktop/stremio_test.go:213",
+   "behaviour": "After a service was open, a film still plays inside Stream",
+   "coverage": "absent",
+   "new_flows": [],
+   "note": "",
+   "id": "OLD-40"
+  },
+  {
+   "journey": "J-009",
+   "location": "qa/go/desktop/stremio_test.go:281",
+   "behaviour": "Add-on Configure refuses http and name-in-address with a message",
+   "coverage": "partial",
+   "new_flows": [
+    "UX-069"
+   ],
+   "note": "UX-069 covers Install over http only: no Configure, no userinfo, no message.",
+   "id": "OLD-41"
+  },
+  {
+   "journey": "J-009",
+   "location": "qa/go/desktop/stremio_test.go:289",
+   "behaviour": "Torrentio options are chosen and saved",
+   "coverage": "absent",
+   "new_flows": [],
+   "note": "",
+   "id": "OLD-42"
+  },
+  {
+   "journey": "J-009",
+   "location": "qa/go/desktop/stremio_test.go:302",
+   "behaviour": "Exactly one Torrentio is listed after saving",
+   "coverage": "absent",
+   "new_flows": [],
+   "note": "",
+   "id": "OLD-43"
+  },
+  {
+   "journey": "J-009",
+   "location": "qa/go/desktop/stremio_test.go:305",
+   "behaviour": "Reopened Torrentio options show what was saved",
+   "coverage": "absent",
+   "new_flows": [],
+   "note": "",
+   "id": "OLD-44"
+  },
+  {
+   "journey": "J-010",
+   "location": "qa/go/desktop/stremio_test.go:332",
+   "behaviour": "Discover filters by genre",
+   "coverage": "held",
+   "new_flows": [
+    "UX-044"
+   ],
+   "note": "",
+   "id": "OLD-45"
+  },
+  {
+   "journey": "J-010",
+   "location": "qa/go/desktop/stremio_test.go:334",
+   "behaviour": "Back from a title keeps Discover's filter",
+   "coverage": "held",
+   "new_flows": [
+    "UX-046"
+   ],
+   "note": "UX-046 unbound; it checks scroll place.",
+   "id": "OLD-46"
+  },
+  {
+   "journey": "J-010",
+   "location": "qa/go/desktop/stremio_test.go:344",
+   "behaviour": "Discover switches to series",
+   "coverage": "held",
+   "new_flows": [
+    "UX-134"
+   ],
+   "note": "",
+   "id": "OLD-47"
+  },
+  {
+   "journey": "J-010",
+   "location": "qa/go/desktop/stremio_test.go:346",
+   "behaviour": "An episode marked watched stays marked when reopened",
+   "coverage": "absent",
+   "new_flows": [
+    "UX-064"
+   ],
+   "note": "UX-064 unresolved.",
+   "id": "OLD-48"
+  },
+  {
+   "journey": "J-010",
+   "location": "qa/go/desktop/stremio_test.go:375",
+   "behaviour": "A dead source is replaced automatically",
+   "coverage": "held",
+   "new_flows": [
+    "UX-090"
+   ],
+   "note": "",
+   "id": "OLD-49"
+  },
+  {
+   "journey": "J-010",
+   "location": "qa/go/desktop/stremio_test.go:378",
+   "behaviour": "Back from the player removes the player",
+   "coverage": "held",
+   "new_flows": [
+    "UX-100"
+   ],
+   "note": "UX-100 leaves through the title bar instead of Back.",
+   "id": "OLD-50"
+  },
+  {
+   "journey": "J-001",
+   "location": "qa/go/engine/library_test.go:64",
+   "behaviour": "Resume is offered only for unfinished titles",
+   "coverage": "held",
+   "new_flows": [
+    "UX-101",
+    "UX-059"
+   ],
+   "note": "The \"near the end is not offered\" rule is absent.",
+   "id": "OLD-51"
+  },
+  {
+   "journey": "J-001",
+   "location": "qa/go/engine/library_test.go:81",
+   "behaviour": "A finished latest episode stays off Continue watching",
+   "coverage": "absent",
+   "new_flows": [],
+   "note": "",
+   "id": "OLD-52"
+  },
+  {
+   "journey": "J-001",
+   "location": "qa/go/engine/library_test.go:99",
+   "behaviour": "Watched marks count once per viewing and can be set and cleared",
+   "coverage": "absent",
+   "new_flows": [
+    "UX-064"
+   ],
+   "note": "UX-064 unresolved.",
+   "id": "OLD-53"
+  },
+  {
+   "journey": "J-001",
+   "location": "qa/go/engine/library_test.go:30",
+   "behaviour": "Watchlist add and remove are stored",
+   "coverage": "partial",
+   "new_flows": [
+    "UX-063",
+    "UX-132"
+   ],
+   "note": "Add is covered across restart; the removal check after restart is hollow (UX-132).",
+   "id": "OLD-54"
+  },
+  {
+   "journey": "J-001",
+   "location": "qa/go/engine/library_test.go:15",
+   "behaviour": "Opened pages are kept https-only, deduplicated, newest first",
+   "coverage": "absent",
+   "new_flows": [
+    "UX-042"
+   ],
+   "note": "Seen on Home as \"Opened in your services\"; UX-042 unresolved.",
+   "id": "OLD-55"
+  },
+  {
+   "journey": "J-001",
+   "location": "qa/go/engine/addons_test.go:38",
+   "behaviour": "Add-on names and descriptions are cleaned and bounded",
+   "coverage": "absent",
+   "new_flows": [],
+   "note": "",
+   "id": "OLD-56"
+  },
+  {
+   "journey": "J-001",
+   "location": "qa/go/engine/addons_test.go:57",
+   "behaviour": "Unsafe add-on addresses are refused; stremio:// means https",
+   "coverage": "partial",
+   "new_flows": [
+    "UX-069"
+   ],
+   "note": "Only plain http at install. Held UX-070/152/153 add loopback and private addresses.",
+   "id": "OLD-57"
+  },
+  {
+   "journey": "J-001",
+   "location": "qa/go/engine/addons_test.go:78",
+   "behaviour": "A refusal does not repeat the secret part of an add-on address",
+   "coverage": "absent",
+   "new_flows": [],
+   "note": "",
+   "id": "OLD-58"
+  },
+  {
+   "journey": "J-001",
+   "location": "qa/go/engine/addons_test.go:94",
+   "behaviour": "With no key store a stored Stremio sign-in lasts one run",
+   "coverage": "absent",
+   "new_flows": [],
+   "note": "",
+   "id": "OLD-59"
+  },
+  {
+   "journey": "J-001",
+   "location": "qa/go/engine/migration_test.go:50",
+   "behaviour": "The old app's data, sign-ins and sign-outs migrate once and are not undone",
+   "coverage": "absent",
+   "new_flows": [],
+   "note": "Lines 50-249.",
+   "id": "OLD-60"
+  },
+  {
+   "journey": "J-001",
+   "location": "qa/go/engine/addons_test.go:169",
+   "behaviour": "Titles, episodes, trailer and search results arrive from Cinemeta without duplicates",
+   "coverage": "partial",
+   "new_flows": [
+    "UX-050",
+    "UX-061",
+    "UX-107"
+   ],
+   "note": "",
+   "id": "OLD-61"
+  }
+ ],
+ "old_not_user_facing": [
+  "J-001 command line and sidecar: doctor, echo, contract, exit codes, malformed input (engine_test.go:74-157) - not user-facing (held UX-155/156 touch the CLI).",
+  "J-001 opaque one-time stream ids, no addresses in the list, resolve by kind (addons_test.go:116) - not user-facing.",
+  "J-001 watchlist keeps only https posters; invalid video ids and over-large calls change nothing (library_test.go:30,148,137) - not user-facing.",
+  "J-012 stream server version, arguments, stale cache removal, shutdown, control-line refusals, loopback HTTP guard (streamserver_test.go:45-50) - not user-facing."
+ ],
+ "new_only_executable": [
+  {
+   "behaviour": "Home with no history features a popular title",
+   "flows": [
+    "UX-002"
+   ]
+  },
+  {
+   "behaviour": "Title bar look and theme (mostly an unanswered picture)",
+   "flows": [
+    "UX-016"
+   ]
+  },
+  {
+   "behaviour": "Return to Home from a service; go to a source by Ctrl+number; drag to reorder",
+   "flows": [
+    "UX-010",
+    "UX-011",
+    "UX-013"
+   ]
+  },
+  {
+   "behaviour": "No \"Not in English\" mood",
+   "flows": [
+    "UX-039"
+   ]
+  },
+  {
+   "behaviour": "Calendar opens",
+   "flows": [
+    "UX-048"
+   ]
+  },
+  {
+   "behaviour": "Search for a film and open its page",
+   "flows": [
+    "UX-050"
+   ]
+  },
+  {
+   "behaviour": "Title page: \"Search <service>\" opens that service",
+   "flows": [
+    "UX-052",
+    "UX-137",
+    "UX-138",
+    "UX-139",
+    "UX-140",
+    "UX-141"
+   ]
+  },
+  {
+   "behaviour": "Title page: one play button, only real qualities, score and reviews button",
+   "flows": [
+    "UX-055",
+    "UX-061"
+   ]
+  },
+  {
+   "behaviour": "\"How was this picked\" explains the choice and lists every source",
+   "flows": [
+    "UX-056"
+   ]
+  },
+  {
+   "behaviour": "Watchlist through the interface, kept after restart",
+   "flows": [
+    "UX-063",
+    "UX-132"
+   ]
+  },
+  {
+   "behaviour": "Cinemeta is the only add-on at first; installed add-on survives restart; add-on removal",
+   "flows": [
+    "UX-065",
+    "UX-067",
+    "UX-068"
+   ]
+  },
+  {
+   "behaviour": "Peer-to-peer setting toggles",
+   "flows": [
+    "UX-104"
+   ]
+  },
+  {
+   "behaviour": "Automatic update checks can be turned off and stay off",
+   "flows": [
+    "UX-105"
+   ]
+  },
+  {
+   "behaviour": "Trailer on a title page by default; off when turned off",
+   "flows": [
+    "UX-107",
+    "UX-108"
+   ]
+  }
+ ],
+ "new_only_held": [
+  {
+   "behaviour": "Service pages: own website, sign-in kept, stop on leave, last three kept, links/downloads refused, full screen, seek per service, reset",
+   "flows": [
+    "UX-009",
+    "UX-020",
+    "UX-021",
+    "UX-022",
+    "UX-023",
+    "UX-024",
+    "UX-027",
+    "UX-028",
+    "UX-029",
+    "UX-030",
+    "UX-031",
+    "UX-032",
+    "UX-053",
+    "UX-123",
+    "UX-124",
+    "UX-127",
+    "UX-128",
+    "UX-154",
+    "UX-159",
+    "UX-160",
+    "UX-161",
+    "UX-162",
+    "UX-163"
+   ]
+  },
+  {
+   "behaviour": "Title bar interaction and look: hover, focus, Alt+arrow order, light mode, letters, reduced motion, fonts, dark tab",
+   "flows": [
+    "UX-012",
+    "UX-014",
+    "UX-015",
+    "UX-017",
+    "UX-018",
+    "UX-019",
+    "UX-146",
+    "UX-147",
+    "UX-148",
+    "UX-149"
+   ]
+  },
+  {
+   "behaviour": "Playback controls: pause, skip, seek bar, volume, mute, full screen, panels, auto-hide, intro, next, tracks",
+   "flows": [
+    "UX-073",
+    "UX-074",
+    "UX-075",
+    "UX-076",
+    "UX-077",
+    "UX-078",
+    "UX-079",
+    "UX-080",
+    "UX-081",
+    "UX-082",
+    "UX-083",
+    "UX-084",
+    "UX-085",
+    "UX-086",
+    "UX-087",
+    "UX-088",
+    "UX-136",
+    "UX-145",
+    "UX-150"
+   ]
+  },
+  {
+   "behaviour": "Handover between sources, errors, player process death, sleep",
+   "flows": [
+    "UX-090",
+    "UX-091",
+    "UX-092",
+    "UX-093",
+    "UX-095",
+    "UX-096",
+    "UX-097",
+    "UX-131"
+   ]
+  },
+  {
+   "behaviour": "Saved place: Home order, resume, quit while playing",
+   "flows": [
+    "UX-040",
+    "UX-041",
+    "UX-099",
+    "UX-100",
+    "UX-101",
+    "UX-129"
+   ]
+  },
+  {
+   "behaviour": "Window, system and background: minimise, media keys, tray, second launch, size kept, stay awake, crash report, CLI, devtools",
+   "flows": [
+    "UX-025",
+    "UX-026",
+    "UX-119",
+    "UX-120",
+    "UX-121",
+    "UX-122",
+    "UX-142",
+    "UX-155",
+    "UX-157"
+   ]
+  },
+  {
+   "behaviour": "Mini size by resizing",
+   "flows": [
+    "UX-114",
+    "UX-115",
+    "UX-116",
+    "UX-117"
+   ]
+  },
+  {
+   "behaviour": "Discover choices, calendar contents, palette, shortcut help, mood filtering, reviews link, TMDB services",
+   "flows": [
+    "UX-035",
+    "UX-036",
+    "UX-038",
+    "UX-044",
+    "UX-045",
+    "UX-047",
+    "UX-054",
+    "UX-062",
+    "UX-133",
+    "UX-134",
+    "UX-135",
+    "UX-143",
+    "UX-151"
+   ]
+  },
+  {
+   "behaviour": "Torrent and account paths, source ordering rules, private add-on addresses",
+   "flows": [
+    "UX-057",
+    "UX-058",
+    "UX-070",
+    "UX-103",
+    "UX-112",
+    "UX-125",
+    "UX-126",
+    "UX-152",
+    "UX-153"
+   ]
+  }
+ ],
+ "executable_judgement": [
+  {
+   "id": "UX-002",
+   "title": "Home with no history opens on a popular title",
+   "verdict": "can_pass_when_broken",
+   "weak_step": "visible home.hero",
+   "why": "Blank or wrong hero passes; \"popular\" is only a picture. Precheck disabled."
+  },
+  {
+   "id": "UX-003",
+   "title": "Open Netflix from the title bar",
+   "verdict": "can_pass_when_broken",
+   "weak_step": "text_contains bar.open <name>",
+   "why": "The tab is marked current on the click, before the page loads, and stays current when opening fails (App.tsx:174-194). A blank or error page passes; no network needed."
+  },
+  {
+   "id": "UX-004",
+   "title": "Open Prime Video from the title bar",
+   "verdict": "can_pass_when_broken",
+   "weak_step": "text_contains bar.open <name>",
+   "why": "The tab is marked current on the click, before the page loads, and stays current when opening fails (App.tsx:174-194). A blank or error page passes; no network needed."
+  },
+  {
+   "id": "UX-005",
+   "title": "Open JioHotstar from the title bar",
+   "verdict": "can_pass_when_broken",
+   "weak_step": "text_contains bar.open <name>",
+   "why": "The tab is marked current on the click, before the page loads, and stays current when opening fails (App.tsx:174-194). A blank or error page passes; no network needed."
+  },
+  {
+   "id": "UX-006",
+   "title": "Open Apple TV from the title bar",
+   "verdict": "can_pass_when_broken",
+   "weak_step": "text_contains bar.open <name>",
+   "why": "The tab is marked current on the click, before the page loads, and stays current when opening fails (App.tsx:174-194). A blank or error page passes; no network needed."
+  },
+  {
+   "id": "UX-007",
+   "title": "Open YouTube from the title bar",
+   "verdict": "can_pass_when_broken",
+   "weak_step": "text_contains bar.open <name>",
+   "why": "The tab is marked current on the click, before the page loads, and stays current when opening fails (App.tsx:174-194). A blank or error page passes; no network needed."
+  },
+  {
+   "id": "UX-008",
+   "title": "Open SoundCloud from the title bar",
+   "verdict": "can_pass_when_broken",
+   "weak_step": "text_contains bar.open <name>",
+   "why": "The tab is marked current on the click, before the page loads, and stays current when opening fails (App.tsx:174-194). A blank or error page passes; no network needed."
+  },
+  {
+   "id": "UX-010",
+   "title": "Come back to Home from a service",
+   "verdict": "can_pass_when_broken",
+   "weak_step": "state bar.stremio selected",
+   "why": "A native service view left covering Home is invisible to the runner; a failed hub.home() is swallowed (App.tsx:155)."
+  },
+  {
+   "id": "UX-011",
+   "title": "Go to a source by number",
+   "verdict": "adequate",
+   "weak_step": "",
+   "why": "Selection moves between two sources; precheck works."
+  },
+  {
+   "id": "UX-013",
+   "title": "Reorder sources by dragging",
+   "verdict": "fails_on_correct_app",
+   "weak_step": "drag bar.first -> bar.third",
+   "why": "bar.first is Stremio, which the product pins first (ProviderBar.tsx:84-101). Nothing moves. DESIGN.md:14 does not say Stremio is pinned."
+  },
+  {
+   "id": "UX-016",
+   "title": "Title bar and theme look",
+   "verdict": "can_pass_when_broken",
+   "weak_step": "text_contains bar.open Stremio",
+   "why": "True at launch and precheck disabled. The real claim is a picture nobody answers automatically."
+  },
+  {
+   "id": "UX-039",
+   "title": "There is no \"Not in English\" mood",
+   "verdict": "adequate",
+   "weak_step": "",
+   "why": "Moods are seen first, then absence. A renamed equivalent would pass."
+  },
+  {
+   "id": "UX-043",
+   "title": "Open Discover",
+   "verdict": "adequate",
+   "weak_step": "",
+   "why": "Needs Cinemeta."
+  },
+  {
+   "id": "UX-048",
+   "title": "Open Calendar",
+   "verdict": "can_pass_when_broken",
+   "weak_step": "visible calendar.screen",
+   "why": "An empty or failed Calendar passes."
+  },
+  {
+   "id": "UX-050",
+   "title": "Search for a film",
+   "verdict": "adequate",
+   "weak_step": "enter",
+   "why": "Results appear while typing, so Enter itself is not proven; title page check is strong. Live Cinemeta."
+  },
+  {
+   "id": "UX-052",
+   "title": "Search a service from the title page",
+   "verdict": "can_pass_when_broken",
+   "weak_step": "text_contains bar.open <name>",
+   "why": "Same early selection (App.tsx:174-182); a search that is never sent, fails or carries the wrong title passes."
+  },
+  {
+   "id": "UX-055",
+   "title": "Title page has a play button and only real qualities",
+   "verdict": "can_pass_when_broken",
+   "weak_step": "visible title.play",
+   "why": "The button is also there when disabled, and \"exactly one\" is only a picture; the tile checks that follow are real."
+  },
+  {
+   "id": "UX-056",
+   "title": "How was this picked lists every source",
+   "verdict": "fails_on_correct_app",
+   "weak_step": "first outcome: visible title.sources",
+   "why": "The source list needs \"Show all N sources\"; the runtime presses that \"via\" only for non-outcome checks (runtime_test.go:172)."
+  },
+  {
+   "id": "UX-061",
+   "title": "Score and reviews button on the title page",
+   "verdict": "can_pass_when_broken",
+   "weak_step": "visible title.score",
+   "why": "Presence only: wrong score or dead button passes."
+  },
+  {
+   "id": "UX-063",
+   "title": "Add a title to the watchlist and keep it",
+   "verdict": "adequate",
+   "weak_step": "",
+   "why": "Waits for \"In watchlist\" after restart."
+  },
+  {
+   "id": "UX-065",
+   "title": "Cinemeta is the only add-on at first",
+   "verdict": "adequate",
+   "weak_step": "",
+   "why": "Direct state change with a working precheck."
+  },
+  {
+   "id": "UX-066",
+   "title": "Install an add-on by its address",
+   "verdict": "adequate",
+   "weak_step": "",
+   "why": "Direct state change with a working precheck."
+  },
+  {
+   "id": "UX-067",
+   "title": "An installed add-on is still there after reopening",
+   "verdict": "adequate",
+   "weak_step": "",
+   "why": "Direct state change with a working precheck."
+  },
+  {
+   "id": "UX-068",
+   "title": "Remove an add-on",
+   "verdict": "can_pass_when_broken",
+   "weak_step": "after restart: stays_absent addons.qa",
+   "why": "No positive control: a list that never loads passes. The first removal check is sound."
+  },
+  {
+   "id": "UX-069",
+   "title": "A plain http add-on address is refused",
+   "verdict": "fails_on_correct_app",
+   "weak_step": "second type into addons.address",
+   "why": "A refused install leaves the http address in the field (Addons.tsx:29-37) and \"type\" does not clear it (runtime_test.go:388-393). Assumes Write types at the caret."
+  },
+  {
+   "id": "UX-102",
+   "title": "A torrent asks before it connects",
+   "verdict": "adequate",
+   "weak_step": "",
+   "why": "Warning wording is only a picture. Safety: if the consent gate broke, this click would start a real torrent."
+  },
+  {
+   "id": "UX-104",
+   "title": "Peer-to-peer is off until allowed, and can be turned off",
+   "verdict": "can_pass_when_broken",
+   "weak_step": "state settings.p2p checked/not_checked",
+   "why": "Only the checkbox is read: not saved across restart, not tied to the consent prompt. Target is \"5th section\" by position."
+  },
+  {
+   "id": "UX-105",
+   "title": "Turn off automatic update checks",
+   "verdict": "adequate",
+   "weak_step": "",
+   "why": "Proves the switch persists, not that checks stop."
+  },
+  {
+   "id": "UX-107",
+   "title": "A title has a trailer by default",
+   "verdict": "adequate",
+   "weak_step": "visible title.trailer",
+   "why": "False fail if YouTube is slow/blocked or the machine has reduced motion on."
+  },
+  {
+   "id": "UX-108",
+   "title": "Turn trailers off",
+   "verdict": "can_pass_when_broken",
+   "weak_step": "stays_absent title.trailer 5 s",
+   "why": "Trailer appears only after 2 s and once YouTube plays (Detail.tsx:76, Trailer.tsx:61-62). On a slow or blocked YouTube it passes with the setting ignored. No positive control."
+  },
+  {
+   "id": "UX-110",
+   "title": "Hide a service from the title bar",
+   "verdict": "can_pass_when_broken",
+   "weak_step": "absent bar.netflix",
+   "why": "No restart; also passes if every service button vanished."
+  },
+  {
+   "id": "UX-132",
+   "title": "Remove a title from the watchlist",
+   "verdict": "can_pass_when_broken",
+   "weak_step": "after restart: same_as title.watchlist off",
+   "why": "The button reads \"+ Watchlist\" until the stored list arrives (Detail.tsx:44,75), so a removal that was not saved passes. The in-session remove is real."
+  },
+  {
+   "id": "UX-137",
+   "title": "Search Prime Video from the title page",
+   "verdict": "can_pass_when_broken",
+   "weak_step": "text_contains bar.open <name>",
+   "why": "Same early selection (App.tsx:174-182); a search that is never sent, fails or carries the wrong title passes."
+  },
+  {
+   "id": "UX-138",
+   "title": "Search JioHotstar from the title page",
+   "verdict": "can_pass_when_broken",
+   "weak_step": "text_contains bar.open <name>",
+   "why": "Same early selection (App.tsx:174-182); a search that is never sent, fails or carries the wrong title passes."
+  },
+  {
+   "id": "UX-139",
+   "title": "Search Apple TV from the title page",
+   "verdict": "can_pass_when_broken",
+   "weak_step": "text_contains bar.open <name>",
+   "why": "Same early selection (App.tsx:174-182); a search that is never sent, fails or carries the wrong title passes."
+  },
+  {
+   "id": "UX-140",
+   "title": "Search YouTube from the title page",
+   "verdict": "can_pass_when_broken",
+   "weak_step": "text_contains bar.open <name>",
+   "why": "Same early selection (App.tsx:174-182); a search that is never sent, fails or carries the wrong title passes."
+  },
+  {
+   "id": "UX-141",
+   "title": "Search SoundCloud from the title page",
+   "verdict": "fails_on_correct_app",
+   "weak_step": "visible title.searchsoundcloud",
+   "why": "SoundCloud is kind \"audio\" (services.json); the title page lists only \"video\" services (Detail.tsx:214). DESIGN.md:46 says \"each service\": document and product disagree."
+  },
+  {
+   "id": "UX-144",
+   "title": "Show a hidden service again",
+   "verdict": "adequate",
+   "weak_step": "",
+   "why": "Direct state change with a working precheck."
+  }
+ ],
+ "held_primary_cause": {
+  "UX-021": "safety rules (silence, no account, no torrent)",
+  "UX-025": "safety rules (silence, no account, no torrent)",
+  "UX-027": "safety rules (silence, no account, no torrent)",
+  "UX-028": "safety rules (silence, no account, no torrent)",
+  "UX-090": "safety rules (silence, no account, no torrent)",
+  "UX-092": "safety rules (silence, no account, no torrent)",
+  "UX-103": "safety rules (silence, no account, no torrent)",
+  "UX-112": "safety rules (silence, no account, no torrent)",
+  "UX-124": "safety rules (silence, no account, no torrent)",
+  "UX-125": "safety rules (silence, no account, no torrent)",
+  "UX-126": "safety rules (silence, no account, no torrent)",
+  "UX-127": "safety rules (silence, no account, no torrent)",
+  "UX-128": "safety rules (silence, no account, no torrent)",
+  "UX-009": "product shape (service page is a separate native view the runner cannot read or press)",
+  "UX-020": "product shape (service page is a separate native view the runner cannot read or press)",
+  "UX-022": "product shape (service page is a separate native view the runner cannot read or press)",
+  "UX-023": "product shape (service page is a separate native view the runner cannot read or press)",
+  "UX-024": "product shape (service page is a separate native view the runner cannot read or press)",
+  "UX-029": "product shape (service page is a separate native view the runner cannot read or press)",
+  "UX-030": "product shape (service page is a separate native view the runner cannot read or press)",
+  "UX-031": "product shape (service page is a separate native view the runner cannot read or press)",
+  "UX-032": "product shape (service page is a separate native view the runner cannot read or press)",
+  "UX-053": "product shape (service page is a separate native view the runner cannot read or press)",
+  "UX-123": "product shape (service page is a separate native view the runner cannot read or press)",
+  "UX-154": "product shape (service page is a separate native view the runner cannot read or press)",
+  "UX-159": "product shape (service page is a separate native view the runner cannot read or press)",
+  "UX-160": "product shape (service page is a separate native view the runner cannot read or press)",
+  "UX-161": "product shape (service page is a separate native view the runner cannot read or press)",
+  "UX-162": "product shape (service page is a separate native view the runner cannot read or press)",
+  "UX-163": "product shape (service page is a separate native view the runner cannot read or press)",
+  "UX-035": "document does not give the label, key or way",
+  "UX-044": "document does not give the label, key or way",
+  "UX-045": "document does not give the label, key or way",
+  "UX-047": "document does not give the label, key or way",
+  "UX-133": "document does not give the label, key or way",
+  "UX-134": "document does not give the label, key or way",
+  "UX-135": "document does not give the label, key or way",
+  "UX-143": "document does not give the label, key or way",
+  "UX-041": "test material or environment not provided",
+  "UX-054": "test material or environment not provided",
+  "UX-057": "test material or environment not provided",
+  "UX-058": "test material or environment not provided",
+  "UX-070": "test material or environment not provided",
+  "UX-087": "test material or environment not provided",
+  "UX-091": "test material or environment not provided",
+  "UX-093": "test material or environment not provided",
+  "UX-095": "test material or environment not provided",
+  "UX-122": "test material or environment not provided",
+  "UX-131": "test material or environment not provided",
+  "UX-136": "test material or environment not provided",
+  "UX-152": "test material or environment not provided",
+  "UX-153": "test material or environment not provided",
+  "UX-012": "runner action or observation list",
+  "UX-014": "runner action or observation list",
+  "UX-015": "runner action or observation list",
+  "UX-017": "runner action or observation list",
+  "UX-018": "runner action or observation list",
+  "UX-019": "runner action or observation list",
+  "UX-026": "runner action or observation list",
+  "UX-036": "runner action or observation list",
+  "UX-038": "runner action or observation list",
+  "UX-040": "runner action or observation list",
+  "UX-062": "runner action or observation list",
+  "UX-073": "runner action or observation list",
+  "UX-074": "runner action or observation list",
+  "UX-075": "runner action or observation list",
+  "UX-076": "runner action or observation list",
+  "UX-077": "runner action or observation list",
+  "UX-078": "runner action or observation list",
+  "UX-079": "runner action or observation list",
+  "UX-080": "runner action or observation list",
+  "UX-081": "runner action or observation list",
+  "UX-082": "runner action or observation list",
+  "UX-083": "runner action or observation list",
+  "UX-084": "runner action or observation list",
+  "UX-085": "runner action or observation list",
+  "UX-086": "runner action or observation list",
+  "UX-088": "runner action or observation list",
+  "UX-096": "runner action or observation list",
+  "UX-097": "runner action or observation list",
+  "UX-099": "runner action or observation list",
+  "UX-100": "runner action or observation list",
+  "UX-101": "runner action or observation list",
+  "UX-114": "runner action or observation list",
+  "UX-115": "runner action or observation list",
+  "UX-116": "runner action or observation list",
+  "UX-117": "runner action or observation list",
+  "UX-119": "runner action or observation list",
+  "UX-120": "runner action or observation list",
+  "UX-121": "runner action or observation list",
+  "UX-129": "runner action or observation list",
+  "UX-142": "runner action or observation list",
+  "UX-145": "runner action or observation list",
+  "UX-146": "runner action or observation list",
+  "UX-147": "runner action or observation list",
+  "UX-148": "runner action or observation list",
+  "UX-149": "runner action or observation list",
+  "UX-150": "runner action or observation list",
+  "UX-151": "runner action or observation list",
+  "UX-155": "runner action or observation list",
+  "UX-157": "runner action or observation list"
+ },
+ "held_missing": [
+  {
+   "missing": "action other",
+   "held_flows": 37,
+   "flows_it_alone_unblocks": 13,
+   "solo_ids": [
+    "UX-012",
+    "UX-015",
+    "UX-035",
+    "UX-041",
+    "UX-044",
+    "UX-070",
+    "UX-103",
+    "UX-125",
+    "UX-126",
+    "UX-134",
+    "UX-135",
+    "UX-152",
+    "UX-153"
+   ]
+  },
+  {
+   "missing": "action hover",
+   "held_flows": 36,
+   "flows_it_alone_unblocks": 16,
+   "solo_ids": [
+    "UX-040",
+    "UX-073",
+    "UX-074",
+    "UX-075",
+    "UX-077",
+    "UX-078",
+    "UX-079",
+    "UX-080",
+    "UX-081",
+    "UX-082",
+    "UX-084",
+    "UX-088",
+    "UX-099",
+    "UX-101",
+    "UX-129",
+    "UX-149"
+   ]
+  },
+  {
+   "missing": "observation other",
+   "held_flows": 31,
+   "flows_it_alone_unblocks": 5,
+   "solo_ids": [
+    "UX-023",
+    "UX-038",
+    "UX-146",
+    "UX-148",
+    "UX-151"
+   ]
+  },
+  {
+   "missing": "action service_page_action",
+   "held_flows": 16,
+   "flows_it_alone_unblocks": 1,
+   "solo_ids": [
+    "UX-020"
+   ]
+  },
+  {
+   "missing": "observation service_page_shows",
+   "held_flows": 15,
+   "flows_it_alone_unblocks": 2,
+   "solo_ids": [
+    "UX-009",
+    "UX-053"
+   ]
+  },
+  {
+   "missing": "observation system",
+   "held_flows": 9,
+   "flows_it_alone_unblocks": 1,
+   "solo_ids": [
+    "UX-085"
+   ]
+  },
+  {
+   "missing": "action sign_in",
+   "held_flows": 5,
+   "flows_it_alone_unblocks": 0,
+   "solo_ids": []
+  },
+  {
+   "missing": "action resize_window",
+   "held_flows": 5,
+   "flows_it_alone_unblocks": 1,
+   "solo_ids": [
+    "UX-119"
+   ]
+  },
+  {
+   "missing": "needs/other text",
+   "held_flows": 4,
+   "flows_it_alone_unblocks": 0,
+   "solo_ids": []
+  },
+  {
+   "missing": "action system_setting",
+   "held_flows": 3,
+   "flows_it_alone_unblocks": 0,
+   "solo_ids": []
+  },
+  {
+   "missing": "observation sound",
+   "held_flows": 3,
+   "flows_it_alone_unblocks": 0,
+   "solo_ids": []
+  },
+  {
+   "missing": "observation other_window",
+   "held_flows": 3,
+   "flows_it_alone_unblocks": 0,
+   "solo_ids": []
+  },
+  {
+   "missing": "action network_off",
+   "held_flows": 2,
+   "flows_it_alone_unblocks": 1,
+   "solo_ids": [
+    "UX-036"
+   ]
+  },
+  {
+   "missing": "observation external_browser",
+   "held_flows": 2,
+   "flows_it_alone_unblocks": 1,
+   "solo_ids": [
+    "UX-062"
+   ]
+  },
+  {
+   "missing": "action minimize_window",
+   "held_flows": 1,
+   "flows_it_alone_unblocks": 0,
+   "solo_ids": []
+  },
+  {
+   "missing": "action media_key",
+   "held_flows": 1,
+   "flows_it_alone_unblocks": 0,
+   "solo_ids": []
+  },
+  {
+   "missing": "action double_click",
+   "held_flows": 1,
+   "flows_it_alone_unblocks": 0,
+   "solo_ids": []
+  }
+ ]
+}

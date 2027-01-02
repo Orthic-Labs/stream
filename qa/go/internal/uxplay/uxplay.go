@@ -1,7 +1,6 @@
-package ux
-
-// The shared part of a generated user-flow journey: it does what a step says through right-ctl, looks at what the window
+// Package uxplay plays generated user-flow journeys: it does what a step says through right-ctl, looks at what the window
 // shows, writes down every observation, and only then decides. It names no screen or control of the app.
+package uxplay
 
 import (
 	"encoding/json"
@@ -25,6 +24,44 @@ type target struct {
 	via              string
 }
 type entry struct{ when, click string }
+
+// Map is where the flows' targets are in the app, and the screens it puts before its main page. It holds no expectation.
+type Map struct {
+	targets map[string]target
+	entries []entry
+}
+
+// NewMap is an empty Map.
+func NewMap() *Map { return &Map{targets: map[string]target{}} }
+
+// Target adds one target: a selector, an optional text its matches must have, which of them, and a click that reveals it.
+func (m *Map) Target(name, css, text, match string, nth int, via string) *Map {
+	m.targets[name] = target{css, text, match, nth, via}
+	return m
+}
+
+// Entry adds a screen before the main page: click is pressed while when shows.
+func (m *Map) Entry(when, click string) *Map {
+	m.entries = append(m.entries, entry{when, click})
+	return m
+}
+
+// Step is one user action and what is seen after it.
+type Step = step
+
+// See is one observation.
+type See = see
+
+// Do makes a Step.
+func Do(action, target, to, value string, see ...See) Step {
+	return step{action, target, to, value, see}
+}
+
+// Sees makes a See. outcome marks what the flow exists to prove; already says why it may be true before the action.
+func Sees(check, target, value string, forS, withinS int, outcome bool, already string) See {
+	return see{check, target, value, forS, withinS, outcome, already}
+}
+
 type see struct {
 	check, target, value string
 	forS, withinS        int
@@ -69,6 +106,7 @@ type session interface {
 }
 
 type player struct {
+	m    *Map
 	t    interface{ Fatalf(string, ...any) }
 	s    session
 	id   string
@@ -87,8 +125,9 @@ func (p *player) write(r record) {
 	}
 }
 
-// run plays one flow on a new profile. The first setup steps only bring the app to the flow's start.
-func run(t *testing.T, id string, setup int, steps []step) {
+// Run plays one flow on a new profile. The first setup steps only bring the app to the flow's start.
+func Run(t *testing.T, suite *rightctl.Suite, m *Map, id string, setup int, steps ...Step) {
+	t.Helper()
 	journeys.Gate(t, streamapp.Arm, "the private tester was not asked for")
 	s, _ := suite.Session(t, id)
 	s.RequireHealth()
@@ -108,7 +147,7 @@ func run(t *testing.T, id string, setup int, steps []step) {
 		t.Fatalf("EVIDENCE: %v", err)
 	}
 	defer file.Close()
-	p := &player{t: t, s: s, id: id, log: file, kept: map[string]string{}}
+	p := &player{m: m, t: t, s: s, id: id, log: file, kept: map[string]string{}}
 	p.enter()
 	for i, st := range steps {
 		p.step(i+1, i < setup, st)
@@ -117,12 +156,12 @@ func run(t *testing.T, id string, setup int, steps []step) {
 
 // enter passes the screens the app puts before its main page. Each press is written down.
 func (p *player) enter() {
-	if len(entries) == 0 {
+	if len(p.m.entries) == 0 {
 		return
 	}
 	shown := func(css string) bool { _, ok := p.s.Nth(css, 0, rightctl.AnyText); return ok }
 	any := func() bool {
-		for _, e := range entries {
+		for _, e := range p.m.entries {
 			if shown(e.when) {
 				return true
 			}
@@ -133,7 +172,7 @@ func (p *player) enter() {
 	_ = rightctl.Within("a screen before the main page", 3*time.Second, any)
 	for range 10 {
 		pressed := false
-		for _, e := range entries {
+		for _, e := range p.m.entries {
 			if shown(e.when) && shown(e.click) {
 				p.picture(0, 0)
 				p.s.Click(e.click)
@@ -151,7 +190,7 @@ func (p *player) enter() {
 
 // reveal makes the one extra click the real app needs before a target shows.
 func (p *player) reveal(name string) {
-	via := targets[name].via
+	via := p.m.targets[name].via
 	if via == "" || len(p.shown(name, "")) > 0 {
 		return
 	}
@@ -235,7 +274,7 @@ func (g target) fits(text string) bool {
 
 // shown is the visible elements of a target, in page order, from its n-th on. extra narrows the selector.
 func (p *player) shown(name, extra string) (found []rightctl.Match) {
-	g, ok := targets[name]
+	g, ok := p.m.targets[name]
 	if !ok {
 		p.t.Fatalf("BINDING: no target %s", name)
 	}
@@ -399,7 +438,7 @@ func (p *player) ready(n int, setup bool, name string) rightctl.Match {
 func (p *player) act(n int, setup bool, st step) {
 	click := func(name string) {
 		p.ready(n, setup, name)
-		g := targets[name]
+		g := p.m.targets[name]
 		p.s.ClickIn("", g.css, name, g.nth, g.fits)
 	}
 	switch st.action {
@@ -408,6 +447,8 @@ func (p *player) act(n int, setup bool, st step) {
 		click(st.target)
 	case "type":
 		click(st.target)
+		// A user replaces what the field holds.
+		p.s.Key(rightctl.Chord("a"))
 		// A piece at a time: a long burst can outrun a web view.
 		for _, piece := range strings.SplitAfter(st.value, "/") {
 			p.s.Write(piece)
@@ -421,14 +462,14 @@ func (p *player) act(n int, setup bool, st step) {
 	case "choose":
 		// A native list's menu belongs to the system, so it is chosen by keyboard, as a keyboard user does.
 		p.ready(n, setup, st.target)
-		p.s.FocusByTab(targets[st.target].css)
+		p.s.FocusByTab(p.m.targets[st.target].css)
 		p.s.Write(rightctl.OptionKeys(st.value))
 	case "drag":
 		p.s.Drag(p.ready(n, setup, st.target), p.ready(n, setup, st.to))
 	case "scroll":
 		p.ready(n, setup, st.target)
 		dy, _ := strconv.ParseFloat(st.value, 64)
-		p.s.Wheel(targets[st.target].css, dy)
+		p.s.Wheel(p.m.targets[st.target].css, dy)
 	case "restart_app":
 		p.s.Restart()
 		p.s.RequireHealth()
