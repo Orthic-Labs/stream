@@ -74,3 +74,14 @@ tests = []
 [workspace.stream-server]
 b = ["cargo clippy --locked --release -p stream-server --no-deps -- -D warnings"]
 tests = []
+# The generated user-flow journeys of bench/blind-qa-20270102 (uxflow). Building them starts nothing.
+[workspace.qa-ux]
+dir = "qa/go"
+kind = "go"
+toolchain = "go1.27.5"
+extra_reads = ["journeys.toml", "bench/blind-qa-20270102"]
+build = [
+  { systems = ["macos"], cmd = "go test -c -trimpath -buildvcs=false -o \"$GATE_TARGET_DIR/qa-ux\" ./ux", outputs = ["qa-ux{exe}"] },
+  { systems = ["windows"], cmd = "go test -c -trimpath -buildvcs=false -o \"%GATE_TARGET_DIR%\\qa-ux.exe\" ./ux", outputs = ["qa-ux{exe}"] },
+]
+tests = ["go vet ./ux", "go test -count=1 ./ux", "cd ../../bench/blind-qa-20270102/uxflow && go vet . && go test -count=1 ."]

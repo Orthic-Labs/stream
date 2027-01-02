@@ -1,0 +1,694 @@
+{
+ "schema": "uxbind/1",
+ "entry": [
+  {
+   "when": "[data-testid=\"onboarding\"][data-step-id=\"notice\"]",
+   "click": "[data-testid=\"onboarding\"][data-step-id=\"notice\"] footer button.rk-btn--primary",
+   "evidence": "ui/rightkit/onboarding/dist/Onboarding.js:484,494; ui/src/Setup.tsx:21-31"
+  }
+ ],
+ "bindings": [
+  {
+   "target": "bar",
+   "css": "header.rk-top",
+   "text": "",
+   "match": "",
+   "evidence": "ui/rightkit/react-shell/dist/react/layout.js:111; ui/src/styles.css:42-44 (hidden when full or mini)"
+  },
+  {
+   "target": "bar.stremio",
+   "css": "[data-testid=\"providers\"] button[aria-label=\"Stremio\"]",
+   "text": "",
+   "match": "",
+   "evidence": "ui/src/components/ProviderBar.tsx:92-155"
+  },
+  {
+   "target": "bar.netflix",
+   "css": "[data-testid=\"providers\"] button[aria-label=\"Netflix\"]",
+   "text": "",
+   "match": "",
+   "evidence": "ui/src/components/ProviderBar.tsx:92-155"
+  },
+  {
+   "target": "bar.prime",
+   "css": "[data-testid=\"providers\"] button[aria-label=\"Prime Video\"]",
+   "text": "",
+   "match": "",
+   "evidence": "ui/src/components/ProviderBar.tsx:92-155"
+  },
+  {
+   "target": "bar.hotstar",
+   "css": "[data-testid=\"providers\"] button[aria-label=\"JioHotstar\"]",
+   "text": "",
+   "match": "",
+   "evidence": "ui/src/components/ProviderBar.tsx:92-155"
+  },
+  {
+   "target": "bar.appletv",
+   "css": "[data-testid=\"providers\"] button[aria-label=\"Apple TV\"]",
+   "text": "",
+   "match": "",
+   "evidence": "ui/src/components/ProviderBar.tsx:92-155"
+  },
+  {
+   "target": "bar.youtube",
+   "css": "[data-testid=\"providers\"] button[aria-label=\"YouTube\"]",
+   "text": "",
+   "match": "",
+   "evidence": "ui/src/components/ProviderBar.tsx:92-155"
+  },
+  {
+   "target": "bar.soundcloud",
+   "css": "[data-testid=\"providers\"] button[aria-label=\"SoundCloud\"]",
+   "text": "",
+   "match": "",
+   "evidence": "ui/src/components/ProviderBar.tsx:92-155"
+  },
+  {
+   "target": "bar.open",
+   "css": "[data-testid=\"providers\"] button[aria-current=\"page\"]",
+   "text": "",
+   "match": "",
+   "evidence": "ui/src/components/ProviderBar.tsx:92-155"
+  },
+  {
+   "target": "bar.first",
+   "css": "[data-testid=\"providers\"] button[data-source]",
+   "text": "",
+   "match": "",
+   "evidence": "ui/src/components/ProviderBar.tsx:92-155",
+   "nth": 0
+  },
+  {
+   "target": "bar.second",
+   "css": "[data-testid=\"providers\"] button[data-source]",
+   "text": "",
+   "match": "",
+   "evidence": "ui/src/components/ProviderBar.tsx:92-155",
+   "nth": 1
+  },
+  {
+   "target": "bar.third",
+   "css": "[data-testid=\"providers\"] button[data-source]",
+   "text": "",
+   "match": "",
+   "evidence": "ui/src/components/ProviderBar.tsx:92-155",
+   "nth": 2
+  },
+  {
+   "target": "nav.discover",
+   "css": "[data-testid=\"nav-discover\"]",
+   "text": "",
+   "match": "",
+   "evidence": "ui/src/App.tsx:277-343"
+  },
+  {
+   "target": "nav.calendar",
+   "css": "[data-testid=\"nav-calendar\"]",
+   "text": "",
+   "match": "",
+   "evidence": "ui/src/App.tsx:277-343"
+  },
+  {
+   "target": "nav.addons",
+   "css": "[data-testid=\"nav-addons\"]",
+   "text": "",
+   "match": "",
+   "evidence": "ui/src/App.tsx:277-343"
+  },
+  {
+   "target": "nav.settings",
+   "css": ".pr-bar-end button[aria-label^=\"Settings\"]",
+   "text": "",
+   "match": "",
+   "evidence": "ui/src/App.tsx:330"
+  },
+  {
+   "target": "nav.search",
+   "css": "[data-testid=\"search-input\"]",
+   "text": "",
+   "match": "",
+   "evidence": "ui/src/components/SearchField.tsx:33-46",
+   "via": "[data-testid=\"providers\"] button[aria-label=\"Stremio\"]"
+  },
+  {
+   "target": "service.controls",
+   "css": ".pr-bar-end button[aria-label=\"Back\"], .pr-bar-end button[aria-label=\"Forward\"], .pr-bar-end button[aria-label=\"Reload\"], .pr-bar-end button[aria-label$=\" in your browser\"]",
+   "text": "",
+   "match": "",
+   "evidence": "ui/src/App.tsx:316-324"
+  },
+  {
+   "target": "service.page",
+   "css": "[data-testid=\"service-area\"]",
+   "text": "",
+   "match": "",
+   "evidence": "ui/src/views/ServiceView.tsx:1-31",
+   "weak": "Placeholder the native service view is placed over; present while it is opening or has failed, and it is not the web page itself."
+  },
+  {
+   "target": "home.hero",
+   "css": "[data-testid=\"home\"] section.pr-hero",
+   "text": "",
+   "match": "",
+   "evidence": "ui/src/views/Home.tsx:62,91"
+  },
+  {
+   "target": "home.saved",
+   "css": "[data-testid=\"home\"] section.pr-hero[aria-label=\"Continue watching\"]",
+   "text": "",
+   "match": "",
+   "evidence": "ui/src/views/Home.tsx:62,235"
+  },
+  {
+   "target": "home.moods",
+   "css": "[data-testid=\"home\"] section[aria-label=\"Tonight\"] .pr-chips",
+   "text": "",
+   "match": "",
+   "evidence": "ui/src/views/Home.tsx:261-279"
+  },
+  {
+   "target": "home.mood",
+   "css": "[data-testid=\"home\"] section[aria-label=\"Tonight\"] .pr-chips button",
+   "text": "",
+   "match": "",
+   "evidence": "ui/src/views/Home.tsx:264-277",
+   "nth": 0
+  },
+  {
+   "target": "home.notenglish",
+   "css": "[data-testid=\"home\"] section[aria-label=\"Tonight\"] .pr-chips button",
+   "text": "Not in English",
+   "match": "contains",
+   "evidence": "ui/src/views/Home.tsx:33-39 (five moods, none 'Not in English')"
+  },
+  {
+   "target": "home.shelves",
+   "css": "[data-testid=\"home\"] .pr-section:not([aria-busy]) > .pr-shelf",
+   "text": "",
+   "match": "",
+   "evidence": "ui/src/components/ui.tsx:122-143; ui/src/views/Home.tsx:304-347"
+  },
+  {
+   "target": "home.qa",
+   "css": "[data-testid=\"home\"] .pr-section:has([data-testid=\"poster\"]) > .pr-section-head > h2",
+   "text": "QA film",
+   "match": "starts",
+   "evidence": "ui/src/views/Home.tsx:228,344"
+  },
+  {
+   "target": "home.bbb",
+   "css": "[data-testid=\"home\"] .pr-shelf .pr-hover [data-testid=\"poster\"][aria-label^=\"Big Buck Bunny\"]",
+   "text": "",
+   "match": "",
+   "evidence": "ui/src/components/ui.tsx:33-40,83-99; ui/src/views/Home.tsx:343-347"
+  },
+  {
+   "target": "home.next",
+   "css": "[data-testid=\"home\"] aside[aria-label=\"Up next for you\"]",
+   "text": "",
+   "match": "",
+   "evidence": "ui/src/views/Home.tsx:236-255",
+   "weak": "The 'Up next for you' column also holds other saved places or only a 'New today' note, so it shows without any next episode."
+  },
+  {
+   "target": "discover.screen",
+   "css": "[data-testid=\"discover\"]",
+   "text": "",
+   "match": "",
+   "evidence": "ui/src/views/Discover.tsx:165"
+  },
+  {
+   "target": "discover.type",
+   "css": "[data-testid=\"discover\"] [role=\"radiogroup\"][aria-label=\"Type\"]",
+   "text": "",
+   "match": "",
+   "evidence": "ui/src/views/Discover.tsx:168; ui/rightkit/react-shell/dist/react/ui.js:50"
+  },
+  {
+   "target": "discover.order",
+   "css": "[data-testid=\"discover\"] [role=\"radiogroup\"][aria-label=\"Sort by\"]",
+   "text": "",
+   "match": "",
+   "evidence": "ui/src/views/Discover.tsx:171; ui/rightkit/react-shell/dist/react/ui.js:50"
+  },
+  {
+   "target": "discover.genre",
+   "css": "[data-testid=\"discover\"] [role=\"group\"][aria-label=\"Genre\"]",
+   "text": "",
+   "match": "",
+   "evidence": "ui/src/views/Discover.tsx:173"
+  },
+  {
+   "target": "discover.grid",
+   "css": "[data-testid=\"discover\"] .pr-grid [data-testid=\"poster\"]",
+   "text": "",
+   "match": "",
+   "evidence": "ui/src/views/Discover.tsx:193-197"
+  },
+  {
+   "target": "discover.firstcard",
+   "missing": "No element marks the card at the top of the view. Cards are .pr-grid [data-testid=poster] in list order; the first of those stays the same card however far the page is scrolled, so binding it would compare the wrong card.",
+   "evidence": "ui/src/views/Discover.tsx:86-96,193-196"
+  },
+  {
+   "target": "discover.summary",
+   "css": "[data-testid=\"discover\"]:has(.pr-grid [data-testid=\"poster\"]) .pr-summary",
+   "text": "",
+   "match": "",
+   "evidence": "ui/src/views/Discover.tsx:177-181"
+  },
+  {
+   "target": "calendar.screen",
+   "css": "[data-testid=\"calendar\"]",
+   "text": "",
+   "match": "",
+   "evidence": "ui/src/views/Calendar.tsx:40"
+  },
+  {
+   "target": "search.inception",
+   "css": "[data-testid=\"search\"] article[aria-label=\"Best match\"]:has(img[src*=\"tt1375666\"]) button.pr-btn-primary, [data-testid=\"search\"] [data-testid=\"poster\"][data-meta-id=\"tt1375666\"]",
+   "text": "",
+   "match": "",
+   "evidence": "ui/src/views/Search.tsx:111-133; ui/src/components/ui.tsx:39 (IMDb id tt1375666 is the binder's own knowledge, not from the source)"
+  },
+  {
+   "target": "title.heading",
+   "css": "[data-testid=\"detail\"] h1",
+   "text": "",
+   "match": "",
+   "evidence": "ui/src/views/Detail.tsx:242"
+  },
+  {
+   "target": "title.play",
+   "css": "[data-testid=\"play-best\"]",
+   "text": "",
+   "match": "",
+   "evidence": "ui/src/views/Detail.tsx:255; ui/src/components/ui.tsx:11-12"
+  },
+  {
+   "target": "title.tile720",
+   "css": "[data-testid=\"tier-720\"]",
+   "text": "",
+   "match": "",
+   "evidence": "ui/src/views/Detail.tsx:267-274"
+  },
+  {
+   "target": "title.tile1080",
+   "css": "[data-testid=\"tier-1080\"]",
+   "text": "",
+   "match": "",
+   "evidence": "ui/src/views/Detail.tsx:267-274"
+  },
+  {
+   "target": "title.tile4k",
+   "css": "[data-testid=\"tier-4k\"]",
+   "text": "",
+   "match": "",
+   "evidence": "ui/src/views/Detail.tsx:267-274"
+  },
+  {
+   "target": "title.how",
+   "css": "[data-testid=\"how-picked\"]",
+   "text": "",
+   "match": "",
+   "evidence": "ui/src/views/Detail.tsx:281"
+  },
+  {
+   "target": "title.sources",
+   "css": "[data-testid=\"detail\"] .pr-how:has(.pr-stream-list)",
+   "text": "",
+   "match": "",
+   "evidence": "ui/src/views/Detail.tsx:286-311",
+   "via": "[data-testid=\"all-sources\"]"
+  },
+  {
+   "target": "title.src.silent",
+   "css": "[data-testid=\"detail\"] [data-testid=\"stream\"] .pr-stream-text > strong",
+   "text": "Silent",
+   "match": "is",
+   "evidence": "ui/src/views/Detail.tsx:297-302",
+   "via": "[data-testid=\"all-sources\"]"
+  },
+  {
+   "target": "title.src.direct",
+   "css": "[data-testid=\"detail\"] [data-testid=\"stream\"] .pr-stream-text > strong",
+   "text": "Direct",
+   "match": "is",
+   "evidence": "ui/src/views/Detail.tsx:297-302",
+   "via": "[data-testid=\"all-sources\"]"
+  },
+  {
+   "target": "title.src.torrent",
+   "css": "[data-testid=\"detail\"] [data-testid=\"stream\"] .pr-stream-text > strong",
+   "text": "Torrent",
+   "match": "is",
+   "evidence": "ui/src/views/Detail.tsx:297-302",
+   "via": "[data-testid=\"all-sources\"]"
+  },
+  {
+   "target": "title.src.dead",
+   "css": "[data-testid=\"detail\"] [data-testid=\"stream\"] .pr-stream-text > strong",
+   "text": "Dead",
+   "match": "is",
+   "evidence": "ui/src/views/Detail.tsx:297-302",
+   "via": "[data-testid=\"all-sources\"]"
+  },
+  {
+   "target": "title.watchlist",
+   "css": "[data-testid=\"watchlist-toggle\"]",
+   "text": "",
+   "match": "",
+   "evidence": "ui/src/views/Detail.tsx:258-260"
+  },
+  {
+   "target": "title.score",
+   "css": "[data-testid=\"detail\"] button.pr-score",
+   "text": "",
+   "match": "",
+   "evidence": "ui/src/views/Detail.tsx:244-248"
+  },
+  {
+   "target": "title.reviews",
+   "css": "[data-testid=\"detail\"] section[aria-label=\"Ratings and reviews\"] button",
+   "text": "",
+   "match": "",
+   "evidence": "ui/src/views/Detail.tsx:407-413"
+  },
+  {
+   "target": "title.trailer",
+   "css": "[data-testid=\"detail\"] .pr-trailer-on iframe[title^=\"Trailer of \"]",
+   "text": "",
+   "match": "",
+   "evidence": "ui/src/components/Trailer.tsx:60-70; ui/src/views/Detail.tsx:238"
+  },
+  {
+   "target": "title.searchnetflix",
+   "css": "[data-testid=\"detail\"] .pr-aside button.pr-link",
+   "text": "Search Netflix ↗",
+   "match": "is",
+   "evidence": "ui/src/views/Detail.tsx:214,394-402"
+  },
+  {
+   "target": "title.back",
+   "css": "[data-testid=\"detail\"] button.pr-back",
+   "text": "",
+   "match": "",
+   "evidence": "ui/src/views/Detail.tsx:189-193"
+  },
+  {
+   "target": "p2p.allow",
+   "css": "[data-testid=\"p2p-allow\"]",
+   "text": "",
+   "match": "",
+   "evidence": "ui/src/views/Detail.tsx:438-448"
+  },
+  {
+   "target": "player.title",
+   "css": "[data-testid=\"player\"] .pr-now",
+   "text": "",
+   "match": "",
+   "evidence": "ui/src/views/Player.tsx:378-381"
+  },
+  {
+   "target": "player.picture",
+   "css": "[data-testid=\"player\"] .pr-video",
+   "text": "",
+   "match": "",
+   "evidence": "ui/src/views/Player.tsx:385-392",
+   "weak": "Placeholder the native video surface is placed over; present while loading, on error or with a black picture."
+  },
+  {
+   "target": "player.controls",
+   "css": "[data-testid=\"player\"] .pr-dock-row",
+   "text": "",
+   "match": "",
+   "evidence": "ui/src/views/Player.tsx:532-551"
+  },
+  {
+   "target": "player.clock",
+   "css": "[data-testid=\"player\"] .pr-time",
+   "text": "",
+   "match": "",
+   "evidence": "ui/src/views/Player.tsx:540"
+  },
+  {
+   "target": "player.seek",
+   "css": "[data-testid=\"player\"] input.pr-seek",
+   "text": "",
+   "match": "",
+   "evidence": "ui/src/views/Player.tsx:518-531"
+  },
+  {
+   "target": "player.seekmid",
+   "css": "[data-testid=\"player\"] input.pr-seek",
+   "text": "",
+   "match": "",
+   "evidence": "ui/src/views/Player.tsx:518-531"
+  },
+  {
+   "target": "player.volume",
+   "css": "[data-testid=\"player\"] input[aria-label=\"Volume\"]",
+   "text": "",
+   "match": "",
+   "evidence": "ui/src/views/Player.tsx:539"
+  },
+  {
+   "target": "player.mute",
+   "missing": "The mute button exists (.pr-dock-row button labelled 'Mute', or 'Turn sound on' while muted) but has no aria-pressed or checked state, which the flows check. Only its label and icon change.",
+   "evidence": "ui/src/views/Player.tsx:538"
+  },
+  {
+   "target": "player.back",
+   "css": "[data-testid=\"player-back\"]",
+   "text": "",
+   "match": "",
+   "evidence": "ui/src/views/Player.tsx:377"
+  },
+  {
+   "target": "player.tracks",
+   "css": "[data-testid=\"open-subtitles\"]",
+   "text": "",
+   "match": "",
+   "evidence": "ui/src/views/Player.tsx:355-358,544-545"
+  },
+  {
+   "target": "player.trackpanel",
+   "css": "[data-testid=\"player\"] aside.pr-panel[aria-label=\"audio\"], [data-testid=\"player\"] aside.pr-panel[aria-label=\"subtitles\"]",
+   "text": "",
+   "match": "",
+   "evidence": "ui/src/views/Player.tsx:393-395"
+  },
+  {
+   "target": "addons.address",
+   "css": "[data-testid=\"addon-url\"]",
+   "text": "",
+   "match": "",
+   "evidence": "ui/src/views/Addons.tsx:44-51"
+  },
+  {
+   "target": "addons.install",
+   "css": "[data-testid=\"addon-install\"]",
+   "text": "",
+   "match": "",
+   "evidence": "ui/src/views/Addons.tsx:52"
+  },
+  {
+   "target": "addons.cinemeta",
+   "css": "[data-testid=\"addons\"] li.pr-addon strong",
+   "text": "Cinemeta",
+   "match": "is",
+   "evidence": "ui/src/views/Addons.tsx:62-66"
+  },
+  {
+   "target": "addons.qa",
+   "css": "[data-testid=\"addons\"] li.pr-addon strong",
+   "text": "PlayRight QA",
+   "match": "is",
+   "evidence": "ui/src/views/Addons.tsx:62-66"
+  },
+  {
+   "target": "addons.qaremove",
+   "css": "[data-testid=\"addons\"] li.pr-addon button.pr-btn-danger",
+   "text": "",
+   "match": "",
+   "evidence": "ui/src/views/Addons.tsx:71-75"
+  },
+  {
+   "target": "addons.entries",
+   "css": "[data-testid=\"addons\"] ul.pr-addon-list > li:nth-child(n+2)",
+   "text": "",
+   "match": "",
+   "evidence": "ui/src/views/Addons.tsx:61-77"
+  },
+  {
+   "target": "settings.updates",
+   "css": "[data-testid=\"settings-panel\"] button[role=\"switch\"][aria-label=\"Check for updates automatically\"]",
+   "text": "",
+   "match": "",
+   "evidence": "ui/src/App.tsx:445-451; ui/rightkit/react-shell/dist/react/ui.js:47"
+  },
+  {
+   "target": "settings.checknow",
+   "css": "[data-testid=\"settings-panel\"] button",
+   "text": "Check now",
+   "match": "is",
+   "evidence": "ui/rightkit/settings-ui/dist/sections.js:39,103"
+  },
+  {
+   "target": "settings.trailers",
+   "css": "[data-testid=\"trailers\"]",
+   "text": "",
+   "match": "",
+   "evidence": "ui/src/views/AppSettings.tsx:72"
+  },
+  {
+   "target": "settings.p2p",
+   "css": "[data-testid=\"app-settings\"] > section:nth-of-type(5) input[type=\"checkbox\"]",
+   "text": "",
+   "match": "",
+   "evidence": "ui/src/views/AppSettings.tsx:126-132"
+  },
+  {
+   "target": "settings.cache",
+   "missing": "No streaming cache size or location setting. Settings has Platforms, Watching, Stremio account, TMDB, Peer-to-peer, Service sign-ins, and the Updates, Legal and About panel sections.",
+   "evidence": "ui/src/views/AppSettings.tsx:40-168; ui/src/App.tsx:424-433; ui/rightkit/settings-ui/dist/standard.js:7-35"
+  },
+  {
+   "target": "settings.hidenetflix",
+   "css": "[data-testid=\"show-netflix\"]",
+   "text": "",
+   "match": "",
+   "evidence": "ui/src/views/AppSettings.tsx:50-61; ui/src/styles.css:68 (service id 'netflix')"
+  },
+  {
+   "target": "settings.reset",
+   "css": "[data-testid=\"app-settings\"] .pr-reset-list button.pr-btn-danger",
+   "text": "Reset sign-in",
+   "match": "is",
+   "evidence": "ui/src/views/AppSettings.tsx:155-165 (assumes Netflix is the first embedded service)",
+   "nth": 0,
+   "via": ".pr-bar-end button[aria-label^=\"Settings\"]"
+  },
+  {
+   "target": "settings.confirm",
+   "missing": "No confirmation dialog. 'Reset sign-in' calls resetProfile at once and then shows a notice '<name>: signed out and cleared.'",
+   "evidence": "ui/src/views/AppSettings.tsx:29-38,161-163"
+  },
+  {
+   "target": "settings.confirmno",
+   "missing": "No confirmation dialog, so no cancel choice.",
+   "evidence": "ui/src/views/AppSettings.tsx:161-163"
+  },
+  {
+   "target": "mini.max",
+   "css": "html:hover [data-testid=\"mini-restore\"], [data-testid=\"mini-restore\"]:focus-visible",
+   "text": "",
+   "match": "",
+   "evidence": "ui/src/App.tsx:436-440; ui/src/styles.css:45-46"
+  },
+  {
+   "target": "mini.controls",
+   "css": "html.pr-bare [data-testid=\"player\"] .pr-dock-row",
+   "text": "",
+   "match": "",
+   "evidence": "ui/src/App.tsx:125-127; ui/src/views/Player.tsx:532"
+  },
+  {
+   "target": "mini.seek",
+   "css": "html.pr-bare [data-testid=\"player\"] input.pr-seek",
+   "text": "",
+   "match": "",
+   "evidence": "ui/src/views/Player.tsx:518-531"
+  },
+  {
+   "target": "mini.seekmid",
+   "css": "html.pr-bare [data-testid=\"player\"] input.pr-seek",
+   "text": "",
+   "match": "",
+   "evidence": "ui/src/views/Player.tsx:518-531"
+  },
+  {
+   "target": "mini.clock",
+   "css": "html.pr-bare [data-testid=\"player\"] .pr-time",
+   "text": "",
+   "match": "",
+   "evidence": "ui/src/views/Player.tsx:540"
+  },
+  {
+   "target": "mini.picture",
+   "css": "html.pr-bare [data-testid=\"player\"] .pr-video",
+   "text": "",
+   "match": "",
+   "evidence": "ui/src/views/Player.tsx:385-392",
+   "weak": "Placeholder the native video surface is placed over; present while loading, on error or with a black picture."
+  },
+  {
+   "target": "signin.stremio",
+   "css": "[data-testid=\"app-settings\"] > section:nth-of-type(3) button",
+   "text": "Sign in",
+   "match": "is",
+   "evidence": "ui/src/views/AppSettings.tsx:82-108",
+   "via": ".pr-bar-end button[aria-label^=\"Settings\"]"
+  },
+  {
+   "target": "service.position",
+   "missing": "The video position inside the service's own website, which is a native view, not part of this web page.",
+   "evidence": "ui/src/views/ServiceView.tsx:1-31"
+  },
+  {
+   "target": "palette",
+   "css": "[role=\"dialog\"].rk-palette",
+   "text": "",
+   "match": "",
+   "evidence": "ui/rightkit/react-shell/dist/react/palette.js:95; ui/rightkit/react-shell/dist/react/provider.js:44-45"
+  },
+  {
+   "target": "service.error",
+   "css": "[data-testid=\"service-area\"] .pr-service-behind:has([role=\"alert\"])",
+   "text": "",
+   "match": "",
+   "evidence": "ui/src/views/ServiceView.tsx:16-27"
+  },
+  {
+   "target": "title.searchprime",
+   "css": "[data-testid=\"detail\"] .pr-aside button.pr-link",
+   "text": "Search Prime Video ↗",
+   "match": "is",
+   "evidence": "ui/src/views/Detail.tsx:214,394-402"
+  },
+  {
+   "target": "title.searchhotstar",
+   "css": "[data-testid=\"detail\"] .pr-aside button.pr-link",
+   "text": "Search JioHotstar ↗",
+   "match": "is",
+   "evidence": "ui/src/views/Detail.tsx:214,394-402"
+  },
+  {
+   "target": "title.searchappletv",
+   "css": "[data-testid=\"detail\"] .pr-aside button.pr-link",
+   "text": "Search Apple TV ↗",
+   "match": "is",
+   "evidence": "ui/src/views/Detail.tsx:214,394-402"
+  },
+  {
+   "target": "title.searchyoutube",
+   "css": "[data-testid=\"detail\"] .pr-aside button.pr-link",
+   "text": "Search YouTube ↗",
+   "match": "is",
+   "evidence": "ui/src/views/Detail.tsx:214,394-402"
+  },
+  {
+   "target": "title.searchsoundcloud",
+   "css": "[data-testid=\"detail\"] .pr-aside button.pr-link",
+   "text": "Search SoundCloud ↗",
+   "match": "is",
+   "evidence": "ui/src/views/Detail.tsx:214,394-402"
+  },
+  {
+   "target": "app.signin",
+   "missing": "Stream has no sign-in or sign-up screen of its own. First launch shows a Notices setup step; the only sign-in form is the optional Stremio one in Settings.",
+   "evidence": "ui/src/Setup.tsx:21-33; ui/src/App.tsx:231-233; ui/src/views/AppSettings.tsx:82-108"
+  }
+ ]
+}

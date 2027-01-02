@@ -1,0 +1,3329 @@
+{
+  "flows": [
+    {
+      "id": "UX-001",
+      "title": "What a brand-new user sees at launch",
+      "status": "unresolved",
+      "kind": "main",
+      "state": "unresolved",
+      "why": [
+        "What does the app show on the very first launch: which source is open, and are there any first-run screens (welcome, terms, sign-in, add-ons)? DESIGN only says Home with no history opens on a popular title."
+      ],
+      "requirements": [
+        "REQ-HOME-3",
+        "REQ-SET-5"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "9853d9a8f297dfe3b14bcff7f32e3a10826590e7cfc9c4f84dc766049f777f8b"
+    },
+    {
+      "id": "UX-002",
+      "title": "Home with no history opens on a popular title",
+      "status": "current",
+      "kind": "main",
+      "state": "executable",
+      "test": "TestUX002",
+      "requirements": [
+        "REQ-HOME-3"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "9899a3885394a07f6b9e75f5ee7b1da529b66d22541c2804b325a7361b4df01f",
+      "pictures": [
+        "step-01-3.png: Does the top of Home show a named film or series as a featured title?"
+      ]
+    },
+    {
+      "id": "UX-003",
+      "title": "Open Netflix from the title bar",
+      "status": "current",
+      "kind": "main",
+      "state": "executable",
+      "test": "TestUX003",
+      "requirements": [
+        "REQ-SVC-1",
+        "REQ-BAR-3"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "6cae9a52e2d2c7601c7e5b47e4f1e9c76c94a01f58292fc1784fc925a68ec565"
+    },
+    {
+      "id": "UX-004",
+      "title": "Open Prime Video from the title bar",
+      "status": "current",
+      "kind": "main",
+      "state": "executable",
+      "test": "TestUX004",
+      "requirements": [
+        "REQ-SVC-1",
+        "REQ-BAR-3"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "8c91366e7ed4fd65eb000e5e23d8da8daf3ad3515bcd12a5809c4c009e49f897"
+    },
+    {
+      "id": "UX-005",
+      "title": "Open JioHotstar from the title bar",
+      "status": "current",
+      "kind": "main",
+      "state": "executable",
+      "test": "TestUX005",
+      "requirements": [
+        "REQ-SVC-1",
+        "REQ-BAR-3"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "f778fe8b416d358c2d94789fdf71984d1d03ae2906c485c753aae8697d768c58"
+    },
+    {
+      "id": "UX-006",
+      "title": "Open Apple TV from the title bar",
+      "status": "current",
+      "kind": "main",
+      "state": "executable",
+      "test": "TestUX006",
+      "requirements": [
+        "REQ-SVC-1",
+        "REQ-BAR-3"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "300c2b0465f9dfa36d367da7d379672885f7d28dfa62bdfe590d6226fb5bee2d"
+    },
+    {
+      "id": "UX-007",
+      "title": "Open YouTube from the title bar",
+      "status": "current",
+      "kind": "main",
+      "state": "executable",
+      "test": "TestUX007",
+      "requirements": [
+        "REQ-SVC-1",
+        "REQ-BAR-3"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "ceb6cc834f1414e344e6be7e157d0afd52ced4619b5f59b9315ebe06badbcde9"
+    },
+    {
+      "id": "UX-008",
+      "title": "Open SoundCloud from the title bar",
+      "status": "current",
+      "kind": "main",
+      "state": "executable",
+      "test": "TestUX008",
+      "requirements": [
+        "REQ-SVC-1",
+        "REQ-BAR-3"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "efee9e4e66c905e4e9924979b2d7998e61ea878fd2191b1848fd0739589e2dd3"
+    },
+    {
+      "id": "UX-009",
+      "title": "A service shows its own website inside Stream",
+      "status": "current",
+      "kind": "main",
+      "state": "held",
+      "why": [
+        "observation service_page_shows (netflix.com)"
+      ],
+      "requirements": [
+        "REQ-SVC-1"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "df34cf52b81f525336a4968c2aac2576b052291d0d2113c7d6f6135fc6c3be2f"
+    },
+    {
+      "id": "UX-010",
+      "title": "Come back to Home from a service",
+      "status": "current",
+      "kind": "main",
+      "state": "executable",
+      "test": "TestUX010",
+      "requirements": [
+        "REQ-BAR-3",
+        "REQ-SVC-1"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "416bffe26ce7be98ab535ccf0806cbd1cfdf9c01f6edbcebb1f1ed07414db968"
+    },
+    {
+      "id": "UX-011",
+      "title": "Go to a source by number",
+      "status": "current",
+      "kind": "main",
+      "state": "executable",
+      "test": "TestUX011",
+      "requirements": [
+        "REQ-BAR-7"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "f488a0eb29100a12204433397a327da64cd3c3c086d82ad82aa49e9cdb3fc1de"
+    },
+    {
+      "id": "UX-012",
+      "title": "Reorder sources with Alt and an arrow, and keep the order",
+      "status": "current",
+      "kind": "main",
+      "state": "held",
+      "why": [
+        "action other (move keyboard focus to that same open source in the title bar)"
+      ],
+      "requirements": [
+        "REQ-BAR-8",
+        "REQ-BAR-7"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "08946288a982b2ccc926c4766ee1a8e1cce2497e72470976c73bc22c4c926e93"
+    },
+    {
+      "id": "UX-013",
+      "title": "Reorder sources by dragging",
+      "status": "current",
+      "kind": "main",
+      "state": "executable",
+      "test": "TestUX013",
+      "requirements": [
+        "REQ-BAR-8"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "8f1b61ef8309c038261f58b26bb47d7a589fefb913be06e543ccf22e878a52a6"
+    },
+    {
+      "id": "UX-014",
+      "title": "A grey source opens into a tab under the pointer",
+      "status": "current",
+      "kind": "main",
+      "state": "held",
+      "why": [
+        "action hover",
+        "observation other (the Netflix name is no longer shown)"
+      ],
+      "requirements": [
+        "REQ-BAR-5"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "1c12f699b92d3bd6a9a9f6c60e2191dbf6c375b6861c127315fe847c810e4c37"
+    },
+    {
+      "id": "UX-015",
+      "title": "A grey source opens into a tab under keyboard focus",
+      "status": "current",
+      "kind": "main",
+      "state": "held",
+      "why": [
+        "action other (move keyboard focus to the Netflix source in the title bar)"
+      ],
+      "requirements": [
+        "REQ-BAR-5"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "ac9fe460aac650a8331bcea786b212857759bfc48da88ada566358f326d07fc1"
+    },
+    {
+      "id": "UX-016",
+      "title": "Title bar and theme look",
+      "status": "current",
+      "kind": "main",
+      "state": "executable",
+      "test": "TestUX016",
+      "requirements": [
+        "REQ-BAR-1",
+        "REQ-BAR-3",
+        "REQ-BAR-5",
+        "REQ-BAR-6",
+        "REQ-BAR-4",
+        "REQ-LOOK-1",
+        "REQ-LOOK-2"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "ee6904b096bc7ba95ee70f1a2048d360a10ed1cefe94c8d8e4738b3c169e1862",
+      "pictures": [
+        "step-01-2.png: Is the theme dark, with one icon per source, the open one a near-black tab with colour icon and name joined to the page, the others grey icons without names, all on one centre line and with no playing dot?"
+      ]
+    },
+    {
+      "id": "UX-017",
+      "title": "White tab for YouTube in light mode",
+      "status": "current",
+      "kind": "main",
+      "state": "held",
+      "why": [
+        "action system_setting (system colour mode: light)",
+        "observation system (the open tab takes the white colour of the page)"
+      ],
+      "requirements": [
+        "REQ-BAR-4"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "b846b55b97a8e3e382d0ee93bccc19f2605455f929be8ec9f15bd2ca9a45b65b"
+    },
+    {
+      "id": "UX-018",
+      "title": "Letters stand in until an icon loads",
+      "status": "current",
+      "kind": "boundary",
+      "state": "held",
+      "why": [
+        "action network_off",
+        "observation other (every source with no loaded icon shows letters in a tile)"
+      ],
+      "requirements": [
+        "REQ-BAR-2"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "b7e35c0e4c53bb550cad2797bce5b0ebc6178fc952fb10c80665c1ccfe8e8c62"
+    },
+    {
+      "id": "UX-019",
+      "title": "Reduced motion is respected",
+      "status": "current",
+      "kind": "boundary",
+      "state": "held",
+      "why": [
+        "action system_setting (reduce motion: on)",
+        "action hover",
+        "observation other (the tab opens without animation)"
+      ],
+      "requirements": [
+        "REQ-LOOK-4"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "1912a496cf92b7c591a5a8ac977159f3a57205aa969ce88505afff1f2e12c412"
+    },
+    {
+      "id": "UX-020",
+      "title": "App shortcuts work from inside a service page",
+      "status": "current",
+      "kind": "main",
+      "state": "held",
+      "why": [
+        "action service_page_action (click inside the service page)"
+      ],
+      "requirements": [
+        "REQ-BAR-9"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "ecc824bd1035dc19af5902f84e7c8e9f50564f29d81ee3b7671785dbb9e50128"
+    },
+    {
+      "id": "UX-021",
+      "title": "Leaving a service stops it",
+      "status": "current",
+      "kind": "main",
+      "state": "held",
+      "why": [
+        "action service_page_action (play a video)",
+        "observation sound (the YouTube sound stops within a second)",
+        "observation service_page_shows (the video is paused where it was left)"
+      ],
+      "requirements": [
+        "REQ-SW-1"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "28b9d3967e8239f1babe0d59c4dec4adcc73bb6cf2dad81e9199cd54af72fb5b"
+    },
+    {
+      "id": "UX-022",
+      "title": "Come back to one of the last three services as it was",
+      "status": "current",
+      "kind": "main",
+      "state": "held",
+      "why": [
+        "action service_page_action (open a video page and scroll down)",
+        "observation service_page_shows (the same video page, scrolled as before, with no reload)"
+      ],
+      "requirements": [
+        "REQ-SW-2"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "282c7e9e21f06ad34dcd0ab8d904806176586b9d6ff686da131dd95a293c3c58"
+    },
+    {
+      "id": "UX-023",
+      "title": "No old service flashes when switching",
+      "status": "current",
+      "kind": "boundary",
+      "state": "held",
+      "why": [
+        "observation other (at no moment is the YouTube page drawn over Netflix)"
+      ],
+      "requirements": [
+        "REQ-SW-6"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "928a34c5e43084a0d62b8370a6e937a1a4552578e2dd008398b82e7638291f75"
+    },
+    {
+      "id": "UX-024",
+      "title": "Where a service was after reopening Stream",
+      "status": "current",
+      "kind": "recovery",
+      "state": "held",
+      "why": [
+        "action service_page_action (open a video page and note which one)",
+        "observation service_page_shows (the same video page as before quitting)"
+      ],
+      "requirements": [
+        "REQ-SW-2"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "15d321175211bde2d41a39bb24e6adff89c900feffee8d16c3601fbb605b6eda"
+    },
+    {
+      "id": "UX-025",
+      "title": "Minimising stops nothing",
+      "status": "current",
+      "kind": "boundary",
+      "state": "held",
+      "why": [
+        "needs minimising and hearing playback; the test computer must stay silent",
+        "action hover",
+        "action minimize_window",
+        "observation sound (the film keeps playing)"
+      ],
+      "requirements": [
+        "REQ-SW-4"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "075f5e93f7278de9efeee56a908189696edecabfb2a7a91679ce1d9c2450331a"
+    },
+    {
+      "id": "UX-026",
+      "title": "Media keys act on what is showing",
+      "status": "current",
+      "kind": "main",
+      "state": "held",
+      "why": [
+        "action hover",
+        "action media_key (play/pause)"
+      ],
+      "requirements": [
+        "REQ-SW-5"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "5b42e886ccec0f123e1c54dd4c1d1117fb52cd365789102cc6cf799030d18dd0"
+    },
+    {
+      "id": "UX-027",
+      "title": "Signing in closes the sign-in window by itself",
+      "status": "current",
+      "kind": "main",
+      "state": "held",
+      "why": [
+        "action sign_in (sign in through the window the service opens)",
+        "observation other_window (the sign-in window is closed without the user closing it)"
+      ],
+      "requirements": [
+        "REQ-SIGNIN-1"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "902f9b63dba0f2b95e07697d7646d75c63b1794d765b509d9e6635b541ebde23"
+    },
+    {
+      "id": "UX-028",
+      "title": "Still signed in after reopening",
+      "status": "current",
+      "kind": "recovery",
+      "state": "held",
+      "why": [
+        "action sign_in (sign in on the Netflix page by hand)",
+        "observation service_page_shows (signed in, no sign-in form)"
+      ],
+      "requirements": [
+        "REQ-SIGNIN-2"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "a5b94e62f831b36c755d24fddbfc7fce24f3ae901f127fc771b77900dc6ea1c9"
+    },
+    {
+      "id": "UX-029",
+      "title": "Seek on every service: YouTube",
+      "status": "current",
+      "kind": "main",
+      "state": "held",
+      "why": [
+        "action service_page_action (play a video)",
+        "action service_page_action (seek forward with the seek bar)",
+        "observation service_page_shows (the video plays on from the chosen later position)"
+      ],
+      "requirements": [
+        "REQ-SEEK-1"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "73ddb9f3af899e17d3c406afa8dda3a750dbd92b0894f0611c088371ceddb13e"
+    },
+    {
+      "id": "UX-030",
+      "title": "A link off the service opens in the system browser",
+      "status": "current",
+      "kind": "boundary",
+      "state": "held",
+      "why": [
+        "action service_page_action (follow a top-level link to a site outside the service)",
+        "observation external_browser (the linked site)"
+      ],
+      "requirements": [
+        "REQ-SVC-2"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "d2bb48c7530f990b491ad4cb3038c6970e7a388bede5469babe6074afcffd6f1"
+    },
+    {
+      "id": "UX-031",
+      "title": "Service downloads and permission requests are refused",
+      "status": "current",
+      "kind": "boundary",
+      "state": "held",
+      "why": [
+        "action service_page_action (trigger a download and a notification permission request)",
+        "observation other (no file is saved and no permission prompt appears)"
+      ],
+      "requirements": [
+        "REQ-SVC-3"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "16bd8443d8f18ca921327ea42e615b6f3bd522accf13ba6845b197d9d5ba8317"
+    },
+    {
+      "id": "UX-032",
+      "title": "Full screen video on a service and back",
+      "status": "current",
+      "kind": "main",
+      "state": "held",
+      "why": [
+        "action service_page_action (press the page's full screen button)",
+        "observation system (the video fills the screen)"
+      ],
+      "requirements": [
+        "REQ-SVC-4"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "491401f8fd7a9586c8484095afb2d2f5b4dae4e4b4dc02db8affef91852dc255"
+    },
+    {
+      "id": "UX-033",
+      "title": "Resetting a service asks first",
+      "status": "current",
+      "kind": "boundary",
+      "state": "unbound",
+      "why": [
+        "settings.confirm: No confirmation dialog. 'Reset sign-in' calls resetProfile at once and then shows a notice '\u003cname\u003e: signed out and cleared.'",
+        "settings.confirmno: No confirmation dialog, so no cancel choice."
+      ],
+      "requirements": [
+        "REQ-SVC-5"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "6ba5cb45ef436479f9e8b620f7148040f0f6179e9bf2b989bf05615c05bba97d"
+    },
+    {
+      "id": "UX-034",
+      "title": "Service navigation controls",
+      "status": "unresolved",
+      "kind": "main",
+      "state": "unresolved",
+      "why": [
+        "Does the title bar or page still offer back, forward, reload, home, open-in-browser and close for a service (01 wireframe, 02 commands)? DESIGN describes only one icon per source."
+      ],
+      "requirements": [
+        "REQ-SVC-6"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "8c6bb4e5368211475389ac50bf75820c8f3f78824cd1771392692abc61154a5d"
+    },
+    {
+      "id": "UX-035",
+      "title": "Command palette and toasts",
+      "status": "current",
+      "kind": "main",
+      "state": "held",
+      "why": [
+        "action other (open the command palette (no key or control is documented))"
+      ],
+      "requirements": [
+        "REQ-SVC-7"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "cf3e974cdff13e8118bcad2e67986484568c72631ed336cf744e5bf7934b1069"
+    },
+    {
+      "id": "UX-036",
+      "title": "A service that cannot open",
+      "status": "current",
+      "kind": "failure",
+      "state": "held",
+      "why": [
+        "action network_off"
+      ],
+      "requirements": [
+        "REQ-SVC-8"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "190b2e0bffba5d1670a4e0ce9e2c671cb3dbf87a4e47423df4e54399d311ca73"
+    },
+    {
+      "id": "UX-037",
+      "title": "An installed add-on list appears on Home",
+      "status": "unresolved",
+      "kind": "main",
+      "state": "unresolved",
+      "why": [
+        "Where do an installed add-on's lists appear: as shelves on Home, only in Discover, or both, and under what name?"
+      ],
+      "requirements": [
+        "REQ-ADD-2",
+        "REQ-PLAY-1"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "939c22a3490ad011df07f58fbca5a264627dfa095e9b67dd928a6423f85a36b8"
+    },
+    {
+      "id": "UX-038",
+      "title": "Choosing a mood filters Home",
+      "status": "current",
+      "kind": "main",
+      "state": "held",
+      "why": [
+        "observation other (every title shown was among the loaded titles before the mood was chosen)"
+      ],
+      "requirements": [
+        "REQ-HOME-2"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "d6cabfa1ef2e0fe9d0fdcfa9ca5b131c014fe48652270dd219890da32ea7da79"
+    },
+    {
+      "id": "UX-039",
+      "title": "There is no \"Not in English\" mood",
+      "status": "current",
+      "kind": "boundary",
+      "state": "executable",
+      "test": "TestUX039",
+      "requirements": [
+        "REQ-HOME-4"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "ba396348012783375fcdee9ffc1ff46a116e4298c2484e7bacaa6313809bda6f"
+    },
+    {
+      "id": "UX-040",
+      "title": "The newest saved place is first on Home",
+      "status": "current",
+      "kind": "main",
+      "state": "held",
+      "why": [
+        "action hover"
+      ],
+      "requirements": [
+        "REQ-HOME-1",
+        "REQ-SW-3",
+        "REQ-PLAY-16"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "4b8f4cfd87bd31de18aa41651d4100ea6670c04b257bfe64f6f3ae687ea1dcc5"
+    },
+    {
+      "id": "UX-041",
+      "title": "Home order: saved place, next episodes, moods, shelves",
+      "status": "current",
+      "kind": "main",
+      "state": "held",
+      "why": [
+        "action other (have a saved place and a followed series with a next episode (needs watching a series; no test source))"
+      ],
+      "requirements": [
+        "REQ-HOME-1"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "15aac72e30e376893e0fa27be0c880008422a787dd6138a848f1f51728aade03"
+    },
+    {
+      "id": "UX-042",
+      "title": "Recently opened and watchlist on Home",
+      "status": "unresolved",
+      "kind": "main",
+      "state": "unresolved",
+      "why": [
+        "Does Home have Recently Opened and Watchlist rows (02 M5)? DESIGN lists only saved place, next episodes, moods and shelves. If not, where does the user see the watchlist and recently opened pages?"
+      ],
+      "requirements": [
+        "REQ-HOME-5"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "ab779db78e249338c575f3eb45da1cf6cb50482f7ecc821a6e0dc827a4df5638"
+    },
+    {
+      "id": "UX-043",
+      "title": "Open Discover",
+      "status": "current",
+      "kind": "main",
+      "state": "executable",
+      "test": "TestUX043",
+      "requirements": [
+        "REQ-DISC-1"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "e4db0edc3a1fdc2238999c8ab0dd50e16b3cd1aa5c9aa15d9eade09609760d58"
+    },
+    {
+      "id": "UX-044",
+      "title": "Filter Discover by genre",
+      "status": "current",
+      "kind": "main",
+      "state": "held",
+      "why": [
+        "action other (choose a genre in the genre choice (no document gives genre labels))"
+      ],
+      "requirements": [
+        "REQ-DISC-1"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "fc1bdb43ecab990dcc55b1a638ed3aea343204db43b10c2a4a20a3e1a7a42098"
+    },
+    {
+      "id": "UX-045",
+      "title": "The order is remembered per type",
+      "status": "current",
+      "kind": "main",
+      "state": "held",
+      "why": [
+        "the labels of the type and order entries are not given by any document",
+        "action other (choose a type, then an order that is not the default)",
+        "action other (choose the other type, then return to the first type)"
+      ],
+      "requirements": [
+        "REQ-DISC-3",
+        "REQ-DISC-1"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "671b37a8679675026e95d51713602aa6b5a131fbccabaad9e4a76b28605f541a"
+    },
+    {
+      "id": "UX-046",
+      "title": "Back keeps the place in Discover",
+      "status": "current",
+      "kind": "main",
+      "state": "unbound",
+      "why": [
+        "discover.firstcard: No element marks the card at the top of the view. Cards are .pr-grid [data-testid=poster] in list order; the first of those stays the same card however far the page is scrolled, so binding it would compare the wrong card."
+      ],
+      "requirements": [
+        "REQ-DISC-4"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "55e5136f6426ac4754ed93d61211920f3ad337c0672faa29db40452c48e93157"
+    },
+    {
+      "id": "UX-047",
+      "title": "Discover says when it sorted only what has loaded",
+      "status": "current",
+      "kind": "boundary",
+      "state": "held",
+      "why": [
+        "which orders Cinemeta lists itself is not given by any document",
+        "action other (choose an order the add-on has no list of its own for)"
+      ],
+      "requirements": [
+        "REQ-DISC-2"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "bd8e235665dc3d04d7bb895f86d1c18a1541105840eccbbb0251d6dc536067d5"
+    },
+    {
+      "id": "UX-048",
+      "title": "Open Calendar",
+      "status": "current",
+      "kind": "main",
+      "state": "executable",
+      "test": "TestUX048",
+      "requirements": [
+        "REQ-CAL-1"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "672dbd1c94708155c83b3bb0db94b66f17c3395e996648797dba3ba7d70d92ec"
+    },
+    {
+      "id": "UX-049",
+      "title": "Followed series on the calendar",
+      "status": "unresolved",
+      "kind": "main",
+      "state": "unresolved",
+      "why": [
+        "How does a user follow a series (the watchlist, having watched it, or a separate control), and what does Calendar show when nothing is followed?"
+      ],
+      "requirements": [
+        "REQ-CAL-1"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "36fd1175eee651c975ad1cce3f7f9f24460ace6d4fa95b24f2b12feb600aaf1f"
+    },
+    {
+      "id": "UX-050",
+      "title": "Search for a film",
+      "status": "current",
+      "kind": "main",
+      "state": "executable",
+      "test": "TestUX050",
+      "requirements": [
+        "REQ-SEARCH-1"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "d05b174c2fd417458f2fcf48fb36c7b69151217fee884c09cd35def2907e5070"
+    },
+    {
+      "id": "UX-051",
+      "title": "Search that finds nothing",
+      "status": "unresolved",
+      "kind": "failure",
+      "state": "unresolved",
+      "why": [
+        "What does the user see when a search finds nothing, and when the add-ons cannot be reached?"
+      ],
+      "requirements": [
+        "REQ-SEARCH-1"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "0249c3e45a37eba71f59ef4334907696327524c04359f2ccc868f61b1504b32f"
+    },
+    {
+      "id": "UX-052",
+      "title": "Search a service from the title page",
+      "status": "current",
+      "kind": "main",
+      "state": "executable",
+      "test": "TestUX052",
+      "requirements": [
+        "REQ-SEARCH-2"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "9aedc28216f3f1944fddee3aa7484ac1ca5222b9ae57ab89d91ca3e0290e7e44"
+    },
+    {
+      "id": "UX-053",
+      "title": "The service search shows the title searched for",
+      "status": "current",
+      "kind": "main",
+      "state": "held",
+      "why": [
+        "observation service_page_shows (Netflix search for Inception)"
+      ],
+      "requirements": [
+        "REQ-SEARCH-2"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "bfca7e08c89f4f780a6ac8deb8e213fc886c1668131e00b0a17b9b8f694f4e37"
+    },
+    {
+      "id": "UX-054",
+      "title": "See which services carry a title with a TMDB key",
+      "status": "current",
+      "kind": "main",
+      "state": "held",
+      "why": [
+        "action other (enter the user's own TMDB key and region (no key in the test environment))",
+        "observation other (the title page names the services that carry it)",
+        "action other (choose one of the named services on the title page)",
+        "observation other (that service opens inside Stream for this title)"
+      ],
+      "requirements": [
+        "REQ-SEARCH-3",
+        "REQ-SET-3"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "f45fc9dac7edeba2cc2ee60286b30a2c1989e5a25e005465f9240c29cf12caae"
+    },
+    {
+      "id": "UX-055",
+      "title": "Title page has a play button and only real qualities",
+      "status": "current",
+      "kind": "main",
+      "state": "executable",
+      "test": "TestUX055",
+      "requirements": [
+        "REQ-TITLE-2",
+        "REQ-TITLE-3"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "af3cd4ca545a83c04883ca410ec1242f070521f5e1b6abf2fe197cdf8edb75ae",
+      "pictures": [
+        "step-07-2.png: Is there exactly one play button on the title page?"
+      ]
+    },
+    {
+      "id": "UX-056",
+      "title": "How was this picked lists every source",
+      "status": "current",
+      "kind": "main",
+      "state": "executable",
+      "test": "TestUX056",
+      "requirements": [
+        "REQ-TITLE-4"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "4c2a03aae0b1eb986cc1dc6287a4de6eb5a8599c9f2c1e26ba277a44e1ccd9a6",
+      "pictures": [
+        "step-07-6.png: Does the panel explain why a source was picked, not only list names?"
+      ]
+    },
+    {
+      "id": "UX-057",
+      "title": "Same torrent from two add-ons is listed once",
+      "status": "current",
+      "kind": "boundary",
+      "state": "held",
+      "why": [
+        "action other (install a second add-on offering the same torrent (none available))",
+        "observation other (the torrent is listed once)"
+      ],
+      "requirements": [
+        "REQ-PLAY-4"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "4e45d9970d26407293dc25595116b75a627eabc1ff7116b6986a5a9536f191ac"
+    },
+    {
+      "id": "UX-058",
+      "title": "Cinema recordings and unshared torrents go last",
+      "status": "current",
+      "kind": "boundary",
+      "state": "held",
+      "why": [
+        "action other (open a title that has a cinema recording and an unshared torrent among its sources)",
+        "observation other (both are at the end of the list)"
+      ],
+      "requirements": [
+        "REQ-PLAY-5"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "203c8696bebb4104ba0ea6a8f878620b63b42f46fcde03c0647c958fac03f46f"
+    },
+    {
+      "id": "UX-059",
+      "title": "A series opens on the due episode",
+      "status": "unresolved",
+      "kind": "main",
+      "state": "unresolved",
+      "why": [
+        "After an episode is watched to the end, which episode is \"due\" (the next one)? And how far must it play to count?"
+      ],
+      "requirements": [
+        "REQ-TITLE-1"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "e47c32a61b9132bddb3fc706618394f5a8850814d44ab9f4cd8ee86961b91703"
+    },
+    {
+      "id": "UX-060",
+      "title": "Which episode is due on a series never watched",
+      "status": "unresolved",
+      "kind": "boundary",
+      "state": "unresolved",
+      "why": [
+        "Which episode is \"due\" for a series with no history, and for one that is finished or has only unaired episodes left?"
+      ],
+      "requirements": [
+        "REQ-TITLE-1"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "ba8bb1bfa5960888d63a3456dc57f5f0f99160643bcbb5eae5ad93c7c614e908"
+    },
+    {
+      "id": "UX-061",
+      "title": "Score and reviews button on the title page",
+      "status": "current",
+      "kind": "main",
+      "state": "executable",
+      "test": "TestUX061",
+      "requirements": [
+        "REQ-TITLE-5"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "ad01acfefa6e3ea7067f00099433f023b0b4d4052588d5fe3e5766431c913f30"
+    },
+    {
+      "id": "UX-062",
+      "title": "IMDb reviews open in the browser",
+      "status": "current",
+      "kind": "main",
+      "state": "held",
+      "why": [
+        "observation external_browser (IMDb reviews of Inception)"
+      ],
+      "requirements": [
+        "REQ-TITLE-5"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "c9f1563224a42f21f5c8f8413275ca0cb864ff84dfde6186d3eff5ad6e70ab53"
+    },
+    {
+      "id": "UX-063",
+      "title": "Add a title to the watchlist and keep it",
+      "status": "current",
+      "kind": "recovery",
+      "state": "executable",
+      "test": "TestUX063",
+      "requirements": [
+        "REQ-TITLE-7"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "58270b543be12274106c297b948b4cee33c925c0579b7d17567c1d8d5a954fd7"
+    },
+    {
+      "id": "UX-064",
+      "title": "Watched marks",
+      "status": "unresolved",
+      "kind": "main",
+      "state": "unresolved",
+      "why": [
+        "When does a title or episode get a watched mark (how far must it play), can the user set or clear it, and where is it shown?"
+      ],
+      "requirements": [
+        "REQ-TITLE-8"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "6d973f0fbe38e2079da1e44f8bb4ba8bc378fcd3f00019653d18191a00f8fc27"
+    },
+    {
+      "id": "UX-065",
+      "title": "Cinemeta is the only add-on at first",
+      "status": "current",
+      "kind": "main",
+      "state": "executable",
+      "test": "TestUX065",
+      "requirements": [
+        "REQ-ADD-1"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "7d6a0a2b11a1de77ca9c17a7b5c91cdbc859d5a1f93c6221dc48c08657fb8511"
+    },
+    {
+      "id": "UX-066",
+      "title": "Install an add-on by its address",
+      "status": "current",
+      "kind": "main",
+      "state": "executable",
+      "test": "TestUX066",
+      "requirements": [
+        "REQ-ADD-2"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "be34d2b1908e25d274db8b18dcee4c00d2dd3a8cca009af61610dbd3e4d8f30c"
+    },
+    {
+      "id": "UX-067",
+      "title": "An installed add-on is still there after reopening",
+      "status": "current",
+      "kind": "recovery",
+      "state": "executable",
+      "test": "TestUX067",
+      "requirements": [
+        "REQ-ADD-2"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "75cebe71036f9a5e990cb86a7f88fc21ebb95b464d8271973dff947c0162884f"
+    },
+    {
+      "id": "UX-068",
+      "title": "Remove an add-on",
+      "status": "current",
+      "kind": "main",
+      "state": "executable",
+      "test": "TestUX068",
+      "requirements": [
+        "REQ-ADD-3"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "bbade5f656e6235ad0eb8c289d87c21f93aa16c86b25c8440447d2a5ca8b473a"
+    },
+    {
+      "id": "UX-069",
+      "title": "A plain http add-on address is refused",
+      "status": "current",
+      "kind": "failure",
+      "state": "executable",
+      "test": "TestUX069",
+      "requirements": [
+        "REQ-ADD-4"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "588e25a87e0e211139b8fca4bb3a745d65b7245750cb20f25f8c46211b571244"
+    },
+    {
+      "id": "UX-070",
+      "title": "A loopback add-on address is refused",
+      "status": "current",
+      "kind": "failure",
+      "state": "held",
+      "why": [
+        "action other (serve a valid add-on manifest over https at a loopback address (127.0.0.1))",
+        "action other (type that address in the add-on address field)"
+      ],
+      "requirements": [
+        "REQ-ADD-4"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "68536322b70a30edfa5719c362cc0bd64d210d440a0e9c893a1bba89910ba449"
+    },
+    {
+      "id": "UX-071",
+      "title": "An add-on address that fails",
+      "status": "unresolved",
+      "kind": "failure",
+      "state": "unresolved",
+      "why": [
+        "What does the user see (wording) when an add-on address serves nothing or is refused, and when the add-on is already installed? May Cinemeta be removed? May the user approve a local add-on (01), and how?"
+      ],
+      "requirements": [
+        "REQ-ADD-5",
+        "REQ-ADD-4"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "91980fe29eeda0fe51bdc0d80a0cc2063c510565236d2d6e6c8b328d433960ee"
+    },
+    {
+      "id": "UX-072",
+      "title": "Play a film from a chosen source",
+      "status": "current",
+      "kind": "main",
+      "state": "unbound",
+      "why": [
+        "player.picture: Placeholder the native video surface is placed over; present while loading, on error or with a black picture."
+      ],
+      "requirements": [
+        "REQ-PLAY-1",
+        "REQ-TITLE-4"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "ff82d3ac904a2d7888f5ca4bd7771429c71de3521dba708f51ba04530fa4f5b4"
+    },
+    {
+      "id": "UX-073",
+      "title": "Play with the one play button",
+      "status": "current",
+      "kind": "main",
+      "state": "held",
+      "why": [
+        "action hover"
+      ],
+      "requirements": [
+        "REQ-TITLE-2",
+        "REQ-PLAY-1"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "528ee76d3113e2f7c8153d6f300f16b3c101bfb4d31895bd332775c5a640b24d"
+    },
+    {
+      "id": "UX-074",
+      "title": "Player layout leaves the picture clear",
+      "status": "current",
+      "kind": "main",
+      "state": "held",
+      "why": [
+        "action hover"
+      ],
+      "requirements": [
+        "REQ-PLAY-2"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "7306cc93d1a02b54f9c7dd951e8fe7692f09a805805c8b2de63d86b7b73a07a4"
+    },
+    {
+      "id": "UX-075",
+      "title": "Title and controls hide by themselves",
+      "status": "current",
+      "kind": "main",
+      "state": "held",
+      "why": [
+        "action hover"
+      ],
+      "requirements": [
+        "REQ-PLAY-3"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "34b5892119a8f5aa821474cad661257c60b5f3528c5498a61c86b5376fb28e74"
+    },
+    {
+      "id": "UX-076",
+      "title": "The cursor hides with the controls",
+      "status": "current",
+      "kind": "main",
+      "state": "held",
+      "why": [
+        "action hover",
+        "observation system (the mouse cursor is hidden over the player)"
+      ],
+      "requirements": [
+        "REQ-PLAY-3"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "3887436a9fb50de5b824e4fd6b0b206a7cf33070bd87687e074615906d99a324"
+    },
+    {
+      "id": "UX-077",
+      "title": "Pause and resume with Space",
+      "status": "current",
+      "kind": "main",
+      "state": "held",
+      "why": [
+        "action hover"
+      ],
+      "requirements": [
+        "REQ-KEY-1"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "08ca26a71ea68f9b08aad7f6fd3b69e6dd2980cd77d991fea1bf3f7871a48b2e"
+    },
+    {
+      "id": "UX-078",
+      "title": "Pause with K",
+      "status": "current",
+      "kind": "main",
+      "state": "held",
+      "why": [
+        "action hover"
+      ],
+      "requirements": [
+        "REQ-KEY-1"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "553615b75980d7691f3d24d5eafba845ec1fa83c36bb5fa8ae278ee9198e21b1"
+    },
+    {
+      "id": "UX-079",
+      "title": "Click the picture to pause",
+      "status": "current",
+      "kind": "main",
+      "state": "held",
+      "why": [
+        "action hover"
+      ],
+      "requirements": [
+        "REQ-KEY-6"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "77d6a3da1ed64039ecdc0d0f86d673d09660a02c99f3d59de9555b8bc4027f50"
+    },
+    {
+      "id": "UX-080",
+      "title": "Skip forward 30 s and back 10 s",
+      "status": "current",
+      "kind": "main",
+      "state": "held",
+      "why": [
+        "action hover"
+      ],
+      "requirements": [
+        "REQ-KEY-2",
+        "REQ-SEEK-1"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "41a02f7f6043a3d420801b9a3d0d471c95783c764cb77347f337d9cecdc662a2"
+    },
+    {
+      "id": "UX-081",
+      "title": "Skipping back at the start stops at zero",
+      "status": "current",
+      "kind": "boundary",
+      "state": "held",
+      "why": [
+        "action hover"
+      ],
+      "requirements": [
+        "REQ-KEY-2"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "ff298b0d144bf29a3163afdae111a1de7de8b314bbfaa84a91ddd98e4d433a1f"
+    },
+    {
+      "id": "UX-082",
+      "title": "Seek with the seek bar",
+      "status": "current",
+      "kind": "main",
+      "state": "held",
+      "why": [
+        "action hover"
+      ],
+      "requirements": [
+        "REQ-SEEK-1"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "d55623c1d57304b475b1b31f4fcdd01759443f19877ef8451e666ba30a223e4e"
+    },
+    {
+      "id": "UX-083",
+      "title": "Lower the volume with the Down key",
+      "status": "current",
+      "kind": "main",
+      "state": "held",
+      "why": [
+        "action hover",
+        "observation other (the volume level shown is lower than before)"
+      ],
+      "requirements": [
+        "REQ-KEY-3"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "146162a3c85afd778589307b9928874f2fca58462034f6abc4c8380b31a62d08"
+    },
+    {
+      "id": "UX-084",
+      "title": "Unmute and mute with M",
+      "status": "current",
+      "kind": "main",
+      "state": "held",
+      "why": [
+        "action hover"
+      ],
+      "requirements": [
+        "REQ-KEY-3"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "e5fc21d6e549ed347afd6ad7f9f17e665bd343fef82bb20662d20512a7d5fbc0"
+    },
+    {
+      "id": "UX-085",
+      "title": "Full screen and back",
+      "status": "current",
+      "kind": "main",
+      "state": "held",
+      "why": [
+        "observation system (the window fills the screen)",
+        "observation system (the window is back to its earlier size)"
+      ],
+      "requirements": [
+        "REQ-KEY-4"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "cb4cd1780e83241bb3ff932036fbde3d9957f2b7f20c38c018e5aa73d4f188df"
+    },
+    {
+      "id": "UX-086",
+      "title": "Double click for full screen",
+      "status": "current",
+      "kind": "main",
+      "state": "held",
+      "why": [
+        "action hover",
+        "action double_click",
+        "observation system (the window fills the screen)"
+      ],
+      "requirements": [
+        "REQ-KEY-6"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "72e053cb391b89959ec9990de607954023c7b48a2514ac1eeb05b68528312524"
+    },
+    {
+      "id": "UX-087",
+      "title": "Next episode and skip intro keys",
+      "status": "current",
+      "kind": "main",
+      "state": "held",
+      "why": [
+        "action other (play a series episode whose file marks its intro as a chapter (no test source))",
+        "observation other (playback jumps past the intro)",
+        "observation other (the next episode plays)"
+      ],
+      "requirements": [
+        "REQ-KEY-5",
+        "REQ-KEY-7"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "7a8a8c2049470ca220cbc8d8218d6bcdde0b231ab6671002a06a29f11bf23337"
+    },
+    {
+      "id": "UX-088",
+      "title": "Choose audio or subtitles in the player",
+      "status": "current",
+      "kind": "main",
+      "state": "held",
+      "why": [
+        "action hover"
+      ],
+      "requirements": [
+        "REQ-PLAY-10"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "d7f7f3b27691700556523ca74845c1ab8e3df6634e0ee890884c21004d2bb6ba"
+    },
+    {
+      "id": "UX-089",
+      "title": "Language is kept for the series",
+      "status": "pending",
+      "kind": "main",
+      "state": "pending",
+      "requirements": [
+        "REQ-PLAY-11"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "e9d735a0c6c114f39da7f95effd147e32241e87fbf33ab5a5405868ddc609e96"
+    },
+    {
+      "id": "UX-090",
+      "title": "A dead source hands over to the next one",
+      "status": "current",
+      "kind": "recovery",
+      "state": "held",
+      "why": [
+        "run only if the source that follows Dead is not the torrent; a torrent must never start",
+        "action hover"
+      ],
+      "requirements": [
+        "REQ-PLAY-6"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "bf50787200696a5c487b26c8e75a822e4b48951640f783737da68a08c013342b"
+    },
+    {
+      "id": "UX-091",
+      "title": "A source that stops mid-film hands over at the same second",
+      "status": "current",
+      "kind": "recovery",
+      "state": "held",
+      "why": [
+        "action hover",
+        "action other (make the playing source stop sending data)",
+        "observation other (after 25 s the next source plays from the same second)"
+      ],
+      "requirements": [
+        "REQ-PLAY-6",
+        "REQ-PLAY-7"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "6d8181ad512d324ca3528e865802c36028185328fb8ce925b77ac679daf247d6"
+    },
+    {
+      "id": "UX-092",
+      "title": "A silent torrent is given 60 s",
+      "status": "current",
+      "kind": "boundary",
+      "state": "held",
+      "why": [
+        "action other (start a torrent source that sends nothing (torrents may not be started here))",
+        "observation other (the next source takes over after 60 s, not before)"
+      ],
+      "requirements": [
+        "REQ-PLAY-7"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "61144dfbdf01b73e549e5c93dfb6cccc9c3fbe06a69c7a5b6230928853b79786"
+    },
+    {
+      "id": "UX-093",
+      "title": "Handover stops after four switches",
+      "status": "current",
+      "kind": "boundary",
+      "state": "held",
+      "why": [
+        "action other (play a title whose first five sources all fail)",
+        "observation other (after the fourth switch no further source is started)"
+      ],
+      "requirements": [
+        "REQ-PLAY-8"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "6e9d5cf6bcd2a686e1aa4b2b448401fec0724aa08a8dbd270bcfe01593e26299"
+    },
+    {
+      "id": "UX-094",
+      "title": "Every source fails",
+      "status": "unresolved",
+      "kind": "failure",
+      "state": "unresolved",
+      "why": [
+        "When every source fails or the four switches are used up, what does the user see and what can they do?"
+      ],
+      "requirements": [
+        "REQ-PLAY-6",
+        "REQ-PLAY-8"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "dd3154cd1cc0a46d7d4dd5cd38ffe44ad90eef6e165e5539c574d5b99493f4b1"
+    },
+    {
+      "id": "UX-095",
+      "title": "A stream that cannot be played says why",
+      "status": "current",
+      "kind": "failure",
+      "state": "held",
+      "why": [
+        "action other (choose a source of an unsupported kind (none in the test add-on))",
+        "observation other (the app says why it cannot play it)"
+      ],
+      "requirements": [
+        "REQ-PLAY-12"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "e20819d8b51e79f18625be9318fbd4d4db8f5da219782bfa6fe571bc98cc361f"
+    },
+    {
+      "id": "UX-096",
+      "title": "The player process dies",
+      "status": "current",
+      "kind": "recovery",
+      "state": "held",
+      "why": [
+        "action hover",
+        "action other (kill the mpv helper process)",
+        "observation other (the app stays open and usable)",
+        "action other (make sure playback is still muted, pressing M only if it is not)"
+      ],
+      "requirements": [
+        "REQ-PLAY-13"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "4d928a16eaaacdbe8f300037365a101e7a5fb3a36169e1a252b9057ed3fc8cbd"
+    },
+    {
+      "id": "UX-097",
+      "title": "Sleep pauses the film",
+      "status": "current",
+      "kind": "recovery",
+      "state": "held",
+      "why": [
+        "action hover",
+        "action other (put the computer to sleep for a minute, wake it, and show the controls)",
+        "observation other (the film paused when the computer slept: its position is where it was)"
+      ],
+      "requirements": [
+        "REQ-PLAY-14"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "70f3c73d791962ed4973b1d937a515e5b374347c8e85663c001ce80de9ff7365"
+    },
+    {
+      "id": "UX-098",
+      "title": "Open a local file",
+      "status": "unresolved",
+      "kind": "main",
+      "state": "unresolved",
+      "why": [
+        "How does the user open a local file, and what is the wording when the compatibility copy is used instead of mpv?"
+      ],
+      "requirements": [
+        "REQ-PLAY-15",
+        "REQ-PLAY-17"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "4ef47088f27a1625fc4fd5386ecab0ff465ce883a155a3c29cde98d702f792e9"
+    },
+    {
+      "id": "UX-099",
+      "title": "Playing again carries on from the saved place",
+      "status": "current",
+      "kind": "recovery",
+      "state": "held",
+      "why": [
+        "action hover"
+      ],
+      "requirements": [
+        "REQ-SW-3",
+        "REQ-PLAY-16"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "566fd5ea2f5cdd5cba3e4ccaf376207e8529d2ab6cce7d2b18c68b2f58cf4551"
+    },
+    {
+      "id": "UX-100",
+      "title": "Leaving the source stops the film",
+      "status": "current",
+      "kind": "main",
+      "state": "held",
+      "why": [
+        "action hover",
+        "action other (go back to Stremio and play the Direct source again (what Stremio shows on return is not documented))"
+      ],
+      "requirements": [
+        "REQ-SW-3",
+        "REQ-SW-1"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "d734bd52818c39ab99d0725098a6d90bb541e7b6e39cb9ce4d07e67cfd5870ab"
+    },
+    {
+      "id": "UX-101",
+      "title": "The place survives quitting",
+      "status": "current",
+      "kind": "recovery",
+      "state": "held",
+      "why": [
+        "action hover"
+      ],
+      "requirements": [
+        "REQ-PLAY-16"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "d441cdb720e1346b9612e3346cd66fdd85eb0d110e31a75d1f155823f6c6ed55"
+    },
+    {
+      "id": "UX-102",
+      "title": "A torrent asks before it connects",
+      "status": "current",
+      "kind": "boundary",
+      "state": "executable",
+      "test": "TestUX102",
+      "requirements": [
+        "REQ-P2P-1",
+        "REQ-P2P-2"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "f421d146c5c871b9d850aafa4bfff5aff746c25b07d31ef3c3057133d2656f59",
+      "pictures": [
+        "step-08-3.png: Does the warning say that it uploads and exposes the IP address?"
+      ]
+    },
+    {
+      "id": "UX-103",
+      "title": "Allow and play a torrent",
+      "status": "current",
+      "kind": "main",
+      "state": "held",
+      "why": [
+        "action other (press \"Allow and play\" (starts a torrent; not allowed here))"
+      ],
+      "requirements": [
+        "REQ-P2P-1"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "59f018f1534900e1675e7470faaaffa9e6b8c6a0d3b026cca60617f4dc1c9aa1"
+    },
+    {
+      "id": "UX-104",
+      "title": "Peer-to-peer is off until allowed, and can be turned off",
+      "status": "current",
+      "kind": "main",
+      "state": "executable",
+      "test": "TestUX104",
+      "requirements": [
+        "REQ-P2P-3"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "fd6fb7ea98796c6ce4f559037a754cf4383b85e4748b5e74e3689969b8bdd694"
+    },
+    {
+      "id": "UX-105",
+      "title": "Turn off automatic update checks",
+      "status": "current",
+      "kind": "main",
+      "state": "executable",
+      "test": "TestUX105",
+      "requirements": [
+        "REQ-SET-1"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "fb1f45e600aea54e8f0aa9c10bc7a58f34096a89189c18df7cd65e17e05b1a50"
+    },
+    {
+      "id": "UX-106",
+      "title": "What Check now reports",
+      "status": "unresolved",
+      "kind": "main",
+      "state": "unresolved",
+      "why": [
+        "What does the user see after pressing Check now when up to date, when an update exists, and when the check fails?"
+      ],
+      "requirements": [
+        "REQ-SET-1"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "1507f2cf0de594d40fe122bd24630ae7d51a902e857f2fde724e012d6333c615"
+    },
+    {
+      "id": "UX-107",
+      "title": "A title has a trailer by default",
+      "status": "current",
+      "kind": "main",
+      "state": "executable",
+      "test": "TestUX107",
+      "requirements": [
+        "REQ-TITLE-6"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "505671fd3d9d93ea307861d39050720ac2093be9fb45e9fdd58f97b42d77cf31"
+    },
+    {
+      "id": "UX-108",
+      "title": "Turn trailers off",
+      "status": "current",
+      "kind": "main",
+      "state": "executable",
+      "test": "TestUX108",
+      "requirements": [
+        "REQ-TITLE-6"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "d4ae5cd38870e6bff6d26a723079cf71ce0caf1fbb2b1da1f0ac829bd0f12c1b"
+    },
+    {
+      "id": "UX-109",
+      "title": "Cache size and location are in Settings",
+      "status": "current",
+      "kind": "main",
+      "state": "unbound",
+      "why": [
+        "settings.cache: No streaming cache size or location setting. Settings has Platforms, Watching, Stremio account, TMDB, Peer-to-peer, Service sign-ins, and the Updates, Legal and About panel sections."
+      ],
+      "requirements": [
+        "REQ-SET-2"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "c0a8d1731c28f8257a8e71bba7121567a74e3a3c77792bee0cb070f1b8213844"
+    },
+    {
+      "id": "UX-110",
+      "title": "Hide a service from the title bar",
+      "status": "current",
+      "kind": "main",
+      "state": "executable",
+      "test": "TestUX110",
+      "requirements": [
+        "REQ-SET-4"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "a9f72842bb6b8e1f885572ef682f93e293b711b9031262f8c0f99d2bec877fff"
+    },
+    {
+      "id": "UX-111",
+      "title": "Choose a start screen",
+      "status": "unresolved",
+      "kind": "main",
+      "state": "unresolved",
+      "why": [
+        "Which start screens can be chosen, which is the default, and how does that fit DESIGN and OD-06?"
+      ],
+      "requirements": [
+        "REQ-SET-5"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "9589a2b4fc98359de85f011d226aac66eb94303d9a00736b29deda27d8e58171"
+    },
+    {
+      "id": "UX-112",
+      "title": "Sign in to Stremio",
+      "status": "current",
+      "kind": "main",
+      "state": "held",
+      "why": [
+        "action sign_in (sign in to a Stremio account)",
+        "observation other (the account's add-ons and library are in Stream)"
+      ],
+      "requirements": [
+        "REQ-ACC-1"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "7f7083bb3413bb5c06ab5296eb4f3ae24615a4dd512b7edeb835a2b7fe3d5539"
+    },
+    {
+      "id": "UX-113",
+      "title": "A wrong Stremio password",
+      "status": "unresolved",
+      "kind": "failure",
+      "state": "unresolved",
+      "why": [
+        "Where is Stremio sign-in, what does the user see on a wrong password or no network, and what does signing out remove?"
+      ],
+      "requirements": [
+        "REQ-ACC-1"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "4ae2046d46ecf386d3cdb2976d97629c0b511cba28fb01dfe5b0d8b506fa1ec3"
+    },
+    {
+      "id": "UX-114",
+      "title": "No title bar at mini size",
+      "status": "current",
+      "kind": "main",
+      "state": "held",
+      "why": [
+        "action hover",
+        "action resize_window (mini size)"
+      ],
+      "requirements": [
+        "REQ-MINI-1"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "716203bd74e0a686afb1f3fd3144916c5f2cc4a273e1d30aff81f40980ae8b50"
+    },
+    {
+      "id": "UX-115",
+      "title": "The way out of mini size shows only on hover",
+      "status": "current",
+      "kind": "main",
+      "state": "held",
+      "why": [
+        "action hover",
+        "action resize_window (mini size)",
+        "observation other (the video keeps exactly its size and position)"
+      ],
+      "requirements": [
+        "REQ-MINI-2",
+        "REQ-MINI-3"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "75ccf42b74ed82a7d00bcaaf668f3cf0940800eb99188c66f971b1dd5c07d45d"
+    },
+    {
+      "id": "UX-116",
+      "title": "Seek at mini size",
+      "status": "current",
+      "kind": "main",
+      "state": "held",
+      "why": [
+        "action hover",
+        "action resize_window (mini size)"
+      ],
+      "requirements": [
+        "REQ-MINI-4",
+        "REQ-SEEK-1"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "bfa729e912a58e4933e96fdb02b4bfa3f3cdb7b484d5f1e61f15b9cd634b9feb"
+    },
+    {
+      "id": "UX-117",
+      "title": "Reopening after quitting at mini size",
+      "status": "current",
+      "kind": "recovery",
+      "state": "held",
+      "why": [
+        "action resize_window (mini size)",
+        "observation other (either normal size, or mini with the last playing video)"
+      ],
+      "requirements": [
+        "REQ-MINI-5"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "4e723095b9c6286789f1ffe4e0a4da3c7ce661b10537546497b79778ede1ea3d"
+    },
+    {
+      "id": "UX-118",
+      "title": "How mini size is entered and what it shows without a video",
+      "status": "unresolved",
+      "kind": "boundary",
+      "state": "unresolved",
+      "why": [
+        "How does the user reach mini size (resize, button, key) and what size counts as mini? What is shown if the window is small while no video is playing (a service page, Home)? When does reopening choose mini with the last video over normal size?"
+      ],
+      "requirements": [
+        "REQ-MINI-1",
+        "REQ-MINI-5"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "0dfd95f6a953f3ab8f0fffe5ee2a038d1715bb68b7622ef17574be5d84a8c959"
+    },
+    {
+      "id": "UX-119",
+      "title": "Window size is kept",
+      "status": "current",
+      "kind": "recovery",
+      "state": "held",
+      "why": [
+        "action resize_window (1200x800)"
+      ],
+      "requirements": [
+        "REQ-WIN-1"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "8a7f602653a576b28112a922e8ddaf4da6e5d4810e8f1937acbbf3ebab00eb30"
+    },
+    {
+      "id": "UX-120",
+      "title": "Opening Stream twice",
+      "status": "current",
+      "kind": "boundary",
+      "state": "held",
+      "why": [
+        "action other (launch Stream again while it is running)",
+        "observation other_window (no second window appears)"
+      ],
+      "requirements": [
+        "REQ-WIN-1"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "a566b42718ed926306a12dfd8de9fb69b8f56d53e32208505b7add78b8369b65"
+    },
+    {
+      "id": "UX-121",
+      "title": "Tray controls",
+      "status": "current",
+      "kind": "main",
+      "state": "held",
+      "why": [
+        "action hover",
+        "action other (open the tray menu)",
+        "observation system (a menu with play/pause, the current title and quit)"
+      ],
+      "requirements": [
+        "REQ-WIN-2"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "ac6ff1e5db0c1132bceb092e2d101902df2141e33ef233ed01ad919ae1df6258"
+    },
+    {
+      "id": "UX-122",
+      "title": "An error leaves a report on this computer",
+      "status": "current",
+      "kind": "failure",
+      "state": "held",
+      "why": [
+        "action other (cause an internal error)",
+        "observation system (a new report in the crashes folder of the data folder; no more than ten are kept)"
+      ],
+      "requirements": [
+        "REQ-DATA-1"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "66dcc5acf289871bdbb5b079110782431e2c2b961051793628690c5f1788409a"
+    },
+    {
+      "id": "UX-123",
+      "title": "Only the last three service pages stay loaded",
+      "status": "current",
+      "kind": "boundary",
+      "state": "held",
+      "why": [
+        "action service_page_action (open a video page and scroll down)",
+        "action service_page_action (scroll down and note the place)",
+        "observation service_page_shows (Prime Video as it was left, with no reload)",
+        "observation service_page_shows (SoundCloud as it was left, with no reload)",
+        "observation service_page_shows (YouTube loading afresh, no longer the kept page)"
+      ],
+      "requirements": [
+        "REQ-SW-2"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "b1f5c55fc6b7cf356910ff74cca73a453bddde85538f4d3bf52aaa79c5f6a9e6"
+    },
+    {
+      "id": "UX-124",
+      "title": "Still signed in after its page was dropped",
+      "status": "current",
+      "kind": "boundary",
+      "state": "held",
+      "why": [
+        "action sign_in (sign in on the Netflix page by hand)",
+        "observation service_page_shows (Netflix still signed in)"
+      ],
+      "requirements": [
+        "REQ-SIGNIN-2",
+        "REQ-SW-2"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "b46a1f0b234035b0a2cd7e087a640bd309a8fd9381b5cd30763439369006a7fc"
+    },
+    {
+      "id": "UX-125",
+      "title": "With peer-to-peer allowed in Settings there is no prompt",
+      "status": "current",
+      "kind": "main",
+      "state": "held",
+      "why": [
+        "action other (open the Big Buck Bunny title page, show its sources and choose Torrent (starts a torrent; not allowed here))"
+      ],
+      "requirements": [
+        "REQ-P2P-1"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "93a4cb7ca3714ddd661813a8611d8682546efb011c2361a2a6f47d09f5501c63"
+    },
+    {
+      "id": "UX-126",
+      "title": "Turning peer-to-peer off brings the prompt back",
+      "status": "current",
+      "kind": "main",
+      "state": "held",
+      "why": [
+        "action other (choose Torrent, only where no torrent may start)"
+      ],
+      "requirements": [
+        "REQ-P2P-3",
+        "REQ-P2P-1"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "3881b4bcbb15ee195f64fc109d33d6c07ab3749a1ad3dbcacfd403dfe422c667"
+    },
+    {
+      "id": "UX-127",
+      "title": "Resetting a service signs it out",
+      "status": "current",
+      "kind": "main",
+      "state": "held",
+      "why": [
+        "action sign_in (sign in on the Netflix page by hand)",
+        "action other (confirm the reset)",
+        "observation service_page_shows (Netflix signed out, asking to sign in)"
+      ],
+      "requirements": [
+        "REQ-SVC-5"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "3955a23438b711146c4bb6002cae32c94243ef4f8e0ea2a8a636900c751db9d4"
+    },
+    {
+      "id": "UX-128",
+      "title": "Leaving SoundCloud stops its music",
+      "status": "current",
+      "kind": "main",
+      "state": "held",
+      "why": [
+        "action service_page_action (play a track)",
+        "observation sound (the music stops within a second and stays stopped)"
+      ],
+      "requirements": [
+        "REQ-SW-1"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "3d4d164a1c1b89df4c5e0789c5f115b8752d6b1bfd80491458acf719ce92a5cd"
+    },
+    {
+      "id": "UX-129",
+      "title": "Quitting while a film plays keeps a saved place",
+      "status": "current",
+      "kind": "recovery",
+      "state": "held",
+      "why": [
+        "action hover"
+      ],
+      "requirements": [
+        "REQ-PLAY-16"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "ce7f12d7a89a0818193207eb3526a2b67ad9c4a0f362e743ffb4224ba7faaa16"
+    },
+    {
+      "id": "UX-130",
+      "title": "The exact position after reopening",
+      "status": "unresolved",
+      "kind": "recovery",
+      "state": "unresolved",
+      "why": [
+        "Is mute remembered after quitting, and does playing another source of a title replace its saved place? Without that, the resumed position cannot be checked on a computer that must stay silent, because the Silent source has to be played first."
+      ],
+      "requirements": [
+        "REQ-PLAY-16"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "0017965acab0f73608b6ddcccda199df50811494435f4ede40471028e451e84a"
+    },
+    {
+      "id": "UX-131",
+      "title": "A stream that is an external link opens outside the player",
+      "status": "current",
+      "kind": "main",
+      "state": "held",
+      "why": [
+        "action other (choose a source that is an external link (none in the test add-on))",
+        "observation other (the matching service opens in Stream, or else the system browser)"
+      ],
+      "requirements": [
+        "REQ-PLAY-12"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "f4e24e4b1da7bfef32a37d345c3a5b7a955458d72e9802a22b31999ff214da1f"
+    },
+    {
+      "id": "UX-132",
+      "title": "Remove a title from the watchlist",
+      "status": "current",
+      "kind": "recovery",
+      "state": "executable",
+      "test": "TestUX132",
+      "requirements": [
+        "REQ-TITLE-7"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "c1284d84648e673995c5c233a60c73e492869343751c66a58a27661e2072225c"
+    },
+    {
+      "id": "UX-133",
+      "title": "Calendar shows past and scheduled episodes",
+      "status": "current",
+      "kind": "main",
+      "state": "held",
+      "why": [
+        "action other (follow a running series (how to follow is not documented))",
+        "observation other (the followed series' episodes of the past week and its scheduled episodes are listed)"
+      ],
+      "requirements": [
+        "REQ-CAL-1"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "892b867d68ad725a59bcbddbdafa08d20e66e758be8af3ed02cc7758cdf4d70b"
+    },
+    {
+      "id": "UX-134",
+      "title": "Choosing a type changes the list",
+      "status": "current",
+      "kind": "main",
+      "state": "held",
+      "why": [
+        "action other (choose the other type in the type choice)"
+      ],
+      "requirements": [
+        "REQ-DISC-1"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "2296faaefb41b11851bfeba6f5b966b54b1945e51faec34be1b365a67312cdc5"
+    },
+    {
+      "id": "UX-135",
+      "title": "An order the add-on lists itself shows that list",
+      "status": "current",
+      "kind": "main",
+      "state": "held",
+      "why": [
+        "action other (choose the top-rated order, which the add-on lists itself)"
+      ],
+      "requirements": [
+        "REQ-DISC-2"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "4f9cb4d3984e43916b9caeffc7f050aef7d2b80033af541e326c4ceb103af7fe"
+    },
+    {
+      "id": "UX-136",
+      "title": "A chosen audio or subtitle track is selected",
+      "status": "current",
+      "kind": "main",
+      "state": "held",
+      "why": [
+        "action other (play a source with several audio and subtitle tracks (none in the test add-on))",
+        "action hover",
+        "action other (choose another track in the panel)",
+        "observation other (that track is shown as selected and is what plays)"
+      ],
+      "requirements": [
+        "REQ-PLAY-10"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "b7488be456468ae3d67351ae6eeebf94cac21287bcebf1459f5bc93cb83e532b"
+    },
+    {
+      "id": "UX-137",
+      "title": "Search Prime Video from the title page",
+      "status": "current",
+      "kind": "main",
+      "state": "executable",
+      "test": "TestUX137",
+      "requirements": [
+        "REQ-SEARCH-2"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "07ab7679537127441ee42d03ea64ae6655d2937283197cd88bad50e22d82f7fb"
+    },
+    {
+      "id": "UX-138",
+      "title": "Search JioHotstar from the title page",
+      "status": "current",
+      "kind": "main",
+      "state": "executable",
+      "test": "TestUX138",
+      "requirements": [
+        "REQ-SEARCH-2"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "4dfac6c2b066e6d76be6253eaefb2a7b6f5e1ee77d236d0c9a20b1736a968da3"
+    },
+    {
+      "id": "UX-139",
+      "title": "Search Apple TV from the title page",
+      "status": "current",
+      "kind": "main",
+      "state": "executable",
+      "test": "TestUX139",
+      "requirements": [
+        "REQ-SEARCH-2"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "619f65193e4be526b0b3e68ad6c8d855fa771fdd6ab087497c1a3637da51d772"
+    },
+    {
+      "id": "UX-140",
+      "title": "Search YouTube from the title page",
+      "status": "current",
+      "kind": "main",
+      "state": "executable",
+      "test": "TestUX140",
+      "requirements": [
+        "REQ-SEARCH-2"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "a6017b0945625d5fff8cdf3141baeb9cdf00c200d42a6de8e3edd9df99681b30"
+    },
+    {
+      "id": "UX-141",
+      "title": "Search SoundCloud from the title page",
+      "status": "current",
+      "kind": "main",
+      "state": "executable",
+      "test": "TestUX141",
+      "requirements": [
+        "REQ-SEARCH-2"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "65eadbfb0551ab9670c64093c3943e15f3a3ddfe33044e29288b914f364052c8"
+    },
+    {
+      "id": "UX-142",
+      "title": "The computer stays awake while a film plays",
+      "status": "current",
+      "kind": "main",
+      "state": "held",
+      "why": [
+        "action hover",
+        "action other (leave the computer idle past its sleep time while the film plays)",
+        "observation system (the computer does not sleep)"
+      ],
+      "requirements": [
+        "REQ-PLAY-14"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "361efdb1c05a930a098dcb851ee159541ef1a768118aaf91fe110c0d0d8e99eb"
+    },
+    {
+      "id": "UX-143",
+      "title": "Shortcut help",
+      "status": "current",
+      "kind": "main",
+      "state": "held",
+      "why": [
+        "action other (open shortcut help (no key or control is documented))",
+        "observation other (a list of keyboard shortcuts is shown)"
+      ],
+      "requirements": [
+        "REQ-HELP-1"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "da76a4151cf43452ed236e1d2e9ab734bc79d471c4a3294ab2e4ed187c5922e5"
+    },
+    {
+      "id": "UX-144",
+      "title": "Show a hidden service again",
+      "status": "current",
+      "kind": "recovery",
+      "state": "executable",
+      "test": "TestUX144",
+      "requirements": [
+        "REQ-SET-4"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "92d4edf69480e441dd8325a3cf14cc03762e84b703253fb830cccb486060fecc"
+    },
+    {
+      "id": "UX-145",
+      "title": "Raise the volume with the Up key",
+      "status": "current",
+      "kind": "main",
+      "state": "held",
+      "why": [
+        "action hover",
+        "observation other (the volume level shown is higher than before)"
+      ],
+      "requirements": [
+        "REQ-KEY-3"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "26ebe469ad16df253acdb4bb93794d3a9cabbe6505b59822128b21651f9adfee"
+    },
+    {
+      "id": "UX-146",
+      "title": "Typefaces on the title page",
+      "status": "current",
+      "kind": "main",
+      "state": "held",
+      "why": [
+        "observation other (the title uses Instrument Serif and the interface Inter)"
+      ],
+      "requirements": [
+        "REQ-LOOK-2"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "89b4bf544c69ecf804508da0e2e7b8bf0f6065b4d7cff65510d7b9974ad3aa74"
+    },
+    {
+      "id": "UX-147",
+      "title": "White tab for Apple TV in light mode",
+      "status": "current",
+      "kind": "main",
+      "state": "held",
+      "why": [
+        "action system_setting (system colour mode: light)",
+        "observation system (the open tab takes the white colour of the page)"
+      ],
+      "requirements": [
+        "REQ-BAR-4"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "be9a513a92638f8cbd5ea17adc10a23b4e8eb1157d4b0e08f3dce91eaeac23aa"
+    },
+    {
+      "id": "UX-148",
+      "title": "A dark tab for a service",
+      "status": "current",
+      "kind": "main",
+      "state": "held",
+      "why": [
+        "observation other (the open tab is dark)"
+      ],
+      "requirements": [
+        "REQ-BAR-4"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "9adeb6a51c86f4248790740f5f3ef6d4b86179a82e78a62008feadee6aa587ec"
+    },
+    {
+      "id": "UX-149",
+      "title": "Clicking a hovered source only changes which tab stays",
+      "status": "current",
+      "kind": "main",
+      "state": "held",
+      "why": [
+        "action hover"
+      ],
+      "requirements": [
+        "REQ-BAR-5"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "62dc6e45022cc6f207ec1441cf8327e9a09514f05a6fd215c0683d8932f1153b"
+    },
+    {
+      "id": "UX-150",
+      "title": "No skip intro without a marked intro",
+      "status": "current",
+      "kind": "boundary",
+      "state": "held",
+      "why": [
+        "action hover",
+        "observation other (no skip intro control is offered)"
+      ],
+      "requirements": [
+        "REQ-KEY-7",
+        "REQ-KEY-5"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "6faeb26d5434c92df739bdef6760dfd7614297419aa684310e67ac02a162b4e0"
+    },
+    {
+      "id": "UX-151",
+      "title": "No IMDb review cards or rating count",
+      "status": "current",
+      "kind": "boundary",
+      "state": "held",
+      "why": [
+        "observation other (no review cards and no rating count)"
+      ],
+      "requirements": [
+        "REQ-LOOK-5"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "2bd65de8ea474c317fab7180fff719b8e7e1c3fe31c997cbfd3f0f9b791ba0b9"
+    },
+    {
+      "id": "UX-152",
+      "title": "A private add-on address is refused",
+      "status": "current",
+      "kind": "failure",
+      "state": "held",
+      "why": [
+        "action other (serve a valid add-on manifest over https at a private network address (192.168.x.x))",
+        "action other (type that address in the add-on address field)"
+      ],
+      "requirements": [
+        "REQ-ADD-4"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "ce9378657b83eda2eddd692c8da82cb3ad57bc11348a5724ced0fcbea30d90df"
+    },
+    {
+      "id": "UX-153",
+      "title": "A link-local add-on address is refused",
+      "status": "current",
+      "kind": "failure",
+      "state": "held",
+      "why": [
+        "action other (serve a valid add-on manifest over https at a link-local address (169.254.x.x))",
+        "action other (type that address in the add-on address field)"
+      ],
+      "requirements": [
+        "REQ-ADD-4"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "ba87c328ceca868cd8341723eb42091669da56620862e40955ba7de51da8685e"
+    },
+    {
+      "id": "UX-154",
+      "title": "A service's sign-in popup closes with the service",
+      "status": "current",
+      "kind": "boundary",
+      "state": "held",
+      "why": [
+        "action service_page_action (open the sign-in popup and leave it open)",
+        "observation other_window (YouTube's sign-in window is gone once its page is no longer kept)"
+      ],
+      "requirements": [
+        "REQ-SVC-10"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "b15b1a7510356ea888d74eb6aca480d2c0312ac22a19ae919c1c67c1145c8604"
+    },
+    {
+      "id": "UX-155",
+      "title": "Search and watchlist from the command line with the window closed",
+      "status": "current",
+      "kind": "main",
+      "state": "held",
+      "why": [
+        "action other (quit the window and run a catalogue search and a watchlist addition from the Stream command line)",
+        "observation other (both answer with results and the title is on the watchlist)"
+      ],
+      "requirements": [
+        "REQ-CLI-1"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "b6666f247fc615fc38ddec7e158c145117ae8dacaf30ba3c66ffd1ed19b995ab"
+    },
+    {
+      "id": "UX-156",
+      "title": "A window command with the window closed",
+      "status": "pending",
+      "kind": "failure",
+      "state": "pending",
+      "requirements": [
+        "REQ-CLI-2"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "f1405136cde337e4ba7ba4ac25afe973c453eeb075b8919862fa0ae3a99fd1ca"
+    },
+    {
+      "id": "UX-157",
+      "title": "Developer tools cannot be opened",
+      "status": "current",
+      "kind": "boundary",
+      "state": "held",
+      "why": [
+        "action other (try to open developer tools from the app and from a service page)",
+        "observation other (nothing opens)"
+      ],
+      "requirements": [
+        "REQ-DEV-1"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "390769aa386783246e6a8caf1a015a5fd02bb83b271899f99c631932db2f7eb0"
+    },
+    {
+      "id": "UX-158",
+      "title": "First launch asks for no account",
+      "status": "current",
+      "kind": "main",
+      "state": "unbound",
+      "why": [
+        "app.signin: Stream has no sign-in or sign-up screen of its own. First launch shows a Notices setup step; the only sign-in form is the optional Stremio one in Settings."
+      ],
+      "requirements": [
+        "REQ-ACC-2"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "16b848240bb43769592646965d66bbc22d37c9d6662b096e3052a5ca2542096d"
+    },
+    {
+      "id": "UX-159",
+      "title": "Seek on every service: Netflix",
+      "status": "current",
+      "kind": "main",
+      "state": "held",
+      "why": [
+        "action service_page_action (sign in if needed and play something)",
+        "action service_page_action (seek forward with the seek bar)",
+        "observation service_page_shows (it plays on from the chosen later position)"
+      ],
+      "requirements": [
+        "REQ-SEEK-1"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "015512303a9bacd248d33e99bd85c379e1c107524d07c9b7f9384dab13e4f17d"
+    },
+    {
+      "id": "UX-160",
+      "title": "Seek on every service: Prime Video",
+      "status": "current",
+      "kind": "main",
+      "state": "held",
+      "why": [
+        "action service_page_action (sign in if needed and play something)",
+        "action service_page_action (seek forward with the seek bar)",
+        "observation service_page_shows (it plays on from the chosen later position)"
+      ],
+      "requirements": [
+        "REQ-SEEK-1"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "85f3600f0f7c65b1378a92dff1404aa009ddb70b6f6d1a89e4cb67fe3ed90690"
+    },
+    {
+      "id": "UX-161",
+      "title": "Seek on every service: JioHotstar",
+      "status": "current",
+      "kind": "main",
+      "state": "held",
+      "why": [
+        "action service_page_action (sign in if needed and play something)",
+        "action service_page_action (seek forward with the seek bar)",
+        "observation service_page_shows (it plays on from the chosen later position)"
+      ],
+      "requirements": [
+        "REQ-SEEK-1"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "53f0a3928b04966ea7d82dce48fc14c20ea95d16de0ea3faa958c7f079409a1f"
+    },
+    {
+      "id": "UX-162",
+      "title": "Seek on every service: Apple TV",
+      "status": "current",
+      "kind": "main",
+      "state": "held",
+      "why": [
+        "action service_page_action (sign in if needed and play something)",
+        "action service_page_action (seek forward with the seek bar)",
+        "observation service_page_shows (it plays on from the chosen later position)"
+      ],
+      "requirements": [
+        "REQ-SEEK-1"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "ac9172612a6ae55b01393dc61b3c2a16d8be684af093ae812b20867643aa066d"
+    },
+    {
+      "id": "UX-163",
+      "title": "Seek on every service: SoundCloud",
+      "status": "current",
+      "kind": "main",
+      "state": "held",
+      "why": [
+        "action service_page_action (sign in if needed and play something)",
+        "action service_page_action (seek forward with the seek bar)",
+        "observation service_page_shows (it plays on from the chosen later position)"
+      ],
+      "requirements": [
+        "REQ-SEEK-1"
+      ],
+      "depends_on": [],
+      "workorders": [],
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "flow_sha256": "fd6098e79798450b2b2cb66c235de8c1b41809540ea60b453159a625293283a6"
+    }
+  ],
+  "schema": "uxindex/1"
+}
