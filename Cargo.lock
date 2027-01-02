@@ -6059,7 +6059,6 @@ dependencies = [
  "rightkit-db",
  "rightkit-http",
  "serde_json",
- "tempfile",
  "url",
 ]
 
@@ -6071,17 +6070,13 @@ dependencies = [
  "rightkit-instance",
  "rightkit-job-queue",
  "rightkit-roots",
- "tempfile",
 ]
 
 [[package]]
 name = "stream-server"
 version = "0.1.16"
 dependencies = [
- "rightkit-child-process",
- "serde_json",
  "stream-server-core",
- "tempfile",
 ]
 
 [[package]]
@@ -6097,7 +6092,6 @@ dependencies = [
  "rightkit-http",
  "rightkit-sidecar",
  "serde_json",
- "tempfile",
  "tokio",
 ]
 
@@ -6112,7 +6106,6 @@ dependencies = [
  "rightkit-http",
  "serde",
  "serde_json",
- "tempfile",
  "url",
 ]
 
