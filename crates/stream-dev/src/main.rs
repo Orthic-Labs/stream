@@ -14,6 +14,9 @@ const ENGINE_FLAG: &str = "--qa-engine";
 /// The scratch folder's name starts with this, it sits in the temporary folder and it holds the marker file.
 const SCRATCH_PREFIX: &str = "stream-qa-engine-";
 const SCRATCH_MARKER: &str = ".stream-qa-engine";
+/// `stream-dev --qa-migrate <folder> legacy|legacy-running|credentials|webkit`: one run of a one-time migration with every
+/// path under a tester's scratch folder. It is never in the shipped app and never touches a real user folder or key store.
+const MIGRATE_FLAG: &str = "--qa-migrate";
 
 /// `<folder>/data`, or a refusal when `folder` is not a tester's own scratch folder.
 fn scratch_data(folder: &Path) -> Result<PathBuf, String> {
@@ -53,6 +56,30 @@ fn engine(args: &[String]) {
         move || scratch_data(&folder),
         Keys::Unused,
     );
+}
+
+fn migrate(args: &[String]) {
+    let (Some(folder), Some(step)) = (args.get(1).map(PathBuf::from), args.get(2)) else {
+        eprintln!("stream-dev: {MIGRATE_FLAG} needs the tester's scratch folder and a step");
+        std::process::exit(3);
+    };
+    let data = match scratch_data(&folder) {
+        Ok(data) => data,
+        Err(error) => {
+            eprintln!("stream-dev: {error}");
+            std::process::exit(3);
+        }
+    };
+    let outcome = stream_protocol::qa::migrate(&folder, step);
+    let pending = stream_protocol::credentials_migration_pending(&data);
+    match outcome {
+        Ok(migrated) => println!(r#"{{"migrated":{migrated},"credentialsPending":{pending}}}"#),
+        Err(error) => {
+            println!(r#"{{"credentialsPending":{pending}}}"#);
+            eprintln!("stream-dev: {error}");
+            std::process::exit(1);
+        }
+    }
 }
 
 struct DevEntry {
@@ -103,6 +130,10 @@ fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();
     if args.first().map(String::as_str) == Some(ENGINE_FLAG) {
         engine(&args);
+        return;
+    }
+    if args.first().map(String::as_str) == Some(MIGRATE_FLAG) {
+        migrate(&args);
         return;
     }
     if let Some(answer) = isolated::restore_answer(args.iter().cloned()) {

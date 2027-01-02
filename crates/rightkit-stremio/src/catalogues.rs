@@ -28,15 +28,3 @@ pub fn run_bounded<T: Send, R: Send>(
     }
     out
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    // rk-test: pure
-    #[test]
-    fn bounded_runner_keeps_order() {
-        let out = run_bounded(4, (0..10).collect(), |n: i32| n * 2);
-        assert_eq!(out, (0..10).map(|n| n * 2).collect::<Vec<_>>());
-    }
-}

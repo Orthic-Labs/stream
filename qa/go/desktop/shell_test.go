@@ -7,7 +7,10 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"io/fs"
 	"math"
+	"os"
+	"runtime"
 	"strings"
 	"testing"
 	"time"
@@ -77,6 +80,19 @@ func TestServices(t *testing.T) {
 	if len(failed) > 0 {
 		t.Fatal(strings.Join(failed, "; "))
 	}
+	// The Google services and SoundCloud share the profile that began as YouTube's; another name would sign everyone out.
+	// Only Windows keeps a profile in a folder of the app's data.
+	if runtime.GOOS == "windows" {
+		for name, want := range map[string]bool{"youtube": true, "prime": true, "youtube-music": false, "soundcloud": false} {
+			_, err := os.Stat(dataFile(t, "profiles", name))
+			if err != nil && !errors.Is(err, fs.ErrNotExist) {
+				t.Fatal(err)
+			}
+			if got := err == nil; got != want {
+				t.Errorf("profile folder %s exists=%v, want %v", name, got, want)
+			}
+		}
+	}
 }
 
 // J-005: with a service open, the title bar buttons switch to the next one again and again, the window keeps answering,
@@ -109,6 +125,9 @@ const (
 func TestPlatforms(t *testing.T) {
 	s := open(t, "J-008")
 	mainView(t, s)
+	// An earlier build's legal receipt, under the app's former name; J-008's restart below opens it.
+	writeData(t, `{"schemaVersion":1,"namespace":"playright-legal","values":{"version":"playright-2026-10-24-v1"},"revision":2}`,
+		"legal-receipt.json")
 	s.See(netflixButton)
 	s.Click(settingsButton)
 	s.One(navPolicyLog)
@@ -121,8 +140,15 @@ func TestPlatforms(t *testing.T) {
 	s.Click(navPolicyLog)
 	s.See(stored)
 
+	// The choice is kept by a build that finds it under the app's former name.
+	setNamespace(t, "settings.json", "playright")
 	restart(t, s)
 	s.Gone(netflixButton)
+	for file, want := range map[string]string{"settings.json": "stream", "legal-receipt.json": "stream-legal"} {
+		if got := namespace(t, file); got != want {
+			t.Fatalf("%s is still under namespace %q, not %q", file, got, want)
+		}
+	}
 	s.Click(settingsButton)
 	s.One(navPolicyLog)
 	s.None(navPolicyLog+":checked", "the per-run log policy stayed on over a restart")
@@ -161,6 +187,25 @@ func miniSize(t *testing.T) size {
 	return size{min(max(place.Width, 320), 960), min(max(place.Height, 180), 560)}
 }
 
+// place is how mini mode remembers the small window it left (shell/mini.json).
+type place struct {
+	Width, Height float64
+	Right, Bottom bool
+}
+
+// remembered waits until the app has written that the small window was left as want.
+func remembered(t *testing.T, s *rightctl.Session, want place) {
+	t.Helper()
+	s.Until(fmt.Sprintf("the small window is remembered as %+v", want), 30*time.Second, func() bool {
+		var got place
+		if json.Unmarshal([]byte(read(t, "shell", "mini.json")), &got) != nil {
+			return false
+		}
+		return got.Right == want.Right && got.Bottom == want.Bottom &&
+			near(size{got.Width, got.Height}, size{want.Width, want.Height})
+	})
+}
+
 // J-011: the mini button over a service page makes the window small, and a restart brings the normal window back.
 // The title bar stays away for as long as the window is small. Not observed, since rightctl has no hover and reads only
 // the app's own page: the small button over a service page (mini_bar.js) and leaving with it, dragging, staying on top,
@@ -169,7 +214,9 @@ func miniSize(t *testing.T) size {
 func TestMiniMode(t *testing.T) {
 	s := open(t, "J-011")
 	mainView(t, s)
-	want := miniSize(t)
+	// A remembered size outside the limits is held to them: too wide and too low here, the other two in J-007.
+	writeData(t, `{"width":9000,"height":10,"right":true,"bottom":true}`, "shell", "mini.json")
+	want := size{960, 180}
 	s.Click(youtube.button())
 	if err := opened(s, youtube); err != nil {
 		t.Fatal(err)

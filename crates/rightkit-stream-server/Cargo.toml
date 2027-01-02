@@ -8,16 +8,11 @@ license = "MIT OR Apache-2.0"
 readme = "README.md"
 repository = "https://github.com/bogusyogi/rightkit"
 keywords = ["streaming", "sidecar", "supervisor", "loopback"]
-include = ["src/**", "tests/**", "Cargo.toml", "README.md", "CHANGELOG.md", "LICENSE-MIT", "LICENSE-APACHE"]
+include = ["src/**", "Cargo.toml", "README.md", "CHANGELOG.md", "LICENSE-MIT", "LICENSE-APACHE"]
 
 [lib]
 name = "rightkit_stream_server"
 path = "src/lib.rs"
-
-# Its own program is the sidecar it supervises.
-[[test]]
-name = "sidecar"
-harness = false
 
 [features]
 # The sidecar itself (`server::main`). The application that only supervises one leaves it off.
@@ -46,9 +41,6 @@ rightkit-fs = { version = "=0.5.11", default-features = false, features = ["fs"]
 # Tracker addresses are held to the public-web policy before the torrent sees them.
 rightkit-http = { version = "=0.4.5", default-features = false, optional = true }
 tokio = { version = "1", features = ["rt-multi-thread", "net", "io-util", "io-std", "sync", "time", "macros"], optional = true }
-
-[dev-dependencies]
-tempfile = "3"
 
 [package.metadata.rightkit]
 continuous = true

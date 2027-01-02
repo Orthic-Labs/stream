@@ -21,8 +21,5 @@ rightkit-fs = { version = "=0.5.11", features = ["app-dirs"] }
 # rightkit-instance: hold legacy playright single-instance claim during one-time root migration.
 rightkit-instance = "=0.2.0"
 
-[dev-dependencies]
-tempfile = "3"
-
 [lints]
 workspace = true

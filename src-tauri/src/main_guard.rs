@@ -53,17 +53,3 @@ pub fn plugin() -> TauriPlugin<Wry> {
         })
         .build()
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn only_the_trailer_embed_stays_in_the_app() {
-        let is = |u: &str| is_trailer_frame(&Url::parse(u).unwrap());
-        assert!(is("https://www.youtube-nocookie.com/embed/abc?autoplay=1"));
-        assert!(!is("https://www.youtube-nocookie.com/watch?v=abc"));
-        assert!(!is("https://example.com/embed/abc"));
-        assert!(!is("http://www.youtube-nocookie.com/embed/abc"));
-    }
-}

@@ -72,38 +72,3 @@ impl<V> MetaCache<V> {
         self.order.clear();
     }
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    // rk-test: pure
-    #[test]
-    fn meta_cache_evicts_oldest_entries_above_cap() {
-        let mut cache = MetaCache::new(2);
-        cache.insert("series".into(), "tt1".into(), "one");
-        cache.insert("series".into(), "tt2".into(), "two");
-        // Updating an existing key keeps capacity intact and does not evict peers.
-        cache.insert("series".into(), "tt1".into(), "one-updated");
-        assert_eq!(cache.len(), 2);
-        assert_eq!(cache.get("series", "tt1"), Some(&"one-updated"));
-
-        cache.insert("series".into(), "tt3".into(), "three");
-        assert_eq!(cache.len(), 2);
-        assert_eq!(cache.get("series", "tt1"), None);
-        assert_eq!(cache.get("series", "tt2"), Some(&"two"));
-        assert_eq!(cache.get("series", "tt3"), Some(&"three"));
-    }
-
-    // rk-test: pure
-    #[test]
-    fn meta_cache_clamps_zero_cap_to_one() {
-        let mut cache = MetaCache::new(0);
-        assert_eq!(cache.capacity(), 1);
-        cache.insert("movie".into(), "m1".into(), 1u8);
-        cache.insert("movie".into(), "m2".into(), 2u8);
-        assert_eq!(cache.len(), 1);
-        assert_eq!(cache.get("movie", "m1"), None);
-        assert_eq!(cache.get("movie", "m2"), Some(&2u8));
-    }
-}

@@ -155,4 +155,33 @@ func TestEngine(t *testing.T) {
 	if echo := call("echo", map[string]any{"n": 1, "s": "kept"}); echo["n"] != float64(1) || echo["s"] != "kept" {
 		t.Fatal("sidecar echo changed its input")
 	}
+
+	// Each check has its own scratch folder and, where it needs one, its own sidecar.
+	for _, check := range []struct {
+		name string
+		run  func(*testing.T, string)
+	}{
+		{"history", historyIsStrippedHTTPSOnlyDeduplicatedNewestFirst},
+		{"watchlist", watchlistRoundTripsAndKeepsOnlyHTTPSPosters},
+		{"progress", progressResumesOnlyUnfinishedTitles},
+		{"finished latest episode", aFinishedLatestEpisodeKeepsTheTitleOffTheList},
+		{"watched", watchedIsCountedOnceAndCanBeChanged},
+		{"invalid video ids", invalidVideoIDsLeaveWatchedAndProgressUnchanged},
+		{"add-on texts", addonTextsAreShownBoundedAndPlain},
+		{"add-on addresses", addonAddressesAreValidated},
+		{"refused request", aRefusedRequestDoesNotRepeatTheAddress},
+		{"stored account key", aStoredKeyWithNoKeyStoreLastsOneRunAndLeavesTheRecord},
+		{"streams", listedStreamsHaveOpaqueIDsAndNoAddresses},
+		{"cinemeta", cinemetaTitlesEpisodesAndSearch},
+		{"legacy data", legacyDataMigratesOnce},
+		{"legacy data in use", legacyDataIsNotCopiedWhileTheOldAppRuns},
+		{"current settings", legacyDataNeverOverwritesCurrentSettings},
+		{"credentials", credentialsMigrateOnceAndSignOutSurvives},
+		{"credentials already migrated", anAlreadyMigratedProfileNeverReadsLegacyKeys},
+		{"credentials pending", credentialsStayPendingWhileTheStoreFails},
+		{"webkit", webkitStoresMigrateOnceAndClearedStaysEmpty},
+		{"webkit already migrated", anAlreadyMigratedProfileNeverRestoresAClearedStore},
+	} {
+		t.Run(check.name, func(t *testing.T) { check.run(t, exe) })
+	}
 }

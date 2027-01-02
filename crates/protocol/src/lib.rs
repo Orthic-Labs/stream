@@ -443,404 +443,87 @@ pub fn migrate_legacy_webkit_stores(data_root: &Path) -> Result<bool, String> {
     }
 }
 
-#[cfg(test)]
-mod tests {
-    use super::*;
+/// The private test entry's way to run the one-time migrations on roots the caller names. Built only for the test
+/// profile, which the shipped program refuses to be built with, so the app has no way to reach it.
+#[cfg(feature = "test-profile")]
+pub mod qa {
+    use std::path::Path;
+
     use rightkit_roots::Suite;
-    use std::cell::RefCell;
-    use std::collections::BTreeMap;
 
-    // rk-test: pure
-    #[test]
-    fn legacy_playright_data_migrates_once_without_overwriting_existing_stream_data(
-    ) -> Result<(), String> {
-        let tmp = tempfile::tempdir().map_err(|e| e.to_string())?;
-        let orthic = tmp.path().join("Orthic Labs");
-        let suite = Suite::at(orthic.join("shared")).map_err(|e| e.to_string())?;
-        let legacy = orthic.join(LEGACY_APP_DIR);
-        std::fs::create_dir_all(legacy.join("data/profiles/youtube")).map_err(|e| e.to_string())?;
-        std::fs::write(legacy.join("data/settings.json"), r#"{"version":1}"#)
-            .map_err(|e| e.to_string())?;
-        std::fs::write(legacy.join("data/profiles/youtube/state"), "signed-in")
-            .map_err(|e| e.to_string())?;
+    use super::*;
 
-        let roots = AppRoots {
-            suite,
-            app_dir: orthic.join("stream"),
-        };
-
-        // First call copies and verifies all files while leaving legacy untouched and arming pending markers.
-        assert!(migrate_legacy_root_with_claim(
-            &roots,
-            &legacy,
-            ClaimOptions::default(),
-        )?);
-        assert_eq!(
-            std::fs::read_to_string(roots.app_dir.join("data/settings.json"))
-                .map_err(|e| e.to_string())?,
-            r#"{"version":1}"#
-        );
-        assert_eq!(
-            std::fs::read_to_string(roots.app_dir.join("data/profiles/youtube/state"))
-                .map_err(|e| e.to_string())?,
-            "signed-in"
-        );
-        assert!(legacy.join("data/settings.json").is_file());
-        assert!(roots
-            .app_dir
-            .join("data/migrations")
-            .join(CREDENTIALS_PENDING)
-            .is_file());
-        assert!(roots
-            .app_dir
-            .join("data/migrations")
-            .join(WEBKIT_PENDING)
-            .is_file());
-
-        // Second call is an idempotent no-op.
-        assert!(!migrate_legacy_root_with_claim(
-            &roots,
-            &legacy,
-            ClaimOptions::default(),
-        )?);
-        Ok(())
-    }
-
-    // rk-test: pure
-    #[test]
-    fn migrate_legacy_root_refuses_while_legacy_playright_instance_is_running() -> Result<(), String>
-    {
-        let tmp = tempfile::tempdir().map_err(|e| e.to_string())?;
-        let orthic = tmp.path().join("Orthic Labs");
-        let suite = Suite::at(orthic.join("shared")).map_err(|e| e.to_string())?;
-        let legacy = orthic.join(LEGACY_APP_DIR);
-        std::fs::create_dir_all(legacy.join("data")).map_err(|e| e.to_string())?;
-        std::fs::write(legacy.join("data/library.db"), "live-wal").map_err(|e| e.to_string())?;
-
-        // Simulate a running pre-rename playright process holding the suite's `playright` claim.
-        let running = SingleInstance::claim_in_with(
-            &suite,
-            LEGACY_APP_DIR,
-            ClaimOptions::default(),
-            InstanceMessage::from_process(),
-            |_| {},
-        );
-        assert!(running.is_primary());
-
-        let roots = AppRoots {
-            suite: Suite::at(orthic.join("shared")).map_err(|e| e.to_string())?,
-            app_dir: orthic.join("stream"),
-        };
-        let err = migrate_legacy_root_with_claim(&roots, &legacy, ClaimOptions::default());
-        assert!(
-            err.is_err(),
-            "migration must refuse while legacy playright holds claim"
-        );
-        assert!(!roots.app_dir.join("data/library.db").exists());
-
-        // Once the legacy instance exits, migration succeeds cleanly.
-        drop(running);
-        assert!(migrate_legacy_root_with_claim(
-            &roots,
-            &legacy,
-            ClaimOptions::default(),
-        )?);
-        assert!(roots.app_dir.join("data/library.db").is_file());
-        Ok(())
-    }
-
-    // rk-test: pure
-    #[test]
-    fn existing_stream_settings_are_never_overwritten_by_legacy_root() -> Result<(), String> {
-        let tmp = tempfile::tempdir().map_err(|e| e.to_string())?;
-        let orthic = tmp.path().join("Orthic Labs");
-        let suite = Suite::at(orthic.join("shared")).map_err(|e| e.to_string())?;
-        let legacy = orthic.join(LEGACY_APP_DIR);
-        std::fs::create_dir_all(legacy.join("data")).map_err(|e| e.to_string())?;
-        std::fs::write(legacy.join("data/settings.json"), "old").map_err(|e| e.to_string())?;
-
-        let stream_dir = orthic.join("stream");
-        std::fs::create_dir_all(stream_dir.join("data")).map_err(|e| e.to_string())?;
-        std::fs::write(stream_dir.join("data/settings.json"), "new").map_err(|e| e.to_string())?;
-
-        let roots = AppRoots {
-            suite,
-            app_dir: stream_dir.clone(),
-        };
-        assert!(!migrate_legacy_root_with_claim(
-            &roots,
-            &legacy,
-            ClaimOptions::default(),
-        )?);
-        assert_eq!(
-            std::fs::read_to_string(stream_dir.join("data/settings.json"))
-                .map_err(|e| e.to_string())?,
-            "new"
-        );
-        Ok(())
-    }
-
-    // rk-test: pure
-    #[test]
-    fn credentials_migrate_once_and_sign_out_survives_reopen() -> Result<(), String> {
-        let tmp = tempfile::tempdir().map_err(|e| e.to_string())?;
-        let data_root = tmp.path().join("data");
-        write_marker(
-            &migrations_dir(&data_root).join(CREDENTIALS_PENDING),
-            "pending",
-        )?;
-
-        let mut legacy = BTreeMap::from([
-            ("device-id".to_owned(), "dev-1".to_owned()),
-            ("tmdb-api-key".to_owned(), "tmdb-secret".to_owned()),
-            ("stremio-account".to_owned(), "auth-token".to_owned()),
-        ]);
-        let current: RefCell<BTreeMap<String, String>> = RefCell::new(BTreeMap::new());
-
-        // Failure on write leaves marker unwritten so next launch retries.
-        let failed = migrate_credentials_once(
-            &data_root,
-            LEGACY_CREDENTIAL_ACCOUNTS,
-            |k| Ok::<_, &str>(current.borrow().get(k).cloned()),
-            |k| Ok(legacy.get(k).cloned()),
-            |_k, _v| Err("keychain locked"),
-        );
-        assert!(failed.is_err());
-        assert!(!migrations_dir(&data_root).join(CREDENTIALS_DONE).exists());
-        assert!(migrations_dir(&data_root)
-            .join(CREDENTIALS_PENDING)
-            .is_file());
-
-        // Retry succeeds and records done.
-        assert!(migrate_credentials_once(
-            &data_root,
-            LEGACY_CREDENTIAL_ACCOUNTS,
-            |k| Ok::<_, &str>(current.borrow().get(k).cloned()),
-            |k| Ok(legacy.get(k).cloned()),
-            |k, v| {
-                current.borrow_mut().insert(k.to_owned(), v.clone());
-                Ok(())
-            },
-        )?);
-        assert_eq!(
-            current.borrow().get("stremio-account").map(String::as_str),
-            Some("auth-token")
-        );
-        assert_eq!(
-            current.borrow().get("tmdb-api-key").map(String::as_str),
-            Some("tmdb-secret")
-        );
-        assert!(migrations_dir(&data_root).join(CREDENTIALS_DONE).is_file());
-
-        // User signs out of Stremio and clears TMDB key (legacy store still holds old values!).
-        current.borrow_mut().remove("stremio-account");
-        current.borrow_mut().remove("tmdb-api-key");
-
-        // Reopen: legacy must NEVER be read again; user stays signed out.
-        let mut legacy_reads = 0usize;
-        assert!(!migrate_credentials_once(
-            &data_root,
-            LEGACY_CREDENTIAL_ACCOUNTS,
-            |k| Ok::<_, &str>(current.borrow().get(k).cloned()),
-            |k| {
-                legacy_reads += 1;
-                Ok(legacy.get(k).cloned())
-            },
-            |k, v| {
-                current.borrow_mut().insert(k.to_owned(), v.clone());
-                Ok(())
-            },
-        )?);
-        assert_eq!(legacy_reads, 0);
-        assert!(!current.borrow().contains_key("stremio-account"));
-        assert!(!current.borrow().contains_key("tmdb-api-key"));
-        assert!(legacy.contains_key("stremio-account"));
-        legacy.clear();
-        Ok(())
-    }
-
-    // rk-test: pure
-    #[test]
-    fn credentials_pre_existing_0114_profile_records_done_without_undoing_signout(
-    ) -> Result<(), String> {
-        let tmp = tempfile::tempdir().map_err(|e| e.to_string())?;
-        let data_root = tmp.path().join("data");
-        std::fs::create_dir_all(&data_root).map_err(|e| e.to_string())?;
-        std::fs::write(data_root.join("settings.json"), r#"{"version":1}"#)
-            .map_err(|e| e.to_string())?;
-
-        // No credentials.pending (already migrated by 0.1.14), user signed out on 0.1.14.
-        let current: RefCell<BTreeMap<String, String>> = RefCell::new(BTreeMap::new());
-        let mut legacy_reads = 0usize;
-        assert!(!migrate_credentials_once(
-            &data_root,
-            LEGACY_CREDENTIAL_ACCOUNTS,
-            |k| Ok::<_, &str>(current.borrow().get(k).cloned()),
-            |_k| {
-                legacy_reads += 1;
-                Ok(Some("old-stremio-token".to_owned()))
-            },
-            |k, v| {
-                current.borrow_mut().insert(k.to_owned(), v.clone());
-                Ok(())
-            },
-        )?);
-        assert_eq!(legacy_reads, 0);
-        assert!(current.borrow().is_empty());
-        assert!(migrations_dir(&data_root).join(CREDENTIALS_DONE).is_file());
-        Ok(())
-    }
-
-    // rk-test: pure
-    #[test]
-    fn webkit_migrates_once_and_cleared_store_stays_empty_on_reopen() -> Result<(), String> {
-        let tmp = tempfile::tempdir().map_err(|e| e.to_string())?;
-        let data_root = tmp.path().join("data");
-        write_marker(&migrations_dir(&data_root).join(WEBKIT_PENDING), "pending")?;
-        let webkit = tmp.path().join("WebKit");
-        let legacy = webkit.join(LEGACY_CREDENTIAL_NAMESPACE);
-        let target = webkit.join(CREDENTIAL_NAMESPACE);
-
-        let uuid = "bc15882f-c11f-0eab-1b92-9e107a9ebe34";
-        std::fs::create_dir_all(legacy.join("WebsiteDataStore").join(uuid).join("Cookies"))
-            .map_err(|e| e.to_string())?;
-        std::fs::write(
-            legacy
-                .join("WebsiteDataStore")
-                .join(uuid)
-                .join("Cookies/Cookies.binarycookies"),
-            "signed-in-cookie",
-        )
-        .map_err(|e| e.to_string())?;
-        std::fs::create_dir_all(legacy.join("WebsiteData")).map_err(|e| e.to_string())?;
-        std::fs::write(legacy.join("WebsiteData/state"), "default-store")
-            .map_err(|e| e.to_string())?;
-        std::fs::create_dir_all(&target).map_err(|e| e.to_string())?;
-
-        // First launch migrates once and writes webkit.done.
-        assert!(migrate_legacy_webkit_dir(&data_root, &legacy, &target)?);
-        let target_cookie = target
-            .join("WebsiteDataStore")
-            .join(uuid)
-            .join("Cookies/Cookies.binarycookies");
-        assert_eq!(
-            std::fs::read_to_string(&target_cookie).map_err(|e| e.to_string())?,
-            "signed-in-cookie"
-        );
-        assert!(migrations_dir(&data_root).join(WEBKIT_DONE).is_file());
-        assert!(legacy
-            .join("WebsiteDataStore")
-            .join(uuid)
-            .join("Cookies/Cookies.binarycookies")
-            .is_file());
-
-        // User clears/resets the service profile, leaving the store absent or empty.
-        let store_dir = target.join("WebsiteDataStore").join(uuid);
-        remove_path_best_effort(&store_dir);
-        std::fs::create_dir_all(&store_dir).map_err(|e| e.to_string())?;
-
-        // Reopen: legacy cookies must NOT return.
-        assert!(!migrate_legacy_webkit_dir(&data_root, &legacy, &target)?);
-        assert!(!target_cookie.exists());
-        assert!(!dir_is_non_empty(&store_dir)?);
-        Ok(())
-    }
-
-    // rk-test: pure
-    #[test]
-    fn webkit_pre_existing_0114_profile_records_done_without_resurrecting_cleared_store(
-    ) -> Result<(), String> {
-        let tmp = tempfile::tempdir().map_err(|e| e.to_string())?;
-        let data_root = tmp.path().join("data");
-        std::fs::create_dir_all(&data_root).map_err(|e| e.to_string())?;
-        std::fs::write(data_root.join("settings.json"), r#"{"version":1}"#)
-            .map_err(|e| e.to_string())?;
-
-        let webkit = tmp.path().join("WebKit");
-        let legacy = webkit.join(LEGACY_CREDENTIAL_NAMESPACE);
-        let target = webkit.join(CREDENTIAL_NAMESPACE);
-
-        let uuid_kept = "2f117324-8c85-8040-6b5e-47151dc0bb7b";
-        let uuid_cleared = "bc15882f-c11f-0eab-1b92-9e107a9ebe34";
-        for uuid in [uuid_kept, uuid_cleared] {
-            std::fs::create_dir_all(legacy.join("WebsiteDataStore").join(uuid).join("Cookies"))
-                .map_err(|e| e.to_string())?;
-            std::fs::write(
-                legacy
-                    .join("WebsiteDataStore")
-                    .join(uuid)
-                    .join("Cookies/Cookies.binarycookies"),
-                "legacy-cookie",
-            )
-            .map_err(|e| e.to_string())?;
+    /// Run one migration `step` with every path under `root`. `Ok(true)` when something was carried over.
+    pub fn migrate(root: &Path, step: &str) -> Result<bool, String> {
+        match step {
+            "legacy" => legacy_root(root, false),
+            "legacy-running" => legacy_root(root, true),
+            "credentials" => credentials(root),
+            "webkit" => migrate_legacy_webkit_dir(
+                &root.join("data"),
+                &root.join("webkit-legacy"),
+                &root.join("webkit-current"),
+            ),
+            other => Err(format!("unknown migration step: {other}")),
         }
-        std::fs::create_dir_all(
-            target
-                .join("WebsiteDataStore")
-                .join(uuid_kept)
-                .join("Cookies"),
-        )
-        .map_err(|e| e.to_string())?;
-        std::fs::write(
-            target
-                .join("WebsiteDataStore")
-                .join(uuid_kept)
-                .join("Cookies/Cookies.binarycookies"),
-            "current-stream-cookie",
-        )
-        .map_err(|e| e.to_string())?;
-
-        // No webkit.pending (already migrated by 0.1.14): record done, never resurrect uuid_cleared.
-        assert!(!migrate_legacy_webkit_dir(&data_root, &legacy, &target)?);
-        assert!(migrations_dir(&data_root).join(WEBKIT_DONE).is_file());
-        assert!(!target.join("WebsiteDataStore").join(uuid_cleared).exists());
-        Ok(())
     }
 
-    // rk-test: pure
-    #[test]
-    fn credentials_pending_stays_true_on_store_error_and_clears_after_success() -> Result<(), String>
-    {
-        let tmp = tempfile::tempdir().map_err(|e| e.to_string())?;
-        let data_root = tmp.path().join("data");
-        std::fs::create_dir_all(&data_root).map_err(|e| e.to_string())?;
-        assert!(!credentials_migration_pending(&data_root));
+    /// `running` holds the legacy app's single-instance claim in the same suite, as its live process would.
+    fn legacy_root(root: &Path, running: bool) -> Result<bool, String> {
+        let orthic = root.join("Orthic Labs");
+        let suite = || Suite::at(orthic.join("shared")).map_err(|e| e.to_string());
+        let _holder = if running {
+            let claim = SingleInstance::claim_in_with(
+                &suite()?,
+                LEGACY_APP_DIR,
+                ClaimOptions::default(),
+                InstanceMessage::from_process(),
+                |_| {},
+            );
+            if !claim.is_primary() {
+                return Err("the tester could not hold the legacy claim".to_owned());
+            }
+            Some(claim)
+        } else {
+            None
+        };
+        let roots = AppRoots {
+            suite: suite()?,
+            app_dir: orthic.join("stream"),
+        };
+        migrate_legacy_root(&roots, &orthic.join(LEGACY_APP_DIR))
+    }
 
-        write_marker(
-            &migrations_dir(&data_root).join(CREDENTIALS_PENDING),
-            "pending",
-        )?;
-        assert!(credentials_migration_pending(&data_root));
-
-        // Locked keychain fails read: pending must stay armed so callers do not mint a new device-id.
-        let failed = migrate_credentials_once(
-            &data_root,
-            &["device-id"],
-            |_| Ok::<Option<String>, &str>(None),
-            |_| Err::<Option<String>, &str>("keychain locked"),
-            |_, _| Ok::<(), &str>(()),
-        );
-        assert!(failed.is_err());
-        assert!(credentials_migration_pending(&data_root));
-
-        // Once unlocked, migration succeeds and clears the pending guard.
-        let mut written = Vec::new();
-        let ok = migrate_credentials_once(
-            &data_root,
-            &["device-id"],
-            |_| Ok::<Option<String>, &str>(None),
-            |_| Ok::<Option<String>, &str>(Some("legacy-dev-123".to_owned())),
-            |k, v| {
-                written.push((k.to_owned(), v.clone()));
-                Ok::<(), &str>(())
+    /// A key store of plain files, `keys/current/<account>` and `keys/legacy/<account>`, so no OS store is touched.
+    /// `keys/legacy.locked` refuses every legacy read and `keys/current.readonly` every write.
+    fn credentials(root: &Path) -> Result<bool, String> {
+        let keys = root.join("keys");
+        let current = keys.join("current");
+        let legacy = keys.join("legacy");
+        let legacy_locked = keys.join("legacy.locked");
+        let read_only = keys.join("current.readonly");
+        let read = |file: PathBuf| match std::fs::read_to_string(file) {
+            Ok(value) => Ok(Some(value)),
+            Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(None),
+            Err(e) => Err(e.to_string()),
+        };
+        migrate_credentials_once(
+            &root.join("data"),
+            LEGACY_CREDENTIAL_ACCOUNTS,
+            |account| read(current.join(account)),
+            |account| {
+                if legacy_locked.is_file() {
+                    return Err("key store locked".to_owned());
+                }
+                read(legacy.join(account))
             },
-        )?;
-        assert!(ok);
-        assert_eq!(
-            written,
-            vec![("device-id".to_owned(), "legacy-dev-123".to_owned())]
-        );
-        assert!(!credentials_migration_pending(&data_root));
-        Ok(())
+            |account, secret: &String| {
+                if read_only.is_file() {
+                    return Err("key store locked".to_owned());
+                }
+                std::fs::create_dir_all(&current).map_err(|e| e.to_string())?;
+                std::fs::write(current.join(account), secret).map_err(|e| e.to_string())
+            },
+        )
     }
 }

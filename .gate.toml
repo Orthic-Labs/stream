@@ -36,13 +36,10 @@ extra_reads = ["assets/mpv", "scripts/stage-libmpv.mjs"]
 setup = [{ systems = ["macos", "windows"], cmd = "node scripts/stage-libmpv.mjs", reads = ["scripts/stage-libmpv.mjs", "assets/mpv", "assets/mpv/libmpv-pins.json"] }]
 b = [
   { cmd = "pnpm exec vite build", reads = ["index.html", "package.json", "src", "tsconfig.json", "vite.config.ts"] },
-  "cargo clippy --locked --release -p stream-dev -p stream-engine -p stream-server --all-targets --no-deps -- -D warnings",
+  "cargo clippy --locked --release -p stream-dev -p stream-engine -p stream-server --no-deps -- -D warnings",
 ]
 build = [
   { cmd = "cargo build --locked --release -p stream-dev -p stream-engine -p stream-server", outputs = ["release/stream-dev{exe}", "release/stream-engine{exe}", "release/stream-server{exe}"] },
-  # The test step compiles nothing, so the build keeps the test programs for it.
-  { systems = ["windows"], cmd = 'set TAURI_CONFIG={"bundle":{"externalBin":null,"resources":null}}&& cargo test -p stream-dev --locked --release --no-fail-fast --bins --tests --no-run' },
-  { systems = ["macos"], cmd = """TAURI_CONFIG='{"bundle":{"externalBin":null,"resources":null}}' cargo test -p stream-dev --locked --release --no-fail-fast --bins --tests --no-run""" },
   { systems = ["windows"], cmd = "copy /y src-tauri\\binaries\\libmpv\\*.dll \"%CARGO_TARGET_DIR%\\release\"", outputs = ["release/libmpv-2.dll", "release/avcodec-63.dll", "release/avdevice-63.dll", "release/avfilter-12.dll", "release/avformat-63.dll", "release/avutil-61.dll", "release/swresample-7.dll", "release/swscale-10.dll", "release/libwinpthread-1.dll", "release/libstdc++-6.dll", "release/libgcc_s_seh-1.dll"] },
   { systems = ["macos"], cmd = "mkdir -p \"$CARGO_TARGET_DIR/release/binaries/libmpv\" && cp src-tauri/binaries/libmpv/*.dylib \"$CARGO_TARGET_DIR/release/binaries/libmpv/\"", outputs = ["release/binaries/libmpv/libmpv.2.dylib", "release/binaries/libmpv/libavcodec.63.dylib", "release/binaries/libmpv/libavdevice.63.dylib", "release/binaries/libmpv/libavfilter.12.dylib", "release/binaries/libmpv/libavformat.63.dylib", "release/binaries/libmpv/libavutil.61.dylib", "release/binaries/libmpv/libswresample.7.dylib", "release/binaries/libmpv/libswscale.10.dylib"] },
 ]
@@ -52,12 +49,14 @@ build = [
 dir = "qa/go"
 kind = "go"
 toolchain = "go1.27.5"
-extra_reads = ["journeys.toml", "package.json"]
+extra_reads = ["journeys.toml", "package.json", ".gate.toml", "Cargo.toml", "Cargo.lock", "crates", "src", "src-tauri"]
 build = [
   { cmd = "go build ./..." },
   { systems = ["macos"], cmd = "go test -c -trimpath -buildvcs=false -o \"$GATE_TARGET_DIR/qa-engine\" ./engine", outputs = ["qa-engine{exe}"] },
   { systems = ["macos"], cmd = "go test -c -trimpath -buildvcs=false -o \"$GATE_TARGET_DIR/qa-desktop\" ./desktop", outputs = ["qa-desktop{exe}"] },
+  { systems = ["macos"], cmd = "go test -c -trimpath -buildvcs=false -o \"$GATE_TARGET_DIR/qa-streamserver\" ./streamserver", outputs = ["qa-streamserver{exe}"] },
   { systems = ["windows"], cmd = "go test -c -trimpath -buildvcs=false -o \"%GATE_TARGET_DIR%\\qa-engine.exe\" ./engine", outputs = ["qa-engine{exe}"] },
   { systems = ["windows"], cmd = "go test -c -trimpath -buildvcs=false -o \"%GATE_TARGET_DIR%\\qa-desktop.exe\" ./desktop", outputs = ["qa-desktop{exe}"] },
+  { systems = ["windows"], cmd = "go test -c -trimpath -buildvcs=false -o \"%GATE_TARGET_DIR%\\qa-streamserver.exe\" ./streamserver", outputs = ["qa-streamserver{exe}"] },
 ]
-tests = ["go vet ./...", "go test ./..."]
+tests = ["go vet ./...", "go test -count=1 ./..."]

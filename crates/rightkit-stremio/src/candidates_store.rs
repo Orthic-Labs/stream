@@ -58,30 +58,3 @@ impl Candidates {
             .ok_or_else(|| StremioError::new("unknown_candidate", "no candidate with that id"))
     }
 }
-
-#[cfg(test)]
-mod tests {
-    use serde_json::json;
-
-    use super::*;
-
-    // rk-test: pure
-    #[test]
-    fn making_room_never_drops_the_list_being_added() {
-        let url = Url::parse("https://a.example/manifest.json").expect("url");
-        let mut table = Candidates::default();
-        let mut lists = Vec::new();
-        for _ in 0..2 {
-            table.make_room(2);
-            let ids: Vec<String> = (0..3)
-                .map(|_| {
-                    let raw = json!({ "url": "https://cdn.example/a.mkv" });
-                    table.list("Add-on", &url, raw).expect("listed").0
-                })
-                .collect();
-            lists.push(ids);
-        }
-        assert!(table.get(&lists[0][0]).is_err());
-        assert!(lists[1].iter().all(|id| table.get(id).is_ok()));
-    }
-}

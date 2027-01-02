@@ -38,36 +38,3 @@ pub fn resolve(candidate: &Candidate) -> Result<Value> {
         }
     })
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    // rk-test: pure
-    #[test]
-    fn candidate_ids_are_opaque() {
-        let a = random_id().expect("OS random source");
-        assert_eq!(a.len(), 32);
-        assert_ne!(a, random_id().expect("OS random source"));
-    }
-
-    // rk-test: contract
-    #[test]
-    fn a_link_that_does_not_resolve_to_a_public_address_is_not_played() {
-        // `.invalid` never resolves: the text passes as a public link, so only the lookup can refuse it.
-        let candidate = crate::classify_stream(&json!({ "url": "https://private.invalid/a.mkv" }));
-        assert!(matches!(candidate, Candidate::Direct { .. }));
-        assert_eq!(
-            resolve(&candidate).expect_err("unresolved").code,
-            "stream_unsupported"
-        );
-        // A candidate the app built itself is checked too.
-        let built = Candidate::External {
-            url: "https://127.0.0.1/x".into(),
-        };
-        assert_eq!(
-            resolve(&built).expect_err("private").code,
-            "stream_unsupported"
-        );
-    }
-}

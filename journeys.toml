@@ -150,3 +150,15 @@ class = "core"
 tokens = ["gui-session", "network", "account"]
 release_critical = false
 go = { output = "qa-go/qa-desktop", dir = "qa/go/desktop", test = "TestMiniMode" }
+
+[[journey]]
+id = "J-012"
+batch = "stream-server"
+reset = "restart"
+title = "The stream server answers its control channel and HTTP guard and refuses bad input"
+platforms = ["macos", "windows"]
+surface = "engine"
+tier = "fast"
+class = "core"
+release_critical = true
+go = { output = "qa-go/qa-streamserver", dir = "qa/go/streamserver", test = "TestStreamServer" }

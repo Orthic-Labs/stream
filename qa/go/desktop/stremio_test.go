@@ -218,12 +218,25 @@ func TestStremio(t *testing.T) {
 	}
 }
 
-// miniAndBack makes the window small from the player: no title bar, and one small button in the top right corner of the
-// picture, which brings the window back. Its showing on hover is not observed, since rightctl has no hover.
+// miniAndBack makes the window small from the player and brings it back, twice: at first into the bottom right corner,
+// then from a remembered top left corner and a size outside the limits. Each time the corner and size are remembered.
 func miniAndBack(t *testing.T, s *rightctl.Session) {
 	t.Helper()
+	first := miniSize(t)
+	smallAndBack(t, s, first)
+	remembered(t, s, place{first.width, first.height, true, true})
+	// Too narrow and too tall; J-011 has the other two limits.
+	writeData(t, `{"width":10,"height":9000,"right":false,"bottom":false}`, "shell", "mini.json")
+	smallAndBack(t, s, size{320, 560})
+	remembered(t, s, place{320, 560, false, false})
+}
+
+// smallAndBack: no title bar, and one small button in the top right corner of the picture, which brings the window back.
+// Its showing on hover is not observed, since rightctl has no hover.
+func smallAndBack(t *testing.T, s *rightctl.Session, small size) {
+	t.Helper()
 	const restore = `[data-testid="mini-restore"]`
-	full, small := viewport(s), miniSize(t)
+	full := viewport(s)
 	press(s, `[aria-label="Mini player, always on top"]`)
 	s.Until("the window is small", 30*time.Second, func() bool { return near(viewport(s), small) })
 	if s.One(".rk-top").Visible {
@@ -264,6 +277,15 @@ func TestTorrentio(t *testing.T) {
 	s := open(t, "J-009")
 	mainView(t, s)
 	signedOut(t, s)
+	// A settings page is opened over HTTPS only, and never with a name in the address.
+	for _, address := range []string{"http://a.example", "https://me@a.example"} {
+		enter(s, address)
+		s.Click(`[data-testid="addon-configure"]`)
+		s.Until(address+" is refused", 30*time.Second, func() bool {
+			return strings.Contains(text(s, `[data-testid="addon-config"]`), "starts with https://")
+		})
+		s.ClickText("Back to Add-ons")
+	}
 	enter(s, "torrentio.strem.fun")
 	s.Click(`[data-testid="addon-configure"]`)
 	s.See(screen)

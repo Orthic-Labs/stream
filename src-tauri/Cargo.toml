@@ -84,16 +84,5 @@ custom-protocol = ["tauri/custom-protocol"]
 # The private test entry only (`crates/stream-dev`): see `stream_protocol::PROFILE`.
 test-profile = ["stream-protocol/test-profile"]
 
-[dev-dependencies]
-tauri = { version = "2", features = ["test"] }
-
-[[test]]
-name = "service_page"
-harness = false
-
-[[test]]
-name = "window_buttons"
-harness = false
-
 [lints]
 workspace = true
