@@ -58,9 +58,11 @@ build = [
   { systems = ["macos"], cmd = "go test -c -trimpath -buildvcs=false -o \"$GATE_TARGET_DIR/qa-engine\" ./engine", outputs = ["qa-engine{exe}"] },
   { systems = ["macos"], cmd = "go test -c -trimpath -buildvcs=false -o \"$GATE_TARGET_DIR/qa-desktop\" ./desktop", outputs = ["qa-desktop{exe}"] },
   { systems = ["macos"], cmd = "go test -c -trimpath -buildvcs=false -o \"$GATE_TARGET_DIR/qa-streamserver\" ./streamserver", outputs = ["qa-streamserver{exe}"] },
+  { systems = ["macos"], cmd = "go test -c -trimpath -buildvcs=false -o \"$GATE_TARGET_DIR/qa-ux\" ./ux", outputs = ["qa-ux{exe}"] },
   { systems = ["windows"], cmd = "go test -c -trimpath -buildvcs=false -o \"%GATE_TARGET_DIR%\\qa-engine.exe\" ./engine", outputs = ["qa-engine{exe}"] },
   { systems = ["windows"], cmd = "go test -c -trimpath -buildvcs=false -o \"%GATE_TARGET_DIR%\\qa-desktop.exe\" ./desktop", outputs = ["qa-desktop{exe}"] },
   { systems = ["windows"], cmd = "go test -c -trimpath -buildvcs=false -o \"%GATE_TARGET_DIR%\\qa-streamserver.exe\" ./streamserver", outputs = ["qa-streamserver{exe}"] },
+  { systems = ["windows"], cmd = "go test -c -trimpath -buildvcs=false -o \"%GATE_TARGET_DIR%\\qa-ux.exe\" ./ux", outputs = ["qa-ux{exe}"] },
 ]
 tests = ["go vet ./...", "go test -count=1 ./..."]
 
@@ -74,14 +76,11 @@ tests = []
 [workspace.stream-server]
 b = ["cargo clippy --locked --release -p stream-server --no-deps -- -D warnings"]
 tests = []
-# The generated user-flow journeys of bench/blind-qa-20270102 (uxflow). Building them starts nothing.
-[workspace.qa-ux]
-dir = "qa/go"
+# uxflow: turns approved user flows into the journeys of qa/go/ux.
+[workspace.uxflow]
+dir = "bench/blind-qa-20270102/uxflow"
 kind = "go"
 toolchain = "go1.27.5"
-extra_reads = ["journeys.toml", "bench/blind-qa-20270102"]
-build = [
-  { systems = ["macos"], cmd = "go test -c -trimpath -buildvcs=false -o \"$GATE_TARGET_DIR/qa-ux\" ./ux", outputs = ["qa-ux{exe}"] },
-  { systems = ["windows"], cmd = "go test -c -trimpath -buildvcs=false -o \"%GATE_TARGET_DIR%\\qa-ux.exe\" ./ux", outputs = ["qa-ux{exe}"] },
-]
-tests = ["go vet ./ux", "go test -count=1 ./ux", "cd ../../bench/blind-qa-20270102/uxflow && go vet . && go test -count=1 ."]
+extra_reads = ["bench/blind-qa-20270102/input"]
+build = [{ cmd = "go build ./..." }]
+tests = ["go vet ./...", "go test -count=1 ./..."]

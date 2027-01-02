@@ -11,7 +11,7 @@ tier = "slow"
 class = "core"
 tokens = ["gui-session", "network"]
 release_critical = false
-go = { output = "qa-ux/qa-ux", dir = "qa/go/ux", test = "TestUX002" }
+go = { output = "qa-go/qa-ux", dir = "qa/go/ux", test = "TestUX002" }
 
 [[journey]]
 id = "UX-003"
@@ -24,7 +24,7 @@ tier = "slow"
 class = "core"
 tokens = ["gui-session", "network"]
 release_critical = false
-go = { output = "qa-ux/qa-ux", dir = "qa/go/ux", test = "TestUX003" }
+go = { output = "qa-go/qa-ux", dir = "qa/go/ux", test = "TestUX003" }
 
 [[journey]]
 id = "UX-004"
@@ -37,7 +37,7 @@ tier = "slow"
 class = "core"
 tokens = ["gui-session", "network"]
 release_critical = false
-go = { output = "qa-ux/qa-ux", dir = "qa/go/ux", test = "TestUX004" }
+go = { output = "qa-go/qa-ux", dir = "qa/go/ux", test = "TestUX004" }
 
 [[journey]]
 id = "UX-005"
@@ -50,7 +50,7 @@ tier = "slow"
 class = "core"
 tokens = ["gui-session", "network"]
 release_critical = false
-go = { output = "qa-ux/qa-ux", dir = "qa/go/ux", test = "TestUX005" }
+go = { output = "qa-go/qa-ux", dir = "qa/go/ux", test = "TestUX005" }
 
 [[journey]]
 id = "UX-006"
@@ -63,7 +63,7 @@ tier = "slow"
 class = "core"
 tokens = ["gui-session", "network"]
 release_critical = false
-go = { output = "qa-ux/qa-ux", dir = "qa/go/ux", test = "TestUX006" }
+go = { output = "qa-go/qa-ux", dir = "qa/go/ux", test = "TestUX006" }
 
 [[journey]]
 id = "UX-007"
@@ -76,7 +76,7 @@ tier = "slow"
 class = "core"
 tokens = ["gui-session", "network"]
 release_critical = false
-go = { output = "qa-ux/qa-ux", dir = "qa/go/ux", test = "TestUX007" }
+go = { output = "qa-go/qa-ux", dir = "qa/go/ux", test = "TestUX007" }
 
 [[journey]]
 id = "UX-008"
@@ -89,7 +89,7 @@ tier = "slow"
 class = "core"
 tokens = ["gui-session", "network"]
 release_critical = false
-go = { output = "qa-ux/qa-ux", dir = "qa/go/ux", test = "TestUX008" }
+go = { output = "qa-go/qa-ux", dir = "qa/go/ux", test = "TestUX008" }
 
 [[journey]]
 id = "UX-010"
@@ -102,7 +102,7 @@ tier = "slow"
 class = "core"
 tokens = ["gui-session", "network"]
 release_critical = false
-go = { output = "qa-ux/qa-ux", dir = "qa/go/ux", test = "TestUX010" }
+go = { output = "qa-go/qa-ux", dir = "qa/go/ux", test = "TestUX010" }
 
 [[journey]]
 id = "UX-011"
@@ -115,7 +115,7 @@ tier = "slow"
 class = "core"
 tokens = ["gui-session", "network"]
 release_critical = false
-go = { output = "qa-ux/qa-ux", dir = "qa/go/ux", test = "TestUX011" }
+go = { output = "qa-go/qa-ux", dir = "qa/go/ux", test = "TestUX011" }
 
 [[journey]]
 id = "UX-013"
@@ -128,7 +128,7 @@ tier = "slow"
 class = "core"
 tokens = ["gui-session", "network"]
 release_critical = false
-go = { output = "qa-ux/qa-ux", dir = "qa/go/ux", test = "TestUX013" }
+go = { output = "qa-go/qa-ux", dir = "qa/go/ux", test = "TestUX013" }
 
 [[journey]]
 id = "UX-016"
@@ -141,7 +141,7 @@ tier = "slow"
 class = "core"
 tokens = ["gui-session", "network"]
 release_critical = false
-go = { output = "qa-ux/qa-ux", dir = "qa/go/ux", test = "TestUX016" }
+go = { output = "qa-go/qa-ux", dir = "qa/go/ux", test = "TestUX016" }
 
 [[journey]]
 id = "UX-039"
@@ -154,7 +154,7 @@ tier = "slow"
 class = "core"
 tokens = ["gui-session", "network"]
 release_critical = false
-go = { output = "qa-ux/qa-ux", dir = "qa/go/ux", test = "TestUX039" }
+go = { output = "qa-go/qa-ux", dir = "qa/go/ux", test = "TestUX039" }
 
 [[journey]]
 id = "UX-043"
@@ -167,7 +167,7 @@ tier = "slow"
 class = "core"
 tokens = ["gui-session", "network"]
 release_critical = false
-go = { output = "qa-ux/qa-ux", dir = "qa/go/ux", test = "TestUX043" }
+go = { output = "qa-go/qa-ux", dir = "qa/go/ux", test = "TestUX043" }
 
 [[journey]]
 id = "UX-048"
@@ -180,7 +180,7 @@ tier = "slow"
 class = "core"
 tokens = ["gui-session", "network"]
 release_critical = false
-go = { output = "qa-ux/qa-ux", dir = "qa/go/ux", test = "TestUX048" }
+go = { output = "qa-go/qa-ux", dir = "qa/go/ux", test = "TestUX048" }
 
 [[journey]]
 id = "UX-050"
@@ -193,7 +193,7 @@ tier = "slow"
 class = "core"
 tokens = ["gui-session", "network"]
 release_critical = false
-go = { output = "qa-ux/qa-ux", dir = "qa/go/ux", test = "TestUX050" }
+go = { output = "qa-go/qa-ux", dir = "qa/go/ux", test = "TestUX050" }
 
 [[journey]]
 id = "UX-052"
@@ -206,7 +206,7 @@ tier = "slow"
 class = "core"
 tokens = ["gui-session", "network"]
 release_critical = false
-go = { output = "qa-ux/qa-ux", dir = "qa/go/ux", test = "TestUX052" }
+go = { output = "qa-go/qa-ux", dir = "qa/go/ux", test = "TestUX052" }
 
 [[journey]]
 id = "UX-055"
@@ -219,7 +219,7 @@ tier = "slow"
 class = "core"
 tokens = ["gui-session", "network"]
 release_critical = false
-go = { output = "qa-ux/qa-ux", dir = "qa/go/ux", test = "TestUX055" }
+go = { output = "qa-go/qa-ux", dir = "qa/go/ux", test = "TestUX055" }
 
 [[journey]]
 id = "UX-056"
@@ -232,7 +232,7 @@ tier = "slow"
 class = "core"
 tokens = ["gui-session", "network"]
 release_critical = false
-go = { output = "qa-ux/qa-ux", dir = "qa/go/ux", test = "TestUX056" }
+go = { output = "qa-go/qa-ux", dir = "qa/go/ux", test = "TestUX056" }
 
 [[journey]]
 id = "UX-061"
@@ -245,7 +245,7 @@ tier = "slow"
 class = "core"
 tokens = ["gui-session", "network"]
 release_critical = false
-go = { output = "qa-ux/qa-ux", dir = "qa/go/ux", test = "TestUX061" }
+go = { output = "qa-go/qa-ux", dir = "qa/go/ux", test = "TestUX061" }
 
 [[journey]]
 id = "UX-063"
@@ -258,7 +258,7 @@ tier = "slow"
 class = "core"
 tokens = ["gui-session", "network"]
 release_critical = false
-go = { output = "qa-ux/qa-ux", dir = "qa/go/ux", test = "TestUX063" }
+go = { output = "qa-go/qa-ux", dir = "qa/go/ux", test = "TestUX063" }
 
 [[journey]]
 id = "UX-065"
@@ -271,7 +271,7 @@ tier = "slow"
 class = "core"
 tokens = ["gui-session", "network"]
 release_critical = false
-go = { output = "qa-ux/qa-ux", dir = "qa/go/ux", test = "TestUX065" }
+go = { output = "qa-go/qa-ux", dir = "qa/go/ux", test = "TestUX065" }
 
 [[journey]]
 id = "UX-066"
@@ -284,7 +284,7 @@ tier = "slow"
 class = "core"
 tokens = ["gui-session", "network"]
 release_critical = false
-go = { output = "qa-ux/qa-ux", dir = "qa/go/ux", test = "TestUX066" }
+go = { output = "qa-go/qa-ux", dir = "qa/go/ux", test = "TestUX066" }
 
 [[journey]]
 id = "UX-067"
@@ -297,7 +297,7 @@ tier = "slow"
 class = "core"
 tokens = ["gui-session", "network"]
 release_critical = false
-go = { output = "qa-ux/qa-ux", dir = "qa/go/ux", test = "TestUX067" }
+go = { output = "qa-go/qa-ux", dir = "qa/go/ux", test = "TestUX067" }
 
 [[journey]]
 id = "UX-068"
@@ -310,7 +310,7 @@ tier = "slow"
 class = "core"
 tokens = ["gui-session", "network"]
 release_critical = false
-go = { output = "qa-ux/qa-ux", dir = "qa/go/ux", test = "TestUX068" }
+go = { output = "qa-go/qa-ux", dir = "qa/go/ux", test = "TestUX068" }
 
 [[journey]]
 id = "UX-069"
@@ -323,7 +323,7 @@ tier = "slow"
 class = "core"
 tokens = ["gui-session", "network"]
 release_critical = false
-go = { output = "qa-ux/qa-ux", dir = "qa/go/ux", test = "TestUX069" }
+go = { output = "qa-go/qa-ux", dir = "qa/go/ux", test = "TestUX069" }
 
 [[journey]]
 id = "UX-102"
@@ -336,7 +336,7 @@ tier = "slow"
 class = "core"
 tokens = ["gui-session", "network"]
 release_critical = false
-go = { output = "qa-ux/qa-ux", dir = "qa/go/ux", test = "TestUX102" }
+go = { output = "qa-go/qa-ux", dir = "qa/go/ux", test = "TestUX102" }
 
 [[journey]]
 id = "UX-104"
@@ -349,7 +349,7 @@ tier = "slow"
 class = "core"
 tokens = ["gui-session", "network"]
 release_critical = false
-go = { output = "qa-ux/qa-ux", dir = "qa/go/ux", test = "TestUX104" }
+go = { output = "qa-go/qa-ux", dir = "qa/go/ux", test = "TestUX104" }
 
 [[journey]]
 id = "UX-105"
@@ -362,7 +362,7 @@ tier = "slow"
 class = "core"
 tokens = ["gui-session", "network"]
 release_critical = false
-go = { output = "qa-ux/qa-ux", dir = "qa/go/ux", test = "TestUX105" }
+go = { output = "qa-go/qa-ux", dir = "qa/go/ux", test = "TestUX105" }
 
 [[journey]]
 id = "UX-107"
@@ -375,7 +375,7 @@ tier = "slow"
 class = "core"
 tokens = ["gui-session", "network"]
 release_critical = false
-go = { output = "qa-ux/qa-ux", dir = "qa/go/ux", test = "TestUX107" }
+go = { output = "qa-go/qa-ux", dir = "qa/go/ux", test = "TestUX107" }
 
 [[journey]]
 id = "UX-108"
@@ -388,7 +388,7 @@ tier = "slow"
 class = "core"
 tokens = ["gui-session", "network"]
 release_critical = false
-go = { output = "qa-ux/qa-ux", dir = "qa/go/ux", test = "TestUX108" }
+go = { output = "qa-go/qa-ux", dir = "qa/go/ux", test = "TestUX108" }
 
 [[journey]]
 id = "UX-110"
@@ -401,7 +401,7 @@ tier = "slow"
 class = "core"
 tokens = ["gui-session", "network"]
 release_critical = false
-go = { output = "qa-ux/qa-ux", dir = "qa/go/ux", test = "TestUX110" }
+go = { output = "qa-go/qa-ux", dir = "qa/go/ux", test = "TestUX110" }
 
 [[journey]]
 id = "UX-132"
@@ -414,7 +414,7 @@ tier = "slow"
 class = "core"
 tokens = ["gui-session", "network"]
 release_critical = false
-go = { output = "qa-ux/qa-ux", dir = "qa/go/ux", test = "TestUX132" }
+go = { output = "qa-go/qa-ux", dir = "qa/go/ux", test = "TestUX132" }
 
 [[journey]]
 id = "UX-137"
@@ -427,7 +427,7 @@ tier = "slow"
 class = "core"
 tokens = ["gui-session", "network"]
 release_critical = false
-go = { output = "qa-ux/qa-ux", dir = "qa/go/ux", test = "TestUX137" }
+go = { output = "qa-go/qa-ux", dir = "qa/go/ux", test = "TestUX137" }
 
 [[journey]]
 id = "UX-138"
@@ -440,7 +440,7 @@ tier = "slow"
 class = "core"
 tokens = ["gui-session", "network"]
 release_critical = false
-go = { output = "qa-ux/qa-ux", dir = "qa/go/ux", test = "TestUX138" }
+go = { output = "qa-go/qa-ux", dir = "qa/go/ux", test = "TestUX138" }
 
 [[journey]]
 id = "UX-139"
@@ -453,7 +453,7 @@ tier = "slow"
 class = "core"
 tokens = ["gui-session", "network"]
 release_critical = false
-go = { output = "qa-ux/qa-ux", dir = "qa/go/ux", test = "TestUX139" }
+go = { output = "qa-go/qa-ux", dir = "qa/go/ux", test = "TestUX139" }
 
 [[journey]]
 id = "UX-140"
@@ -466,7 +466,7 @@ tier = "slow"
 class = "core"
 tokens = ["gui-session", "network"]
 release_critical = false
-go = { output = "qa-ux/qa-ux", dir = "qa/go/ux", test = "TestUX140" }
+go = { output = "qa-go/qa-ux", dir = "qa/go/ux", test = "TestUX140" }
 
 [[journey]]
 id = "UX-141"
@@ -479,7 +479,7 @@ tier = "slow"
 class = "core"
 tokens = ["gui-session", "network"]
 release_critical = false
-go = { output = "qa-ux/qa-ux", dir = "qa/go/ux", test = "TestUX141" }
+go = { output = "qa-go/qa-ux", dir = "qa/go/ux", test = "TestUX141" }
 
 [[journey]]
 id = "UX-144"
@@ -492,4 +492,4 @@ tier = "slow"
 class = "core"
 tokens = ["gui-session", "network"]
 release_critical = false
-go = { output = "qa-ux/qa-ux", dir = "qa/go/ux", test = "TestUX144" }
+go = { output = "qa-go/qa-ux", dir = "qa/go/ux", test = "TestUX144" }

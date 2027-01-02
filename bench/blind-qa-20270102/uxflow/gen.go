@@ -148,7 +148,7 @@ func generate(flows, blind, bindings, out string) error {
 				code.WriteString("}},\n")
 			}
 			code.WriteString("})\n}\n")
-			fmt.Fprintf(&manifest, "\n[[journey]]\nid = %q\nbatch = %q\nreset = \"restart\"\ntitle = %q\nplatforms = [%s]\nsurface = \"dev\"\ntier = \"slow\"\nclass = \"core\"\ntokens = [\"gui-session\", \"network\"]\nrelease_critical = false\ngo = { output = \"qa-ux/qa-ux\", dir = \"qa/go/ux\", test = %q }\n",
+			fmt.Fprintf(&manifest, "\n[[journey]]\nid = %q\nbatch = %q\nreset = \"restart\"\ntitle = %q\nplatforms = [%s]\nsurface = \"dev\"\ntier = \"slow\"\nclass = \"core\"\ntokens = [\"gui-session\", \"network\"]\nrelease_critical = false\ngo = { output = \"qa-go/qa-ux\", dir = \"qa/go/ux\", test = %q }\n",
 				f.ID, strings.ToLower(f.ID), oneLine(f.Title), quoted(slices.Sorted(slices.Values(f.Platforms))), x.Test)
 		}
 		index = append(index, x)
