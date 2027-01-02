@@ -1,0 +1,20 @@
+{
+  "name": "Stream",
+  "publisher": "Damned Ventures LLC",
+  "description": "Local-first streaming hub for web services and native playback",
+  "homepage": "https://github.com/Orthic-Labs/stream",
+  "license": "Apache-2.0",
+  "repository": "Orthic-Labs/stream",
+  "cask": {
+    "token": "stream",
+    "file": "Stream_aarch64.dmg",
+    "app": "Stream.app",
+    "processor": "arm64",
+    "macos": "sequoia"
+  },
+  "winget": {
+    "id": "OrthicLabs.Stream",
+    "file": "Stream_x64-setup.exe",
+    "processor": "x64"
+  }
+}

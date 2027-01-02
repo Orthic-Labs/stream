@@ -1,0 +1,8 @@
+{
+ "files": 250,
+ "snapshot_sha256": "b31332c1d9aaf75db49e4439d4a8d06aa069eef725b423822c9b9959ca7359b1",
+ "comment_lines_dropped": {
+  "rightkit/react-shell/dist/shortcuts.js": 1,
+  "rightkit/platform-ui/dist/qa.js": 2
+ }
+}

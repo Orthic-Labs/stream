@@ -1,0 +1,21 @@
+{
+  "comment": "Allowlist. Nothing outside it enters the blind folder. rank 1 wins. drop_lines removes whole lines; drop_sections removes a heading and everything under it up to the next heading of the same or a higher level.",
+  "files": [
+    {"from": "docs/design/DESIGN.md", "rank": 2, "note": "the owner's design canvas of 2026-12-25"},
+    {"from": "README.md", "rank": 3, "note": "public product description", "drop_sections": ["What has been tried", "Working on the code"]},
+    {"from": "legal/PRIVACY_NOTICE.md", "rank": 3, "note": "public commitments"},
+    {"from": "right-listings.json", "rank": 3, "note": "store listing"},
+    {"from": "plan/docs/05-RIGHTKIT-INTEGRATION.md", "rank": 4, "note": "plan of 2026-12-04, revision 3, normative over 01 and 02"},
+    {"from": "plan/docs/02-IMPLEMENTATION-GUIDE.md", "rank": 4, "note": "plan of 2026-12-04, revision 3"},
+    {"from": "plan/docs/01-ARCHITECTURE.md", "rank": 5, "note": "plan of 2026-12-04"},
+    {"from": "plan/docs/00-REVIEW.md", "rank": 6, "note": "history only"}
+  ],
+  "drop_lines": "\\bJ-\\d\\d\\d\\b|\\bRK\\d\\d\\b|(?i)journey|right-ctl|rightctl|qa/go|qa-native|tests?/|receipt|all_ok|PASS\\b|FAIL\\b",
+  "excluded_on_purpose": {
+    "plan/docs/04-VERIFICATION.md": "test plan with recorded results and journey IDs",
+    "docs/HANDOFF.md, docs/REGRESSION-COVERAGE.md, docs/BENCHMARK-COMPARISON.md, docs/reports/, docs/compatibility/": "test results and QA proposals",
+    "docs/IMPLEMENTATION-CONTRACT.md, src/, src-tauri/, crates/": "implementation: it may not define expected behaviour",
+    "qa/, journeys.toml, regressions.json, .gate.toml": "the existing QA",
+    "bench/, other apps' branches": "earlier and other benchmark work"
+  }
+}

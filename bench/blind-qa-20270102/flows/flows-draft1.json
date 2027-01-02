@@ -1,0 +1,9142 @@
+{
+ "schema": "uxflow/1",
+ "product": "Stream",
+ "actors": [
+  {
+   "id": "viewer",
+   "describe": "A person who watches films and streaming services in Stream on their own computer"
+  }
+ ],
+ "screens": [
+  {
+   "id": "launch",
+   "name": "Whatever the app opens on",
+   "source": "not stated by any document"
+  },
+  {
+   "id": "home",
+   "name": "Home (Stremio)",
+   "source": "DESIGN Screens"
+  },
+  {
+   "id": "discover",
+   "name": "Discover",
+   "source": "DESIGN Screens"
+  },
+  {
+   "id": "calendar",
+   "name": "Calendar",
+   "source": "DESIGN Screens"
+  },
+  {
+   "id": "title",
+   "name": "Title page",
+   "source": "DESIGN Screens"
+  },
+  {
+   "id": "player",
+   "name": "Player",
+   "source": "DESIGN Screens"
+  },
+  {
+   "id": "search",
+   "name": "Search results",
+   "source": "README: search"
+  },
+  {
+   "id": "addons",
+   "name": "Add-on management",
+   "source": "02: install_addon, remove_addon"
+  },
+  {
+   "id": "settings",
+   "name": "Settings",
+   "source": "PRIVACY_NOTICE: Settings"
+  },
+  {
+   "id": "service",
+   "name": "A streaming service page",
+   "source": "README"
+  },
+  {
+   "id": "mini",
+   "name": "Mini size",
+   "source": "OWNER-DECISIONS OD-01"
+  }
+ ],
+ "targets": [
+  {
+   "id": "bar",
+   "screen": "any",
+   "describe": "the title bar"
+  },
+  {
+   "id": "bar.stremio",
+   "screen": "any",
+   "describe": "the Stremio source in the title bar"
+  },
+  {
+   "id": "bar.netflix",
+   "screen": "any",
+   "describe": "the Netflix source in the title bar"
+  },
+  {
+   "id": "bar.prime",
+   "screen": "any",
+   "describe": "the Prime Video source in the title bar"
+  },
+  {
+   "id": "bar.hotstar",
+   "screen": "any",
+   "describe": "the JioHotstar source in the title bar"
+  },
+  {
+   "id": "bar.appletv",
+   "screen": "any",
+   "describe": "the Apple TV source in the title bar"
+  },
+  {
+   "id": "bar.youtube",
+   "screen": "any",
+   "describe": "the YouTube source in the title bar"
+  },
+  {
+   "id": "bar.soundcloud",
+   "screen": "any",
+   "describe": "the SoundCloud source in the title bar"
+  },
+  {
+   "id": "bar.open",
+   "screen": "any",
+   "describe": "the open source tab in the title bar (its icon and name)"
+  },
+  {
+   "id": "bar.first",
+   "screen": "any",
+   "describe": "the first source in the title bar, counting from the left"
+  },
+  {
+   "id": "bar.second",
+   "screen": "any",
+   "describe": "the second source in the title bar, counting from the left"
+  },
+  {
+   "id": "bar.third",
+   "screen": "any",
+   "describe": "the third source in the title bar, counting from the left"
+  },
+  {
+   "id": "nav.discover",
+   "screen": "any",
+   "describe": "the control that opens Discover"
+  },
+  {
+   "id": "nav.calendar",
+   "screen": "any",
+   "describe": "the control that opens Calendar"
+  },
+  {
+   "id": "nav.addons",
+   "screen": "any",
+   "describe": "the control that opens add-on management"
+  },
+  {
+   "id": "nav.settings",
+   "screen": "any",
+   "describe": "the control that opens Settings"
+  },
+  {
+   "id": "nav.search",
+   "screen": "any",
+   "describe": "the search field for titles (open it first if it is behind a control)"
+  },
+  {
+   "id": "service.controls",
+   "screen": "service",
+   "describe": "back, forward, reload, home, open-in-browser or close controls for the open service"
+  },
+  {
+   "id": "service.page",
+   "screen": "service",
+   "describe": "the service web page itself"
+  },
+  {
+   "id": "home.hero",
+   "screen": "home",
+   "describe": "the featured title at the top of Home"
+  },
+  {
+   "id": "home.saved",
+   "screen": "home",
+   "describe": "the first item on Home: the newest saved place"
+  },
+  {
+   "id": "home.moods",
+   "screen": "home",
+   "describe": "the row of moods"
+  },
+  {
+   "id": "home.mood",
+   "screen": "home",
+   "describe": "the first mood"
+  },
+  {
+   "id": "home.notenglish",
+   "screen": "home",
+   "describe": "a mood called \"Not in English\""
+  },
+  {
+   "id": "home.shelves",
+   "screen": "home",
+   "describe": "the titles shown on the shelves"
+  },
+  {
+   "id": "home.qa",
+   "screen": "home",
+   "describe": "the shelf for the add-on list \"QA film\""
+  },
+  {
+   "id": "home.bbb",
+   "screen": "home",
+   "describe": "the Big Buck Bunny card on the \"QA film\" shelf"
+  },
+  {
+   "id": "home.next",
+   "screen": "home",
+   "describe": "the next-episodes row"
+  },
+  {
+   "id": "discover.screen",
+   "screen": "discover",
+   "describe": "the Discover screen with its type, order and genre choices"
+  },
+  {
+   "id": "discover.type",
+   "screen": "discover",
+   "describe": "the type choice"
+  },
+  {
+   "id": "discover.order",
+   "screen": "discover",
+   "describe": "the order choice"
+  },
+  {
+   "id": "discover.genre",
+   "screen": "discover",
+   "describe": "the genre choice"
+  },
+  {
+   "id": "discover.grid",
+   "screen": "discover",
+   "describe": "the grid of titles"
+  },
+  {
+   "id": "discover.firstcard",
+   "screen": "discover",
+   "describe": "the first title card currently in view"
+  },
+  {
+   "id": "discover.summary",
+   "screen": "discover",
+   "describe": "the summary line describing what is listed"
+  },
+  {
+   "id": "calendar.screen",
+   "screen": "calendar",
+   "describe": "the Calendar screen"
+  },
+  {
+   "id": "search.inception",
+   "screen": "search",
+   "describe": "the search result for the film Inception"
+  },
+  {
+   "id": "title.heading",
+   "screen": "title",
+   "describe": "the name of the title on its page"
+  },
+  {
+   "id": "title.play",
+   "screen": "title",
+   "describe": "the play button on the title page"
+  },
+  {
+   "id": "title.tile720",
+   "screen": "title",
+   "describe": "a 720p quality tile"
+  },
+  {
+   "id": "title.tile1080",
+   "screen": "title",
+   "describe": "a 1080p quality tile"
+  },
+  {
+   "id": "title.tile4k",
+   "screen": "title",
+   "describe": "a 4K quality tile"
+  },
+  {
+   "id": "title.how",
+   "screen": "title",
+   "describe": "\"How was this picked?\""
+  },
+  {
+   "id": "title.sources",
+   "screen": "title",
+   "describe": "the list of sources with the explanation of the choice"
+  },
+  {
+   "id": "title.src.silent",
+   "screen": "title",
+   "describe": "the source named Silent in the list"
+  },
+  {
+   "id": "title.src.direct",
+   "screen": "title",
+   "describe": "the source named Direct in the list"
+  },
+  {
+   "id": "title.src.torrent",
+   "screen": "title",
+   "describe": "the source named Torrent in the list"
+  },
+  {
+   "id": "title.src.dead",
+   "screen": "title",
+   "describe": "the source named Dead in the list"
+  },
+  {
+   "id": "title.watchlist",
+   "screen": "title",
+   "describe": "the watchlist control on the title page"
+  },
+  {
+   "id": "title.score",
+   "screen": "title",
+   "describe": "the score on the title page"
+  },
+  {
+   "id": "title.reviews",
+   "screen": "title",
+   "describe": "the button to IMDb reviews"
+  },
+  {
+   "id": "title.trailer",
+   "screen": "title",
+   "describe": "the trailer on the title page, or the control that plays it"
+  },
+  {
+   "id": "title.searchnetflix",
+   "screen": "title",
+   "describe": "the choice on the title page that searches Netflix for this title"
+  },
+  {
+   "id": "title.back",
+   "screen": "title",
+   "describe": "the back control on the title page"
+  },
+  {
+   "id": "p2p.allow",
+   "screen": "any",
+   "describe": "the \"Allow and play\" button"
+  },
+  {
+   "id": "player.title",
+   "screen": "player",
+   "describe": "the title above the picture"
+  },
+  {
+   "id": "player.picture",
+   "screen": "player",
+   "describe": "the video picture"
+  },
+  {
+   "id": "player.controls",
+   "screen": "player",
+   "describe": "the playback controls under the picture"
+  },
+  {
+   "id": "player.clock",
+   "screen": "player",
+   "describe": "the current position time in the player"
+  },
+  {
+   "id": "player.seek",
+   "screen": "player",
+   "describe": "the handle of the seek bar"
+  },
+  {
+   "id": "player.seekmid",
+   "screen": "player",
+   "describe": "the middle of the seek bar"
+  },
+  {
+   "id": "player.volume",
+   "screen": "player",
+   "describe": "the volume level shown by the player"
+  },
+  {
+   "id": "player.mute",
+   "screen": "player",
+   "describe": "the mute control (pressed while muted)"
+  },
+  {
+   "id": "player.back",
+   "screen": "player",
+   "describe": "the control that leaves the player and returns to the title page"
+  },
+  {
+   "id": "player.tracks",
+   "screen": "player",
+   "describe": "the control that opens audio and subtitle choices"
+  },
+  {
+   "id": "player.trackpanel",
+   "screen": "player",
+   "describe": "the panel of audio and subtitle choices"
+  },
+  {
+   "id": "addons.address",
+   "screen": "addons",
+   "describe": "the field for an add-on address"
+  },
+  {
+   "id": "addons.install",
+   "screen": "addons",
+   "describe": "the button that installs the add-on"
+  },
+  {
+   "id": "addons.cinemeta",
+   "screen": "addons",
+   "describe": "Cinemeta in the installed list"
+  },
+  {
+   "id": "addons.qa",
+   "screen": "addons",
+   "describe": "PlayRight QA in the installed list"
+  },
+  {
+   "id": "addons.qaremove",
+   "screen": "addons",
+   "describe": "the control that removes PlayRight QA"
+  },
+  {
+   "id": "addons.entries",
+   "screen": "addons",
+   "describe": "an installed add-on other than Cinemeta"
+  },
+  {
+   "id": "settings.updates",
+   "screen": "settings",
+   "describe": "the switch for automatic update checks, under Updates"
+  },
+  {
+   "id": "settings.checknow",
+   "screen": "settings",
+   "describe": "the \"Check now\" button"
+  },
+  {
+   "id": "settings.trailers",
+   "screen": "settings",
+   "describe": "the switch for trailers"
+  },
+  {
+   "id": "settings.p2p",
+   "screen": "settings",
+   "describe": "the switch that allows peer-to-peer playback"
+  },
+  {
+   "id": "settings.cache",
+   "screen": "settings",
+   "describe": "the streaming cache size and location settings"
+  },
+  {
+   "id": "settings.hidenetflix",
+   "screen": "settings",
+   "describe": "the setting that shows or hides Netflix in the title bar"
+  },
+  {
+   "id": "settings.reset",
+   "screen": "settings",
+   "describe": "the control that resets the Netflix profile"
+  },
+  {
+   "id": "settings.confirm",
+   "screen": "settings",
+   "describe": "a confirmation dialog for the reset"
+  },
+  {
+   "id": "settings.confirmno",
+   "screen": "settings",
+   "describe": "the choice in that dialog that cancels"
+  },
+  {
+   "id": "mini.max",
+   "screen": "mini",
+   "describe": "the small maximize button"
+  },
+  {
+   "id": "mini.controls",
+   "screen": "mini",
+   "describe": "the playback controls at mini size"
+  },
+  {
+   "id": "mini.seek",
+   "screen": "mini",
+   "describe": "the handle of the seek bar at mini size"
+  },
+  {
+   "id": "mini.seekmid",
+   "screen": "mini",
+   "describe": "the middle of the seek bar at mini size"
+  },
+  {
+   "id": "mini.clock",
+   "screen": "mini",
+   "describe": "the position time at mini size"
+  },
+  {
+   "id": "mini.picture",
+   "screen": "mini",
+   "describe": "the video at mini size"
+  }
+ ],
+ "requirements": [
+  {
+   "id": "REQ-MINI-1",
+   "text": "At mini size there is no title bar.",
+   "provenance": [
+    {
+     "file": "docs/OWNER-DECISIONS.md",
+     "line": 8,
+     "says": "At mini size there is no title bar at all"
+    }
+   ]
+  },
+  {
+   "id": "REQ-MINI-2",
+   "text": "The way out of mini size, a small maximize button, appears on hover like the player controls and is hidden otherwise.",
+   "provenance": [
+    {
+     "file": "docs/OWNER-DECISIONS.md",
+     "line": 8,
+     "says": "The way out of mini size appears on hover"
+    },
+    {
+     "file": "docs/OWNER-DECISIONS.md",
+     "line": 9,
+     "says": "A small maximize button replaces the title bar"
+    }
+   ]
+  },
+  {
+   "id": "REQ-MINI-3",
+   "text": "Hovering at mini size does not resize the video.",
+   "provenance": [
+    {
+     "file": "docs/OWNER-DECISIONS.md",
+     "line": 9,
+     "says": "Hovering must not resize the video"
+    }
+   ]
+  },
+  {
+   "id": "REQ-MINI-4",
+   "text": "Seeking works in the mini player and the video does not get stuck there.",
+   "provenance": [
+    {
+     "file": "docs/OWNER-DECISIONS.md",
+     "line": 11,
+     "says": "Seeking works in the mini player"
+    }
+   ]
+  },
+  {
+   "id": "REQ-MINI-5",
+   "text": "The app never opens at mini size showing the full app; it opens at normal size, or mini with the last playing video.",
+   "provenance": [
+    {
+     "file": "docs/OWNER-DECISIONS.md",
+     "line": 13,
+     "says": "The app never opens at mini size showing the full app"
+    }
+   ]
+  },
+  {
+   "id": "REQ-SEEK-1",
+   "text": "Seeking works on every service.",
+   "provenance": [
+    {
+     "file": "docs/OWNER-DECISIONS.md",
+     "line": 12,
+     "says": "Seeking has to work on every service"
+    }
+   ]
+  },
+  {
+   "id": "REQ-SIGNIN-1",
+   "text": "A service's sign-in window closes by itself once it has signed the user in.",
+   "provenance": [
+    {
+     "file": "docs/OWNER-DECISIONS.md",
+     "line": 10,
+     "says": "that window closes by itself"
+    },
+    {
+     "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+     "line": 153,
+     "says": "Sign-in popups complete and close"
+    }
+   ]
+  },
+  {
+   "id": "REQ-SIGNIN-2",
+   "text": "The user signs in by hand on the service's own page with their own account and stays signed in after quitting and reopening.",
+   "provenance": [
+    {
+     "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+     "line": 83,
+     "says": "Quit and relaunch. Still signed in?"
+    },
+    {
+     "file": "docs/README.md",
+     "line": 13,
+     "says": "signed in with your own account"
+    },
+    {
+     "file": "docs/01-ARCHITECTURE.md",
+     "line": 121,
+     "says": "Destroying a view never signs you out"
+    }
+   ]
+  },
+  {
+   "id": "REQ-LOOK-1",
+   "text": "The app has one dark theme.",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 7,
+     "says": "One dark theme"
+    }
+   ]
+  },
+  {
+   "id": "REQ-LOOK-2",
+   "text": "Titles use Instrument Serif and the interface Inter.",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 7,
+     "says": "Inter for the interface"
+    }
+   ]
+  },
+  {
+   "id": "REQ-LOOK-3",
+   "text": "Press targets are 44 px.",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 7,
+     "says": "Targets are 44 px"
+    }
+   ],
+   "uncovered": "No observation in the format measures the size of a control."
+  },
+  {
+   "id": "REQ-LOOK-4",
+   "text": "Movement stops when the system asks for reduced motion.",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 7,
+     "says": "Movement stops when the system asks for reduced motion"
+    }
+   ]
+  },
+  {
+   "id": "REQ-BAR-1",
+   "text": "The title bar shows one icon per source, the site's own icon in its own shape.",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 11,
+     "says": "One icon per source"
+    }
+   ]
+  },
+  {
+   "id": "REQ-BAR-2",
+   "text": "Letters in a tile stand in for an icon until it loads.",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 11,
+     "says": "Letters in a tile stand in until an icon loads"
+    }
+   ]
+  },
+  {
+   "id": "REQ-BAR-3",
+   "text": "The open source is a tab joined to the page, with its icon in colour and its name.",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 12,
+     "says": "The open source is a tab joined to the page below"
+    }
+   ]
+  },
+  {
+   "id": "REQ-BAR-4",
+   "text": "The tab takes the page colour: near-black for Stremio, dark for a service, white for YouTube and Apple TV in system light mode.",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 12,
+     "says": "The tab takes the page's colour"
+    }
+   ]
+  },
+  {
+   "id": "REQ-BAR-5",
+   "text": "Other sources are grey icons; one under the pointer or keyboard focus opens into a tab with colour and name, and closes when left.",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 13,
+     "says": "The others are grey icons"
+    }
+   ]
+  },
+  {
+   "id": "REQ-BAR-6",
+   "text": "Every icon and name sits on the bar's centre line and there is no \"playing\" dot.",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 13,
+     "says": "Every icon and name sits on the bar"
+    }
+   ]
+  },
+  {
+   "id": "REQ-BAR-7",
+   "text": "Ctrl or Command with 1 to 9 goes to a source.",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 14,
+     "says": "goes to a source"
+    }
+   ]
+  },
+  {
+   "id": "REQ-BAR-8",
+   "text": "Sources are reordered by dragging, or by Alt and an arrow key, and the order is kept.",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 14,
+     "says": "Dragging, or Alt and an arrow key, reorders them"
+    },
+    {
+     "file": "docs/05-RIGHTKIT-INTEGRATION.md",
+     "line": 38,
+     "says": "Service order and visibility"
+    }
+   ]
+  },
+  {
+   "id": "REQ-BAR-9",
+   "text": "App shortcuts work while a service page has the keyboard focus.",
+   "provenance": [
+    {
+     "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+     "line": 139,
+     "says": "G1 forwards accelerators from a focused content view"
+    }
+   ]
+  },
+  {
+   "id": "REQ-SW-1",
+   "text": "Leaving a source stops it: a service page is paused and held paused.",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 18,
+     "says": "Leaving a source stops it"
+    },
+    {
+     "file": "docs/README.md",
+     "line": 15,
+     "says": "Opening another source stops the one you leave"
+    },
+    {
+     "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+     "line": 150,
+     "says": "Switching away stops video audio within a second"
+    }
+   ]
+  },
+  {
+   "id": "REQ-SW-2",
+   "text": "The last three service pages are kept loaded for as long as Stream is open, so coming back is instant and where the user was.",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 18,
+     "says": "kept loaded so that coming back is instant"
+    },
+    {
+     "file": "docs/README.md",
+     "line": 13,
+     "says": "You go back to where you were"
+    }
+   ]
+  },
+  {
+   "id": "REQ-SW-3",
+   "text": "Leaving the player stops it and saves its place.",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 18,
+     "says": "the player stops and saves its place"
+    }
+   ]
+  },
+  {
+   "id": "REQ-SW-4",
+   "text": "Minimising the window stops nothing.",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 18,
+     "says": "Minimising the window stops nothing"
+    }
+   ]
+  },
+  {
+   "id": "REQ-SW-5",
+   "text": "The system's media keys act on whatever is showing.",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 18,
+     "says": "The system's media keys act on whatever is showing"
+    }
+   ]
+  },
+  {
+   "id": "REQ-SW-6",
+   "text": "There is no flash of the old service over the new one when switching.",
+   "provenance": [
+    {
+     "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+     "line": 152,
+     "says": "No flash of the old service over the new one"
+    }
+   ]
+  },
+  {
+   "id": "REQ-SVC-1",
+   "text": "Netflix, Prime Video, JioHotstar, Apple TV, YouTube and SoundCloud open inside the one window, each on its own website.",
+   "provenance": [
+    {
+     "file": "docs/01-ARCHITECTURE.md",
+     "line": 11,
+     "says": "Netflix, Prime Video, JioHotstar, Apple TV, YouTube and SoundCloud open"
+    },
+    {
+     "file": "docs/README.md",
+     "line": 13,
+     "says": "Each opens on its own website"
+    }
+   ]
+  },
+  {
+   "id": "REQ-SVC-2",
+   "text": "A top-level navigation off the allowed sites leaves for the system browser.",
+   "provenance": [
+    {
+     "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+     "line": 81,
+     "says": "An off-list top-level navigation leaves for the system browser"
+    }
+   ]
+  },
+  {
+   "id": "REQ-SVC-3",
+   "text": "Downloads and permission prompts from service pages are denied.",
+   "provenance": [
+    {
+     "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+     "line": 141,
+     "says": "Downloads and permission prompts denied"
+    }
+   ]
+  },
+  {
+   "id": "REQ-SVC-4",
+   "text": "A page's full screen fills the screen and Escape restores the app around it.",
+   "provenance": [
+    {
+     "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+     "line": 154,
+     "says": "Page fullscreen fills the screen; Escape restores the chrome"
+    }
+   ]
+  },
+  {
+   "id": "REQ-SVC-5",
+   "text": "The user can reset one service's profile and is asked to confirm first.",
+   "provenance": [
+    {
+     "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+     "line": 142,
+     "says": "G1, with a react-shell confirm dialog"
+    },
+    {
+     "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+     "line": 230,
+     "says": "`reset_service_profile`"
+    }
+   ]
+  },
+  {
+   "id": "REQ-SVC-6",
+   "text": "Navigation controls for a service: back, forward, reload, home, open in the browser, close.",
+   "provenance": [
+    {
+     "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+     "line": 227,
+     "says": "`service_action`"
+    },
+    {
+     "file": "docs/01-ARCHITECTURE.md",
+     "line": 69,
+     "says": "Browser Close"
+    }
+   ]
+  },
+  {
+   "id": "REQ-SVC-7",
+   "text": "A command palette and toasts can be shown above a service page.",
+   "provenance": [
+    {
+     "file": "docs/05-RIGHTKIT-INTEGRATION.md",
+     "line": 102,
+     "says": "Focusable overlay above embedded content"
+    }
+   ]
+  },
+  {
+   "id": "REQ-SVC-8",
+   "text": "If opening a service fails, nothing else changes and the error is shown.",
+   "provenance": [
+    {
+     "file": "docs/01-ARCHITECTURE.md",
+     "line": 116,
+     "says": "If opening fails, nothing else changes"
+    },
+    {
+     "file": "docs/01-ARCHITECTURE.md",
+     "line": 162,
+     "says": "failed (state unchanged, error shown)"
+    }
+   ]
+  },
+  {
+   "id": "REQ-SVC-9",
+   "text": "Sign-in popups open as separate windows, at most three per service.",
+   "provenance": [
+    {
+     "file": "docs/01-ARCHITECTURE.md",
+     "line": 141,
+     "says": "At most three per service"
+    }
+   ],
+   "uncovered": "No document says what the user sees when a fourth popup is asked for."
+  },
+  {
+   "id": "REQ-HOME-1",
+   "text": "Home shows the newest saved place, then next episodes, then moods, then shelves, in that order.",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 24,
+     "says": "The newest saved place, then next episodes, then moods"
+    }
+   ]
+  },
+  {
+   "id": "REQ-HOME-2",
+   "text": "A mood filters what is loaded.",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 24,
+     "says": "moods that filter what is loaded"
+    }
+   ]
+  },
+  {
+   "id": "REQ-HOME-3",
+   "text": "With no history Home opens on a popular title.",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 24,
+     "says": "With no history it opens on a popular title"
+    }
+   ]
+  },
+  {
+   "id": "REQ-HOME-4",
+   "text": "There is no \"Not in English\" mood.",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 44,
+     "says": "\"Not in English\" mood"
+    }
+   ]
+  },
+  {
+   "id": "REQ-HOME-5",
+   "text": "Home rows for Recently Opened and Watchlist; recently opened service pages are called \"opened\", never \"watched\".",
+   "provenance": [
+    {
+     "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+     "line": 197,
+     "says": "Home rows: Continue Watching"
+    },
+    {
+     "file": "docs/01-ARCHITECTURE.md",
+     "line": 201,
+     "says": "It records them as \"opened\", never as \"watched\""
+    }
+   ]
+  },
+  {
+   "id": "REQ-DISC-1",
+   "text": "Discover filters by type, order and genre.",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 25,
+     "says": "Type, order, genre"
+    }
+   ]
+  },
+  {
+   "id": "REQ-DISC-2",
+   "text": "An order comes from the add-on's own list when it has one; otherwise what has loaded is sorted and the summary says so.",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 25,
+     "says": "An order comes from the add-on"
+    },
+    {
+     "file": "docs/DESIGN.md",
+     "line": 45,
+     "says": "The add-on's own top list"
+    }
+   ]
+  },
+  {
+   "id": "REQ-DISC-3",
+   "text": "The chosen order is remembered per type.",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 25,
+     "says": "The order is remembered per type"
+    }
+   ]
+  },
+  {
+   "id": "REQ-DISC-4",
+   "text": "Back keeps the place in Discover.",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 25,
+     "says": "Back keeps the place"
+    }
+   ]
+  },
+  {
+   "id": "REQ-CAL-1",
+   "text": "Calendar shows followed series' episodes: the past week and what is scheduled.",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 26,
+     "says": "Followed series' episodes"
+    },
+    {
+     "file": "docs/README.md",
+     "line": 14,
+     "says": "see what airs next"
+    }
+   ]
+  },
+  {
+   "id": "REQ-SEARCH-1",
+   "text": "The user can search the add-ons for titles.",
+   "provenance": [
+    {
+     "file": "docs/README.md",
+     "line": 14,
+     "says": "Browse, search"
+    },
+    {
+     "file": "docs/PRIVACY_NOTICE.md",
+     "line": 28,
+     "says": "for what you search"
+    }
+   ]
+  },
+  {
+   "id": "REQ-SEARCH-2",
+   "text": "Without a TMDB key the title page offers a search in each service; it opens that service's own search for the title.",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 46,
+     "says": "without one, a search in each service"
+    },
+    {
+     "file": "docs/01-ARCHITECTURE.md",
+     "line": 200,
+     "says": "A service chip opens that service"
+    }
+   ]
+  },
+  {
+   "id": "REQ-SEARCH-3",
+   "text": "With a TMDB key the title page shows which services carry the title and opens it there.",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 46,
+     "says": "On the title page, with a TMDB key"
+    },
+    {
+     "file": "docs/01-ARCHITECTURE.md",
+     "line": 13,
+     "says": "One search box tells you which of your services"
+    },
+    {
+     "file": "docs/PRIVACY_NOTICE.md",
+     "line": 40,
+     "says": "TMDB, only if you add your own key"
+    }
+   ]
+  },
+  {
+   "id": "REQ-TITLE-1",
+   "text": "A series title page opens on the due episode.",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 27,
+     "says": "Opens on the due episode"
+    }
+   ]
+  },
+  {
+   "id": "REQ-TITLE-2",
+   "text": "The title page has one play button.",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 27,
+     "says": "One play button"
+    }
+   ]
+  },
+  {
+   "id": "REQ-TITLE-3",
+   "text": "Quality tiles show only for qualities that have a source.",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 27,
+     "says": "quality tiles only for qualities that have a source"
+    }
+   ]
+  },
+  {
+   "id": "REQ-TITLE-4",
+   "text": "\"How was this picked?\" explains the choice and lists every source.",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 27,
+     "says": "\"How was this picked?\" explains the choice"
+    }
+   ]
+  },
+  {
+   "id": "REQ-TITLE-5",
+   "text": "The title page shows the score and a button that opens IMDb reviews in the browser.",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 43,
+     "says": "The score and a button to IMDb's reviews"
+    }
+   ]
+  },
+  {
+   "id": "REQ-TITLE-6",
+   "text": "Trailers play through YouTube's player and can be turned off in Settings.",
+   "provenance": [
+    {
+     "file": "docs/PRIVACY_NOTICE.md",
+     "line": 34,
+     "says": "You can turn them off in Settings"
+    }
+   ]
+  },
+  {
+   "id": "REQ-TITLE-7",
+   "text": "The user can keep a watchlist, kept in Stream's own data.",
+   "provenance": [
+    {
+     "file": "docs/PRIVACY_NOTICE.md",
+     "line": 20,
+     "says": "watched marks, watchlist"
+    },
+    {
+     "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+     "line": 241,
+     "says": "`watchlist_add`"
+    }
+   ]
+  },
+  {
+   "id": "REQ-TITLE-8",
+   "text": "Titles carry watched marks, kept in Stream's own data.",
+   "provenance": [
+    {
+     "file": "docs/PRIVACY_NOTICE.md",
+     "line": 20,
+     "says": "watched marks, watchlist"
+    }
+   ]
+  },
+  {
+   "id": "REQ-PLAY-1",
+   "text": "Films from add-ons play inside Stream in its own mpv player.",
+   "provenance": [
+    {
+     "file": "docs/README.md",
+     "line": 14,
+     "says": "Videos play in [mpv]"
+    },
+    {
+     "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+     "line": 171,
+     "says": "Stremio direct streams and local files play in the hub"
+    }
+   ]
+  },
+  {
+   "id": "REQ-PLAY-2",
+   "text": "The title is above the picture, controls under it and panels beside it; nothing is drawn over the video.",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 28,
+     "says": "Title above the picture"
+    },
+    {
+     "file": "docs/DESIGN.md",
+     "line": 42,
+     "says": "Nothing can be drawn over the native video surface"
+    }
+   ]
+  },
+  {
+   "id": "REQ-PLAY-3",
+   "text": "Title, controls and panels hide after 3 s, and the cursor with them.",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 28,
+     "says": "all hide after 3 s"
+    },
+    {
+     "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+     "line": 178,
+     "says": "hide after 3 s idle along with the cursor"
+    }
+   ]
+  },
+  {
+   "id": "REQ-PLAY-4",
+   "text": "All stream add-ons are asked at once and the same torrent from two add-ons is one source.",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 32,
+     "says": "the same torrent from two add-ons is one source"
+    }
+   ]
+  },
+  {
+   "id": "REQ-PLAY-5",
+   "text": "Cinema recordings and torrents nobody shares go last.",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 32,
+     "says": "Cinema recordings and torrents nobody shares go last"
+    }
+   ]
+  },
+  {
+   "id": "REQ-PLAY-6",
+   "text": "When a source fails the next one takes over at the same second.",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 32,
+     "says": "the next one takes over at the same second"
+    }
+   ]
+  },
+  {
+   "id": "REQ-PLAY-7",
+   "text": "A source silent for 25 s (60 s for a torrent) is replaced by the next.",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 32,
+     "says": "silent for 25 s (60 s for a torrent)"
+    }
+   ]
+  },
+  {
+   "id": "REQ-PLAY-8",
+   "text": "Sources are switched automatically at most four times.",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 32,
+     "says": "at most four times"
+    }
+   ]
+  },
+  {
+   "id": "REQ-PLAY-9",
+   "text": "One source starts and the others stand by.",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 47,
+     "says": "One starts, the others stand by"
+    }
+   ],
+   "uncovered": "The user sees nothing of sources standing by; it can only be observed in torrent traffic."
+  },
+  {
+   "id": "REQ-PLAY-10",
+   "text": "Audio and subtitle language are chosen in the player.",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 48,
+     "says": "Chosen in the player"
+    }
+   ]
+  },
+  {
+   "id": "REQ-PLAY-11",
+   "text": "The audio and subtitle language is kept per series (not built).",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 48,
+     "says": "Audio and subtitle language per series"
+    }
+   ]
+  },
+  {
+   "id": "REQ-PLAY-12",
+   "text": "A stream the player cannot play says why; an external link opens in the matching service or browser.",
+   "provenance": [
+    {
+     "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+     "line": 166,
+     "says": "Unsupported kinds say why"
+    }
+   ]
+  },
+  {
+   "id": "REQ-PLAY-13",
+   "text": "If the player helper dies the app survives and starts it again on the next play.",
+   "provenance": [
+    {
+     "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+     "line": 101,
+     "says": "Kill the helper mid-playback. The app survives"
+    },
+    {
+     "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+     "line": 173,
+     "says": "restarts it after a crash"
+    }
+   ]
+  },
+  {
+   "id": "REQ-PLAY-14",
+   "text": "Playback pauses when the computer sleeps, recovers on resume, and the computer is kept awake while playing.",
+   "provenance": [
+    {
+     "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+     "line": 179,
+     "says": "pause on `Suspending`"
+    }
+   ]
+  },
+  {
+   "id": "REQ-PLAY-15",
+   "text": "Local files play in Stream.",
+   "provenance": [
+    {
+     "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+     "line": 171,
+     "says": "Stremio direct streams and local files play in the hub"
+    }
+   ]
+  },
+  {
+   "id": "REQ-PLAY-16",
+   "text": "The place is saved at pause, seek, stop and every 15 s, and playing the title again carries on from it, also after reopening.",
+   "provenance": [
+    {
+     "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+     "line": 180,
+     "says": "Progress saved at pause, seek, stop"
+    },
+    {
+     "file": "docs/README.md",
+     "line": 14,
+     "says": "carry on where you stopped"
+    },
+    {
+     "file": "docs/PRIVACY_NOTICE.md",
+     "line": 20,
+     "says": "the place you stopped in each title"
+    }
+   ]
+  },
+  {
+   "id": "REQ-PLAY-17",
+   "text": "When mpv is missing or fails, a local file plays as a compatibility copy and the app says so.",
+   "provenance": [
+    {
+     "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+     "line": 181,
+     "says": "said plainly in the UI"
+    }
+   ]
+  },
+  {
+   "id": "REQ-KEY-1",
+   "text": "Space or K plays and pauses.",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 36,
+     "says": "Space or K play and pause"
+    }
+   ]
+  },
+  {
+   "id": "REQ-KEY-2",
+   "text": "Left goes back 10 s, Right forward 30 s.",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 36,
+     "says": "Space or K play and pause"
+    }
+   ]
+  },
+  {
+   "id": "REQ-KEY-3",
+   "text": "Up and Down change the volume; M mutes.",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 36,
+     "says": "Space or K play and pause"
+    }
+   ]
+  },
+  {
+   "id": "REQ-KEY-4",
+   "text": "F is full screen and Esc leaves it.",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 36,
+     "says": "F full screen · Esc leave full screen"
+    }
+   ]
+  },
+  {
+   "id": "REQ-KEY-5",
+   "text": "N goes to the next episode and S skips the intro.",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 36,
+     "says": "N next episode · S skip intro"
+    }
+   ]
+  },
+  {
+   "id": "REQ-KEY-6",
+   "text": "A click on the picture pauses; a double click is full screen.",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 36,
+     "says": "A click on the picture pauses"
+    }
+   ]
+  },
+  {
+   "id": "REQ-KEY-7",
+   "text": "Skip intro is offered when the file marks its intro as a chapter.",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 49,
+     "says": "When the file marks its intro as a chapter"
+    }
+   ]
+  },
+  {
+   "id": "REQ-P2P-1",
+   "text": "A torrent plays only after the user chooses \"Allow and play\" or allows it in Settings.",
+   "provenance": [
+    {
+     "file": "docs/PRIVACY_NOTICE.md",
+     "line": 42,
+     "says": "only after you choose \"Allow and play\" or allow it in Settings"
+    }
+   ]
+  },
+  {
+   "id": "REQ-P2P-2",
+   "text": "Before the first torrent a plain warning says it uploads and exposes the IP address.",
+   "provenance": [
+    {
+     "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+     "line": 189,
+     "says": "First use shows the peer-to-peer warning"
+    },
+    {
+     "file": "docs/01-ARCHITECTURE.md",
+     "line": 194,
+     "says": "with a plain warning that it uploads"
+    }
+   ]
+  },
+  {
+   "id": "REQ-P2P-3",
+   "text": "Peer-to-peer is off until allowed and can be turned off in Settings.",
+   "provenance": [
+    {
+     "file": "docs/PRIVACY_NOTICE.md",
+     "line": 10,
+     "says": "You can turn this off in Settings"
+    },
+    {
+     "file": "docs/05-RIGHTKIT-INTEGRATION.md",
+     "line": 157,
+     "says": "Torrent-backed streaming, an indexed local library"
+    }
+   ]
+  },
+  {
+   "id": "REQ-ADD-1",
+   "text": "Cinemeta comes with Stream and is there from the first start; no other add-on ships.",
+   "provenance": [
+    {
+     "file": "docs/PRIVACY_NOTICE.md",
+     "line": 29,
+     "says": "comes with Stream and is asked from the first start"
+    },
+    {
+     "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+     "line": 164,
+     "says": "Cinemeta installed by default. No other add-on ships"
+    }
+   ]
+  },
+  {
+   "id": "REQ-ADD-2",
+   "text": "The user installs an add-on by its address; only then is it used and its lists appear.",
+   "provenance": [
+    {
+     "file": "docs/PRIVACY_NOTICE.md",
+     "line": 30,
+     "says": "asked only after you install them"
+    },
+    {
+     "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+     "line": 240,
+     "says": "`install_addon`"
+    }
+   ]
+  },
+  {
+   "id": "REQ-ADD-3",
+   "text": "The user can remove an add-on.",
+   "provenance": [
+    {
+     "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+     "line": 240,
+     "says": "`remove_addon`"
+    }
+   ]
+  },
+  {
+   "id": "REQ-ADD-4",
+   "text": "An add-on address that is not https, or is a loopback, private or link-local address, is refused.",
+   "provenance": [
+    {
+     "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+     "line": 163,
+     "says": "https only. The default address policy denies loopback"
+    }
+   ]
+  },
+  {
+   "id": "REQ-ADD-5",
+   "text": "An add-on address that cannot be fetched is handled with something the user sees.",
+   "provenance": [
+    {
+     "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+     "line": 240,
+     "says": "`install_addon`"
+    }
+   ]
+  },
+  {
+   "id": "REQ-ACC-1",
+   "text": "Signing in to Stremio brings the account's add-ons and library into Stream; nothing is written back.",
+   "provenance": [
+    {
+     "file": "docs/PRIVACY_NOTICE.md",
+     "line": 39,
+     "says": "Stream then reads your add-ons and library from your account"
+    },
+    {
+     "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+     "line": 162,
+     "says": "account, library, progress"
+    }
+   ]
+  },
+  {
+   "id": "REQ-SET-1",
+   "text": "Update checks run after start and every six hours, can be turned off in Settings under Updates, and then run only on Check now.",
+   "provenance": [
+    {
+     "file": "docs/PRIVACY_NOTICE.md",
+     "line": 10,
+     "says": "You can turn this off in Settings, under"
+    }
+   ]
+  },
+  {
+   "id": "REQ-SET-2",
+   "text": "Streaming cache size and location are in Settings.",
+   "provenance": [
+    {
+     "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+     "line": 189,
+     "says": "Cache size and location in Settings"
+    }
+   ]
+  },
+  {
+   "id": "REQ-SET-3",
+   "text": "A TMDB key and a region can be set.",
+   "provenance": [
+    {
+     "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+     "line": 195,
+     "says": "if a TMDB key is set"
+    },
+    {
+     "file": "docs/05-RIGHTKIT-INTEGRATION.md",
+     "line": 38,
+     "says": "Service order and visibility"
+    }
+   ]
+  },
+  {
+   "id": "REQ-SET-4",
+   "text": "A source can be hidden from the title bar.",
+   "provenance": [
+    {
+     "file": "docs/05-RIGHTKIT-INTEGRATION.md",
+     "line": 38,
+     "says": "Service order and visibility"
+    }
+   ]
+  },
+  {
+   "id": "REQ-SET-5",
+   "text": "A start screen can be chosen.",
+   "provenance": [
+    {
+     "file": "docs/05-RIGHTKIT-INTEGRATION.md",
+     "line": 38,
+     "says": "warm time, start screen"
+    }
+   ]
+  },
+  {
+   "id": "REQ-SET-6",
+   "text": "Player and server options are in Settings.",
+   "provenance": [
+    {
+     "file": "docs/05-RIGHTKIT-INTEGRATION.md",
+     "line": 38,
+     "says": "player and server options"
+    }
+   ],
+   "uncovered": "No document names any player or server option beyond those covered by P2P-3 and SET-2."
+  },
+  {
+   "id": "REQ-WIN-1",
+   "text": "The window keeps its state and only one copy of the app runs.",
+   "provenance": [
+    {
+     "file": "docs/05-RIGHTKIT-INTEGRATION.md",
+     "line": 30,
+     "says": "window state, single instance, tray"
+    }
+   ]
+  },
+  {
+   "id": "REQ-WIN-2",
+   "text": "A tray offers play/pause, the current title and quit.",
+   "provenance": [
+    {
+     "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+     "line": 199,
+     "says": "Tray through `rightkit-tauri-shell`"
+    }
+   ]
+  },
+  {
+   "id": "REQ-DATA-1",
+   "text": "When Stream hits an error it writes a report to its crashes folder, keeping the ten newest.",
+   "provenance": [
+    {
+     "file": "docs/PRIVACY_NOTICE.md",
+     "line": 15,
+     "says": "it writes a report to the `crashes` folder"
+    }
+   ]
+  }
+ ],
+ "blocks": [
+  {
+   "id": "go-home",
+   "describe": "Open the Stremio source (no document describes any first-run screen to pass)",
+   "steps": [
+    {
+     "do": {
+      "action": "click",
+      "target": "bar.stremio"
+     },
+     "see": [],
+     "screen": "home"
+    }
+   ]
+  },
+  {
+   "id": "install-qa",
+   "describe": "Install the test add-on by its address",
+   "steps": [
+    {
+     "do": {
+      "action": "click",
+      "target": "nav.addons"
+     },
+     "see": [],
+     "screen": "addons"
+    },
+    {
+     "do": {
+      "action": "type",
+      "target": "addons.address",
+      "value": "https://raw.githubusercontent.com/Orthic-Labs/stream/c2cc48655796a3a8df4bcbbc5c9c719be8ba072a/qa-e2e/addon/manifest.json"
+     },
+     "see": []
+    },
+    {
+     "do": {
+      "action": "click",
+      "target": "addons.install"
+     },
+     "see": [
+      {
+       "check": "visible",
+       "target": "addons.qa"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "open-film",
+   "describe": "From Home open the Big Buck Bunny title page",
+   "steps": [
+    {
+     "do": {
+      "action": "click",
+      "target": "bar.stremio"
+     },
+     "see": [],
+     "screen": "home"
+    },
+    {
+     "do": {
+      "action": "click",
+      "target": "home.bbb"
+     },
+     "see": [
+      {
+       "check": "text_contains",
+       "target": "title.heading",
+       "value": "Big Buck Bunny"
+      }
+     ],
+     "screen": "title"
+    }
+   ]
+  },
+  {
+   "id": "play-silent-muted",
+   "describe": "Play the Silent source and mute it",
+   "steps": [
+    {
+     "do": {
+      "action": "click",
+      "target": "title.how"
+     },
+     "see": [
+      {
+       "check": "visible",
+       "target": "title.sources"
+      }
+     ]
+    },
+    {
+     "do": {
+      "action": "click",
+      "target": "title.src.silent"
+     },
+     "see": [
+      {
+       "check": "visible",
+       "target": "player.picture"
+      }
+     ],
+     "screen": "player"
+    },
+    {
+     "do": {
+      "action": "key",
+      "value": "m"
+     },
+     "see": []
+    }
+   ]
+  },
+  {
+   "id": "play-direct",
+   "describe": "Leave Silent and play the full-length Direct source, still muted",
+   "steps": [
+    {
+     "do": {
+      "action": "click",
+      "target": "player.back"
+     },
+     "see": [],
+     "screen": "title"
+    },
+    {
+     "do": {
+      "action": "click",
+      "target": "title.how"
+     },
+     "see": [
+      {
+       "check": "visible",
+       "target": "title.sources"
+      }
+     ]
+    },
+    {
+     "do": {
+      "action": "click",
+      "target": "title.src.direct"
+     },
+     "see": [
+      {
+       "check": "clock_past",
+       "target": "player.clock",
+       "value": "1"
+      }
+     ],
+     "screen": "player"
+    }
+   ]
+  }
+ ],
+ "flows": [
+  {
+   "id": "UX-001",
+   "title": "What a brand-new user sees at launch",
+   "actor": "viewer",
+   "status": "unresolved",
+   "kind": "main",
+   "goal": "Know what the first open shows",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 24,
+     "says": "With no history it opens on a popular title"
+    },
+    {
+     "file": "docs/05-RIGHTKIT-INTEGRATION.md",
+     "line": 38,
+     "says": "warm time, start screen"
+    }
+   ],
+   "requirements": [
+    "REQ-HOME-3",
+    "REQ-SET-5"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [],
+   "steps": [],
+   "question": "What does the app show on the very first launch: which source is open, and are there any first-run screens (welcome, terms, sign-in, add-ons)? DESIGN only says Home with no history opens on a popular title."
+  },
+  {
+   "id": "UX-002",
+   "title": "Home with no history opens on a popular title",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "main",
+   "goal": "See something to watch without any history",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 24,
+     "says": "With no history it opens on a popular title"
+    }
+   ],
+   "requirements": [
+    "REQ-HOME-3"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [],
+   "steps": [
+    {
+     "do": {
+      "action": "click",
+      "target": "bar.stremio"
+     },
+     "see": [
+      {
+       "check": "visible",
+       "target": "home.hero",
+       "outcome": true,
+       "already": "the app may already open on Home"
+      },
+      {
+       "check": "state",
+       "target": "bar.stremio",
+       "value": "selected"
+      }
+     ],
+     "screen": "home"
+    }
+   ]
+  },
+  {
+   "id": "UX-003",
+   "title": "Open Netflix from the title bar",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "main",
+   "goal": "Get to Netflix inside the one window",
+   "provenance": [
+    {
+     "file": "docs/01-ARCHITECTURE.md",
+     "line": 11,
+     "says": "Netflix, Prime Video, JioHotstar, Apple TV, YouTube and SoundCloud open"
+    },
+    {
+     "file": "docs/DESIGN.md",
+     "line": 12,
+     "says": "The open source is a tab joined to the page below"
+    }
+   ],
+   "requirements": [
+    "REQ-SVC-1",
+    "REQ-BAR-3"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [],
+   "steps": [
+    {
+     "do": {
+      "action": "click",
+      "target": "bar.netflix"
+     },
+     "see": [
+      {
+       "check": "text_contains",
+       "target": "bar.open",
+       "value": "Netflix",
+       "outcome": true,
+       "already": "the app may reopen on this source"
+      }
+     ],
+     "screen": "service"
+    }
+   ]
+  },
+  {
+   "id": "UX-004",
+   "title": "Open Prime Video from the title bar",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "main",
+   "goal": "Get to Prime Video inside the one window",
+   "provenance": [
+    {
+     "file": "docs/01-ARCHITECTURE.md",
+     "line": 11,
+     "says": "Netflix, Prime Video, JioHotstar, Apple TV, YouTube and SoundCloud open"
+    },
+    {
+     "file": "docs/DESIGN.md",
+     "line": 12,
+     "says": "The open source is a tab joined to the page below"
+    }
+   ],
+   "requirements": [
+    "REQ-SVC-1",
+    "REQ-BAR-3"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [],
+   "steps": [
+    {
+     "do": {
+      "action": "click",
+      "target": "bar.prime"
+     },
+     "see": [
+      {
+       "check": "text_contains",
+       "target": "bar.open",
+       "value": "Prime Video",
+       "outcome": true,
+       "already": "the app may reopen on this source"
+      }
+     ],
+     "screen": "service"
+    }
+   ]
+  },
+  {
+   "id": "UX-005",
+   "title": "Open JioHotstar from the title bar",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "main",
+   "goal": "Get to JioHotstar inside the one window",
+   "provenance": [
+    {
+     "file": "docs/01-ARCHITECTURE.md",
+     "line": 11,
+     "says": "Netflix, Prime Video, JioHotstar, Apple TV, YouTube and SoundCloud open"
+    },
+    {
+     "file": "docs/DESIGN.md",
+     "line": 12,
+     "says": "The open source is a tab joined to the page below"
+    }
+   ],
+   "requirements": [
+    "REQ-SVC-1",
+    "REQ-BAR-3"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [],
+   "steps": [
+    {
+     "do": {
+      "action": "click",
+      "target": "bar.hotstar"
+     },
+     "see": [
+      {
+       "check": "text_contains",
+       "target": "bar.open",
+       "value": "JioHotstar",
+       "outcome": true,
+       "already": "the app may reopen on this source"
+      }
+     ],
+     "screen": "service"
+    }
+   ]
+  },
+  {
+   "id": "UX-006",
+   "title": "Open Apple TV from the title bar",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "main",
+   "goal": "Get to Apple TV inside the one window",
+   "provenance": [
+    {
+     "file": "docs/01-ARCHITECTURE.md",
+     "line": 11,
+     "says": "Netflix, Prime Video, JioHotstar, Apple TV, YouTube and SoundCloud open"
+    },
+    {
+     "file": "docs/DESIGN.md",
+     "line": 12,
+     "says": "The open source is a tab joined to the page below"
+    }
+   ],
+   "requirements": [
+    "REQ-SVC-1",
+    "REQ-BAR-3"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [],
+   "steps": [
+    {
+     "do": {
+      "action": "click",
+      "target": "bar.appletv"
+     },
+     "see": [
+      {
+       "check": "text_contains",
+       "target": "bar.open",
+       "value": "Apple TV",
+       "outcome": true,
+       "already": "the app may reopen on this source"
+      }
+     ],
+     "screen": "service"
+    }
+   ]
+  },
+  {
+   "id": "UX-007",
+   "title": "Open YouTube from the title bar",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "main",
+   "goal": "Get to YouTube inside the one window",
+   "provenance": [
+    {
+     "file": "docs/01-ARCHITECTURE.md",
+     "line": 11,
+     "says": "Netflix, Prime Video, JioHotstar, Apple TV, YouTube and SoundCloud open"
+    },
+    {
+     "file": "docs/DESIGN.md",
+     "line": 12,
+     "says": "The open source is a tab joined to the page below"
+    }
+   ],
+   "requirements": [
+    "REQ-SVC-1",
+    "REQ-BAR-3"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [],
+   "steps": [
+    {
+     "do": {
+      "action": "click",
+      "target": "bar.youtube"
+     },
+     "see": [
+      {
+       "check": "text_contains",
+       "target": "bar.open",
+       "value": "YouTube",
+       "outcome": true,
+       "already": "the app may reopen on this source"
+      }
+     ],
+     "screen": "service"
+    }
+   ]
+  },
+  {
+   "id": "UX-008",
+   "title": "Open SoundCloud from the title bar",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "main",
+   "goal": "Get to SoundCloud inside the one window",
+   "provenance": [
+    {
+     "file": "docs/01-ARCHITECTURE.md",
+     "line": 11,
+     "says": "Netflix, Prime Video, JioHotstar, Apple TV, YouTube and SoundCloud open"
+    },
+    {
+     "file": "docs/DESIGN.md",
+     "line": 12,
+     "says": "The open source is a tab joined to the page below"
+    }
+   ],
+   "requirements": [
+    "REQ-SVC-1",
+    "REQ-BAR-3"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [],
+   "steps": [
+    {
+     "do": {
+      "action": "click",
+      "target": "bar.soundcloud"
+     },
+     "see": [
+      {
+       "check": "text_contains",
+       "target": "bar.open",
+       "value": "SoundCloud",
+       "outcome": true,
+       "already": "the app may reopen on this source"
+      }
+     ],
+     "screen": "service"
+    }
+   ]
+  },
+  {
+   "id": "UX-009",
+   "title": "A service shows its own website inside Stream",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "main",
+   "goal": "See the real service page in the window",
+   "provenance": [
+    {
+     "file": "docs/01-ARCHITECTURE.md",
+     "line": 11,
+     "says": "Netflix, Prime Video, JioHotstar, Apple TV, YouTube and SoundCloud open"
+    }
+   ],
+   "requirements": [
+    "REQ-SVC-1"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [],
+   "steps": [
+    {
+     "do": {
+      "action": "click",
+      "target": "bar.netflix"
+     },
+     "see": [
+      {
+       "check": "service_page_shows",
+       "target": "service.page",
+       "value": "netflix.com",
+       "outcome": true
+      }
+     ],
+     "screen": "service"
+    }
+   ]
+  },
+  {
+   "id": "UX-010",
+   "title": "Come back to Home from a service",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "main",
+   "goal": "Move between sources",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 12,
+     "says": "The open source is a tab joined to the page below"
+    },
+    {
+     "file": "docs/01-ARCHITECTURE.md",
+     "line": 11,
+     "says": "Netflix, Prime Video, JioHotstar, Apple TV, YouTube and SoundCloud open"
+    }
+   ],
+   "requirements": [
+    "REQ-BAR-3",
+    "REQ-SVC-1"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [
+    "go-home"
+   ],
+   "steps": [
+    {
+     "do": {
+      "action": "click",
+      "target": "bar.netflix"
+     },
+     "see": [],
+     "screen": "service"
+    },
+    {
+     "do": {
+      "action": "click",
+      "target": "bar.stremio"
+     },
+     "see": [
+      {
+       "check": "state",
+       "target": "bar.stremio",
+       "value": "selected",
+       "outcome": true
+      },
+      {
+       "check": "visible",
+       "target": "home.hero"
+      }
+     ],
+     "screen": "home"
+    }
+   ]
+  },
+  {
+   "id": "UX-011",
+   "title": "Go to a source by number",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "main",
+   "goal": "Switch sources from the keyboard",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 14,
+     "says": "goes to a source"
+    }
+   ],
+   "requirements": [
+    "REQ-BAR-7"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [
+    "go-home"
+   ],
+   "steps": [
+    {
+     "do": {
+      "action": "key",
+      "value": "primary+1"
+     },
+     "see": [
+      {
+       "check": "state",
+       "target": "bar.first",
+       "value": "selected"
+      }
+     ]
+    },
+    {
+     "do": {
+      "action": "key",
+      "value": "primary+2"
+     },
+     "see": [
+      {
+       "check": "state",
+       "target": "bar.second",
+       "value": "selected",
+       "outcome": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "UX-012",
+   "title": "Reorder sources with Alt and an arrow, and keep the order",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "main",
+   "goal": "Put sources in the order the user wants",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 14,
+     "says": "Dragging, or Alt and an arrow key, reorders them"
+    },
+    {
+     "file": "docs/DESIGN.md",
+     "line": 14,
+     "says": "goes to a source"
+    }
+   ],
+   "requirements": [
+    "REQ-BAR-8",
+    "REQ-BAR-7"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [
+    "go-home"
+   ],
+   "steps": [
+    {
+     "do": {
+      "action": "key",
+      "value": "primary+1"
+     },
+     "see": [
+      {
+       "check": "state",
+       "target": "bar.first",
+       "value": "selected"
+      }
+     ]
+    },
+    {
+     "do": {
+      "action": "remember",
+      "target": "bar.open",
+      "value": "moved"
+     },
+     "see": []
+    },
+    {
+     "do": {
+      "action": "key",
+      "value": "alt+right"
+     },
+     "see": [
+      {
+       "check": "state",
+       "target": "bar.second",
+       "value": "selected",
+       "outcome": true
+      },
+      {
+       "check": "same_as",
+       "target": "bar.open",
+       "value": "moved"
+      }
+     ]
+    },
+    {
+     "do": {
+      "action": "restart_app"
+     },
+     "see": []
+    },
+    {
+     "do": {
+      "action": "key",
+      "value": "primary+2"
+     },
+     "see": [
+      {
+       "check": "same_as",
+       "target": "bar.open",
+       "value": "moved",
+       "outcome": true,
+       "already": "true if the app reopens on the moved source"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "UX-013",
+   "title": "Reorder sources by dragging",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "main",
+   "goal": "Put sources in the order the user wants",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 14,
+     "says": "Dragging, or Alt and an arrow key, reorders them"
+    }
+   ],
+   "requirements": [
+    "REQ-BAR-8"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [
+    "go-home"
+   ],
+   "steps": [
+    {
+     "do": {
+      "action": "key",
+      "value": "primary+1"
+     },
+     "see": []
+    },
+    {
+     "do": {
+      "action": "remember",
+      "target": "bar.open",
+      "value": "dragged"
+     },
+     "see": []
+    },
+    {
+     "do": {
+      "action": "drag",
+      "target": "bar.first",
+      "to": "bar.third"
+     },
+     "see": [
+      {
+       "check": "state",
+       "target": "bar.third",
+       "value": "selected",
+       "outcome": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "UX-014",
+   "title": "A grey source opens into a tab under the pointer",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "main",
+   "goal": "Preview which source an icon is",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 13,
+     "says": "The others are grey icons"
+    }
+   ],
+   "requirements": [
+    "REQ-BAR-5"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [
+    "go-home"
+   ],
+   "steps": [
+    {
+     "do": {
+      "action": "hover",
+      "target": "bar.netflix"
+     },
+     "see": [
+      {
+       "check": "text_contains",
+       "target": "bar.netflix",
+       "value": "Netflix",
+       "outcome": true
+      }
+     ]
+    },
+    {
+     "do": {
+      "action": "hover",
+      "target": "bar.stremio"
+     },
+     "see": [
+      {
+       "check": "picture",
+       "value": "Is the Netflix entry in the title bar back to a grey icon with no name?"
+      },
+      {
+       "check": "other",
+       "value": "the Netflix name is no longer shown",
+       "outcome": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "UX-015",
+   "title": "A grey source opens into a tab under keyboard focus",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "main",
+   "goal": "Preview a source from the keyboard",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 13,
+     "says": "The others are grey icons"
+    }
+   ],
+   "requirements": [
+    "REQ-BAR-5"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [
+    "go-home"
+   ],
+   "steps": [
+    {
+     "do": {
+      "action": "other",
+      "value": "move keyboard focus to the Netflix source in the title bar"
+     },
+     "see": [
+      {
+       "check": "text_contains",
+       "target": "bar.netflix",
+       "value": "Netflix",
+       "outcome": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "UX-016",
+   "title": "Title bar and theme look",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "main",
+   "goal": "Read at a glance which source is open",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 11,
+     "says": "One icon per source"
+    },
+    {
+     "file": "docs/DESIGN.md",
+     "line": 12,
+     "says": "The open source is a tab joined to the page below"
+    },
+    {
+     "file": "docs/DESIGN.md",
+     "line": 13,
+     "says": "The others are grey icons"
+    },
+    {
+     "file": "docs/DESIGN.md",
+     "line": 13,
+     "says": "Every icon and name sits on the bar"
+    },
+    {
+     "file": "docs/DESIGN.md",
+     "line": 12,
+     "says": "The tab takes the page's colour"
+    },
+    {
+     "file": "docs/DESIGN.md",
+     "line": 7,
+     "says": "One dark theme"
+    },
+    {
+     "file": "docs/DESIGN.md",
+     "line": 7,
+     "says": "Inter for the interface"
+    }
+   ],
+   "requirements": [
+    "REQ-BAR-1",
+    "REQ-BAR-3",
+    "REQ-BAR-5",
+    "REQ-BAR-6",
+    "REQ-BAR-4",
+    "REQ-LOOK-1",
+    "REQ-LOOK-2"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [],
+   "steps": [
+    {
+     "do": {
+      "action": "click",
+      "target": "bar.stremio"
+     },
+     "see": [
+      {
+       "check": "text_contains",
+       "target": "bar.open",
+       "value": "Stremio",
+       "outcome": true,
+       "already": "Stremio may already be open"
+      },
+      {
+       "check": "picture",
+       "value": "Is the theme dark, with one icon per source, the open one a near-black tab with colour icon and name joined to the page, the others grey icons without names, all on one centre line and with no playing dot?"
+      }
+     ],
+     "screen": "home"
+    }
+   ]
+  },
+  {
+   "id": "UX-017",
+   "title": "White tab for YouTube in light mode",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "main",
+   "goal": "The tab matches the page",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 12,
+     "says": "The tab takes the page's colour"
+    }
+   ],
+   "requirements": [
+    "REQ-BAR-4"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [],
+   "steps": [
+    {
+     "do": {
+      "action": "system_setting",
+      "value": "system colour mode: light"
+     },
+     "see": []
+    },
+    {
+     "do": {
+      "action": "click",
+      "target": "bar.youtube"
+     },
+     "see": [
+      {
+       "check": "picture",
+       "value": "Is the open YouTube tab white?"
+      },
+      {
+       "check": "system",
+       "value": "the open tab takes the white colour of the page",
+       "outcome": true
+      }
+     ],
+     "screen": "service"
+    }
+   ]
+  },
+  {
+   "id": "UX-018",
+   "title": "Letters stand in until an icon loads",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "boundary",
+   "goal": "Still tell sources apart without icons",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 11,
+     "says": "Letters in a tile stand in until an icon loads"
+    }
+   ],
+   "requirements": [
+    "REQ-BAR-2"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [],
+   "steps": [
+    {
+     "do": {
+      "action": "network_off"
+     },
+     "see": []
+    },
+    {
+     "do": {
+      "action": "restart_app"
+     },
+     "see": [
+      {
+       "check": "picture",
+       "value": "Does each source whose icon has not loaded show letters in a tile?"
+      },
+      {
+       "check": "other",
+       "value": "every source with no loaded icon shows letters in a tile",
+       "outcome": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "UX-019",
+   "title": "Reduced motion is respected",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "boundary",
+   "goal": "No movement when the system asks for none",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 7,
+     "says": "Movement stops when the system asks for reduced motion"
+    }
+   ],
+   "requirements": [
+    "REQ-LOOK-4"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [
+    "go-home"
+   ],
+   "steps": [
+    {
+     "do": {
+      "action": "system_setting",
+      "value": "reduce motion: on"
+     },
+     "see": []
+    },
+    {
+     "do": {
+      "action": "hover",
+      "target": "bar.netflix"
+     },
+     "see": [
+      {
+       "check": "other",
+       "value": "the tab opens without animation",
+       "outcome": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "UX-020",
+   "title": "App shortcuts work from inside a service page",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "main",
+   "goal": "Switch source while a service page has the keyboard",
+   "provenance": [
+    {
+     "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+     "line": 139,
+     "says": "G1 forwards accelerators from a focused content view"
+    }
+   ],
+   "requirements": [
+    "REQ-BAR-9"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [
+    "go-home"
+   ],
+   "steps": [
+    {
+     "do": {
+      "action": "click",
+      "target": "bar.netflix"
+     },
+     "see": [],
+     "screen": "service"
+    },
+    {
+     "do": {
+      "action": "service_page_action",
+      "value": "click inside the service page"
+     },
+     "see": []
+    },
+    {
+     "do": {
+      "action": "key",
+      "value": "primary+1"
+     },
+     "see": [
+      {
+       "check": "state",
+       "target": "bar.first",
+       "value": "selected",
+       "outcome": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "UX-021",
+   "title": "Leaving a service stops it",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "main",
+   "goal": "Only one thing plays at a time",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 18,
+     "says": "Leaving a source stops it"
+    }
+   ],
+   "requirements": [
+    "REQ-SW-1"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [],
+   "steps": [
+    {
+     "do": {
+      "action": "click",
+      "target": "bar.youtube"
+     },
+     "see": [],
+     "screen": "service"
+    },
+    {
+     "do": {
+      "action": "service_page_action",
+      "value": "play a video"
+     },
+     "see": []
+    },
+    {
+     "do": {
+      "action": "click",
+      "target": "bar.stremio"
+     },
+     "see": [
+      {
+       "check": "sound",
+       "value": "the YouTube sound stops within a second",
+       "outcome": true,
+       "within_s": 1
+      }
+     ],
+     "screen": "home"
+    },
+    {
+     "do": {
+      "action": "wait",
+      "value": "5"
+     },
+     "see": []
+    },
+    {
+     "do": {
+      "action": "click",
+      "target": "bar.youtube"
+     },
+     "see": [
+      {
+       "check": "service_page_shows",
+       "target": "service.page",
+       "value": "the video is paused where it was left",
+       "outcome": true
+      }
+     ],
+     "screen": "service"
+    }
+   ]
+  },
+  {
+   "id": "UX-022",
+   "title": "Come back to one of the last three services as it was",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "main",
+   "goal": "Carry on where the user was in a service",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 18,
+     "says": "kept loaded so that coming back is instant"
+    }
+   ],
+   "requirements": [
+    "REQ-SW-2"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [],
+   "steps": [
+    {
+     "do": {
+      "action": "click",
+      "target": "bar.youtube"
+     },
+     "see": [],
+     "screen": "service"
+    },
+    {
+     "do": {
+      "action": "service_page_action",
+      "value": "open a video page and scroll down"
+     },
+     "see": []
+    },
+    {
+     "do": {
+      "action": "click",
+      "target": "bar.netflix"
+     },
+     "see": []
+    },
+    {
+     "do": {
+      "action": "click",
+      "target": "bar.soundcloud"
+     },
+     "see": []
+    },
+    {
+     "do": {
+      "action": "click",
+      "target": "bar.youtube"
+     },
+     "see": [
+      {
+       "check": "service_page_shows",
+       "target": "service.page",
+       "value": "the same video page, scrolled as before, with no reload",
+       "outcome": true,
+       "within_s": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "UX-023",
+   "title": "No old service flashes when switching",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "boundary",
+   "goal": "Switch cleanly",
+   "provenance": [
+    {
+     "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+     "line": 152,
+     "says": "No flash of the old service over the new one"
+    }
+   ],
+   "requirements": [
+    "REQ-SW-6"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [],
+   "steps": [
+    {
+     "do": {
+      "action": "click",
+      "target": "bar.youtube"
+     },
+     "see": [],
+     "screen": "service"
+    },
+    {
+     "do": {
+      "action": "click",
+      "target": "bar.netflix"
+     },
+     "see": [
+      {
+       "check": "other",
+       "value": "at no moment is the YouTube page drawn over Netflix",
+       "outcome": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "UX-024",
+   "title": "Where a service was after reopening Stream",
+   "actor": "viewer",
+   "status": "unresolved",
+   "kind": "recovery",
+   "goal": "Carry on after quitting",
+   "provenance": [
+    {
+     "file": "docs/README.md",
+     "line": 13,
+     "says": "You go back to where you were"
+    },
+    {
+     "file": "docs/DESIGN.md",
+     "line": 18,
+     "says": "for as long as Stream is open"
+    }
+   ],
+   "requirements": [
+    "REQ-SW-2"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [],
+   "steps": [],
+   "question": "After quitting and reopening Stream, does a service open on the page the user left (README: \"You go back to where you were\") or on its home page (DESIGN keeps pages only \"for as long as Stream is open\")?"
+  },
+  {
+   "id": "UX-025",
+   "title": "Minimising stops nothing",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "boundary",
+   "goal": "Keep listening with the window minimised",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 18,
+     "says": "Minimising the window stops nothing"
+    }
+   ],
+   "requirements": [
+    "REQ-SW-4"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [
+    "go-home",
+    "install-qa",
+    "open-film",
+    "play-silent-muted",
+    "play-direct"
+   ],
+   "steps": [
+    {
+     "do": {
+      "action": "minimize_window"
+     },
+     "see": [
+      {
+       "check": "sound",
+       "value": "the film keeps playing",
+       "outcome": true,
+       "already": "it was playing before; it must go on"
+      }
+     ]
+    }
+   ],
+   "hold": "needs minimising and hearing playback; the test computer must stay silent"
+  },
+  {
+   "id": "UX-026",
+   "title": "Media keys act on what is showing",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "main",
+   "goal": "Pause with the keyboard media key",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 18,
+     "says": "The system's media keys act on whatever is showing"
+    }
+   ],
+   "requirements": [
+    "REQ-SW-5"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [
+    "go-home",
+    "install-qa",
+    "open-film",
+    "play-silent-muted",
+    "play-direct"
+   ],
+   "steps": [
+    {
+     "do": {
+      "action": "media_key",
+      "value": "play/pause"
+     },
+     "see": []
+    },
+    {
+     "do": {
+      "action": "remember",
+      "target": "player.clock",
+      "value": "paused"
+     },
+     "see": []
+    },
+    {
+     "do": {
+      "action": "wait",
+      "value": "3"
+     },
+     "see": [
+      {
+       "check": "same_as",
+       "target": "player.clock",
+       "value": "paused",
+       "outcome": true,
+       "already": "read just before; it must not move"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "UX-027",
+   "title": "Signing in closes the sign-in window by itself",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "main",
+   "goal": "Sign in to a service without cleaning up windows",
+   "provenance": [
+    {
+     "file": "docs/OWNER-DECISIONS.md",
+     "line": 10,
+     "says": "that window closes by itself"
+    }
+   ],
+   "requirements": [
+    "REQ-SIGNIN-1"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [],
+   "steps": [
+    {
+     "do": {
+      "action": "click",
+      "target": "bar.youtube"
+     },
+     "see": [],
+     "screen": "service"
+    },
+    {
+     "do": {
+      "action": "sign_in",
+      "value": "sign in through the window the service opens"
+     },
+     "see": [
+      {
+       "check": "other_window",
+       "value": "the sign-in window is closed without the user closing it",
+       "outcome": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "UX-028",
+   "title": "Still signed in after reopening",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "recovery",
+   "goal": "Sign in once",
+   "provenance": [
+    {
+     "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+     "line": 83,
+     "says": "Quit and relaunch. Still signed in?"
+    }
+   ],
+   "requirements": [
+    "REQ-SIGNIN-2"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [],
+   "steps": [
+    {
+     "do": {
+      "action": "click",
+      "target": "bar.netflix"
+     },
+     "see": [],
+     "screen": "service"
+    },
+    {
+     "do": {
+      "action": "sign_in",
+      "value": "sign in on the Netflix page by hand"
+     },
+     "see": []
+    },
+    {
+     "do": {
+      "action": "restart_app"
+     },
+     "see": []
+    },
+    {
+     "do": {
+      "action": "click",
+      "target": "bar.netflix"
+     },
+     "see": [
+      {
+       "check": "service_page_shows",
+       "target": "service.page",
+       "value": "signed in, no sign-in form",
+       "outcome": true
+      }
+     ],
+     "screen": "service"
+    }
+   ]
+  },
+  {
+   "id": "UX-029",
+   "title": "Seek on every service",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "main",
+   "goal": "Move within a video on any service",
+   "provenance": [
+    {
+     "file": "docs/OWNER-DECISIONS.md",
+     "line": 12,
+     "says": "Seeking has to work on every service"
+    }
+   ],
+   "requirements": [
+    "REQ-SEEK-1"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [],
+   "steps": [
+    {
+     "do": {
+      "action": "click",
+      "target": "bar.youtube"
+     },
+     "see": [],
+     "screen": "service"
+    },
+    {
+     "do": {
+      "action": "service_page_action",
+      "value": "play a video and seek forward; repeat on each other service"
+     },
+     "see": []
+    },
+    {
+     "do": {
+      "action": "wait",
+      "value": "3"
+     },
+     "see": [
+      {
+       "check": "service_page_shows",
+       "target": "service.page",
+       "value": "the video plays on from the chosen position",
+       "outcome": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "UX-030",
+   "title": "A link off the service opens in the system browser",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "boundary",
+   "goal": "Follow an outside link safely",
+   "provenance": [
+    {
+     "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+     "line": 81,
+     "says": "An off-list top-level navigation leaves for the system browser"
+    }
+   ],
+   "requirements": [
+    "REQ-SVC-2"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [],
+   "steps": [
+    {
+     "do": {
+      "action": "click",
+      "target": "bar.youtube"
+     },
+     "see": [],
+     "screen": "service"
+    },
+    {
+     "do": {
+      "action": "service_page_action",
+      "value": "follow a top-level link to a site outside the service"
+     },
+     "see": [
+      {
+       "check": "external_browser",
+       "value": "the linked site",
+       "outcome": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "UX-031",
+   "title": "Service downloads and permission requests are refused",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "boundary",
+   "goal": "Service pages cannot take files or permissions",
+   "provenance": [
+    {
+     "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+     "line": 141,
+     "says": "Downloads and permission prompts denied"
+    }
+   ],
+   "requirements": [
+    "REQ-SVC-3"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [],
+   "steps": [
+    {
+     "do": {
+      "action": "click",
+      "target": "bar.youtube"
+     },
+     "see": [],
+     "screen": "service"
+    },
+    {
+     "do": {
+      "action": "service_page_action",
+      "value": "trigger a download and a notification permission request"
+     },
+     "see": [
+      {
+       "check": "other",
+       "value": "no file is saved and no permission prompt appears",
+       "outcome": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "UX-032",
+   "title": "Full screen video on a service and back",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "main",
+   "goal": "Watch full screen and return",
+   "provenance": [
+    {
+     "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+     "line": 154,
+     "says": "Page fullscreen fills the screen; Escape restores the chrome"
+    }
+   ],
+   "requirements": [
+    "REQ-SVC-4"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [],
+   "steps": [
+    {
+     "do": {
+      "action": "click",
+      "target": "bar.youtube"
+     },
+     "see": [],
+     "screen": "service"
+    },
+    {
+     "do": {
+      "action": "service_page_action",
+      "value": "press the page's full screen button"
+     },
+     "see": [
+      {
+       "check": "system",
+       "value": "the video fills the screen",
+       "outcome": true
+      }
+     ]
+    },
+    {
+     "do": {
+      "action": "key",
+      "value": "escape"
+     },
+     "see": [
+      {
+       "check": "visible",
+       "target": "bar",
+       "outcome": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "UX-033",
+   "title": "Resetting a service asks first",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "boundary",
+   "goal": "Reset one service without doing it by accident",
+   "provenance": [
+    {
+     "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+     "line": 142,
+     "says": "G1, with a react-shell confirm dialog"
+    }
+   ],
+   "requirements": [
+    "REQ-SVC-5"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [],
+   "steps": [
+    {
+     "do": {
+      "action": "click",
+      "target": "nav.settings"
+     },
+     "see": [],
+     "screen": "settings"
+    },
+    {
+     "do": {
+      "action": "click",
+      "target": "settings.reset"
+     },
+     "see": [
+      {
+       "check": "visible",
+       "target": "settings.confirm",
+       "outcome": true
+      }
+     ]
+    },
+    {
+     "do": {
+      "action": "click",
+      "target": "settings.confirmno"
+     },
+     "see": [
+      {
+       "check": "absent",
+       "target": "settings.confirm",
+       "outcome": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "UX-034",
+   "title": "Service navigation controls",
+   "actor": "viewer",
+   "status": "unresolved",
+   "kind": "main",
+   "goal": "Move within a service",
+   "provenance": [
+    {
+     "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+     "line": 227,
+     "says": "`service_action`"
+    },
+    {
+     "file": "docs/DESIGN.md",
+     "line": 11,
+     "says": "One icon per source"
+    }
+   ],
+   "requirements": [
+    "REQ-SVC-6"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [],
+   "steps": [],
+   "question": "Does the title bar or page still offer back, forward, reload, home, open-in-browser and close for a service (01 wireframe, 02 commands)? DESIGN describes only one icon per source."
+  },
+  {
+   "id": "UX-035",
+   "title": "Command palette and toasts",
+   "actor": "viewer",
+   "status": "unresolved",
+   "kind": "main",
+   "goal": "Run an app command over any screen",
+   "provenance": [
+    {
+     "file": "docs/05-RIGHTKIT-INTEGRATION.md",
+     "line": 102,
+     "says": "Focusable overlay above embedded content"
+    }
+   ],
+   "requirements": [
+    "REQ-SVC-7"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [],
+   "steps": [],
+   "question": "Is there a command palette the user can open? If so, by what control or key, what does it list, and what toasts does the app show?"
+  },
+  {
+   "id": "UX-036",
+   "title": "A service that cannot open",
+   "actor": "viewer",
+   "status": "unresolved",
+   "kind": "failure",
+   "goal": "Know that a service failed to open",
+   "provenance": [
+    {
+     "file": "docs/01-ARCHITECTURE.md",
+     "line": 116,
+     "says": "If opening fails, nothing else changes"
+    }
+   ],
+   "requirements": [
+    "REQ-SVC-8"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [],
+   "steps": [],
+   "question": "When a service page cannot open (for example offline), what message does the user see and where, and which source stays selected?"
+  },
+  {
+   "id": "UX-037",
+   "title": "An installed add-on list appears on Home",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "main",
+   "goal": "Browse an add-on from Home",
+   "provenance": [
+    {
+     "file": "docs/PRIVACY_NOTICE.md",
+     "line": 30,
+     "says": "asked only after you install them"
+    },
+    {
+     "file": "docs/README.md",
+     "line": 14,
+     "says": "A home screen for Stremio add-ons"
+    }
+   ],
+   "requirements": [
+    "REQ-ADD-2",
+    "REQ-PLAY-1"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [
+    "go-home",
+    "install-qa"
+   ],
+   "steps": [
+    {
+     "do": {
+      "action": "click",
+      "target": "bar.stremio"
+     },
+     "see": [
+      {
+       "check": "visible",
+       "target": "home.qa",
+       "outcome": true
+      },
+      {
+       "check": "visible",
+       "target": "home.bbb"
+      }
+     ],
+     "screen": "home"
+    }
+   ]
+  },
+  {
+   "id": "UX-038",
+   "title": "Choosing a mood filters Home",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "main",
+   "goal": "Narrow Home by mood",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 24,
+     "says": "moods that filter what is loaded"
+    }
+   ],
+   "requirements": [
+    "REQ-HOME-2"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [
+    "go-home"
+   ],
+   "steps": [
+    {
+     "do": {
+      "action": "remember",
+      "target": "home.shelves",
+      "value": "all"
+     },
+     "see": []
+    },
+    {
+     "do": {
+      "action": "click",
+      "target": "home.mood"
+     },
+     "see": [
+      {
+       "check": "differs_from",
+       "target": "home.shelves",
+       "value": "all",
+       "outcome": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "UX-039",
+   "title": "There is no \"Not in English\" mood",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "boundary",
+   "goal": "Moods only offer what the app can know",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 44,
+     "says": "\"Not in English\" mood"
+    }
+   ],
+   "requirements": [
+    "REQ-HOME-4"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [
+    "go-home"
+   ],
+   "steps": [
+    {
+     "do": {
+      "action": "none"
+     },
+     "see": [
+      {
+       "check": "visible",
+       "target": "home.moods"
+      },
+      {
+       "check": "absent",
+       "target": "home.notenglish",
+       "outcome": true,
+       "already": "it is never offered"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "UX-040",
+   "title": "The newest saved place is first on Home",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "main",
+   "goal": "Carry on from Home",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 24,
+     "says": "The newest saved place, then next episodes, then moods"
+    },
+    {
+     "file": "docs/DESIGN.md",
+     "line": 18,
+     "says": "the player stops and saves its place"
+    },
+    {
+     "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+     "line": 180,
+     "says": "Progress saved at pause, seek, stop"
+    }
+   ],
+   "requirements": [
+    "REQ-HOME-1",
+    "REQ-SW-3",
+    "REQ-PLAY-16"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [
+    "go-home",
+    "install-qa",
+    "open-film",
+    "play-silent-muted",
+    "play-direct"
+   ],
+   "steps": [
+    {
+     "do": {
+      "action": "key",
+      "value": "space"
+     },
+     "see": []
+    },
+    {
+     "do": {
+      "action": "key",
+      "value": "right"
+     },
+     "see": []
+    },
+    {
+     "do": {
+      "action": "click",
+      "target": "player.back"
+     },
+     "see": [],
+     "screen": "title"
+    },
+    {
+     "do": {
+      "action": "click",
+      "target": "bar.stremio"
+     },
+     "see": [
+      {
+       "check": "text_contains",
+       "target": "home.saved",
+       "value": "Big Buck Bunny",
+       "outcome": true
+      }
+     ],
+     "screen": "home"
+    }
+   ]
+  },
+  {
+   "id": "UX-041",
+   "title": "Home order: saved place, next episodes, moods, shelves",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "main",
+   "goal": "Find the next thing to watch in a fixed order",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 24,
+     "says": "The newest saved place, then next episodes, then moods"
+    }
+   ],
+   "requirements": [
+    "REQ-HOME-1"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [
+    "go-home"
+   ],
+   "steps": [
+    {
+     "do": {
+      "action": "other",
+      "value": "have a saved place and a followed series with a next episode (needs watching a series; no test source)"
+     },
+     "see": [
+      {
+       "check": "picture",
+       "value": "From top to bottom, is it saved place, next episodes, moods, shelves?"
+      },
+      {
+       "check": "visible",
+       "target": "home.next",
+       "outcome": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "UX-042",
+   "title": "Recently opened and watchlist on Home",
+   "actor": "viewer",
+   "status": "unresolved",
+   "kind": "main",
+   "goal": "Find things again",
+   "provenance": [
+    {
+     "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+     "line": 197,
+     "says": "Home rows: Continue Watching"
+    },
+    {
+     "file": "docs/DESIGN.md",
+     "line": 24,
+     "says": "The newest saved place, then next episodes"
+    }
+   ],
+   "requirements": [
+    "REQ-HOME-5"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [],
+   "steps": [],
+   "question": "Does Home have Recently Opened and Watchlist rows (02 M5)? DESIGN lists only saved place, next episodes, moods and shelves. If not, where does the user see the watchlist and recently opened pages?"
+  },
+  {
+   "id": "UX-043",
+   "title": "Open Discover",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "main",
+   "goal": "Browse titles",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 25,
+     "says": "Type, order, genre"
+    }
+   ],
+   "requirements": [
+    "REQ-DISC-1"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [
+    "go-home"
+   ],
+   "steps": [
+    {
+     "do": {
+      "action": "click",
+      "target": "nav.discover"
+     },
+     "see": [
+      {
+       "check": "visible",
+       "target": "discover.screen",
+       "outcome": true
+      },
+      {
+       "check": "count_at_least",
+       "target": "discover.grid",
+       "value": "1"
+      }
+     ],
+     "screen": "discover"
+    }
+   ]
+  },
+  {
+   "id": "UX-044",
+   "title": "Filter Discover by genre",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "main",
+   "goal": "See one genre",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 25,
+     "says": "Type, order, genre"
+    }
+   ],
+   "requirements": [
+    "REQ-DISC-1"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [
+    "go-home"
+   ],
+   "steps": [
+    {
+     "do": {
+      "action": "click",
+      "target": "nav.discover"
+     },
+     "see": [],
+     "screen": "discover"
+    },
+    {
+     "do": {
+      "action": "remember",
+      "target": "discover.grid",
+      "value": "before"
+     },
+     "see": []
+    },
+    {
+     "do": {
+      "action": "choose",
+      "target": "discover.genre",
+      "value": "Comedy"
+     },
+     "see": [
+      {
+       "check": "differs_from",
+       "target": "discover.grid",
+       "value": "before",
+       "outcome": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "UX-045",
+   "title": "The order is remembered per type",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "main",
+   "goal": "Keep a separate order for films and series",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 25,
+     "says": "The order is remembered per type"
+    },
+    {
+     "file": "docs/DESIGN.md",
+     "line": 25,
+     "says": "Type, order, genre"
+    }
+   ],
+   "requirements": [
+    "REQ-DISC-3",
+    "REQ-DISC-1"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [
+    "go-home"
+   ],
+   "steps": [
+    {
+     "do": {
+      "action": "click",
+      "target": "nav.discover"
+     },
+     "see": [],
+     "screen": "discover"
+    },
+    {
+     "do": {
+      "action": "other",
+      "value": "choose a type, then an order that is not the default"
+     },
+     "see": []
+    },
+    {
+     "do": {
+      "action": "remember",
+      "target": "discover.order",
+      "value": "order"
+     },
+     "see": []
+    },
+    {
+     "do": {
+      "action": "other",
+      "value": "choose the other type, then return to the first type"
+     },
+     "see": [
+      {
+       "check": "same_as",
+       "target": "discover.order",
+       "value": "order",
+       "outcome": true,
+       "already": "read before leaving the type"
+      }
+     ]
+    }
+   ],
+   "hold": "the labels of the type and order entries are not given by any document"
+  },
+  {
+   "id": "UX-046",
+   "title": "Back keeps the place in Discover",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "main",
+   "goal": "Return from a title to the same spot",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 25,
+     "says": "Back keeps the place"
+    }
+   ],
+   "requirements": [
+    "REQ-DISC-4"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [
+    "go-home"
+   ],
+   "steps": [
+    {
+     "do": {
+      "action": "click",
+      "target": "nav.discover"
+     },
+     "see": [],
+     "screen": "discover"
+    },
+    {
+     "do": {
+      "action": "scroll",
+      "target": "discover.grid",
+      "value": "1500"
+     },
+     "see": []
+    },
+    {
+     "do": {
+      "action": "remember",
+      "target": "discover.firstcard",
+      "value": "place"
+     },
+     "see": []
+    },
+    {
+     "do": {
+      "action": "click",
+      "target": "discover.firstcard"
+     },
+     "see": [
+      {
+       "check": "visible",
+       "target": "title.heading"
+      }
+     ],
+     "screen": "title"
+    },
+    {
+     "do": {
+      "action": "click",
+      "target": "title.back"
+     },
+     "see": [
+      {
+       "check": "same_as",
+       "target": "discover.firstcard",
+       "value": "place",
+       "outcome": true
+      }
+     ],
+     "screen": "discover"
+    }
+   ]
+  },
+  {
+   "id": "UX-047",
+   "title": "Discover says when it sorted only what has loaded",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "boundary",
+   "goal": "Not mistake a partial sort for a full one",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 25,
+     "says": "An order comes from the add-on"
+    }
+   ],
+   "requirements": [
+    "REQ-DISC-2"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [
+    "go-home"
+   ],
+   "steps": [
+    {
+     "do": {
+      "action": "click",
+      "target": "nav.discover"
+     },
+     "see": [],
+     "screen": "discover"
+    },
+    {
+     "do": {
+      "action": "other",
+      "value": "choose an order the add-on has no list of its own for"
+     },
+     "see": [
+      {
+       "check": "picture",
+       "value": "Does the summary say that only what has loaded was sorted?"
+      },
+      {
+       "check": "visible",
+       "target": "discover.summary",
+       "outcome": true
+      }
+     ]
+    }
+   ],
+   "hold": "which orders Cinemeta lists itself is not given by any document"
+  },
+  {
+   "id": "UX-048",
+   "title": "Open Calendar",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "main",
+   "goal": "See what airs",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 26,
+     "says": "Followed series' episodes"
+    }
+   ],
+   "requirements": [
+    "REQ-CAL-1"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [
+    "go-home"
+   ],
+   "steps": [
+    {
+     "do": {
+      "action": "click",
+      "target": "nav.calendar"
+     },
+     "see": [
+      {
+       "check": "visible",
+       "target": "calendar.screen",
+       "outcome": true
+      }
+     ],
+     "screen": "calendar"
+    }
+   ]
+  },
+  {
+   "id": "UX-049",
+   "title": "Followed series on the calendar",
+   "actor": "viewer",
+   "status": "unresolved",
+   "kind": "main",
+   "goal": "See last week and scheduled episodes of followed series",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 26,
+     "says": "Followed series' episodes"
+    }
+   ],
+   "requirements": [
+    "REQ-CAL-1"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [],
+   "steps": [],
+   "question": "How does a user follow a series (the watchlist, having watched it, or a separate control), and what does Calendar show when nothing is followed?"
+  },
+  {
+   "id": "UX-050",
+   "title": "Search for a film",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "main",
+   "goal": "Find a title by name",
+   "provenance": [
+    {
+     "file": "docs/README.md",
+     "line": 14,
+     "says": "Browse, search"
+    }
+   ],
+   "requirements": [
+    "REQ-SEARCH-1"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [
+    "go-home"
+   ],
+   "steps": [
+    {
+     "do": {
+      "action": "type",
+      "target": "nav.search",
+      "value": "Inception"
+     },
+     "see": []
+    },
+    {
+     "do": {
+      "action": "key",
+      "value": "enter"
+     },
+     "see": [
+      {
+       "check": "visible",
+       "target": "search.inception",
+       "outcome": true,
+       "already": "results may appear while typing"
+      }
+     ],
+     "screen": "search"
+    },
+    {
+     "do": {
+      "action": "click",
+      "target": "search.inception"
+     },
+     "see": [
+      {
+       "check": "text_contains",
+       "target": "title.heading",
+       "value": "Inception",
+       "outcome": true
+      }
+     ],
+     "screen": "title"
+    }
+   ]
+  },
+  {
+   "id": "UX-051",
+   "title": "Search that finds nothing",
+   "actor": "viewer",
+   "status": "unresolved",
+   "kind": "failure",
+   "goal": "Know there is no result",
+   "provenance": [
+    {
+     "file": "docs/README.md",
+     "line": 14,
+     "says": "Browse, search"
+    }
+   ],
+   "requirements": [
+    "REQ-SEARCH-1"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [],
+   "steps": [],
+   "question": "What does the user see when a search finds nothing, and when the add-ons cannot be reached?"
+  },
+  {
+   "id": "UX-052",
+   "title": "Search a service from the title page",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "main",
+   "goal": "Find the title on a service without a TMDB key",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 46,
+     "says": "without one, a search in each service"
+    }
+   ],
+   "requirements": [
+    "REQ-SEARCH-2"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [
+    "go-home"
+   ],
+   "steps": [
+    {
+     "do": {
+      "action": "type",
+      "target": "nav.search",
+      "value": "Inception"
+     },
+     "see": []
+    },
+    {
+     "do": {
+      "action": "key",
+      "value": "enter"
+     },
+     "see": [],
+     "screen": "search"
+    },
+    {
+     "do": {
+      "action": "click",
+      "target": "search.inception"
+     },
+     "see": [
+      {
+       "check": "visible",
+       "target": "title.searchnetflix"
+      }
+     ],
+     "screen": "title"
+    },
+    {
+     "do": {
+      "action": "click",
+      "target": "title.searchnetflix"
+     },
+     "see": [
+      {
+       "check": "text_contains",
+       "target": "bar.open",
+       "value": "Netflix",
+       "outcome": true
+      }
+     ],
+     "screen": "service"
+    }
+   ]
+  },
+  {
+   "id": "UX-053",
+   "title": "The service search shows the title searched for",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "main",
+   "goal": "Land on the service search for the title",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 46,
+     "says": "without one, a search in each service"
+    }
+   ],
+   "requirements": [
+    "REQ-SEARCH-2"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [
+    "go-home"
+   ],
+   "steps": [
+    {
+     "do": {
+      "action": "type",
+      "target": "nav.search",
+      "value": "Inception"
+     },
+     "see": []
+    },
+    {
+     "do": {
+      "action": "key",
+      "value": "enter"
+     },
+     "see": [],
+     "screen": "search"
+    },
+    {
+     "do": {
+      "action": "click",
+      "target": "search.inception"
+     },
+     "see": [],
+     "screen": "title"
+    },
+    {
+     "do": {
+      "action": "click",
+      "target": "title.searchnetflix"
+     },
+     "see": [
+      {
+       "check": "service_page_shows",
+       "target": "service.page",
+       "value": "Netflix search for Inception",
+       "outcome": true
+      }
+     ],
+     "screen": "service"
+    }
+   ]
+  },
+  {
+   "id": "UX-054",
+   "title": "See which services carry a title with a TMDB key",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "main",
+   "goal": "Go straight to the service that has it",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 46,
+     "says": "On the title page, with a TMDB key"
+    },
+    {
+     "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+     "line": 195,
+     "says": "if a TMDB key is set"
+    }
+   ],
+   "requirements": [
+    "REQ-SEARCH-3",
+    "REQ-SET-3"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [
+    "go-home"
+   ],
+   "steps": [
+    {
+     "do": {
+      "action": "click",
+      "target": "nav.settings"
+     },
+     "see": [],
+     "screen": "settings"
+    },
+    {
+     "do": {
+      "action": "other",
+      "value": "enter the user's own TMDB key and region (no key in the test environment)"
+     },
+     "see": []
+    },
+    {
+     "do": {
+      "action": "type",
+      "target": "nav.search",
+      "value": "Inception"
+     },
+     "see": []
+    },
+    {
+     "do": {
+      "action": "key",
+      "value": "enter"
+     },
+     "see": [],
+     "screen": "search"
+    },
+    {
+     "do": {
+      "action": "click",
+      "target": "search.inception"
+     },
+     "see": [
+      {
+       "check": "other",
+       "value": "the title page names the services that carry it",
+       "outcome": true
+      }
+     ],
+     "screen": "title"
+    }
+   ]
+  },
+  {
+   "id": "UX-055",
+   "title": "Title page has a play button and only real qualities",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "main",
+   "goal": "Pick quality knowing what exists",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 27,
+     "says": "One play button"
+    },
+    {
+     "file": "docs/DESIGN.md",
+     "line": 27,
+     "says": "quality tiles only for qualities that have a source"
+    }
+   ],
+   "requirements": [
+    "REQ-TITLE-2",
+    "REQ-TITLE-3"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [
+    "go-home",
+    "install-qa",
+    "open-film"
+   ],
+   "steps": [
+    {
+     "do": {
+      "action": "none"
+     },
+     "see": [
+      {
+       "check": "visible",
+       "target": "title.play",
+       "outcome": true,
+       "already": "shown when the page opened"
+      },
+      {
+       "check": "visible",
+       "target": "title.tile720"
+      },
+      {
+       "check": "absent",
+       "target": "title.tile1080"
+      },
+      {
+       "check": "absent",
+       "target": "title.tile4k"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "UX-056",
+   "title": "How was this picked lists every source",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "main",
+   "goal": "Understand and change the choice",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 27,
+     "says": "\"How was this picked?\" explains the choice"
+    }
+   ],
+   "requirements": [
+    "REQ-TITLE-4"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [
+    "go-home",
+    "install-qa",
+    "open-film"
+   ],
+   "steps": [
+    {
+     "do": {
+      "action": "click",
+      "target": "title.how"
+     },
+     "see": [
+      {
+       "check": "visible",
+       "target": "title.sources",
+       "outcome": true
+      },
+      {
+       "check": "text_contains",
+       "target": "title.sources",
+       "value": "Silent",
+       "outcome": true
+      },
+      {
+       "check": "text_contains",
+       "target": "title.sources",
+       "value": "Direct"
+      },
+      {
+       "check": "text_contains",
+       "target": "title.sources",
+       "value": "Torrent"
+      },
+      {
+       "check": "text_contains",
+       "target": "title.sources",
+       "value": "Dead"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "UX-057",
+   "title": "Same torrent from two add-ons is listed once",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "boundary",
+   "goal": "No duplicate sources",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 32,
+     "says": "the same torrent from two add-ons is one source"
+    }
+   ],
+   "requirements": [
+    "REQ-PLAY-4"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [
+    "go-home",
+    "install-qa",
+    "open-film"
+   ],
+   "steps": [
+    {
+     "do": {
+      "action": "other",
+      "value": "install a second add-on offering the same torrent (none available)"
+     },
+     "see": []
+    },
+    {
+     "do": {
+      "action": "click",
+      "target": "title.how"
+     },
+     "see": [
+      {
+       "check": "other",
+       "value": "the torrent is listed once",
+       "outcome": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "UX-058",
+   "title": "Cinema recordings and unshared torrents go last",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "boundary",
+   "goal": "Better sources first",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 32,
+     "says": "Cinema recordings and torrents nobody shares go last"
+    }
+   ],
+   "requirements": [
+    "REQ-PLAY-5"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [
+    "go-home",
+    "install-qa",
+    "open-film"
+   ],
+   "steps": [
+    {
+     "do": {
+      "action": "other",
+      "value": "open a title that has a cinema recording and an unshared torrent among its sources"
+     },
+     "see": []
+    },
+    {
+     "do": {
+      "action": "click",
+      "target": "title.how"
+     },
+     "see": [
+      {
+       "check": "other",
+       "value": "both are at the end of the list",
+       "outcome": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "UX-059",
+   "title": "A series opens on the due episode",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "main",
+   "goal": "Continue a series without looking for the episode",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 27,
+     "says": "Opens on the due episode"
+    }
+   ],
+   "requirements": [
+    "REQ-TITLE-1"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [
+    "go-home"
+   ],
+   "steps": [
+    {
+     "do": {
+      "action": "other",
+      "value": "watch an episode of a series to its end (needs a playable series source)"
+     },
+     "see": []
+    },
+    {
+     "do": {
+      "action": "other",
+      "value": "open the series title page again"
+     },
+     "see": [
+      {
+       "check": "other",
+       "value": "the page is on the following episode",
+       "outcome": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "UX-060",
+   "title": "Which episode is due on a series never watched",
+   "actor": "viewer",
+   "status": "unresolved",
+   "kind": "boundary",
+   "goal": "Know where a new series page starts",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 27,
+     "says": "Opens on the due episode"
+    }
+   ],
+   "requirements": [
+    "REQ-TITLE-1"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [],
+   "steps": [],
+   "question": "Which episode is \"due\" for a series with no history, and for one that is finished or has only unaired episodes left?"
+  },
+  {
+   "id": "UX-061",
+   "title": "Score and reviews button on the title page",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "main",
+   "goal": "See the score",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 43,
+     "says": "The score and a button to IMDb's reviews"
+    }
+   ],
+   "requirements": [
+    "REQ-TITLE-5"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [
+    "go-home"
+   ],
+   "steps": [
+    {
+     "do": {
+      "action": "type",
+      "target": "nav.search",
+      "value": "Inception"
+     },
+     "see": []
+    },
+    {
+     "do": {
+      "action": "key",
+      "value": "enter"
+     },
+     "see": [],
+     "screen": "search"
+    },
+    {
+     "do": {
+      "action": "click",
+      "target": "search.inception"
+     },
+     "see": [
+      {
+       "check": "visible",
+       "target": "title.score",
+       "outcome": true
+      },
+      {
+       "check": "visible",
+       "target": "title.reviews"
+      }
+     ],
+     "screen": "title"
+    }
+   ]
+  },
+  {
+   "id": "UX-062",
+   "title": "IMDb reviews open in the browser",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "main",
+   "goal": "Read reviews",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 43,
+     "says": "The score and a button to IMDb's reviews"
+    }
+   ],
+   "requirements": [
+    "REQ-TITLE-5"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [
+    "go-home"
+   ],
+   "steps": [
+    {
+     "do": {
+      "action": "type",
+      "target": "nav.search",
+      "value": "Inception"
+     },
+     "see": []
+    },
+    {
+     "do": {
+      "action": "key",
+      "value": "enter"
+     },
+     "see": [],
+     "screen": "search"
+    },
+    {
+     "do": {
+      "action": "click",
+      "target": "search.inception"
+     },
+     "see": [],
+     "screen": "title"
+    },
+    {
+     "do": {
+      "action": "click",
+      "target": "title.reviews"
+     },
+     "see": [
+      {
+       "check": "external_browser",
+       "value": "IMDb reviews of Inception",
+       "outcome": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "UX-063",
+   "title": "Add a title to the watchlist and keep it",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "recovery",
+   "goal": "Remember to watch something",
+   "provenance": [
+    {
+     "file": "docs/PRIVACY_NOTICE.md",
+     "line": 20,
+     "says": "watched marks, watchlist"
+    }
+   ],
+   "requirements": [
+    "REQ-TITLE-7"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [
+    "go-home",
+    "install-qa",
+    "open-film"
+   ],
+   "steps": [
+    {
+     "do": {
+      "action": "remember",
+      "target": "title.watchlist",
+      "value": "off"
+     },
+     "see": []
+    },
+    {
+     "do": {
+      "action": "click",
+      "target": "title.watchlist"
+     },
+     "see": [
+      {
+       "check": "differs_from",
+       "target": "title.watchlist",
+       "value": "off",
+       "outcome": true
+      }
+     ]
+    },
+    {
+     "do": {
+      "action": "remember",
+      "target": "title.watchlist",
+      "value": "on"
+     },
+     "see": []
+    },
+    {
+     "do": {
+      "action": "restart_app"
+     },
+     "see": []
+    },
+    {
+     "do": {
+      "action": "click",
+      "target": "bar.stremio"
+     },
+     "see": [],
+     "screen": "home"
+    },
+    {
+     "do": {
+      "action": "click",
+      "target": "home.bbb"
+     },
+     "see": [
+      {
+       "check": "same_as",
+       "target": "title.watchlist",
+       "value": "on",
+       "outcome": true
+      }
+     ],
+     "screen": "title"
+    }
+   ]
+  },
+  {
+   "id": "UX-064",
+   "title": "Watched marks",
+   "actor": "viewer",
+   "status": "unresolved",
+   "kind": "main",
+   "goal": "See what has been watched",
+   "provenance": [
+    {
+     "file": "docs/PRIVACY_NOTICE.md",
+     "line": 20,
+     "says": "watched marks, watchlist"
+    }
+   ],
+   "requirements": [
+    "REQ-TITLE-8"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [],
+   "steps": [],
+   "question": "When does a title or episode get a watched mark (how far must it play), can the user set or clear it, and where is it shown?"
+  },
+  {
+   "id": "UX-065",
+   "title": "Cinemeta is the only add-on at first",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "main",
+   "goal": "Start with films and series and nothing else",
+   "provenance": [
+    {
+     "file": "docs/PRIVACY_NOTICE.md",
+     "line": 29,
+     "says": "comes with Stream and is asked from the first start"
+    }
+   ],
+   "requirements": [
+    "REQ-ADD-1"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [
+    "go-home"
+   ],
+   "steps": [
+    {
+     "do": {
+      "action": "click",
+      "target": "nav.addons"
+     },
+     "see": [
+      {
+       "check": "visible",
+       "target": "addons.cinemeta",
+       "outcome": true
+      },
+      {
+       "check": "absent",
+       "target": "addons.entries"
+      }
+     ],
+     "screen": "addons"
+    }
+   ]
+  },
+  {
+   "id": "UX-066",
+   "title": "Install an add-on by its address",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "main",
+   "goal": "Add a source of lists and streams",
+   "provenance": [
+    {
+     "file": "docs/PRIVACY_NOTICE.md",
+     "line": 30,
+     "says": "asked only after you install them"
+    }
+   ],
+   "requirements": [
+    "REQ-ADD-2"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [
+    "go-home"
+   ],
+   "steps": [
+    {
+     "do": {
+      "action": "click",
+      "target": "nav.addons"
+     },
+     "see": [],
+     "screen": "addons"
+    },
+    {
+     "do": {
+      "action": "type",
+      "target": "addons.address",
+      "value": "https://raw.githubusercontent.com/Orthic-Labs/stream/c2cc48655796a3a8df4bcbbc5c9c719be8ba072a/qa-e2e/addon/manifest.json"
+     },
+     "see": []
+    },
+    {
+     "do": {
+      "action": "click",
+      "target": "addons.install"
+     },
+     "see": [
+      {
+       "check": "visible",
+       "target": "addons.qa",
+       "outcome": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "UX-067",
+   "title": "An installed add-on is still there after reopening",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "recovery",
+   "goal": "Install once",
+   "provenance": [
+    {
+     "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+     "line": 240,
+     "says": "`install_addon`"
+    },
+    {
+     "file": "docs/01-ARCHITECTURE.md",
+     "line": 169,
+     "says": "installed add-ons and progress are core features"
+    }
+   ],
+   "requirements": [
+    "REQ-ADD-2"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [
+    "go-home",
+    "install-qa"
+   ],
+   "steps": [
+    {
+     "do": {
+      "action": "restart_app"
+     },
+     "see": []
+    },
+    {
+     "do": {
+      "action": "click",
+      "target": "bar.stremio"
+     },
+     "see": [
+      {
+       "check": "visible",
+       "target": "home.qa",
+       "outcome": true
+      }
+     ],
+     "screen": "home"
+    }
+   ]
+  },
+  {
+   "id": "UX-068",
+   "title": "Remove an add-on",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "main",
+   "goal": "Stop using an add-on",
+   "provenance": [
+    {
+     "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+     "line": 240,
+     "says": "`remove_addon`"
+    }
+   ],
+   "requirements": [
+    "REQ-ADD-3"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [
+    "go-home",
+    "install-qa"
+   ],
+   "steps": [
+    {
+     "do": {
+      "action": "click",
+      "target": "addons.qaremove"
+     },
+     "see": [
+      {
+       "check": "absent",
+       "target": "addons.qa",
+       "outcome": true
+      }
+     ]
+    },
+    {
+     "do": {
+      "action": "click",
+      "target": "bar.stremio"
+     },
+     "see": [
+      {
+       "check": "absent",
+       "target": "home.qa"
+      }
+     ],
+     "screen": "home"
+    }
+   ]
+  },
+  {
+   "id": "UX-069",
+   "title": "A plain http add-on address is refused",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "failure",
+   "goal": "Only safe add-on addresses are accepted",
+   "provenance": [
+    {
+     "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+     "line": 163,
+     "says": "https only. The default address policy denies loopback"
+    }
+   ],
+   "requirements": [
+    "REQ-ADD-4"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [
+    "go-home"
+   ],
+   "steps": [
+    {
+     "do": {
+      "action": "click",
+      "target": "nav.addons"
+     },
+     "see": [],
+     "screen": "addons"
+    },
+    {
+     "do": {
+      "action": "type",
+      "target": "addons.address",
+      "value": "http://raw.githubusercontent.com/Orthic-Labs/stream/c2cc48655796a3a8df4bcbbc5c9c719be8ba072a/qa-e2e/addon/manifest.json"
+     },
+     "see": []
+    },
+    {
+     "do": {
+      "action": "click",
+      "target": "addons.install"
+     },
+     "see": [
+      {
+       "check": "stays_absent",
+       "target": "addons.entries",
+       "outcome": true,
+       "already": "nothing besides Cinemeta is installed and it must stay so",
+       "for_s": 10
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "UX-070",
+   "title": "A loopback add-on address is refused",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "failure",
+   "goal": "Only safe add-on addresses are accepted",
+   "provenance": [
+    {
+     "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+     "line": 163,
+     "says": "https only. The default address policy denies loopback"
+    }
+   ],
+   "requirements": [
+    "REQ-ADD-4"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [
+    "go-home"
+   ],
+   "steps": [
+    {
+     "do": {
+      "action": "click",
+      "target": "nav.addons"
+     },
+     "see": [],
+     "screen": "addons"
+    },
+    {
+     "do": {
+      "action": "type",
+      "target": "addons.address",
+      "value": "https://127.0.0.1/manifest.json"
+     },
+     "see": []
+    },
+    {
+     "do": {
+      "action": "click",
+      "target": "addons.install"
+     },
+     "see": [
+      {
+       "check": "stays_absent",
+       "target": "addons.entries",
+       "outcome": true,
+       "already": "nothing besides Cinemeta is installed and it must stay so",
+       "for_s": 10
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "UX-071",
+   "title": "An add-on address that fails",
+   "actor": "viewer",
+   "status": "unresolved",
+   "kind": "failure",
+   "goal": "Know why an add-on was not installed",
+   "provenance": [
+    {
+     "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+     "line": 240,
+     "says": "`install_addon`"
+    },
+    {
+     "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+     "line": 163,
+     "says": "https only. The default address policy denies loopback"
+    }
+   ],
+   "requirements": [
+    "REQ-ADD-5",
+    "REQ-ADD-4"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [],
+   "steps": [],
+   "question": "What does the user see (wording) when an add-on address serves nothing or is refused, and when the add-on is already installed? May Cinemeta be removed? May the user approve a local add-on (01), and how?"
+  },
+  {
+   "id": "UX-072",
+   "title": "Play a film from a chosen source",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "main",
+   "goal": "Watch a film inside Stream",
+   "provenance": [
+    {
+     "file": "docs/README.md",
+     "line": 14,
+     "says": "Videos play in [mpv]"
+    },
+    {
+     "file": "docs/DESIGN.md",
+     "line": 27,
+     "says": "\"How was this picked?\" explains the choice"
+    }
+   ],
+   "requirements": [
+    "REQ-PLAY-1",
+    "REQ-TITLE-4"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [
+    "go-home",
+    "install-qa",
+    "open-film"
+   ],
+   "steps": [
+    {
+     "do": {
+      "action": "click",
+      "target": "title.how"
+     },
+     "see": [
+      {
+       "check": "visible",
+       "target": "title.sources"
+      }
+     ]
+    },
+    {
+     "do": {
+      "action": "click",
+      "target": "title.src.silent"
+     },
+     "see": [
+      {
+       "check": "visible",
+       "target": "player.picture",
+       "outcome": true
+      },
+      {
+       "check": "text_contains",
+       "target": "player.title",
+       "value": "Big Buck Bunny"
+      }
+     ],
+     "screen": "player"
+    },
+    {
+     "do": {
+      "action": "key",
+      "value": "m"
+     },
+     "see": []
+    }
+   ]
+  },
+  {
+   "id": "UX-073",
+   "title": "Play with the one play button",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "main",
+   "goal": "Watch without choosing a source",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 27,
+     "says": "One play button"
+    },
+    {
+     "file": "docs/README.md",
+     "line": 14,
+     "says": "Videos play in [mpv]"
+    }
+   ],
+   "requirements": [
+    "REQ-TITLE-2",
+    "REQ-PLAY-1"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [
+    "go-home",
+    "install-qa",
+    "open-film",
+    "play-silent-muted"
+   ],
+   "steps": [
+    {
+     "do": {
+      "action": "click",
+      "target": "player.back"
+     },
+     "see": [],
+     "screen": "title"
+    },
+    {
+     "do": {
+      "action": "click",
+      "target": "title.play"
+     },
+     "see": [
+      {
+       "check": "visible",
+       "target": "player.picture",
+       "outcome": true
+      },
+      {
+       "check": "text_contains",
+       "target": "player.title",
+       "value": "Big Buck Bunny"
+      }
+     ],
+     "screen": "player"
+    }
+   ]
+  },
+  {
+   "id": "UX-074",
+   "title": "Player layout leaves the picture clear",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "main",
+   "goal": "Nothing covers the video",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 28,
+     "says": "Title above the picture"
+    }
+   ],
+   "requirements": [
+    "REQ-PLAY-2"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [
+    "go-home",
+    "install-qa",
+    "open-film",
+    "play-silent-muted",
+    "play-direct"
+   ],
+   "steps": [
+    {
+     "do": {
+      "action": "none"
+     },
+     "see": [
+      {
+       "check": "visible",
+       "target": "player.title",
+       "outcome": true,
+       "already": "shown when playback began"
+      },
+      {
+       "check": "visible",
+       "target": "player.controls"
+      },
+      {
+       "check": "picture",
+       "value": "Is the title above the picture and the controls under it, with nothing drawn over the video?"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "UX-075",
+   "title": "Title and controls hide by themselves",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "main",
+   "goal": "Watch without distraction",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 28,
+     "says": "all hide after 3 s"
+    }
+   ],
+   "requirements": [
+    "REQ-PLAY-3"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [
+    "go-home",
+    "install-qa",
+    "open-film",
+    "play-silent-muted",
+    "play-direct"
+   ],
+   "steps": [
+    {
+     "do": {
+      "action": "wait",
+      "value": "4"
+     },
+     "see": [
+      {
+       "check": "absent",
+       "target": "player.controls",
+       "outcome": true,
+       "within_s": 6
+      },
+      {
+       "check": "absent",
+       "target": "player.title"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "UX-076",
+   "title": "The cursor hides with the controls",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "main",
+   "goal": "No pointer over the film",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 28,
+     "says": "all hide after 3 s"
+    }
+   ],
+   "requirements": [
+    "REQ-PLAY-3"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [
+    "go-home",
+    "install-qa",
+    "open-film",
+    "play-silent-muted",
+    "play-direct"
+   ],
+   "steps": [
+    {
+     "do": {
+      "action": "hover",
+      "target": "player.picture"
+     },
+     "see": []
+    },
+    {
+     "do": {
+      "action": "wait",
+      "value": "5"
+     },
+     "see": [
+      {
+       "check": "system",
+       "value": "the mouse cursor is hidden over the player",
+       "outcome": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "UX-077",
+   "title": "Pause and resume with Space",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "main",
+   "goal": "Pause from the keyboard",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 36,
+     "says": "Space or K play and pause"
+    }
+   ],
+   "requirements": [
+    "REQ-KEY-1"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [
+    "go-home",
+    "install-qa",
+    "open-film",
+    "play-silent-muted",
+    "play-direct"
+   ],
+   "steps": [
+    {
+     "do": {
+      "action": "key",
+      "value": "space"
+     },
+     "see": []
+    },
+    {
+     "do": {
+      "action": "remember",
+      "target": "player.clock",
+      "value": "paused"
+     },
+     "see": []
+    },
+    {
+     "do": {
+      "action": "wait",
+      "value": "3"
+     },
+     "see": [
+      {
+       "check": "same_as",
+       "target": "player.clock",
+       "value": "paused",
+       "outcome": true,
+       "already": "read just before; it must not move"
+      }
+     ]
+    },
+    {
+     "do": {
+      "action": "key",
+      "value": "space"
+     },
+     "see": []
+    },
+    {
+     "do": {
+      "action": "wait",
+      "value": "3"
+     },
+     "see": [
+      {
+       "check": "differs_from",
+       "target": "player.clock",
+       "value": "paused",
+       "outcome": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "UX-078",
+   "title": "Pause with K",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "main",
+   "goal": "Pause from the keyboard",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 36,
+     "says": "Space or K play and pause"
+    }
+   ],
+   "requirements": [
+    "REQ-KEY-1"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [
+    "go-home",
+    "install-qa",
+    "open-film",
+    "play-silent-muted",
+    "play-direct"
+   ],
+   "steps": [
+    {
+     "do": {
+      "action": "key",
+      "value": "k"
+     },
+     "see": []
+    },
+    {
+     "do": {
+      "action": "remember",
+      "target": "player.clock",
+      "value": "paused"
+     },
+     "see": []
+    },
+    {
+     "do": {
+      "action": "wait",
+      "value": "3"
+     },
+     "see": [
+      {
+       "check": "same_as",
+       "target": "player.clock",
+       "value": "paused",
+       "outcome": true,
+       "already": "read just before; it must not move"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "UX-079",
+   "title": "Click the picture to pause",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "main",
+   "goal": "Pause with the mouse",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 36,
+     "says": "A click on the picture pauses"
+    }
+   ],
+   "requirements": [
+    "REQ-KEY-6"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [
+    "go-home",
+    "install-qa",
+    "open-film",
+    "play-silent-muted",
+    "play-direct"
+   ],
+   "steps": [
+    {
+     "do": {
+      "action": "click",
+      "target": "player.picture"
+     },
+     "see": []
+    },
+    {
+     "do": {
+      "action": "remember",
+      "target": "player.clock",
+      "value": "paused"
+     },
+     "see": []
+    },
+    {
+     "do": {
+      "action": "wait",
+      "value": "3"
+     },
+     "see": [
+      {
+       "check": "same_as",
+       "target": "player.clock",
+       "value": "paused",
+       "outcome": true,
+       "already": "read just before; it must not move"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "UX-080",
+   "title": "Skip forward 30 s and back 10 s",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "main",
+   "goal": "Move through the film from the keyboard",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 36,
+     "says": "Space or K play and pause"
+    },
+    {
+     "file": "docs/OWNER-DECISIONS.md",
+     "line": 12,
+     "says": "Seeking has to work on every service"
+    }
+   ],
+   "requirements": [
+    "REQ-KEY-2",
+    "REQ-SEEK-1"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [
+    "go-home",
+    "install-qa",
+    "open-film",
+    "play-silent-muted",
+    "play-direct"
+   ],
+   "steps": [
+    {
+     "do": {
+      "action": "key",
+      "value": "space"
+     },
+     "see": []
+    },
+    {
+     "do": {
+      "action": "key",
+      "value": "right"
+     },
+     "see": [
+      {
+       "check": "clock_past",
+       "target": "player.clock",
+       "value": "29",
+       "outcome": true
+      },
+      {
+       "check": "clock_before",
+       "target": "player.clock",
+       "value": "60"
+      }
+     ]
+    },
+    {
+     "do": {
+      "action": "key",
+      "value": "right"
+     },
+     "see": []
+    },
+    {
+     "do": {
+      "action": "key",
+      "value": "right"
+     },
+     "see": []
+    },
+    {
+     "do": {
+      "action": "key",
+      "value": "right"
+     },
+     "see": [
+      {
+       "check": "clock_past",
+       "target": "player.clock",
+       "value": "119",
+       "outcome": true
+      }
+     ]
+    },
+    {
+     "do": {
+      "action": "key",
+      "value": "left"
+     },
+     "see": []
+    },
+    {
+     "do": {
+      "action": "key",
+      "value": "left"
+     },
+     "see": []
+    },
+    {
+     "do": {
+      "action": "key",
+      "value": "left"
+     },
+     "see": []
+    },
+    {
+     "do": {
+      "action": "key",
+      "value": "left"
+     },
+     "see": []
+    },
+    {
+     "do": {
+      "action": "key",
+      "value": "left"
+     },
+     "see": []
+    },
+    {
+     "do": {
+      "action": "key",
+      "value": "left"
+     },
+     "see": [
+      {
+       "check": "clock_before",
+       "target": "player.clock",
+       "value": "85",
+       "outcome": true
+      },
+      {
+       "check": "clock_past",
+       "target": "player.clock",
+       "value": "55"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "UX-081",
+   "title": "Skipping back at the start stops at zero",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "boundary",
+   "goal": "Seek cannot go before the start",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 36,
+     "says": "Space or K play and pause"
+    }
+   ],
+   "requirements": [
+    "REQ-KEY-2"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [
+    "go-home",
+    "install-qa",
+    "open-film",
+    "play-silent-muted",
+    "play-direct"
+   ],
+   "steps": [
+    {
+     "do": {
+      "action": "key",
+      "value": "space"
+     },
+     "see": []
+    },
+    {
+     "do": {
+      "action": "key",
+      "value": "left"
+     },
+     "see": []
+    },
+    {
+     "do": {
+      "action": "key",
+      "value": "left"
+     },
+     "see": []
+    },
+    {
+     "do": {
+      "action": "key",
+      "value": "left"
+     },
+     "see": [
+      {
+       "check": "clock_before",
+       "target": "player.clock",
+       "value": "1",
+       "outcome": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "UX-082",
+   "title": "Seek with the seek bar",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "main",
+   "goal": "Jump to the middle of a film",
+   "provenance": [
+    {
+     "file": "docs/OWNER-DECISIONS.md",
+     "line": 12,
+     "says": "Seeking has to work on every service"
+    }
+   ],
+   "requirements": [
+    "REQ-SEEK-1"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [
+    "go-home",
+    "install-qa",
+    "open-film",
+    "play-silent-muted",
+    "play-direct"
+   ],
+   "steps": [
+    {
+     "do": {
+      "action": "drag",
+      "target": "player.seek",
+      "to": "player.seekmid"
+     },
+     "see": [
+      {
+       "check": "clock_past",
+       "target": "player.clock",
+       "value": "240",
+       "outcome": true
+      },
+      {
+       "check": "clock_before",
+       "target": "player.clock",
+       "value": "360"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "UX-083",
+   "title": "Change the volume with the arrows",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "main",
+   "goal": "Set loudness",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 36,
+     "says": "Space or K play and pause"
+    }
+   ],
+   "requirements": [
+    "REQ-KEY-3"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [
+    "go-home",
+    "install-qa",
+    "open-film",
+    "play-silent-muted"
+   ],
+   "steps": [
+    {
+     "do": {
+      "action": "remember",
+      "target": "player.volume",
+      "value": "start"
+     },
+     "see": []
+    },
+    {
+     "do": {
+      "action": "key",
+      "value": "down"
+     },
+     "see": [
+      {
+       "check": "differs_from",
+       "target": "player.volume",
+       "value": "start",
+       "outcome": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "UX-084",
+   "title": "Unmute and mute with M",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "main",
+   "goal": "Silence the film",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 36,
+     "says": "Space or K play and pause"
+    }
+   ],
+   "requirements": [
+    "REQ-KEY-3"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [
+    "go-home",
+    "install-qa",
+    "open-film",
+    "play-silent-muted"
+   ],
+   "steps": [
+    {
+     "do": {
+      "action": "key",
+      "value": "m"
+     },
+     "see": [
+      {
+       "check": "state",
+       "target": "player.mute",
+       "value": "not_pressed",
+       "outcome": true
+      }
+     ]
+    },
+    {
+     "do": {
+      "action": "key",
+      "value": "m"
+     },
+     "see": [
+      {
+       "check": "state",
+       "target": "player.mute",
+       "value": "pressed",
+       "outcome": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "UX-085",
+   "title": "Full screen and back",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "main",
+   "goal": "Watch full screen",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 36,
+     "says": "F full screen · Esc leave full screen"
+    }
+   ],
+   "requirements": [
+    "REQ-KEY-4"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [
+    "go-home",
+    "install-qa",
+    "open-film",
+    "play-silent-muted"
+   ],
+   "steps": [
+    {
+     "do": {
+      "action": "key",
+      "value": "f"
+     },
+     "see": [
+      {
+       "check": "system",
+       "value": "the window fills the screen",
+       "outcome": true
+      }
+     ]
+    },
+    {
+     "do": {
+      "action": "key",
+      "value": "escape"
+     },
+     "see": [
+      {
+       "check": "system",
+       "value": "the window is back to its earlier size",
+       "outcome": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "UX-086",
+   "title": "Double click for full screen",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "main",
+   "goal": "Full screen with the mouse",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 36,
+     "says": "A click on the picture pauses"
+    }
+   ],
+   "requirements": [
+    "REQ-KEY-6"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [
+    "go-home",
+    "install-qa",
+    "open-film",
+    "play-silent-muted",
+    "play-direct"
+   ],
+   "steps": [
+    {
+     "do": {
+      "action": "double_click",
+      "target": "player.picture"
+     },
+     "see": [
+      {
+       "check": "system",
+       "value": "the window fills the screen",
+       "outcome": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "UX-087",
+   "title": "Next episode and skip intro keys",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "main",
+   "goal": "Move through a series",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 36,
+     "says": "N next episode · S skip intro"
+    },
+    {
+     "file": "docs/DESIGN.md",
+     "line": 49,
+     "says": "When the file marks its intro as a chapter"
+    }
+   ],
+   "requirements": [
+    "REQ-KEY-5",
+    "REQ-KEY-7"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [
+    "go-home"
+   ],
+   "steps": [
+    {
+     "do": {
+      "action": "other",
+      "value": "play a series episode whose file marks its intro as a chapter (no test source)"
+     },
+     "see": []
+    },
+    {
+     "do": {
+      "action": "key",
+      "value": "s"
+     },
+     "see": [
+      {
+       "check": "other",
+       "value": "playback jumps past the intro",
+       "outcome": true
+      }
+     ]
+    },
+    {
+     "do": {
+      "action": "key",
+      "value": "n"
+     },
+     "see": [
+      {
+       "check": "other",
+       "value": "the next episode plays",
+       "outcome": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "UX-088",
+   "title": "Choose audio or subtitles in the player",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "main",
+   "goal": "Pick a language",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 48,
+     "says": "Chosen in the player"
+    }
+   ],
+   "requirements": [
+    "REQ-PLAY-10"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [
+    "go-home",
+    "install-qa",
+    "open-film",
+    "play-silent-muted",
+    "play-direct"
+   ],
+   "steps": [
+    {
+     "do": {
+      "action": "click",
+      "target": "player.tracks"
+     },
+     "see": [
+      {
+       "check": "visible",
+       "target": "player.trackpanel",
+       "outcome": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "UX-089",
+   "title": "Language is kept for the series",
+   "actor": "viewer",
+   "status": "pending",
+   "kind": "main",
+   "goal": "Not choose the language every episode",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 48,
+     "says": "Audio and subtitle language per series"
+    }
+   ],
+   "requirements": [
+    "REQ-PLAY-11"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [
+    "go-home"
+   ],
+   "steps": [
+    {
+     "do": {
+      "action": "other",
+      "value": "play a series episode with several languages and choose one in the player"
+     },
+     "see": []
+    },
+    {
+     "do": {
+      "action": "other",
+      "value": "play the next episode"
+     },
+     "see": [
+      {
+       "check": "other",
+       "value": "the chosen audio and subtitle language are already on",
+       "outcome": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "UX-090",
+   "title": "A dead source hands over to the next one",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "recovery",
+   "goal": "Keep watching when a source fails",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 32,
+     "says": "the next one takes over at the same second"
+    }
+   ],
+   "requirements": [
+    "REQ-PLAY-6"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [
+    "go-home",
+    "install-qa",
+    "open-film",
+    "play-silent-muted"
+   ],
+   "steps": [
+    {
+     "do": {
+      "action": "click",
+      "target": "player.back"
+     },
+     "see": [],
+     "screen": "title"
+    },
+    {
+     "do": {
+      "action": "click",
+      "target": "title.how"
+     },
+     "see": [
+      {
+       "check": "visible",
+       "target": "title.sources"
+      }
+     ]
+    },
+    {
+     "do": {
+      "action": "click",
+      "target": "title.src.dead"
+     },
+     "see": [
+      {
+       "check": "clock_past",
+       "target": "player.clock",
+       "value": "2",
+       "outcome": true,
+       "within_s": 60
+      }
+     ],
+     "screen": "player"
+    }
+   ]
+  },
+  {
+   "id": "UX-091",
+   "title": "A source that stops mid-film hands over at the same second",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "recovery",
+   "goal": "Not lose the place",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 32,
+     "says": "the next one takes over at the same second"
+    },
+    {
+     "file": "docs/DESIGN.md",
+     "line": 32,
+     "says": "silent for 25 s (60 s for a torrent)"
+    }
+   ],
+   "requirements": [
+    "REQ-PLAY-6",
+    "REQ-PLAY-7"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [
+    "go-home",
+    "install-qa",
+    "open-film",
+    "play-silent-muted",
+    "play-direct"
+   ],
+   "steps": [
+    {
+     "do": {
+      "action": "remember",
+      "target": "player.clock",
+      "value": "before"
+     },
+     "see": []
+    },
+    {
+     "do": {
+      "action": "other",
+      "value": "make the playing source stop sending data"
+     },
+     "see": [
+      {
+       "check": "other",
+       "value": "after 25 s the next source plays from the same second",
+       "outcome": true,
+       "within_s": 60
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "UX-092",
+   "title": "A silent torrent is given 60 s",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "boundary",
+   "goal": "Not give up on a torrent too soon",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 32,
+     "says": "silent for 25 s (60 s for a torrent)"
+    }
+   ],
+   "requirements": [
+    "REQ-PLAY-7"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [
+    "go-home",
+    "install-qa",
+    "open-film"
+   ],
+   "steps": [
+    {
+     "do": {
+      "action": "other",
+      "value": "start a torrent source that sends nothing (torrents may not be started here)"
+     },
+     "see": [
+      {
+       "check": "other",
+       "value": "the next source takes over after 60 s, not before",
+       "outcome": true,
+       "within_s": 90
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "UX-093",
+   "title": "Handover stops after four switches",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "boundary",
+   "goal": "Not cycle through sources for ever",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 32,
+     "says": "at most four times"
+    }
+   ],
+   "requirements": [
+    "REQ-PLAY-8"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [
+    "go-home"
+   ],
+   "steps": [
+    {
+     "do": {
+      "action": "other",
+      "value": "play a title whose first five sources all fail"
+     },
+     "see": [
+      {
+       "check": "other",
+       "value": "after the fourth switch no further source is started",
+       "outcome": true,
+       "within_s": 120
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "UX-094",
+   "title": "Every source fails",
+   "actor": "viewer",
+   "status": "unresolved",
+   "kind": "failure",
+   "goal": "Know the film cannot be played",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 32,
+     "says": "the next one takes over at the same second"
+    },
+    {
+     "file": "docs/DESIGN.md",
+     "line": 32,
+     "says": "at most four times"
+    }
+   ],
+   "requirements": [
+    "REQ-PLAY-6",
+    "REQ-PLAY-8"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [],
+   "steps": [],
+   "question": "When every source fails or the four switches are used up, what does the user see and what can they do?"
+  },
+  {
+   "id": "UX-095",
+   "title": "A stream that cannot be played says why",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "failure",
+   "goal": "Understand an unsupported stream",
+   "provenance": [
+    {
+     "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+     "line": 166,
+     "says": "Unsupported kinds say why"
+    }
+   ],
+   "requirements": [
+    "REQ-PLAY-12"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [
+    "go-home",
+    "install-qa",
+    "open-film"
+   ],
+   "steps": [
+    {
+     "do": {
+      "action": "other",
+      "value": "choose a source of an unsupported kind (none in the test add-on)"
+     },
+     "see": [
+      {
+       "check": "other",
+       "value": "the app says why it cannot play it",
+       "outcome": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "UX-096",
+   "title": "The player process dies",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "recovery",
+   "goal": "The app survives a player crash",
+   "provenance": [
+    {
+     "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+     "line": 101,
+     "says": "Kill the helper mid-playback. The app survives"
+    }
+   ],
+   "requirements": [
+    "REQ-PLAY-13"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [
+    "go-home",
+    "install-qa",
+    "open-film",
+    "play-silent-muted",
+    "play-direct"
+   ],
+   "steps": [
+    {
+     "do": {
+      "action": "other",
+      "value": "kill the mpv helper process"
+     },
+     "see": [
+      {
+       "check": "other",
+       "value": "the app stays open and usable",
+       "outcome": true,
+       "already": "it was usable before"
+      }
+     ]
+    },
+    {
+     "do": {
+      "action": "click",
+      "target": "player.back"
+     },
+     "see": [],
+     "screen": "title"
+    },
+    {
+     "do": {
+      "action": "click",
+      "target": "title.how"
+     },
+     "see": []
+    },
+    {
+     "do": {
+      "action": "click",
+      "target": "title.src.direct"
+     },
+     "see": [
+      {
+       "check": "clock_past",
+       "target": "player.clock",
+       "value": "1",
+       "outcome": true
+      }
+     ],
+     "screen": "player"
+    }
+   ]
+  },
+  {
+   "id": "UX-097",
+   "title": "Sleep pauses the film",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "recovery",
+   "goal": "Not miss part of a film when the computer sleeps",
+   "provenance": [
+    {
+     "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+     "line": 179,
+     "says": "pause on `Suspending`"
+    }
+   ],
+   "requirements": [
+    "REQ-PLAY-14"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [
+    "go-home",
+    "install-qa",
+    "open-film",
+    "play-silent-muted",
+    "play-direct"
+   ],
+   "steps": [
+    {
+     "do": {
+      "action": "system_setting",
+      "value": "put the computer to sleep, then wake it"
+     },
+     "see": [
+      {
+       "check": "other",
+       "value": "the film is paused where it was and can go on",
+       "outcome": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "UX-098",
+   "title": "Open a local file",
+   "actor": "viewer",
+   "status": "unresolved",
+   "kind": "main",
+   "goal": "Watch a file on this computer",
+   "provenance": [
+    {
+     "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+     "line": 171,
+     "says": "Stremio direct streams and local files play in the hub"
+    },
+    {
+     "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+     "line": 181,
+     "says": "said plainly in the UI"
+    }
+   ],
+   "requirements": [
+    "REQ-PLAY-15",
+    "REQ-PLAY-17"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [],
+   "steps": [],
+   "question": "How does the user open a local file, and what is the wording when the compatibility copy is used instead of mpv?"
+  },
+  {
+   "id": "UX-099",
+   "title": "Playing again carries on from the saved place",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "recovery",
+   "goal": "Resume after leaving",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 18,
+     "says": "the player stops and saves its place"
+    },
+    {
+     "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+     "line": 180,
+     "says": "Progress saved at pause, seek, stop"
+    }
+   ],
+   "requirements": [
+    "REQ-SW-3",
+    "REQ-PLAY-16"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [
+    "go-home",
+    "install-qa",
+    "open-film",
+    "play-silent-muted",
+    "play-direct"
+   ],
+   "steps": [
+    {
+     "do": {
+      "action": "key",
+      "value": "space"
+     },
+     "see": []
+    },
+    {
+     "do": {
+      "action": "key",
+      "value": "right"
+     },
+     "see": []
+    },
+    {
+     "do": {
+      "action": "key",
+      "value": "right"
+     },
+     "see": []
+    },
+    {
+     "do": {
+      "action": "key",
+      "value": "right"
+     },
+     "see": []
+    },
+    {
+     "do": {
+      "action": "click",
+      "target": "player.back"
+     },
+     "see": [],
+     "screen": "title"
+    },
+    {
+     "do": {
+      "action": "click",
+      "target": "bar.netflix"
+     },
+     "see": [],
+     "screen": "service"
+    },
+    {
+     "do": {
+      "action": "click",
+      "target": "bar.stremio"
+     },
+     "see": [],
+     "screen": "home"
+    },
+    {
+     "do": {
+      "action": "click",
+      "target": "home.bbb"
+     },
+     "see": [],
+     "screen": "title"
+    },
+    {
+     "do": {
+      "action": "click",
+      "target": "title.how"
+     },
+     "see": []
+    },
+    {
+     "do": {
+      "action": "click",
+      "target": "title.src.direct"
+     },
+     "see": [
+      {
+       "check": "clock_past",
+       "target": "player.clock",
+       "value": "85",
+       "outcome": true
+      }
+     ],
+     "screen": "player"
+    }
+   ]
+  },
+  {
+   "id": "UX-100",
+   "title": "Leaving the source stops the film",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "main",
+   "goal": "One thing plays at a time",
+   "provenance": [
+    {
+     "file": "docs/DESIGN.md",
+     "line": 18,
+     "says": "the player stops and saves its place"
+    },
+    {
+     "file": "docs/DESIGN.md",
+     "line": 18,
+     "says": "Leaving a source stops it"
+    }
+   ],
+   "requirements": [
+    "REQ-SW-3",
+    "REQ-SW-1"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [
+    "go-home",
+    "install-qa",
+    "open-film",
+    "play-silent-muted",
+    "play-direct"
+   ],
+   "steps": [
+    {
+     "do": {
+      "action": "click",
+      "target": "bar.netflix"
+     },
+     "see": [
+      {
+       "check": "absent",
+       "target": "player.picture",
+       "outcome": true
+      }
+     ],
+     "screen": "service"
+    }
+   ]
+  },
+  {
+   "id": "UX-101",
+   "title": "The place survives quitting",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "recovery",
+   "goal": "Carry on another day",
+   "provenance": [
+    {
+     "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+     "line": 180,
+     "says": "Progress saved at pause, seek, stop"
+    }
+   ],
+   "requirements": [
+    "REQ-PLAY-16"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [
+    "go-home",
+    "install-qa",
+    "open-film",
+    "play-silent-muted",
+    "play-direct"
+   ],
+   "steps": [
+    {
+     "do": {
+      "action": "key",
+      "value": "space"
+     },
+     "see": []
+    },
+    {
+     "do": {
+      "action": "key",
+      "value": "right"
+     },
+     "see": []
+    },
+    {
+     "do": {
+      "action": "key",
+      "value": "right"
+     },
+     "see": []
+    },
+    {
+     "do": {
+      "action": "key",
+      "value": "right"
+     },
+     "see": []
+    },
+    {
+     "do": {
+      "action": "restart_app"
+     },
+     "see": []
+    },
+    {
+     "do": {
+      "action": "click",
+      "target": "bar.stremio"
+     },
+     "see": [],
+     "screen": "home"
+    },
+    {
+     "do": {
+      "action": "click",
+      "target": "home.bbb"
+     },
+     "see": [],
+     "screen": "title"
+    },
+    {
+     "do": {
+      "action": "click",
+      "target": "title.how"
+     },
+     "see": []
+    },
+    {
+     "do": {
+      "action": "click",
+      "target": "title.src.direct"
+     },
+     "see": [
+      {
+       "check": "clock_past",
+       "target": "player.clock",
+       "value": "85",
+       "outcome": true
+      }
+     ],
+     "screen": "player"
+    }
+   ]
+  },
+  {
+   "id": "UX-102",
+   "title": "A torrent asks before it connects",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "boundary",
+   "goal": "Not share files without agreeing",
+   "provenance": [
+    {
+     "file": "docs/PRIVACY_NOTICE.md",
+     "line": 42,
+     "says": "only after you choose \"Allow and play\" or allow it in Settings"
+    },
+    {
+     "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+     "line": 189,
+     "says": "First use shows the peer-to-peer warning"
+    }
+   ],
+   "requirements": [
+    "REQ-P2P-1",
+    "REQ-P2P-2"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [
+    "go-home",
+    "install-qa",
+    "open-film"
+   ],
+   "steps": [
+    {
+     "do": {
+      "action": "click",
+      "target": "title.how"
+     },
+     "see": [
+      {
+       "check": "visible",
+       "target": "title.sources"
+      }
+     ]
+    },
+    {
+     "do": {
+      "action": "click",
+      "target": "title.src.torrent"
+     },
+     "see": [
+      {
+       "check": "visible",
+       "target": "p2p.allow",
+       "outcome": true
+      },
+      {
+       "check": "picture",
+       "value": "Does the warning say that it uploads and exposes the IP address?"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "UX-103",
+   "title": "Allow and play a torrent",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "main",
+   "goal": "Watch a torrent after agreeing",
+   "provenance": [
+    {
+     "file": "docs/PRIVACY_NOTICE.md",
+     "line": 42,
+     "says": "only after you choose \"Allow and play\" or allow it in Settings"
+    }
+   ],
+   "requirements": [
+    "REQ-P2P-1"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [
+    "go-home",
+    "install-qa",
+    "open-film"
+   ],
+   "steps": [
+    {
+     "do": {
+      "action": "click",
+      "target": "title.how"
+     },
+     "see": []
+    },
+    {
+     "do": {
+      "action": "click",
+      "target": "title.src.torrent"
+     },
+     "see": []
+    },
+    {
+     "do": {
+      "action": "other",
+      "value": "press \"Allow and play\" (starts a torrent; not allowed here)"
+     },
+     "see": [
+      {
+       "check": "visible",
+       "target": "player.picture",
+       "outcome": true
+      }
+     ],
+     "screen": "player"
+    }
+   ]
+  },
+  {
+   "id": "UX-104",
+   "title": "Peer-to-peer is off until allowed, and can be turned off",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "main",
+   "goal": "Control peer-to-peer",
+   "provenance": [
+    {
+     "file": "docs/PRIVACY_NOTICE.md",
+     "line": 10,
+     "says": "You can turn this off in Settings"
+    }
+   ],
+   "requirements": [
+    "REQ-P2P-3"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [
+    "go-home"
+   ],
+   "steps": [
+    {
+     "do": {
+      "action": "click",
+      "target": "nav.settings"
+     },
+     "see": [
+      {
+       "check": "state",
+       "target": "settings.p2p",
+       "value": "not_checked"
+      }
+     ],
+     "screen": "settings"
+    },
+    {
+     "do": {
+      "action": "click",
+      "target": "settings.p2p"
+     },
+     "see": [
+      {
+       "check": "state",
+       "target": "settings.p2p",
+       "value": "checked",
+       "outcome": true
+      }
+     ]
+    },
+    {
+     "do": {
+      "action": "click",
+      "target": "settings.p2p"
+     },
+     "see": [
+      {
+       "check": "state",
+       "target": "settings.p2p",
+       "value": "not_checked",
+       "outcome": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "UX-105",
+   "title": "Turn off automatic update checks",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "main",
+   "goal": "Stop the app contacting the update server",
+   "provenance": [
+    {
+     "file": "docs/PRIVACY_NOTICE.md",
+     "line": 10,
+     "says": "You can turn this off in Settings, under"
+    }
+   ],
+   "requirements": [
+    "REQ-SET-1"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [
+    "go-home"
+   ],
+   "steps": [
+    {
+     "do": {
+      "action": "click",
+      "target": "nav.settings"
+     },
+     "see": [
+      {
+       "check": "state",
+       "target": "settings.updates",
+       "value": "checked"
+      },
+      {
+       "check": "visible",
+       "target": "settings.checknow"
+      }
+     ],
+     "screen": "settings"
+    },
+    {
+     "do": {
+      "action": "click",
+      "target": "settings.updates"
+     },
+     "see": [
+      {
+       "check": "state",
+       "target": "settings.updates",
+       "value": "not_checked",
+       "outcome": true
+      }
+     ]
+    },
+    {
+     "do": {
+      "action": "restart_app"
+     },
+     "see": []
+    },
+    {
+     "do": {
+      "action": "click",
+      "target": "nav.settings"
+     },
+     "see": [
+      {
+       "check": "state",
+       "target": "settings.updates",
+       "value": "not_checked",
+       "outcome": true,
+       "already": "Settings may reopen where it was"
+      }
+     ],
+     "screen": "settings"
+    }
+   ]
+  },
+  {
+   "id": "UX-106",
+   "title": "What Check now reports",
+   "actor": "viewer",
+   "status": "unresolved",
+   "kind": "main",
+   "goal": "Learn whether there is an update",
+   "provenance": [
+    {
+     "file": "docs/PRIVACY_NOTICE.md",
+     "line": 10,
+     "says": "You can turn this off in Settings, under"
+    }
+   ],
+   "requirements": [
+    "REQ-SET-1"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [],
+   "steps": [],
+   "question": "What does the user see after pressing Check now when up to date, when an update exists, and when the check fails?"
+  },
+  {
+   "id": "UX-107",
+   "title": "A title has a trailer by default",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "main",
+   "goal": "Preview a film",
+   "provenance": [
+    {
+     "file": "docs/PRIVACY_NOTICE.md",
+     "line": 34,
+     "says": "You can turn them off in Settings"
+    }
+   ],
+   "requirements": [
+    "REQ-TITLE-6"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [
+    "go-home"
+   ],
+   "steps": [
+    {
+     "do": {
+      "action": "type",
+      "target": "nav.search",
+      "value": "Inception"
+     },
+     "see": []
+    },
+    {
+     "do": {
+      "action": "key",
+      "value": "enter"
+     },
+     "see": [],
+     "screen": "search"
+    },
+    {
+     "do": {
+      "action": "click",
+      "target": "search.inception"
+     },
+     "see": [
+      {
+       "check": "visible",
+       "target": "title.trailer",
+       "outcome": true
+      }
+     ],
+     "screen": "title"
+    }
+   ]
+  },
+  {
+   "id": "UX-108",
+   "title": "Turn trailers off",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "main",
+   "goal": "No trailers from YouTube",
+   "provenance": [
+    {
+     "file": "docs/PRIVACY_NOTICE.md",
+     "line": 34,
+     "says": "You can turn them off in Settings"
+    }
+   ],
+   "requirements": [
+    "REQ-TITLE-6"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [
+    "go-home"
+   ],
+   "steps": [
+    {
+     "do": {
+      "action": "click",
+      "target": "nav.settings"
+     },
+     "see": [],
+     "screen": "settings"
+    },
+    {
+     "do": {
+      "action": "click",
+      "target": "settings.trailers"
+     },
+     "see": [
+      {
+       "check": "state",
+       "target": "settings.trailers",
+       "value": "not_checked",
+       "outcome": true
+      }
+     ]
+    },
+    {
+     "do": {
+      "action": "type",
+      "target": "nav.search",
+      "value": "Inception"
+     },
+     "see": []
+    },
+    {
+     "do": {
+      "action": "key",
+      "value": "enter"
+     },
+     "see": [],
+     "screen": "search"
+    },
+    {
+     "do": {
+      "action": "click",
+      "target": "search.inception"
+     },
+     "see": [
+      {
+       "check": "visible",
+       "target": "title.heading"
+      },
+      {
+       "check": "stays_absent",
+       "target": "title.trailer",
+       "outcome": true,
+       "for_s": 5
+      }
+     ],
+     "screen": "title"
+    }
+   ]
+  },
+  {
+   "id": "UX-109",
+   "title": "Cache size and location are in Settings",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "main",
+   "goal": "Control disk use",
+   "provenance": [
+    {
+     "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+     "line": 189,
+     "says": "Cache size and location in Settings"
+    }
+   ],
+   "requirements": [
+    "REQ-SET-2"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [
+    "go-home"
+   ],
+   "steps": [
+    {
+     "do": {
+      "action": "click",
+      "target": "nav.settings"
+     },
+     "see": [
+      {
+       "check": "visible",
+       "target": "settings.cache",
+       "outcome": true
+      }
+     ],
+     "screen": "settings"
+    }
+   ]
+  },
+  {
+   "id": "UX-110",
+   "title": "Hide a service from the title bar",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "main",
+   "goal": "Show only the services the user uses",
+   "provenance": [
+    {
+     "file": "docs/05-RIGHTKIT-INTEGRATION.md",
+     "line": 38,
+     "says": "Service order and visibility"
+    }
+   ],
+   "requirements": [
+    "REQ-SET-4"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [
+    "go-home"
+   ],
+   "steps": [
+    {
+     "do": {
+      "action": "click",
+      "target": "nav.settings"
+     },
+     "see": [],
+     "screen": "settings"
+    },
+    {
+     "do": {
+      "action": "click",
+      "target": "settings.hidenetflix"
+     },
+     "see": [
+      {
+       "check": "absent",
+       "target": "bar.netflix",
+       "outcome": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "UX-111",
+   "title": "Choose a start screen",
+   "actor": "viewer",
+   "status": "unresolved",
+   "kind": "main",
+   "goal": "Open on the preferred screen",
+   "provenance": [
+    {
+     "file": "docs/05-RIGHTKIT-INTEGRATION.md",
+     "line": 38,
+     "says": "warm time, start screen"
+    }
+   ],
+   "requirements": [
+    "REQ-SET-5"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [],
+   "steps": [],
+   "question": "Which start screens can be chosen, which is the default, and how does that fit DESIGN and OD-06?"
+  },
+  {
+   "id": "UX-112",
+   "title": "Sign in to Stremio",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "main",
+   "goal": "Bring add-ons and library from the account",
+   "provenance": [
+    {
+     "file": "docs/PRIVACY_NOTICE.md",
+     "line": 39,
+     "says": "Stream then reads your add-ons and library from your account"
+    }
+   ],
+   "requirements": [
+    "REQ-ACC-1"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [
+    "go-home"
+   ],
+   "steps": [
+    {
+     "do": {
+      "action": "click",
+      "target": "nav.settings"
+     },
+     "see": [],
+     "screen": "settings"
+    },
+    {
+     "do": {
+      "action": "sign_in",
+      "value": "sign in to a Stremio account"
+     },
+     "see": [
+      {
+       "check": "other",
+       "value": "the account's add-ons and library are in Stream",
+       "outcome": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "UX-113",
+   "title": "A wrong Stremio password",
+   "actor": "viewer",
+   "status": "unresolved",
+   "kind": "failure",
+   "goal": "Know that sign-in failed",
+   "provenance": [
+    {
+     "file": "docs/PRIVACY_NOTICE.md",
+     "line": 39,
+     "says": "Stream then reads your add-ons and library from your account"
+    }
+   ],
+   "requirements": [
+    "REQ-ACC-1"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [],
+   "steps": [],
+   "question": "Where is Stremio sign-in, what does the user see on a wrong password or no network, and what does signing out remove?"
+  },
+  {
+   "id": "UX-114",
+   "title": "No title bar at mini size",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "main",
+   "goal": "A small window is only the video",
+   "provenance": [
+    {
+     "file": "docs/OWNER-DECISIONS.md",
+     "line": 8,
+     "says": "At mini size there is no title bar at all"
+    }
+   ],
+   "requirements": [
+    "REQ-MINI-1"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [
+    "go-home",
+    "install-qa",
+    "open-film",
+    "play-silent-muted",
+    "play-direct"
+   ],
+   "steps": [
+    {
+     "do": {
+      "action": "resize_window",
+      "value": "mini size"
+     },
+     "see": [
+      {
+       "check": "absent",
+       "target": "bar",
+       "outcome": true
+      }
+     ],
+     "screen": "mini"
+    }
+   ]
+  },
+  {
+   "id": "UX-115",
+   "title": "The way out of mini size shows only on hover",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "main",
+   "goal": "Leave mini size without a title bar",
+   "provenance": [
+    {
+     "file": "docs/OWNER-DECISIONS.md",
+     "line": 8,
+     "says": "The way out of mini size appears on hover"
+    },
+    {
+     "file": "docs/OWNER-DECISIONS.md",
+     "line": 9,
+     "says": "Hovering must not resize the video"
+    }
+   ],
+   "requirements": [
+    "REQ-MINI-2",
+    "REQ-MINI-3"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [
+    "go-home",
+    "install-qa",
+    "open-film",
+    "play-silent-muted",
+    "play-direct"
+   ],
+   "steps": [
+    {
+     "do": {
+      "action": "resize_window",
+      "value": "mini size"
+     },
+     "see": [
+      {
+       "check": "absent",
+       "target": "mini.max"
+      }
+     ],
+     "screen": "mini"
+    },
+    {
+     "do": {
+      "action": "hover",
+      "target": "mini.picture"
+     },
+     "see": [
+      {
+       "check": "visible",
+       "target": "mini.max",
+       "outcome": true
+      },
+      {
+       "check": "absent",
+       "target": "bar"
+      },
+      {
+       "check": "other",
+       "value": "the video keeps exactly its size and position",
+       "outcome": true,
+       "already": "it must not change"
+      }
+     ]
+    },
+    {
+     "do": {
+      "action": "click",
+      "target": "mini.max"
+     },
+     "see": [
+      {
+       "check": "visible",
+       "target": "bar",
+       "outcome": true
+      }
+     ],
+     "screen": "player"
+    }
+   ]
+  },
+  {
+   "id": "UX-116",
+   "title": "Seek at mini size",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "main",
+   "goal": "Move within the film in the small window",
+   "provenance": [
+    {
+     "file": "docs/OWNER-DECISIONS.md",
+     "line": 11,
+     "says": "Seeking works in the mini player"
+    },
+    {
+     "file": "docs/OWNER-DECISIONS.md",
+     "line": 12,
+     "says": "Seeking has to work on every service"
+    }
+   ],
+   "requirements": [
+    "REQ-MINI-4",
+    "REQ-SEEK-1"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [
+    "go-home",
+    "install-qa",
+    "open-film",
+    "play-silent-muted",
+    "play-direct"
+   ],
+   "steps": [
+    {
+     "do": {
+      "action": "resize_window",
+      "value": "mini size"
+     },
+     "see": [],
+     "screen": "mini"
+    },
+    {
+     "do": {
+      "action": "hover",
+      "target": "mini.picture"
+     },
+     "see": [
+      {
+       "check": "visible",
+       "target": "mini.controls"
+      }
+     ]
+    },
+    {
+     "do": {
+      "action": "drag",
+      "target": "mini.seek",
+      "to": "mini.seekmid"
+     },
+     "see": [
+      {
+       "check": "clock_past",
+       "target": "mini.clock",
+       "value": "240",
+       "outcome": true
+      },
+      {
+       "check": "clock_before",
+       "target": "mini.clock",
+       "value": "360"
+      }
+     ]
+    },
+    {
+     "do": {
+      "action": "wait",
+      "value": "3"
+     },
+     "see": [
+      {
+       "check": "clock_past",
+       "target": "mini.clock",
+       "value": "242",
+       "outcome": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "UX-117",
+   "title": "Reopening after quitting at mini size",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "recovery",
+   "goal": "Never get the full app squeezed into a small window",
+   "provenance": [
+    {
+     "file": "docs/OWNER-DECISIONS.md",
+     "line": 13,
+     "says": "The app never opens at mini size showing the full app"
+    }
+   ],
+   "requirements": [
+    "REQ-MINI-5"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [
+    "go-home",
+    "install-qa",
+    "open-film",
+    "play-silent-muted",
+    "play-direct"
+   ],
+   "steps": [
+    {
+     "do": {
+      "action": "resize_window",
+      "value": "mini size"
+     },
+     "see": [],
+     "screen": "mini"
+    },
+    {
+     "do": {
+      "action": "restart_app"
+     },
+     "see": [
+      {
+       "check": "picture",
+       "value": "Is the window either normal size, or mini size showing only the last video with no title bar or app screens?"
+      },
+      {
+       "check": "other",
+       "value": "either normal size, or mini with the last playing video",
+       "outcome": true,
+       "already": "it must not open as the full app at mini size"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "UX-118",
+   "title": "How mini size is entered and what it shows without a video",
+   "actor": "viewer",
+   "status": "unresolved",
+   "kind": "boundary",
+   "goal": "Use a small window",
+   "provenance": [
+    {
+     "file": "docs/OWNER-DECISIONS.md",
+     "line": 8,
+     "says": "At mini size there is no title bar at all"
+    },
+    {
+     "file": "docs/OWNER-DECISIONS.md",
+     "line": 13,
+     "says": "The app never opens at mini size showing the full app"
+    }
+   ],
+   "requirements": [
+    "REQ-MINI-1",
+    "REQ-MINI-5"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [],
+   "steps": [],
+   "question": "How does the user reach mini size (resize, button, key) and what size counts as mini? What is shown if the window is small while no video is playing (a service page, Home)? When does reopening choose mini with the last video over normal size?"
+  },
+  {
+   "id": "UX-119",
+   "title": "Window size is kept",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "recovery",
+   "goal": "Not resize the window every time",
+   "provenance": [
+    {
+     "file": "docs/05-RIGHTKIT-INTEGRATION.md",
+     "line": 30,
+     "says": "window state, single instance, tray"
+    }
+   ],
+   "requirements": [
+    "REQ-WIN-1"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [],
+   "steps": [
+    {
+     "do": {
+      "action": "resize_window",
+      "value": "1200x800"
+     },
+     "see": []
+    },
+    {
+     "do": {
+      "action": "restart_app"
+     },
+     "see": [
+      {
+       "check": "window_at_least",
+       "value": "1180x760",
+       "outcome": true,
+       "already": "the size before quitting, which must be kept"
+      },
+      {
+       "check": "window_at_most",
+       "value": "1220x840"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "UX-120",
+   "title": "Opening Stream twice",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "boundary",
+   "goal": "One copy of the app",
+   "provenance": [
+    {
+     "file": "docs/05-RIGHTKIT-INTEGRATION.md",
+     "line": 30,
+     "says": "window state, single instance, tray"
+    }
+   ],
+   "requirements": [
+    "REQ-WIN-1"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [],
+   "steps": [
+    {
+     "do": {
+      "action": "other",
+      "value": "launch Stream again while it is running"
+     },
+     "see": [
+      {
+       "check": "other_window",
+       "value": "no second window; the running one comes to the front",
+       "outcome": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "UX-121",
+   "title": "Tray controls",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "main",
+   "goal": "Control playback from the tray",
+   "provenance": [
+    {
+     "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+     "line": 199,
+     "says": "Tray through `rightkit-tauri-shell`"
+    }
+   ],
+   "requirements": [
+    "REQ-WIN-2"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [
+    "go-home",
+    "install-qa",
+    "open-film",
+    "play-silent-muted",
+    "play-direct"
+   ],
+   "steps": [
+    {
+     "do": {
+      "action": "other",
+      "value": "open the tray menu"
+     },
+     "see": [
+      {
+       "check": "system",
+       "value": "a menu with play/pause, the current title and quit",
+       "outcome": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "UX-122",
+   "title": "An error leaves a report on this computer",
+   "actor": "viewer",
+   "status": "current",
+   "kind": "failure",
+   "goal": "Have something to send when Stream fails",
+   "provenance": [
+    {
+     "file": "docs/PRIVACY_NOTICE.md",
+     "line": 15,
+     "says": "it writes a report to the `crashes` folder"
+    }
+   ],
+   "requirements": [
+    "REQ-DATA-1"
+   ],
+   "depends_on": [],
+   "platforms": [
+    "windows",
+    "macos"
+   ],
+   "start": {
+    "screen": "launch",
+    "state": "brand-new profile, nobody signed in"
+   },
+   "setup": [],
+   "steps": [
+    {
+     "do": {
+      "action": "other",
+      "value": "cause an internal error"
+     },
+     "see": [
+      {
+       "check": "system",
+       "value": "a new report in the crashes folder of the data folder; no more than ten are kept",
+       "outcome": true
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

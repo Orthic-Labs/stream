@@ -1,0 +1,2914 @@
+[
+ {
+  "file": "docs/OWNER-DECISIONS.md",
+  "line": 8,
+  "says": "At mini size there is no title bar at all",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-MINI-1"
+  ],
+  "flows": [
+   "UX-114"
+  ],
+  "note": ""
+ },
+ {
+  "file": "docs/OWNER-DECISIONS.md",
+  "line": 8,
+  "says": "The way out of mini size appears on hover",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-MINI-2"
+  ],
+  "flows": [
+   "UX-115"
+  ],
+  "note": "hidden-before and visible-on-hover checked"
+ },
+ {
+  "file": "docs/OWNER-DECISIONS.md",
+  "line": 9,
+  "says": "Hovering must not resize the video",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-MINI-3"
+  ],
+  "flows": [
+   "UX-115"
+  ],
+  "note": "held; unmeasured 'other'"
+ },
+ {
+  "file": "docs/OWNER-DECISIONS.md",
+  "line": 9,
+  "says": "A small maximize button replaces the title bar",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-MINI-2"
+  ],
+  "flows": [
+   "UX-115"
+  ],
+  "note": "button effect checked weakly"
+ },
+ {
+  "file": "docs/OWNER-DECISIONS.md",
+  "line": 10,
+  "says": "that window closes by itself",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-SIGNIN-1"
+  ],
+  "flows": [
+   "UX-027"
+  ],
+  "note": "YouTube only; held"
+ },
+ {
+  "file": "docs/OWNER-DECISIONS.md",
+  "line": 11,
+  "says": "Seeking works in the mini player",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-MINI-4"
+  ],
+  "flows": [
+   "UX-116"
+  ],
+  "note": ""
+ },
+ {
+  "file": "docs/OWNER-DECISIONS.md",
+  "line": 11,
+  "says": "the video does not get stuck there",
+  "disposition": "missing",
+  "requirements": [
+   "REQ-MINI-4"
+  ],
+  "flows": [
+   "UX-116"
+  ],
+  "note": "UX-116 step 4 passes on a frozen clock"
+ },
+ {
+  "file": "docs/OWNER-DECISIONS.md",
+  "line": 12,
+  "says": "Seeking has to work on every service",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-SEEK-1"
+  ],
+  "flows": [
+   "UX-029"
+  ],
+  "note": "one flow, one hand-waved step; see REVIEW"
+ },
+ {
+  "file": "docs/OWNER-DECISIONS.md",
+  "line": 13,
+  "says": "The app never opens at mini size showing the full app",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-MINI-5"
+  ],
+  "flows": [
+   "UX-117"
+  ],
+  "note": "held"
+ },
+ {
+  "file": "docs/OWNER-DECISIONS.md",
+  "line": 13,
+  "says": "mini with the last playing video",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-MINI-5"
+  ],
+  "flows": [
+   "UX-117"
+  ],
+  "note": "either branch accepted"
+ },
+ {
+  "file": "docs/OWNER-DECISIONS.md",
+  "line": 15,
+  "says": "journeys use a separate test profile",
+  "disposition": "not-user-facing",
+  "requirements": [],
+  "flows": [],
+  "note": "test rule"
+ },
+ {
+  "file": "docs/DESIGN.md",
+  "line": 7,
+  "says": "One dark theme",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-LOOK-1"
+  ],
+  "flows": [
+   "UX-016"
+  ],
+  "note": "picture only"
+ },
+ {
+  "file": "docs/DESIGN.md",
+  "line": 7,
+  "says": "Inter for the interface, Instrument Serif for titles",
+  "disposition": "missing",
+  "requirements": [
+   "REQ-LOOK-2"
+  ],
+  "flows": [
+   "UX-016"
+  ],
+  "note": "UX-016 lists LOOK-2 but asks nothing about fonts"
+ },
+ {
+  "file": "docs/DESIGN.md",
+  "line": 7,
+  "says": "both are bundled, never fetched",
+  "disposition": "not-user-facing",
+  "requirements": [],
+  "flows": [],
+  "note": ""
+ },
+ {
+  "file": "docs/DESIGN.md",
+  "line": 7,
+  "says": "Targets are 44 px",
+  "disposition": "missing",
+  "requirements": [
+   "REQ-LOOK-3"
+  ],
+  "flows": [],
+  "note": "declared uncovered"
+ },
+ {
+  "file": "docs/DESIGN.md",
+  "line": 7,
+  "says": "Movement stops when the system asks for reduced motion",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-LOOK-4"
+  ],
+  "flows": [
+   "UX-019"
+  ],
+  "note": "tab hover only"
+ },
+ {
+  "file": "docs/DESIGN.md",
+  "line": 11,
+  "says": "One icon per source",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-BAR-1"
+  ],
+  "flows": [
+   "UX-016"
+  ],
+  "note": "picture only"
+ },
+ {
+  "file": "docs/DESIGN.md",
+  "line": 11,
+  "says": "Letters in a tile stand in until an icon loads",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-BAR-2"
+  ],
+  "flows": [
+   "UX-018"
+  ],
+  "note": ""
+ },
+ {
+  "file": "docs/DESIGN.md",
+  "line": 12,
+  "says": "its icon in colour and its name",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-BAR-3"
+  ],
+  "flows": [
+   "UX-016",
+   "UX-003",
+   "UX-004",
+   "UX-005",
+   "UX-006",
+   "UX-007",
+   "UX-008"
+  ],
+  "note": ""
+ },
+ {
+  "file": "docs/DESIGN.md",
+  "line": 12,
+  "says": "near-black for Stremio",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-BAR-4"
+  ],
+  "flows": [
+   "UX-016"
+  ],
+  "note": ""
+ },
+ {
+  "file": "docs/DESIGN.md",
+  "line": 12,
+  "says": "dark for a service",
+  "disposition": "missing",
+  "requirements": [
+   "REQ-BAR-4"
+  ],
+  "flows": [],
+  "note": "no flow looks at a service tab colour"
+ },
+ {
+  "file": "docs/DESIGN.md",
+  "line": 12,
+  "says": "white for YouTube and Apple TV when the system is in light mode",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-BAR-4"
+  ],
+  "flows": [
+   "UX-017"
+  ],
+  "note": "YouTube half"
+ },
+ {
+  "file": "docs/DESIGN.md",
+  "line": 12,
+  "says": "white for YouTube and Apple TV when",
+  "disposition": "missing",
+  "requirements": [
+   "REQ-BAR-4"
+  ],
+  "flows": [],
+  "note": "Apple TV half not checked"
+ },
+ {
+  "file": "docs/DESIGN.md",
+  "line": 13,
+  "says": "The others are grey icons",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-BAR-5"
+  ],
+  "flows": [
+   "UX-016"
+  ],
+  "note": ""
+ },
+ {
+  "file": "docs/DESIGN.md",
+  "line": 13,
+  "says": "opens into the same tab, with colour and name",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-BAR-5"
+  ],
+  "flows": [
+   "UX-014",
+   "UX-015"
+  ],
+  "note": "name only; colour not checked"
+ },
+ {
+  "file": "docs/DESIGN.md",
+  "line": 13,
+  "says": "so a click changes only which one stays",
+  "disposition": "missing",
+  "requirements": [
+   "REQ-BAR-5"
+  ],
+  "flows": [],
+  "note": ""
+ },
+ {
+  "file": "docs/DESIGN.md",
+  "line": 13,
+  "says": "leaving closes it",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-BAR-5"
+  ],
+  "flows": [
+   "UX-014"
+  ],
+  "note": "pointer only; focus leaving not checked"
+ },
+ {
+  "file": "docs/DESIGN.md",
+  "line": 13,
+  "says": "Every icon and name sits on the bar's centre line",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-BAR-6"
+  ],
+  "flows": [
+   "UX-016"
+  ],
+  "note": "picture only"
+ },
+ {
+  "file": "docs/DESIGN.md",
+  "line": 13,
+  "says": "No \"playing\" dot",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-BAR-6"
+  ],
+  "flows": [
+   "UX-016"
+  ],
+  "note": "checked with nothing playing"
+ },
+ {
+  "file": "docs/DESIGN.md",
+  "line": 14,
+  "says": "goes to a source",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-BAR-7"
+  ],
+  "flows": [
+   "UX-011",
+   "UX-012"
+  ],
+  "note": "1 and 2 only"
+ },
+ {
+  "file": "docs/DESIGN.md",
+  "line": 14,
+  "says": "Dragging, or Alt and an arrow key, reorders them",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-BAR-8"
+  ],
+  "flows": [
+   "UX-012",
+   "UX-013"
+  ],
+  "note": "alt+right only; drag order not checked after restart"
+ },
+ {
+  "file": "docs/DESIGN.md",
+  "line": 18,
+  "says": "Leaving a source stops it: service pages are paused",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-SW-1"
+  ],
+  "flows": [
+   "UX-021"
+  ],
+  "note": "held (sound); YouTube only"
+ },
+ {
+  "file": "docs/DESIGN.md",
+  "line": 18,
+  "says": "held paused",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-SW-1"
+  ],
+  "flows": [
+   "UX-021"
+  ],
+  "note": ""
+ },
+ {
+  "file": "docs/DESIGN.md",
+  "line": 18,
+  "says": "kept loaded so that coming back is instant",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-SW-2"
+  ],
+  "flows": [
+   "UX-022"
+  ],
+  "note": ""
+ },
+ {
+  "file": "docs/DESIGN.md",
+  "line": 18,
+  "says": "the last three, for as long as Stream is open",
+  "disposition": "missing",
+  "requirements": [
+   "REQ-SW-2"
+  ],
+  "flows": [
+   "UX-022"
+  ],
+  "note": "no flow opens a fourth page; limit never tested"
+ },
+ {
+  "file": "docs/DESIGN.md",
+  "line": 18,
+  "says": "the player stops and saves its place",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-SW-3"
+  ],
+  "flows": [
+   "UX-099",
+   "UX-040"
+  ],
+  "note": "'saves' checked; 'stops' is not (UX-100)"
+ },
+ {
+  "file": "docs/DESIGN.md",
+  "line": 18,
+  "says": "Minimising the window stops nothing",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-SW-4"
+  ],
+  "flows": [
+   "UX-025"
+  ],
+  "note": "held; player only"
+ },
+ {
+  "file": "docs/DESIGN.md",
+  "line": 18,
+  "says": "The system's media keys act on whatever is showing",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-SW-5"
+  ],
+  "flows": [
+   "UX-026"
+  ],
+  "note": "player only, not a service page"
+ },
+ {
+  "file": "docs/DESIGN.md",
+  "line": 24,
+  "says": "The newest saved place, then next episodes, then moods",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-HOME-1"
+  ],
+  "flows": [
+   "UX-041",
+   "UX-040"
+  ],
+  "note": "held for next episodes"
+ },
+ {
+  "file": "docs/DESIGN.md",
+  "line": 24,
+  "says": "moods that filter what is loaded",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-HOME-2"
+  ],
+  "flows": [
+   "UX-038"
+  ],
+  "note": "weak"
+ },
+ {
+  "file": "docs/DESIGN.md",
+  "line": 24,
+  "says": "then shelves",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-HOME-1"
+  ],
+  "flows": [
+   "UX-041"
+  ],
+  "note": ""
+ },
+ {
+  "file": "docs/DESIGN.md",
+  "line": 24,
+  "says": "With no history it opens on a popular title",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-HOME-3"
+  ],
+  "flows": [
+   "UX-002"
+  ],
+  "note": "weak: hero visible only"
+ },
+ {
+  "file": "docs/DESIGN.md",
+  "line": 25,
+  "says": "Type, order, genre",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-DISC-1"
+  ],
+  "flows": [
+   "UX-044"
+  ],
+  "note": "genre only"
+ },
+ {
+  "file": "docs/DESIGN.md",
+  "line": 25,
+  "says": "Type, order, genre",
+  "disposition": "missing",
+  "requirements": [
+   "REQ-DISC-1"
+  ],
+  "flows": [],
+  "note": "choosing a type is never checked (UX-045 reads order, not list)"
+ },
+ {
+  "file": "docs/DESIGN.md",
+  "line": 25,
+  "says": "An order comes from the add-on's own list when it has one",
+  "disposition": "missing",
+  "requirements": [
+   "REQ-DISC-2"
+  ],
+  "flows": [],
+  "note": "only the sorted-locally branch (UX-047)"
+ },
+ {
+  "file": "docs/DESIGN.md",
+  "line": 25,
+  "says": "otherwise what has loaded is sorted and the summary says so",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-DISC-2"
+  ],
+  "flows": [
+   "UX-047"
+  ],
+  "note": "held"
+ },
+ {
+  "file": "docs/DESIGN.md",
+  "line": 25,
+  "says": "The order is remembered per type",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-DISC-3"
+  ],
+  "flows": [
+   "UX-045"
+  ],
+  "note": "held"
+ },
+ {
+  "file": "docs/DESIGN.md",
+  "line": 25,
+  "says": "Back keeps the place",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-DISC-4"
+  ],
+  "flows": [
+   "UX-046"
+  ],
+  "note": ""
+ },
+ {
+  "file": "docs/DESIGN.md",
+  "line": 26,
+  "says": "Followed series' episodes: the past week and what is scheduled",
+  "disposition": "missing",
+  "requirements": [
+   "REQ-CAL-1"
+  ],
+  "flows": [
+   "UX-048",
+   "UX-049"
+  ],
+  "note": "048 only sees the screen; 049 unresolved"
+ },
+ {
+  "file": "docs/DESIGN.md",
+  "line": 27,
+  "says": "Opens on the due episode",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-TITLE-1"
+  ],
+  "flows": [
+   "UX-059"
+  ],
+  "note": "held"
+ },
+ {
+  "file": "docs/DESIGN.md",
+  "line": 27,
+  "says": "One play button",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-TITLE-2"
+  ],
+  "flows": [
+   "UX-055"
+  ],
+  "note": "visible, not 'one'"
+ },
+ {
+  "file": "docs/DESIGN.md",
+  "line": 27,
+  "says": "quality tiles only for qualities that have a source",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-TITLE-3"
+  ],
+  "flows": [
+   "UX-055"
+  ],
+  "note": ""
+ },
+ {
+  "file": "docs/DESIGN.md",
+  "line": 27,
+  "says": "\"How was this picked?\" explains the choice",
+  "disposition": "missing",
+  "requirements": [
+   "REQ-TITLE-4"
+  ],
+  "flows": [
+   "UX-056"
+  ],
+  "note": "no explanation text checked"
+ },
+ {
+  "file": "docs/DESIGN.md",
+  "line": 27,
+  "says": "lists every source",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-TITLE-4"
+  ],
+  "flows": [
+   "UX-056"
+  ],
+  "note": ""
+ },
+ {
+  "file": "docs/DESIGN.md",
+  "line": 28,
+  "says": "Title above the picture, controls under it",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-PLAY-2"
+  ],
+  "flows": [
+   "UX-074"
+  ],
+  "note": ""
+ },
+ {
+  "file": "docs/DESIGN.md",
+  "line": 28,
+  "says": "panels beside it",
+  "disposition": "missing",
+  "requirements": [
+   "REQ-PLAY-2"
+  ],
+  "flows": [
+   "UX-088"
+  ],
+  "note": "position never checked"
+ },
+ {
+  "file": "docs/DESIGN.md",
+  "line": 28,
+  "says": "all hide after 3 s",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-PLAY-3"
+  ],
+  "flows": [
+   "UX-075"
+  ],
+  "note": "title and controls; panels not checked"
+ },
+ {
+  "file": "docs/DESIGN.md",
+  "line": 32,
+  "says": "All stream add-ons are asked at once",
+  "disposition": "missing",
+  "requirements": [
+   "REQ-PLAY-4"
+  ],
+  "flows": [],
+  "note": "no flow; timing with two add-ons"
+ },
+ {
+  "file": "docs/DESIGN.md",
+  "line": 32,
+  "says": "the same torrent from two add-ons is one source",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-PLAY-4"
+  ],
+  "flows": [
+   "UX-057"
+  ],
+  "note": "held"
+ },
+ {
+  "file": "docs/DESIGN.md",
+  "line": 32,
+  "says": "Cinema recordings and torrents nobody shares go last",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-PLAY-5"
+  ],
+  "flows": [
+   "UX-058"
+  ],
+  "note": "held"
+ },
+ {
+  "file": "docs/DESIGN.md",
+  "line": 32,
+  "says": "When a source fails",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-PLAY-6"
+  ],
+  "flows": [
+   "UX-090"
+  ],
+  "note": ""
+ },
+ {
+  "file": "docs/DESIGN.md",
+  "line": 32,
+  "says": "silent for 25 s (60 s for a torrent)",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-PLAY-7"
+  ],
+  "flows": [
+   "UX-091",
+   "UX-092"
+  ],
+  "note": "held"
+ },
+ {
+  "file": "docs/DESIGN.md",
+  "line": 32,
+  "says": "the next one takes over at the same second",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-PLAY-6"
+  ],
+  "flows": [
+   "UX-091"
+  ],
+  "note": "held; 090 does not check the second"
+ },
+ {
+  "file": "docs/DESIGN.md",
+  "line": 32,
+  "says": "at most four times",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-PLAY-8"
+  ],
+  "flows": [
+   "UX-093"
+  ],
+  "note": "held"
+ },
+ {
+  "file": "docs/DESIGN.md",
+  "line": 36,
+  "says": "Space or K play and pause",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-KEY-1"
+  ],
+  "flows": [
+   "UX-077",
+   "UX-078"
+  ],
+  "note": ""
+ },
+ {
+  "file": "docs/DESIGN.md",
+  "line": 36,
+  "says": "← −10 s",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-KEY-2"
+  ],
+  "flows": [
+   "UX-080",
+   "UX-081"
+  ],
+  "note": "loose bounds"
+ },
+ {
+  "file": "docs/DESIGN.md",
+  "line": 36,
+  "says": "→ +30 s",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-KEY-2"
+  ],
+  "flows": [
+   "UX-080"
+  ],
+  "note": "loose bounds"
+ },
+ {
+  "file": "docs/DESIGN.md",
+  "line": 36,
+  "says": "↑ ↓ volume",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-KEY-3"
+  ],
+  "flows": [
+   "UX-083"
+  ],
+  "note": "down only"
+ },
+ {
+  "file": "docs/DESIGN.md",
+  "line": 36,
+  "says": "↑ ↓ volume",
+  "disposition": "missing",
+  "requirements": [
+   "REQ-KEY-3"
+  ],
+  "flows": [],
+  "note": "Up never pressed"
+ },
+ {
+  "file": "docs/DESIGN.md",
+  "line": 36,
+  "says": "M mute",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-KEY-3"
+  ],
+  "flows": [
+   "UX-084"
+  ],
+  "note": ""
+ },
+ {
+  "file": "docs/DESIGN.md",
+  "line": 36,
+  "says": "F full screen · Esc leave full screen",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-KEY-4"
+  ],
+  "flows": [
+   "UX-085"
+  ],
+  "note": ""
+ },
+ {
+  "file": "docs/DESIGN.md",
+  "line": 36,
+  "says": "N next episode · S skip intro",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-KEY-5"
+  ],
+  "flows": [
+   "UX-087"
+  ],
+  "note": "held"
+ },
+ {
+  "file": "docs/DESIGN.md",
+  "line": 36,
+  "says": "A click on the picture pauses",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-KEY-6"
+  ],
+  "flows": [
+   "UX-079"
+  ],
+  "note": ""
+ },
+ {
+  "file": "docs/DESIGN.md",
+  "line": 36,
+  "says": "a double click is full screen",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-KEY-6"
+  ],
+  "flows": [
+   "UX-086"
+  ],
+  "note": ""
+ },
+ {
+  "file": "docs/DESIGN.md",
+  "line": 42,
+  "says": "Beside it",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-PLAY-2"
+  ],
+  "flows": [
+   "UX-074"
+  ],
+  "note": ""
+ },
+ {
+  "file": "docs/DESIGN.md",
+  "line": 43,
+  "says": "The score and a button to IMDb's reviews in the browser",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-TITLE-5"
+  ],
+  "flows": [
+   "UX-061",
+   "UX-062"
+  ],
+  "note": ""
+ },
+ {
+  "file": "docs/DESIGN.md",
+  "line": 43,
+  "says": "IMDb review cards, number of ratings",
+  "disposition": "missing",
+  "requirements": [
+   "REQ-TITLE-5"
+  ],
+  "flows": [],
+  "note": "absence not checked"
+ },
+ {
+  "file": "docs/DESIGN.md",
+  "line": 44,
+  "says": "\"Not in English\" mood",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-HOME-4"
+  ],
+  "flows": [
+   "UX-039"
+  ],
+  "note": ""
+ },
+ {
+  "file": "docs/DESIGN.md",
+  "line": 45,
+  "says": "The add-on's own top list",
+  "disposition": "missing",
+  "requirements": [
+   "REQ-DISC-2"
+  ],
+  "flows": [],
+  "note": "REQ-DISC-2 cites it; no flow picks Top rated"
+ },
+ {
+  "file": "docs/DESIGN.md",
+  "line": 46,
+  "says": "On the title page, with a TMDB key",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-SEARCH-3"
+  ],
+  "flows": [
+   "UX-054"
+  ],
+  "note": "held"
+ },
+ {
+  "file": "docs/DESIGN.md",
+  "line": 46,
+  "says": "without one, a search in each service",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-SEARCH-2"
+  ],
+  "flows": [
+   "UX-052",
+   "UX-053"
+  ],
+  "note": "Netflix only"
+ },
+ {
+  "file": "docs/DESIGN.md",
+  "line": 46,
+  "says": "without one, a search in each service",
+  "disposition": "missing",
+  "requirements": [
+   "REQ-SEARCH-2"
+  ],
+  "flows": [],
+  "note": "other five services"
+ },
+ {
+  "file": "docs/DESIGN.md",
+  "line": 47,
+  "says": "One starts, the others stand by",
+  "disposition": "not-user-facing",
+  "requirements": [
+   "REQ-PLAY-9"
+  ],
+  "flows": [],
+  "note": "declared unobservable"
+ },
+ {
+  "file": "docs/DESIGN.md",
+  "line": 48,
+  "says": "Chosen in the player",
+  "disposition": "missing",
+  "requirements": [
+   "REQ-PLAY-10"
+  ],
+  "flows": [
+   "UX-088"
+  ],
+  "note": "panel opens; nothing is chosen or checked"
+ },
+ {
+  "file": "docs/DESIGN.md",
+  "line": 48,
+  "says": "Audio and subtitle language per series",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-PLAY-11"
+  ],
+  "flows": [
+   "UX-089"
+  ],
+  "note": "pending flow"
+ },
+ {
+  "file": "docs/DESIGN.md",
+  "line": 49,
+  "says": "When the file marks its intro as a chapter",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-KEY-7"
+  ],
+  "flows": [
+   "UX-087"
+  ],
+  "note": "positive case, held"
+ },
+ {
+  "file": "docs/DESIGN.md",
+  "line": 49,
+  "says": "When the file marks its intro as a chapter",
+  "disposition": "missing",
+  "requirements": [
+   "REQ-KEY-7"
+  ],
+  "flows": [],
+  "note": "no skip offered without a chapter"
+ },
+ {
+  "file": "docs/README.md",
+  "line": 7,
+  "says": "One desktop app for your streaming services and your Stremio add-ons",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-SVC-1"
+  ],
+  "flows": [
+   "UX-009",
+   "UX-037"
+  ],
+  "note": ""
+ },
+ {
+  "file": "docs/README.md",
+  "line": 7,
+  "says": "For Windows 11 and Macs with Apple silicon",
+  "disposition": "not-user-facing",
+  "requirements": [],
+  "flows": [],
+  "note": ""
+ },
+ {
+  "file": "docs/README.md",
+  "line": 9,
+  "says": "there is no public download yet",
+  "disposition": "not-user-facing",
+  "requirements": [],
+  "flows": [],
+  "note": ""
+ },
+ {
+  "file": "docs/README.md",
+  "line": 13,
+  "says": "Each opens on its own website",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-SVC-1"
+  ],
+  "flows": [
+   "UX-009"
+  ],
+  "note": "held"
+ },
+ {
+  "file": "docs/README.md",
+  "line": 13,
+  "says": "signed in with your own account",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-SIGNIN-2"
+  ],
+  "flows": [
+   "UX-028"
+  ],
+  "note": "held"
+ },
+ {
+  "file": "docs/README.md",
+  "line": 13,
+  "says": "You go back to where you were",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-SW-2"
+  ],
+  "flows": [
+   "UX-022"
+  ],
+  "note": "within one run"
+ },
+ {
+  "file": "docs/README.md",
+  "line": 13,
+  "says": "You go back to where you were",
+  "disposition": "missing",
+  "requirements": [
+   "REQ-SW-2"
+  ],
+  "flows": [
+   "UX-024"
+  ],
+  "note": "after restart: UX-024 unresolved but answerable"
+ },
+ {
+  "file": "docs/README.md",
+  "line": 14,
+  "says": "Browse, search",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-SEARCH-1"
+  ],
+  "flows": [
+   "UX-043",
+   "UX-050"
+  ],
+  "note": ""
+ },
+ {
+  "file": "docs/README.md",
+  "line": 14,
+  "says": "see what airs next",
+  "disposition": "missing",
+  "requirements": [
+   "REQ-CAL-1"
+  ],
+  "flows": [
+   "UX-048"
+  ],
+  "note": "no episode or date is checked"
+ },
+ {
+  "file": "docs/README.md",
+  "line": 14,
+  "says": "carry on where you stopped",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-PLAY-16"
+  ],
+  "flows": [
+   "UX-099",
+   "UX-101"
+  ],
+  "note": ""
+ },
+ {
+  "file": "docs/README.md",
+  "line": 14,
+  "says": "Videos play in [mpv]",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-PLAY-1"
+  ],
+  "flows": [
+   "UX-072",
+   "UX-073"
+  ],
+  "note": "picture visible only"
+ },
+ {
+  "file": "docs/README.md",
+  "line": 14,
+  "says": "which comes with the app",
+  "disposition": "not-user-facing",
+  "requirements": [],
+  "flows": [],
+  "note": "install property"
+ },
+ {
+  "file": "docs/README.md",
+  "line": 15,
+  "says": "Opening another source stops the one you leave",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-SW-1"
+  ],
+  "flows": [
+   "UX-021",
+   "UX-100"
+  ],
+  "note": ""
+ },
+ {
+  "file": "docs/README.md",
+  "line": 19,
+  "says": "macOS 15 or later on Apple silicon",
+  "disposition": "not-user-facing",
+  "requirements": [],
+  "flows": [],
+  "note": ""
+ },
+ {
+  "file": "docs/README.md",
+  "line": 20,
+  "says": "Your own account for each service that needs one",
+  "disposition": "not-user-facing",
+  "requirements": [],
+  "flows": [],
+  "note": ""
+ },
+ {
+  "file": "docs/README.md",
+  "line": 28,
+  "says": "Made by [Orthic Labs]",
+  "disposition": "not-user-facing",
+  "requirements": [],
+  "flows": [],
+  "note": ""
+ },
+ {
+  "file": "docs/right-listings.json",
+  "line": 4,
+  "says": "Local-first streaming hub",
+  "disposition": "not-user-facing",
+  "requirements": [],
+  "flows": [],
+  "note": "store listing"
+ },
+ {
+  "file": "docs/PRIVACY_NOTICE.md",
+  "line": 9,
+  "says": "An update check asks our server for the newest version",
+  "disposition": "not-user-facing",
+  "requirements": [],
+  "flows": [],
+  "note": ""
+ },
+ {
+  "file": "docs/PRIVACY_NOTICE.md",
+  "line": 10,
+  "says": "Stream checks after it starts and every six hours",
+  "disposition": "not-user-facing",
+  "requirements": [
+   "REQ-SET-1"
+  ],
+  "flows": [],
+  "note": "no visible effect stated"
+ },
+ {
+  "file": "docs/PRIVACY_NOTICE.md",
+  "line": 10,
+  "says": "You can turn this off in Settings, under",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-SET-1"
+  ],
+  "flows": [
+   "UX-105"
+  ],
+  "note": "switch state only"
+ },
+ {
+  "file": "docs/PRIVACY_NOTICE.md",
+  "line": 11,
+  "says": "then it checks only when you press Check now",
+  "disposition": "missing",
+  "requirements": [
+   "REQ-SET-1"
+  ],
+  "flows": [
+   "UX-106"
+  ],
+  "note": "UX-105 only sees the button; 106 unresolved"
+ },
+ {
+  "file": "docs/PRIVACY_NOTICE.md",
+  "line": 15,
+  "says": "it writes a report to the `crashes` folder",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-DATA-1"
+  ],
+  "flows": [
+   "UX-122"
+  ],
+  "note": "held"
+ },
+ {
+  "file": "docs/PRIVACY_NOTICE.md",
+  "line": 16,
+  "says": "It keeps the ten newest reports",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-DATA-1"
+  ],
+  "flows": [
+   "UX-122"
+  ],
+  "note": "stated in the check text; not exercised"
+ },
+ {
+  "file": "docs/PRIVACY_NOTICE.md",
+  "line": 16,
+  "says": "Stream never sends them",
+  "disposition": "not-user-facing",
+  "requirements": [],
+  "flows": [],
+  "note": ""
+ },
+ {
+  "file": "docs/PRIVACY_NOTICE.md",
+  "line": 20,
+  "says": "watch history, watched marks, watchlist",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-TITLE-7"
+  ],
+  "flows": [
+   "UX-063"
+  ],
+  "note": "watchlist only"
+ },
+ {
+  "file": "docs/PRIVACY_NOTICE.md",
+  "line": 20,
+  "says": "watched marks",
+  "disposition": "missing",
+  "requirements": [
+   "REQ-TITLE-8"
+  ],
+  "flows": [
+   "UX-064"
+  ],
+  "note": "UX-064 unresolved"
+ },
+ {
+  "file": "docs/PRIVACY_NOTICE.md",
+  "line": 20,
+  "says": "the place you stopped in each title stay",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-PLAY-16"
+  ],
+  "flows": [
+   "UX-101"
+  ],
+  "note": ""
+ },
+ {
+  "file": "docs/PRIVACY_NOTICE.md",
+  "line": 21,
+  "says": "does not send them to us or to your Stremio account",
+  "disposition": "not-user-facing",
+  "requirements": [],
+  "flows": [],
+  "note": "privacy; not observable in UI"
+ },
+ {
+  "file": "docs/PRIVACY_NOTICE.md",
+  "line": 28,
+  "says": "for what you search",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-SEARCH-1"
+  ],
+  "flows": [
+   "UX-050"
+  ],
+  "note": ""
+ },
+ {
+  "file": "docs/PRIVACY_NOTICE.md",
+  "line": 29,
+  "says": "comes with Stream and is asked from the first start",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-ADD-1"
+  ],
+  "flows": [
+   "UX-065"
+  ],
+  "note": ""
+ },
+ {
+  "file": "docs/PRIVACY_NOTICE.md",
+  "line": 30,
+  "says": "asked only after you install them",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-ADD-2"
+  ],
+  "flows": [
+   "UX-066",
+   "UX-037"
+  ],
+  "note": ""
+ },
+ {
+  "file": "docs/PRIVACY_NOTICE.md",
+  "line": 30,
+  "says": "Settings you choose for an add-on, including the key",
+  "disposition": "not-user-facing",
+  "requirements": [],
+  "flows": [],
+  "note": "address content"
+ },
+ {
+  "file": "docs/PRIVACY_NOTICE.md",
+  "line": 32,
+  "says": "Posters, backgrounds and logos load from the addresses your add-ons give",
+  "disposition": "not-user-facing",
+  "requirements": [],
+  "flows": [],
+  "note": ""
+ },
+ {
+  "file": "docs/PRIVACY_NOTICE.md",
+  "line": 32,
+  "says": "The icons in the title bar load from",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-BAR-1"
+  ],
+  "flows": [
+   "UX-016"
+  ],
+  "note": ""
+ },
+ {
+  "file": "docs/PRIVACY_NOTICE.md",
+  "line": 34,
+  "says": "Trailers play through YouTube's own player",
+  "disposition": "missing",
+  "requirements": [
+   "REQ-TITLE-6"
+  ],
+  "flows": [
+   "UX-107"
+  ],
+  "note": "presence checked; player kind not"
+ },
+ {
+  "file": "docs/PRIVACY_NOTICE.md",
+  "line": 34,
+  "says": "You can turn them off in Settings",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-TITLE-6"
+  ],
+  "flows": [
+   "UX-108"
+  ],
+  "note": ""
+ },
+ {
+  "file": "docs/PRIVACY_NOTICE.md",
+  "line": 36,
+  "says": "open as their own web pages inside Stream",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-SVC-1"
+  ],
+  "flows": [
+   "UX-009"
+  ],
+  "note": ""
+ },
+ {
+  "file": "docs/PRIVACY_NOTICE.md",
+  "line": 37,
+  "says": "Their cookies stay on your computer",
+  "disposition": "not-user-facing",
+  "requirements": [],
+  "flows": [],
+  "note": ""
+ },
+ {
+  "file": "docs/PRIVACY_NOTICE.md",
+  "line": 38,
+  "says": "Your email and password go to Stremio to sign you in",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-ACC-1"
+  ],
+  "flows": [
+   "UX-112"
+  ],
+  "note": "held"
+ },
+ {
+  "file": "docs/PRIVACY_NOTICE.md",
+  "line": 39,
+  "says": "Stream then reads your add-ons and library from your account",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-ACC-1"
+  ],
+  "flows": [
+   "UX-112"
+  ],
+  "note": "held"
+ },
+ {
+  "file": "docs/PRIVACY_NOTICE.md",
+  "line": 39,
+  "says": "It does not write your history or lists to it",
+  "disposition": "not-user-facing",
+  "requirements": [
+   "REQ-ACC-1"
+  ],
+  "flows": [],
+  "note": "not observable in Stream"
+ },
+ {
+  "file": "docs/PRIVACY_NOTICE.md",
+  "line": 40,
+  "says": "TMDB, only if you add your own key",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-SEARCH-3"
+  ],
+  "flows": [
+   "UX-054"
+  ],
+  "note": "held"
+ },
+ {
+  "file": "docs/PRIVACY_NOTICE.md",
+  "line": 42,
+  "says": "only after you choose \"Allow and play\"",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-P2P-1"
+  ],
+  "flows": [
+   "UX-102",
+   "UX-103"
+  ],
+  "note": ""
+ },
+ {
+  "file": "docs/PRIVACY_NOTICE.md",
+  "line": 42,
+  "says": "or allow it in Settings",
+  "disposition": "missing",
+  "requirements": [
+   "REQ-P2P-1"
+  ],
+  "flows": [
+   "UX-104"
+  ],
+  "note": "104 flips the switch; never plays a torrent after"
+ },
+ {
+  "file": "docs/PRIVACY_NOTICE.md",
+  "line": 43,
+  "says": "All of them can see your IP",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-P2P-2"
+  ],
+  "flows": [
+   "UX-102"
+  ],
+  "note": "warning picture"
+ },
+ {
+  "file": "docs/PRIVACY_NOTICE.md",
+  "line": 44,
+  "says": "You can turn this off in Settings",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-P2P-3"
+  ],
+  "flows": [
+   "UX-104"
+  ],
+  "note": "switch only; 104 cites line 10 (updates) instead"
+ },
+ {
+  "file": "docs/PRIVACY_NOTICE.md",
+  "line": 48,
+  "says": "not directed to anyone under 18",
+  "disposition": "not-user-facing",
+  "requirements": [],
+  "flows": [],
+  "note": "no UI stated"
+ },
+ {
+  "file": "docs/PRIVACY_NOTICE.md",
+  "line": 52,
+  "says": "hello@orthiclabs.com",
+  "disposition": "not-user-facing",
+  "requirements": [],
+  "flows": [],
+  "note": "no in-app surface stated"
+ },
+ {
+  "file": "docs/05-RIGHTKIT-INTEGRATION.md",
+  "line": 20,
+  "says": "takes all text as labels",
+  "disposition": "not-user-facing",
+  "requirements": [],
+  "flows": [],
+  "note": "component rule"
+ },
+ {
+  "file": "docs/05-RIGHTKIT-INTEGRATION.md",
+  "line": 30,
+  "says": "window state, single instance, tray",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-WIN-1"
+  ],
+  "flows": [
+   "UX-119",
+   "UX-120"
+  ],
+  "note": ""
+ },
+ {
+  "file": "docs/05-RIGHTKIT-INTEGRATION.md",
+  "line": 30,
+  "says": "navigation and popup policy, hand-off to the system browser",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-SVC-2"
+  ],
+  "flows": [
+   "UX-030"
+  ],
+  "note": ""
+ },
+ {
+  "file": "docs/05-RIGHTKIT-INTEGRATION.md",
+  "line": 31,
+  "says": "command palette, shortcut registry and help",
+  "disposition": "missing",
+  "requirements": [
+   "REQ-SVC-7"
+  ],
+  "flows": [
+   "UX-035"
+  ],
+  "note": "palette unresolved; shortcut help has no flow"
+ },
+ {
+  "file": "docs/05-RIGHTKIT-INTEGRATION.md",
+  "line": 31,
+  "says": "toasts, dialogs",
+  "disposition": "missing",
+  "requirements": [
+   "REQ-SVC-7"
+  ],
+  "flows": [
+   "UX-035"
+  ],
+  "note": "toasts unresolved"
+ },
+ {
+  "file": "docs/05-RIGHTKIT-INTEGRATION.md",
+  "line": 33,
+  "says": "One command table served to the window and as the headless CLI",
+  "disposition": "missing",
+  "requirements": [],
+  "flows": [],
+  "note": "no CLI flow and no requirement"
+ },
+ {
+  "file": "docs/05-RIGHTKIT-INTEGRATION.md",
+  "line": 38,
+  "says": "Service order and visibility",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-SET-4"
+  ],
+  "flows": [
+   "UX-110"
+  ],
+  "note": "hide only"
+ },
+ {
+  "file": "docs/05-RIGHTKIT-INTEGRATION.md",
+  "line": 38,
+  "says": "Service order and visibility",
+  "disposition": "missing",
+  "requirements": [
+   "REQ-SET-4"
+  ],
+  "flows": [],
+  "note": "showing a hidden source again"
+ },
+ {
+  "file": "docs/05-RIGHTKIT-INTEGRATION.md",
+  "line": 38,
+  "says": "warm time",
+  "disposition": "superseded",
+  "requirements": [],
+  "flows": [],
+  "note": "DESIGN:18 fixes last three pages"
+ },
+ {
+  "file": "docs/05-RIGHTKIT-INTEGRATION.md",
+  "line": 38,
+  "says": "start screen",
+  "disposition": "missing",
+  "requirements": [
+   "REQ-SET-5"
+  ],
+  "flows": [
+   "UX-111"
+  ],
+  "note": "UX-111 unresolved"
+ },
+ {
+  "file": "docs/05-RIGHTKIT-INTEGRATION.md",
+  "line": 38,
+  "says": "region, player and server options",
+  "disposition": "missing",
+  "requirements": [
+   "REQ-SET-3"
+  ],
+  "flows": [
+   "UX-054"
+  ],
+  "note": "region typed in an 'other' step, never checked"
+ },
+ {
+  "file": "docs/05-RIGHTKIT-INTEGRATION.md",
+  "line": 39,
+  "says": "Stremio account key, TMDB key",
+  "disposition": "not-user-facing",
+  "requirements": [],
+  "flows": [],
+  "note": "storage"
+ },
+ {
+  "file": "docs/05-RIGHTKIT-INTEGRATION.md",
+  "line": 42,
+  "says": "No content, credentials or signed URLs",
+  "disposition": "not-user-facing",
+  "requirements": [],
+  "flows": [],
+  "note": ""
+ },
+ {
+  "file": "docs/05-RIGHTKIT-INTEGRATION.md",
+  "line": 45,
+  "says": "Update tiers",
+  "disposition": "not-user-facing",
+  "requirements": [],
+  "flows": [],
+  "note": ""
+ },
+ {
+  "file": "docs/05-RIGHTKIT-INTEGRATION.md",
+  "line": 102,
+  "says": "Focusable overlay above embedded content",
+  "disposition": "missing",
+  "requirements": [
+   "REQ-SVC-7"
+  ],
+  "flows": [
+   "UX-035"
+  ],
+  "note": "unresolved"
+ },
+ {
+  "file": "docs/05-RIGHTKIT-INTEGRATION.md",
+  "line": 111,
+  "says": "Until then macOS ships the separate-window stage",
+  "disposition": "superseded",
+  "requirements": [],
+  "flows": [],
+  "note": "README:26 libmpv loaded by the app"
+ },
+ {
+  "file": "docs/05-RIGHTKIT-INTEGRATION.md",
+  "line": 118,
+  "says": "catalogue, search and watchlist work",
+  "disposition": "missing",
+  "requirements": [],
+  "flows": [],
+  "note": "CLI with GUI closed"
+ },
+ {
+  "file": "docs/05-RIGHTKIT-INTEGRATION.md",
+  "line": 118,
+  "says": "answers with an explicit `GUI_REQUIRED` error",
+  "disposition": "missing",
+  "requirements": [],
+  "flows": [],
+  "note": "CLI error"
+ },
+ {
+  "file": "docs/05-RIGHTKIT-INTEGRATION.md",
+  "line": 119,
+  "says": "the previous owner is revoked and confirmed silent or closed",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-SW-1"
+  ],
+  "flows": [
+   "UX-021",
+   "UX-100"
+  ],
+  "note": ""
+ },
+ {
+  "file": "docs/05-RIGHTKIT-INTEGRATION.md",
+  "line": 119,
+  "says": "a timeout is a typed failure and no new grant",
+  "disposition": "not-user-facing",
+  "requirements": [],
+  "flows": [],
+  "note": "internal"
+ },
+ {
+  "file": "docs/05-RIGHTKIT-INTEGRATION.md",
+  "line": 121,
+  "says": "Consent before any peer-to-peer transfer",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-P2P-1"
+  ],
+  "flows": [
+   "UX-102"
+  ],
+  "note": ""
+ },
+ {
+  "file": "docs/05-RIGHTKIT-INTEGRATION.md",
+  "line": 143,
+  "says": "Denied in every build",
+  "disposition": "missing",
+  "requirements": [],
+  "flows": [],
+  "note": "DevTools cannot be opened; no flow"
+ },
+ {
+  "file": "docs/05-RIGHTKIT-INTEGRATION.md",
+  "line": 157,
+  "says": "Off, no, off",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-P2P-3"
+  ],
+  "flows": [
+   "UX-104"
+  ],
+  "note": ""
+ },
+ {
+  "file": "docs/05-RIGHTKIT-INTEGRATION.md",
+  "line": 157,
+  "says": "an indexed local library",
+  "disposition": "not-user-facing",
+  "requirements": [],
+  "flows": [],
+  "note": "not built by decision"
+ },
+ {
+  "file": "docs/05-RIGHTKIT-INTEGRATION.md",
+  "line": 164,
+  "says": "accepts no arbitrary URL, script, file path or shell command",
+  "disposition": "not-user-facing",
+  "requirements": [],
+  "flows": [],
+  "note": "security acceptance"
+ },
+ {
+  "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+  "line": 16,
+  "says": "React never holds business state",
+  "disposition": "not-user-facing",
+  "requirements": [],
+  "flows": [],
+  "note": ""
+ },
+ {
+  "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+  "line": 81,
+  "says": "An off-list top-level navigation leaves for the system browser",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-SVC-2"
+  ],
+  "flows": [
+   "UX-030"
+  ],
+  "note": "held"
+ },
+ {
+  "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+  "line": 83,
+  "says": "Still signed in?",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-SIGNIN-2"
+  ],
+  "flows": [
+   "UX-028"
+  ],
+  "note": ""
+ },
+ {
+  "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+  "line": 101,
+  "says": "The app survives and no process is left",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-PLAY-13"
+  ],
+  "flows": [
+   "UX-096"
+  ],
+  "note": "'no process left' not checked"
+ },
+ {
+  "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+  "line": 149,
+  "says": "still signed in",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-SIGNIN-2"
+  ],
+  "flows": [
+   "UX-028"
+  ],
+  "note": ""
+ },
+ {
+  "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+  "line": 150,
+  "says": "Switching away stops video audio within a second",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-SW-1"
+  ],
+  "flows": [
+   "UX-021"
+  ],
+  "note": ""
+ },
+ {
+  "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+  "line": 151,
+  "says": "SoundCloud keeps playing on Home",
+  "disposition": "superseded",
+  "requirements": [
+   "REQ-SW-1"
+  ],
+  "flows": [],
+  "note": "DESIGN:18 leaving stops; no SoundCloud check either way"
+ },
+ {
+  "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+  "line": 152,
+  "says": "No flash of the old service over the new one",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-SW-6"
+  ],
+  "flows": [
+   "UX-023"
+  ],
+  "note": "held"
+ },
+ {
+  "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+  "line": 153,
+  "says": "Sign-in popups complete and close",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-SIGNIN-1"
+  ],
+  "flows": [
+   "UX-027"
+  ],
+  "note": ""
+ },
+ {
+  "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+  "line": 154,
+  "says": "Page fullscreen fills the screen; Escape restores the chrome",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-SVC-4"
+  ],
+  "flows": [
+   "UX-032"
+  ],
+  "note": ""
+ },
+ {
+  "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+  "line": 155,
+  "says": "Whole-tree memory",
+  "disposition": "not-user-facing",
+  "requirements": [],
+  "flows": [],
+  "note": ""
+ },
+ {
+  "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+  "line": 160,
+  "says": "Netflix-style home, detail pages, stream lists",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-TITLE-4"
+  ],
+  "flows": [
+   "UX-037",
+   "UX-056"
+  ],
+  "note": ""
+ },
+ {
+  "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+  "line": 163,
+  "says": "https only",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-ADD-4"
+  ],
+  "flows": [
+   "UX-069"
+  ],
+  "note": "weak"
+ },
+ {
+  "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+  "line": 163,
+  "says": "denies loopback, RFC 1918 and link-local",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-ADD-4"
+  ],
+  "flows": [
+   "UX-070"
+  ],
+  "note": "loopback only, weak"
+ },
+ {
+  "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+  "line": 163,
+  "says": "denies loopback, RFC 1918 and link-local",
+  "disposition": "missing",
+  "requirements": [
+   "REQ-ADD-4"
+  ],
+  "flows": [],
+  "note": "private and link-local address"
+ },
+ {
+  "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+  "line": 164,
+  "says": "Cinemeta installed by default. No other add-on ships",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-ADD-1"
+  ],
+  "flows": [
+   "UX-065"
+  ],
+  "note": ""
+ },
+ {
+  "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+  "line": 166,
+  "says": "a direct URL (play)",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-PLAY-1"
+  ],
+  "flows": [
+   "UX-072"
+  ],
+  "note": ""
+ },
+ {
+  "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+  "line": 166,
+  "says": "an external URL (open in the matching service or browser)",
+  "disposition": "missing",
+  "requirements": [
+   "REQ-PLAY-12"
+  ],
+  "flows": [
+   "UX-095"
+  ],
+  "note": "REQ-PLAY-12 claims it; no flow"
+ },
+ {
+  "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+  "line": 166,
+  "says": "Unsupported kinds say why",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-PLAY-12"
+  ],
+  "flows": [
+   "UX-095"
+  ],
+  "note": "held"
+ },
+ {
+  "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+  "line": 171,
+  "says": "Stremio direct streams and local files play in the hub",
+  "disposition": "missing",
+  "requirements": [
+   "REQ-PLAY-15"
+  ],
+  "flows": [
+   "UX-098"
+  ],
+  "note": "local files: unresolved"
+ },
+ {
+  "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+  "line": 175,
+  "says": "opening a service waits for confirmed mpv stop",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-SW-3"
+  ],
+  "flows": [
+   "UX-100"
+  ],
+  "note": "weak"
+ },
+ {
+  "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+  "line": 178,
+  "says": "hide after 3 s idle along with the cursor",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-PLAY-3"
+  ],
+  "flows": [
+   "UX-076"
+  ],
+  "note": ""
+ },
+ {
+  "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+  "line": 179,
+  "says": "pause on `Suspending`, recover on `Resumed`",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-PLAY-14"
+  ],
+  "flows": [
+   "UX-097"
+  ],
+  "note": "held"
+ },
+ {
+  "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+  "line": 179,
+  "says": "hold keep-awake while playing",
+  "disposition": "missing",
+  "requirements": [
+   "REQ-PLAY-14"
+  ],
+  "flows": [],
+  "note": "computer does not sleep during a film"
+ },
+ {
+  "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+  "line": 180,
+  "says": "Progress saved at pause, seek, stop",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-PLAY-16"
+  ],
+  "flows": [
+   "UX-099",
+   "UX-101"
+  ],
+  "note": ""
+ },
+ {
+  "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+  "line": 180,
+  "says": "every 15 s",
+  "disposition": "missing",
+  "requirements": [
+   "REQ-PLAY-16"
+  ],
+  "flows": [],
+  "note": "no kill-during-playback flow"
+ },
+ {
+  "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+  "line": 180,
+  "says": "and reported to the Stremio library",
+  "disposition": "superseded",
+  "requirements": [],
+  "flows": [],
+  "note": "PN:39 does not write history"
+ },
+ {
+  "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+  "line": 181,
+  "says": "said plainly in the UI",
+  "disposition": "missing",
+  "requirements": [
+   "REQ-PLAY-17"
+  ],
+  "flows": [
+   "UX-098"
+  ],
+  "note": "unresolved"
+ },
+ {
+  "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+  "line": 182,
+  "says": "macOS ships the separate-window stage",
+  "disposition": "superseded",
+  "requirements": [],
+  "flows": [],
+  "note": "README:26"
+ },
+ {
+  "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+  "line": 187,
+  "says": "stopped on exit and after 10 idle minutes",
+  "disposition": "not-user-facing",
+  "requirements": [],
+  "flows": [],
+  "note": ""
+ },
+ {
+  "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+  "line": 189,
+  "says": "Cache size and location in Settings",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-SET-2"
+  ],
+  "flows": [
+   "UX-109"
+  ],
+  "note": "visible only; changing it not checked"
+ },
+ {
+  "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+  "line": 189,
+  "says": "First use shows the peer-to-peer warning and needs opt-in",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-P2P-2"
+  ],
+  "flows": [
+   "UX-102"
+  ],
+  "note": ""
+ },
+ {
+  "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+  "line": 195,
+  "says": "if a TMDB key is set",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-SEARCH-3"
+  ],
+  "flows": [
+   "UX-054"
+  ],
+  "note": ""
+ },
+ {
+  "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+  "line": 196,
+  "says": "A Stremio result plays natively",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-PLAY-1"
+  ],
+  "flows": [
+   "UX-050",
+   "UX-072"
+  ],
+  "note": ""
+ },
+ {
+  "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+  "line": 196,
+  "says": "a service chip asks G2 to open that service's search",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-SEARCH-2"
+  ],
+  "flows": [
+   "UX-053"
+  ],
+  "note": ""
+ },
+ {
+  "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+  "line": 197,
+  "says": "Continue Watching (native and Stremio only)",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-HOME-1"
+  ],
+  "flows": [
+   "UX-040"
+  ],
+  "note": "as newest saved place"
+ },
+ {
+  "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+  "line": 197,
+  "says": "Recently Opened, Watchlist",
+  "disposition": "superseded",
+  "requirements": [
+   "REQ-HOME-5"
+  ],
+  "flows": [
+   "UX-042"
+  ],
+  "note": "DESIGN:24 lists Home contents"
+ },
+ {
+  "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+  "line": 199,
+  "says": "play/pause, current title, stop background audio, quit",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-WIN-2"
+  ],
+  "flows": [
+   "UX-121"
+  ],
+  "note": "menu listed, no item used; background audio moot"
+ },
+ {
+  "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+  "line": 224,
+  "says": "`embedded` or `external`",
+  "disposition": "missing",
+  "requirements": [],
+  "flows": [],
+  "note": "external-backend service: no flow"
+ },
+ {
+  "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+  "line": 227,
+  "says": "`back` / `forward` / `reload` / `home`",
+  "disposition": "missing",
+  "requirements": [
+   "REQ-SVC-6"
+  ],
+  "flows": [
+   "UX-034"
+  ],
+  "note": "unresolved"
+ },
+ {
+  "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+  "line": 228,
+  "says": "query (1 to 200 chars)",
+  "disposition": "not-user-facing",
+  "requirements": [],
+  "flows": [],
+  "note": "internal command limit"
+ },
+ {
+  "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+  "line": 229,
+  "says": "`open_externally`",
+  "disposition": "missing",
+  "requirements": [
+   "REQ-SVC-6"
+  ],
+  "flows": [
+   "UX-034"
+  ],
+  "note": "unresolved"
+ },
+ {
+  "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+  "line": 230,
+  "says": "`reset_service_profile`",
+  "disposition": "missing",
+  "requirements": [
+   "REQ-SVC-5"
+  ],
+  "flows": [
+   "UX-033"
+  ],
+  "note": "only Cancel tested; reset never performed"
+ },
+ {
+  "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+  "line": 240,
+  "says": "`install_addon`, `remove_addon`",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-ADD-2",
+   "REQ-ADD-3"
+  ],
+  "flows": [
+   "UX-066",
+   "UX-068"
+  ],
+  "note": ""
+ },
+ {
+  "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+  "line": 241,
+  "says": "`watchlist_add`",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-TITLE-7"
+  ],
+  "flows": [
+   "UX-063"
+  ],
+  "note": ""
+ },
+ {
+  "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+  "line": 241,
+  "says": "`watchlist_remove`",
+  "disposition": "missing",
+  "requirements": [
+   "REQ-TITLE-7"
+  ],
+  "flows": [],
+  "note": "no removal flow"
+ },
+ {
+  "file": "docs/02-IMPLEMENTATION-GUIDE.md",
+  "line": 243,
+  "says": "A window-bound action asked for with the GUI closed",
+  "disposition": "missing",
+  "requirements": [],
+  "flows": [],
+  "note": "CLI"
+ },
+ {
+  "file": "docs/01-ARCHITECTURE.md",
+  "line": 11,
+  "says": "open as signed-in web views inside one window, one at a time",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-SVC-1"
+  ],
+  "flows": [
+   "UX-003",
+   "UX-004",
+   "UX-005",
+   "UX-006",
+   "UX-007",
+   "UX-008",
+   "UX-009"
+  ],
+  "note": ""
+ },
+ {
+  "file": "docs/01-ARCHITECTURE.md",
+  "line": 13,
+  "says": "which of your services carries a title",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-SEARCH-3"
+  ],
+  "flows": [
+   "UX-054"
+  ],
+  "note": ""
+ },
+ {
+  "file": "docs/01-ARCHITECTURE.md",
+  "line": 13,
+  "says": "and takes you there",
+  "disposition": "missing",
+  "requirements": [
+   "REQ-SEARCH-3"
+  ],
+  "flows": [
+   "UX-054"
+  ],
+  "note": "054 never opens the service"
+ },
+ {
+  "file": "docs/01-ARCHITECTURE.md",
+  "line": 18,
+  "says": "DRM circumvention",
+  "disposition": "not-user-facing",
+  "requirements": [],
+  "flows": [],
+  "note": "non-goals"
+ },
+ {
+  "file": "docs/01-ARCHITECTURE.md",
+  "line": 21,
+  "says": "The hub needs no account of its own",
+  "disposition": "missing",
+  "requirements": [],
+  "flows": [],
+  "note": "no flow asserts no app sign-in at first launch"
+ },
+ {
+  "file": "docs/01-ARCHITECTURE.md",
+  "line": 63,
+  "says": "command palette, toasts",
+  "disposition": "missing",
+  "requirements": [
+   "REQ-SVC-7"
+  ],
+  "flows": [
+   "UX-035"
+  ],
+  "note": ""
+ },
+ {
+  "file": "docs/01-ARCHITECTURE.md",
+  "line": 65,
+  "says": "Immersive mode moves the active child",
+  "disposition": "superseded",
+  "requirements": [],
+  "flows": [],
+  "note": "DESIGN title bar; 02:154 page full screen"
+ },
+ {
+  "file": "docs/01-ARCHITECTURE.md",
+  "line": 69,
+  "says": "Browser Close",
+  "disposition": "superseded",
+  "requirements": [
+   "REQ-SVC-6"
+  ],
+  "flows": [
+   "UX-034"
+  ],
+  "note": "rail/top-bar wireframe replaced by DESIGN:11-13 (UX-034 treats as open)"
+ },
+ {
+  "file": "docs/01-ARCHITECTURE.md",
+  "line": 103,
+  "says": "1, only while a stream needs it",
+  "disposition": "not-user-facing",
+  "requirements": [],
+  "flows": [],
+  "note": ""
+ },
+ {
+  "file": "docs/01-ARCHITECTURE.md",
+  "line": 108,
+  "says": "`warmSeconds` later (default 120)",
+  "disposition": "superseded",
+  "requirements": [],
+  "flows": [],
+  "note": "DESIGN:18"
+ },
+ {
+  "file": "docs/01-ARCHITECTURE.md",
+  "line": 109,
+  "says": "To Home: hide and keep playing",
+  "disposition": "superseded",
+  "requirements": [],
+  "flows": [],
+  "note": "DESIGN:18"
+ },
+ {
+  "file": "docs/01-ARCHITECTURE.md",
+  "line": 116,
+  "says": "If opening fails, nothing else changes",
+  "disposition": "missing",
+  "requirements": [
+   "REQ-SVC-8"
+  ],
+  "flows": [
+   "UX-036"
+  ],
+  "note": "unresolved; testable part is answered"
+ },
+ {
+  "file": "docs/01-ARCHITECTURE.md",
+  "line": 117,
+  "says": "shown on the service's card",
+  "disposition": "superseded",
+  "requirements": [],
+  "flows": [],
+  "note": "no service cards in DESIGN"
+ },
+ {
+  "file": "docs/01-ARCHITECTURE.md",
+  "line": 121,
+  "says": "Destroying a view never signs you out",
+  "disposition": "missing",
+  "requirements": [
+   "REQ-SIGNIN-2"
+  ],
+  "flows": [
+   "UX-028"
+  ],
+  "note": "still signed in after eviction by 4th page"
+ },
+ {
+  "file": "docs/01-ARCHITECTURE.md",
+  "line": 137,
+  "says": "https only. `evilnetflix.com`",
+  "disposition": "not-user-facing",
+  "requirements": [],
+  "flows": [],
+  "note": "matching rule"
+ },
+ {
+  "file": "docs/01-ARCHITECTURE.md",
+  "line": 141,
+  "says": "At most three per service; all closed when the service is",
+  "disposition": "missing",
+  "requirements": [
+   "REQ-SVC-9"
+  ],
+  "flows": [],
+  "note": "popup closes with service"
+ },
+ {
+  "file": "docs/01-ARCHITECTURE.md",
+  "line": 142,
+  "says": "Downloads and permission prompts are denied",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-SVC-3"
+  ],
+  "flows": [
+   "UX-031"
+  ],
+  "note": "held"
+ },
+ {
+  "file": "docs/01-ARCHITECTURE.md",
+  "line": 149,
+  "says": "shows an \"external browser\" badge",
+  "disposition": "missing",
+  "requirements": [],
+  "flows": [],
+  "note": "conditional on owner approval; no flow or requirement"
+ },
+ {
+  "file": "docs/01-ARCHITECTURE.md",
+  "line": 162,
+  "says": "failed (state unchanged, error shown)",
+  "disposition": "missing",
+  "requirements": [
+   "REQ-SVC-8"
+  ],
+  "flows": [
+   "UX-036"
+  ],
+  "note": "unresolved"
+ },
+ {
+  "file": "docs/01-ARCHITECTURE.md",
+  "line": 172,
+  "says": "unless you approve a local add-on",
+  "disposition": "missing",
+  "requirements": [
+   "REQ-ADD-4"
+  ],
+  "flows": [
+   "UX-071"
+  ],
+  "note": "unresolved; no approve flow"
+ },
+ {
+  "file": "docs/01-ARCHITECTURE.md",
+  "line": 173,
+  "says": "The app ships no add-ons",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-ADD-1"
+  ],
+  "flows": [
+   "UX-065"
+  ],
+  "note": "Cinemeta excepted by PN:29"
+ },
+ {
+  "file": "docs/01-ARCHITECTURE.md",
+  "line": 186,
+  "says": "Local files and direct links play",
+  "disposition": "missing",
+  "requirements": [
+   "REQ-PLAY-15"
+  ],
+  "flows": [
+   "UX-098"
+  ],
+  "note": "unresolved"
+ },
+ {
+  "file": "docs/01-ARCHITECTURE.md",
+  "line": 194,
+  "says": "Peer-to-peer is opt-in with a plain warning",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-P2P-2"
+  ],
+  "flows": [
+   "UX-102"
+  ],
+  "note": ""
+ },
+ {
+  "file": "docs/01-ARCHITECTURE.md",
+  "line": 200,
+  "says": "A service chip opens that service's own search page",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-SEARCH-2"
+  ],
+  "flows": [
+   "UX-053"
+  ],
+  "note": ""
+ },
+ {
+  "file": "docs/01-ARCHITECTURE.md",
+  "line": 200,
+  "says": "Availability is indicative",
+  "disposition": "not-user-facing",
+  "requirements": [],
+  "flows": [],
+  "note": "no wording required"
+ },
+ {
+  "file": "docs/01-ARCHITECTURE.md",
+  "line": 201,
+  "says": "never as \"watched\"",
+  "disposition": "superseded",
+  "requirements": [
+   "REQ-HOME-5"
+  ],
+  "flows": [
+   "UX-042"
+  ],
+  "note": "no Recently Opened row per DESIGN:24"
+ },
+ {
+  "file": "docs/01-ARCHITECTURE.md",
+  "line": 202,
+  "says": "A local list keyed by TMDB or IMDb id",
+  "disposition": "covered",
+  "requirements": [
+   "REQ-TITLE-7"
+  ],
+  "flows": [
+   "UX-063"
+  ],
+  "note": ""
+ },
+ {
+  "file": "docs/01-ARCHITECTURE.md",
+  "line": 205,
+  "says": "Not possible cleanly",
+  "disposition": "not-user-facing",
+  "requirements": [],
+  "flows": [],
+  "note": ""
+ },
+ {
+  "file": "docs/00-REVIEW.md",
+  "line": 61,
+  "says": "Duration is a registry setting",
+  "disposition": "superseded",
+  "requirements": [],
+  "flows": [],
+  "note": "history; DESIGN:18"
+ },
+ {
+  "file": "docs/00-REVIEW.md",
+  "line": 63,
+  "says": "`keep-playing` per service",
+  "disposition": "superseded",
+  "requirements": [],
+  "flows": [],
+  "note": "history; DESIGN:18"
+ },
+ {
+  "file": "docs/00-REVIEW.md",
+  "line": 115,
+  "says": "the error is shown on the service's card",
+  "disposition": "superseded",
+  "requirements": [],
+  "flows": [],
+  "note": "history"
+ },
+ {
+  "file": "docs/00-REVIEW.md",
+  "line": 118,
+  "says": "The embedded view is destroyed once the browser has been asked",
+  "disposition": "superseded",
+  "requirements": [
+   "REQ-SVC-6"
+  ],
+  "flows": [
+   "UX-034"
+  ],
+  "note": "history"
+ },
+ {
+  "file": "docs/00-REVIEW.md",
+  "line": 119,
+  "says": "capped at three, and closed with their service",
+  "disposition": "superseded",
+  "requirements": [
+   "REQ-SVC-9"
+  ],
+  "flows": [],
+  "note": "restated at A1:141"
+ },
+ {
+  "file": "docs/00-REVIEW.md",
+  "line": 120,
+  "says": "URLs are stripped before being kept",
+  "disposition": "not-user-facing",
+  "requirements": [],
+  "flows": [],
+  "note": ""
+ }
+]
