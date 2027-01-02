@@ -236,7 +236,7 @@ func page(d *document, index []indexed) string {
 	}
 	xy := map[string][2]float64{}
 	var b strings.Builder
-	fmt.Fprintf(&b, `<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>%s user flows</title><style>body{font:15px/1.5 system-ui;max-width:72rem;margin:2rem auto;padding:0 1rem;color:#1b1b1f;background:#fff}svg{width:100%%;height:auto}text{font:12px system-ui}details{border-top:1px solid #ddd;padding:.5rem 0}summary{cursor:pointer}b.s{display:inline-block;min-width:6.5rem}.executable{color:#17663a}.held,.pending{color:#7a5200}.unbound,.unresolved{color:#9b1c1c}li{margin:.2rem 0}</style><h1>%s user flows</h1><p>Generated from flows.json. Read only.</p>`, e(d.Product), e(d.Product))
+	fmt.Fprintf(&b, `<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>%s user flows</title><style>body{font:15px/1.5 system-ui;max-width:72rem;margin:2rem auto;padding:0 1rem;color:#1b1b1f;background:#fff}svg{width:100%%;height:auto}text{font:12px system-ui;paint-order:stroke;stroke:#fff;stroke-width:4px}details{border-top:1px solid #ddd;padding:.5rem 0}summary{cursor:pointer}b.s{display:inline-block;min-width:6.5rem}.executable{color:#17663a}.held,.pending{color:#7a5200}.unbound,.unresolved{color:#9b1c1c}li{margin:.2rem 0}</style><h1>%s user flows</h1><p>Generated from flows.json. Read only.</p>`, e(d.Product), e(d.Product))
 	b.WriteString(`<svg viewBox="0 0 1000 620" role="img" aria-label="Screens and the moves between them"><defs><marker id="a" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#667"/></marker></defs>`)
 	for i, s := range d.Screens {
 		angle := 2*math.Pi*float64(i)/float64(len(d.Screens)) - math.Pi/2
@@ -251,7 +251,11 @@ func page(d *document, index []indexed) string {
 	}
 	for _, s := range d.Screens {
 		p := xy[s.ID]
-		fmt.Fprintf(&b, `<circle cx="%.1f" cy="%.1f" r="8" fill="#2c4a8a"/><text x="%.1f" y="%.1f" text-anchor="middle">%s</text>`, p[0], p[1], p[0], p[1]-14, e(s.Name))
+		label := p[1] - 14
+		if p[1] > 310 {
+			label = p[1] + 24
+		}
+		fmt.Fprintf(&b, `<circle cx="%.1f" cy="%.1f" r="8" fill="#2c4a8a"/><text x="%.1f" y="%.1f" text-anchor="middle">%s</text>`, p[0], p[1], p[0], label, e(s.Name))
 	}
 	b.WriteString(`</svg>`)
 	for i, f := range d.Flows {

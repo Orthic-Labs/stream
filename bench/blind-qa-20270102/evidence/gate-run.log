@@ -1,0 +1,43 @@
+All 123 RightKit pins match their sources
+pass     setup:1  2.1 s
+pass     types-root  5.8 s
+pass     lint-rightkit  3.0 s
+stream-dev b:2 runs, log D:\RustRightGate\home\jobs\01798886325362320900-3e6a16\01-b-2.log
+still running after 10 s: D:\RustRightGate\home\jobs\01798886325362320900-3e6a16\01-b-2.log
+stream-dev b:1 runs, log D:\RustRightGate\home\jobs\01798886325362320900-3e6a16\01-b-1.log
+stream-dev build:1 runs, log D:\RustRightGate\home\jobs\01798886325362320900-3e6a16\02-build-1.log
+still running after 10 s: D:\RustRightGate\home\jobs\01798886325362320900-3e6a16\02-build-1.log
+still running after 20 s: D:\RustRightGate\home\jobs\01798886325362320900-3e6a16\02-build-1.log
+still running after 40 s: D:\RustRightGate\home\jobs\01798886325362320900-3e6a16\02-build-1.log
+stream-dev build:2 runs, log D:\RustRightGate\home\jobs\01798886325362320900-3e6a16\03-build-2.log
+qa-go build:1 runs, log D:\RustRightGate\home\jobs\01798886325361355900-2bb7d1\01-build-1.log
+qa-go build:2 runs, log D:\RustRightGate\home\jobs\01798886325361355900-2bb7d1\02-build-2.log
+qa-go build:3 runs, log D:\RustRightGate\home\jobs\01798886325361355900-2bb7d1\03-build-3.log
+qa-go build:4 runs, log D:\RustRightGate\home\jobs\01798886325361355900-2bb7d1\04-build-4.log
+qa-go build:5 runs, log D:\RustRightGate\home\jobs\01798886325361355900-2bb7d1\05-build-5.log
+qa-go test:1 runs, log D:\RustRightGate\home\jobs\01798886325361355900-2bb7d1\01-test-1.log
+qa-go test:2 runs, log D:\RustRightGate\home\jobs\01798886325361355900-2bb7d1\02-test-2.log
+still running after 10 s: D:\RustRightGate\home\jobs\01798886325361355900-2bb7d1\02-test-2.log
+workspace qa-go: pass
+  pass     build:1  0.3 s
+  pass     build:2  0.6 s
+  pass     build:3  1.4 s
+  pass     build:4  1.5 s
+  pass     build:5  2.4 s
+  pass     test:1  1.8 s
+  pass     test:2  11.3 s
+workspace stream-dev: pass
+  pass     setup:1  0.4 s
+  pass     b:2  13.8 s  crates: 2 built, 521 reused (99%)
+  pass     b:1  2.6 s
+  pass     build:1  57.3 s  crates: 2 built, 521 reused (99%)
+  pass     build:2  0.1 s
+  tests: not run: Gate only builds this workspace
+uxflow build:1 runs, log D:\RustRightGate\home\jobs\01798886325363443700-57d2d4\01-build-1.log
+uxflow test:1 runs, log D:\RustRightGate\home\jobs\01798886325363443700-57d2d4\01-test-1.log
+uxflow test:2 runs, log D:\RustRightGate\home\jobs\01798886325363443700-57d2d4\02-test-2.log
+workspace uxflow: pass
+  pass     build:1  0.6 s
+  pass     test:1  0.3 s
+  pass     test:2  0.6 s
+took 114 s, 0 s of it in line
